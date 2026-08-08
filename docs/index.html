@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Axiom Rising — Lesson 1</title>
+  <meta name="description" content="Play Lesson 1 of Axiom Rising: Variables, Expressions, and the Language of Algebra." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <link rel="stylesheet" href="css/player.css" />
+</head>
+<body>
+  <div class="atmosphere" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <div>
+        <p class="brand-name">Axiom Rising</p>
+        <p class="brand-sub">Algebra Ring · Meridian Gate</p>
+      </div>
+    </div>
+    <div class="topbar-controls">
+      <label class="locale-label" for="locale">Language</label>
+      <select id="locale" aria-label="Lesson language">
+        <option value="en">English</option>
+        <option value="es">Español</option>
+        <option value="pl">Polski</option>
+      </select>
+    </div>
+  </header>
+
+  <main id="app">
+    <section class="boot-screen" id="boot">
+      <p class="eyebrow">Lattice Axion Terminal</p>
+      <h1>Lesson 1 is ready</h1>
+      <p class="lede">Variables, expressions, and the language of algebra — taught, practiced, and certified at the District Gate.</p>
+      <button type="button" class="btn primary" id="start-btn">Begin Lesson</button>
+      <p class="hint" id="boot-status">Loading lesson data…</p>
+    </section>
+  </main>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script type="module" src="js/player.js"></script>
+</body>
+</html>

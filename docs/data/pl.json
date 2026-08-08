@@ -1,0 +1,1288 @@
+{
+  "$schema": "axiom-rising/lesson-schema/v1",
+  "lessonId": "algebra-1-lesson-01",
+  "courseId": "algebra-1",
+  "unitId": "algebra-1-opening",
+  "kpSliceRef": "content/knowledge-graph/algebra-1-opening.md",
+  "title": "Zmienne, wyrażenia i język algebry",
+  "locale": "pl",
+  "version": "1.0.0",
+  "status": "draft-pending-gauntlet",
+  "estimatedDurationMinutes": 32,
+
+  "designNotes": {
+    "cognitiveLoadPolicy": "Zgodnie z handoff.md §4.3, kroki explicit_teach i guided_practice są prezentowane jako czyste, minimalistyczne ekrany KaTeX, bez lore, animacji ani narracji świata, które konkurowałyby o uwagę. Oprawa narracyjna (Brama Dystryktu / Strażnik Bramy / Kratownica) jest ograniczona do otwarcia/zamknięcia lekcji oraz kroku in_world_application, dzięki czemu sama instrukcja nie niesie dodatkowego obciążenia poznawczego.",
+    "itemPoolTradeoff": "Obiekt masteryGate każdego KP odtwarza dokładnie liczby z weryfikacji opanowania z dokumentu grafu wiedzy (content/knowledge-graph/algebra-1-opening.md §3). step-08-independent-practice.itemsByKp zawiera teraz pełną, w pełni określoną pulę zadań dla każdego z 17 KP, dobraną tak, by dokładnie spełnić liczbę itemsRequired z masteryGates.byKp dla danego KP (90 niezależnych zadań łącznie: dwanaście KP po 5 zadań, pięć KP po 6 zadań -- ALG1-EXPR-RECOGNIZE, ALG1-TRANS-SUB, ALG1-EVAL-1OP, ALG1-EVAL-MULTIOP, ALG1-EVAL-NEGATIVE). Każde zadanie w puli danego KP używa odrębnej formy powierzchniowej (bez powtarzania sformułowania, wyrażenia czy kontekstu), zgodnie z wymaganiem weryfikacji opanowania z dokumentu grafu wiedzy, a każdy dystraktor odnosi się do konkretnego, nazwanego błędnego przekonania zaczerpniętego z listy błędnych przekonań w §3 tego dokumentu dla danego KP, wraz z odpowiadającą mu diagnostyczną informacją zwrotną. Uwagi szczegółowe dla bramy każdego KP są respektowane w opracowanej puli: ALG1-TRANS-SUB ma 4 z 6 zadań z odwróconą kolejnością frazy (wymagana co najmniej połowa); ALG1-TRANS-DIV ma 3 zadania wymagające rozstrzygnięcia kolejności dzielnej/dzielnika (wymagane co najmniej dwa); ALG1-TRANS-MULTISTEP obejmuje cztery odrębne kombinacje działań (wymagane co najmniej trzy); ALG1-EVAL-MULTIVAR zawiera zadanie z wartością ujemną (wymagane co najmniej jedno). Brama opanowania jest już w pełni administrowalna zgodnie ze specyfikacją -- dla tej lekcji nie pozostaje żadna luka w generowaniu zadań w czasie działania.",
+    "sequencingPolicy": "Ćwiczenie wspomagane jest pogrupowane według klastra (odzwierciedlając 'ja pokazuję'), ponieważ jest to pierwsze opanowanie materiału, zgodnie z samym projektem weryfikacji opanowania z grafu wiedzy (ścisłe, nieprzeplatane zestawy zadań, bez podpowiedzi). Ćwiczenie samodzielne jest pogrupowane według KP dla identyfikowalności procesu, ale docelowo ma być prezentowane w sposób przeplatany między KP przez silnik adaptacyjny w czasie działania; prawdziwe przeplatanie między sesjami jest zarezerwowane dla kontroli retencji rozłożonej w czasie zgodnie z handoff.md §4.5, czego ten skrypt jednej lekcji nie próbuje symulować."
+  },
+
+  "objective": {
+    "studentFacing": "Pod koniec tej lekcji będziesz potrafić czytać i zapisywać podstawowy język algebry: nazwać, czym jest zmienna, odróżnić wyrażenie od równania, tłumaczyć między zdaniami w języku polskim a wyrażeniami algebraicznymi oraz poprawnie obliczyć wyrażenie, gdy podana jest wartość jego zmiennej."
+  },
+
+  "successCriteria": [
+    "Potrafię nazwać zmienną (zmienne) w wyrażeniu i wyjaśnić, co reprezentuje zmienna.",
+    "Potrafię odróżnić wyrażenie od równania i wyjaśnić dlaczego, używając znaku '=' jako kryterium.",
+    "Potrafię rozłożyć wyrażenie na jego wyrazy oraz nazwać współczynnik każdego wyrazu i wyraz wolny.",
+    "Potrafię przetłumaczyć jednoetapowe zdania w języku polskim na wyrażenia algebraiczne dodawania, odejmowania, mnożenia i dzielenia -- w tym podchwytliwe zwroty odwracające kolejność, jak '5 mniej niż liczba.'",
+    "Potrafię przetłumaczyć dwuetapowe zdanie na wyrażenie z poprawnym grupowaniem oraz przetłumaczyć wyrażenie z powrotem na jasne zdanie w języku polskim.",
+    "Potrafię podstawić wartość do wyrażenia i poprawnie je obliczyć, w tym wyrażenia z wieloma działaniami, wartościami ujemnymi i dwiema zmiennymi."
+  ],
+
+  "worldIntegration": {
+    "designRef": "design/world.md §4 (Pętla Główna, minuta 4:00-8:00) i §2.2",
+    "entryBeat": {
+      "location": "Meridian, Brama Dystryktu (Pierścień Algebry)",
+      "trigger": "Gracz podchodzi do zamkniętej Bramy Dystryktu po darmowym samouczku budowania; odczyt bramy pokazuje 'PRZEJŚCIE NIEUDOWODNIONE -- KRATOWNICA NIE JEST PRZEKONANA.'",
+      "deliveryMechanism": "Terminal Axion mentora z Domu Lumen, wewnątrz świata gry, a nie ekran menu -- ale terminal wyświetla treść explicit_teach/guided_practice jako czysty KaTeX, bez konkurującej animacji, zgodnie z powyższą polityką obciążenia poznawczego.",
+      "mentorLine": "\"Gratulacje. Od tej chwili jesteś Kandydatem Zerowym -- co matematycznie oznacza, że nie jesteś wart absolutnie nic. Zaraz to naprawimy. Brama mówi językiem zmiennych i wyrażeń. Gdy ty też zaczniesz nim mówić, cię wysłucha.\""
+    },
+    "exitBeat": {
+      "location": "Brama Dystryktu, po zdaniu bramy opanowania",
+      "gateWardenPersona": "Uprzejmy, cierpliwy, skrajnie dosłowny. Nigdy niecierpliwy wobec gracza; po prostu nie działa na podstawie niedowiedzionej prośby.",
+      "unlocksOnMastery": [
+        "Brama Dystryktu rozpływa się (efekt wizualny); otwiera się przejście do pierwszego dystryktu centralnego.",
+        "Towarzysz Axion gracza kompiluje się po raz pierwszy.",
+        "Odblokowuje się zdolność Axiona 'Doładowanie' (podwójny skok wspomagany przez towarzysza).",
+        "Wskaźnik Biegłości po raz pierwszy rośnie na HUD-zie.",
+        "Pasek postępu rangi przesuwa się w stronę Wschodzącego (Ranga 1 z 8)."
+      ],
+      "gateWardenClosingLine": "\"Certyfikacja zaakceptowana. Przejście przyznane. Pozwól, że Kratownica poświęci chwilę, by przeliczyć cię na nowo.\""
+    }
+  },
+
+  "masteryGates": {
+    "policy": "Brama opanowania każdego KP musi zostać zdana (ćwiczenie samodzielne, bez podpowiedzi), zanim brama na poziomie lekcji zostanie uznana za zdaną. Kontrole retencji (patrz retentionCriterion każdego KP) są planowane przez silnik powtórek rozłożonych w czasie kilka dni później i wykraczają poza zakres tego skryptu jednej lekcji, zgodnie z handoff.md §4.5.",
+    "byKp": {
+      "ALG1-VAR-ID":         { "itemsRequired": 5, "correctRequired": 4, "hintsAllowed": false, "retentionCriterion": ">=85% poprawności, osadzone w trudniejszych zadaniach, >=3 dni później" },
+      "ALG1-VAR-MEANING":    { "itemsRequired": 5, "correctRequired": 4, "hintsAllowed": false, "retentionCriterion": ">=85% poprawności, >=3 dni później" },
+      "ALG1-EXPR-RECOGNIZE": { "itemsRequired": 6, "correctRequired": 5, "hintsAllowed": false, "retentionCriterion": ">=85% poprawności, >=3 dni później" },
+      "ALG1-EXPR-VS-EQN":    { "itemsRequired": 5, "correctRequired": 4, "hintsAllowed": false, "note": "wymaga poprawnego jednozdaniowego uzasadnienia odwołującego się do '='", "retentionCriterion": ">=85% poprawności, >=3 dni później, sonduje konkretnie konsekwencję rozwiązywania a obliczania" },
+      "ALG1-TERM-ID":        { "itemsRequired": 5, "correctRequired": 4, "hintsAllowed": false, "retentionCriterion": ">=85% poprawności, >=3 dni później, obejmuje zadanie z wiodącym wyrazem ujemnym" },
+      "ALG1-COEFF-CONST-ID": { "itemsRequired": 5, "correctRequired": 4, "hintsAllowed": false, "retentionCriterion": ">=85% poprawności, >=3 dni później, obejmuje zadanie z domyślnym współczynnikiem" },
+      "ALG1-TRANS-ADD":      { "itemsRequired": 5, "correctRequired": 4, "hintsAllowed": false, "retentionCriterion": ">=85% poprawności, >=3 dni później, przeplatane z innymi KP tłumaczeniowymi" },
+      "ALG1-TRANS-SUB":      { "itemsRequired": 6, "correctRequired": 5, "hintsAllowed": false, "note": "co najmniej połowa zadań używa sformułowań z odwróconą kolejnością", "retentionCriterion": ">=85% poprawności, >=3 dni później, sformułowanie z odwróconą kolejnością testowane ponownie w sposób ukierunkowany" },
+      "ALG1-TRANS-MUL":      { "itemsRequired": 5, "correctRequired": 4, "hintsAllowed": false, "retentionCriterion": ">=85% poprawności, >=3 dni później" },
+      "ALG1-TRANS-DIV":      { "itemsRequired": 5, "correctRequired": 4, "hintsAllowed": false, "note": "co najmniej dwa zadania wymagają rozstrzygnięcia kolejności dzielnej/dzielnika", "retentionCriterion": ">=85% poprawności, >=3 dni później" },
+      "ALG1-TRANS-MULTISTEP":{ "itemsRequired": 5, "correctRequired": 4, "hintsAllowed": false, "note": "obejmuje co najmniej 3 odrębne kombinacje działań", "retentionCriterion": ">=80% poprawności, >=5 dni później" },
+      "ALG1-TRANS-REVERSE":  { "itemsRequired": 5, "correctRequired": 4, "hintsAllowed": false, "note": "oceniane metodą sprawdzenia w obie strony", "retentionCriterion": ">=85% poprawności, >=3 dni później" },
+      "ALG1-EVAL-SUBST":     { "itemsRequired": 5, "correctRequired": 5, "hintsAllowed": false, "note": "wymagany wynik niemal bezbłędny; krok mechaniczny o niskiej tolerancji na błąd", "retentionCriterion": ">=90% poprawności, >=3 dni później, niemal zawsze osadzone w zadaniach ALG1-EVAL-*" },
+      "ALG1-EVAL-1OP":       { "itemsRequired": 6, "correctRequired": 5, "hintsAllowed": false, "retentionCriterion": ">=85% poprawności, >=3 dni później" },
+      "ALG1-EVAL-MULTIOP":   { "itemsRequired": 6, "correctRequired": 5, "hintsAllowed": false, "retentionCriterion": ">=85% poprawności, >=3 dni później" },
+      "ALG1-EVAL-NEGATIVE":  { "itemsRequired": 6, "correctRequired": 5, "hintsAllowed": false, "retentionCriterion": ">=80% poprawności, >=5 dni później (krótsze okno: najwyższe ryzyko błędu znaku w tym bloku)" },
+      "ALG1-EVAL-MULTIVAR":  { "itemsRequired": 5, "correctRequired": 4, "hintsAllowed": false, "note": "co najmniej jedno zadanie używa wartości ujemnej dla jednej zmiennej", "retentionCriterion": ">=80% poprawności, >=5 dni później" }
+    }
+  },
+
+  "sequence": [
+
+    {
+      "stepId": "step-00-objective",
+      "type": "objective_intro",
+      "title": "Dzisiejszy cel",
+      "content": {
+        "objective": "Pod koniec tej lekcji będziesz potrafić czytać i zapisywać podstawowy język algebry: nazwać, czym jest zmienna, odróżnić wyrażenie od równania, tłumaczyć między zdaniami w języku polskim a wyrażeniami algebraicznymi oraz poprawnie obliczyć wyrażenie, gdy podana jest wartość jego zmiennej.",
+        "successCriteria": [
+          "Potrafię nazwać zmienną (zmienne) w wyrażeniu i wyjaśnić, co reprezentuje zmienna.",
+          "Potrafię odróżnić wyrażenie od równania i wyjaśnić dlaczego, używając znaku '=' jako kryterium.",
+          "Potrafię rozłożyć wyrażenie na jego wyrazy oraz nazwać współczynnik każdego wyrazu i wyraz wolny.",
+          "Potrafię przetłumaczyć jednoetapowe zdania w języku polskim na wyrażenia algebraiczne dodawania, odejmowania, mnożenia i dzielenia -- w tym podchwytliwe zwroty odwracające kolejność, jak '5 mniej niż liczba.'",
+          "Potrafię przetłumaczyć dwuetapowe zdanie na wyrażenie z poprawnym grupowaniem oraz przetłumaczyć wyrażenie z powrotem na jasne zdanie w języku polskim.",
+          "Potrafię podstawić wartość do wyrażenia i poprawnie je obliczyć, w tym wyrażenia z wieloma działaniami, wartościami ujemnymi i dwiema zmiennymi."
+        ]
+      }
+    },
+
+    {
+      "stepId": "step-01-teach-symbolic-foundations",
+      "type": "explicit_teach",
+      "cluster": "symbolic_foundations",
+      "title": "Ja pokazuję: czym jest zmienna i jak buduje się wyrażenia",
+      "kpIds": ["ALG1-VAR-ID", "ALG1-VAR-MEANING", "ALG1-EXPR-RECOGNIZE", "ALG1-EXPR-VS-EQN", "ALG1-TERM-ID", "ALG1-COEFF-CONST-ID"],
+      "modeling": [
+        { "mode": "concrete", "kpId": "ALG1-VAR-MEANING", "text": "Wyobraź sobie zamknięty woreczek z monetami. Nie wiemy, ile monet jest w środku." },
+        { "mode": "pictorial", "kpId": "ALG1-VAR-MEANING", "text": "[ikona woreczka oznaczona '?'] -- pewna liczba monet, wartość jeszcze nieznana." },
+        { "mode": "abstract", "kpId": "ALG1-VAR-MEANING", "text": "Niech $c$ oznacza liczbę monet w woreczku.", "math": "c" },
+        { "mode": "think_aloud", "kpId": "ALG1-VAR-MEANING", "text": "Nie znam dokładnej liczby, więc używam litery $c$, aby ją oznaczyć. Ta litera to zmienna -- wartość, którą oznacza, może się różnić w zależności od woreczka." },
+        { "mode": "worked_example", "kpId": "ALG1-VAR-ID", "text": "W $x + 4$: $x$ to zmienna (jej wartość może się zmieniać); $4$ to stała (nigdy się nie zmienia).", "math": "x + 4" },
+        { "mode": "non_example", "kpId": "ALG1-VAR-ID", "text": "$2 + 3$ w ogóle nie ma zmiennej -- oba symbole to stałe wartości.", "math": "2 + 3" },
+        { "mode": "worked_example", "kpId": "ALG1-VAR-MEANING", "text": "Przekąska z automatu kosztuje $p$ złotych. $p$ jest zmienną, ponieważ różne automaty -- albo zmiana ceny -- mogą sprawić, że będzie to inna liczba. Nie jest na stałe przypisana do jednej wartości.", "math": "p" },
+        { "mode": "non_example", "kpId": "ALG1-VAR-MEANING", "text": "W $2\\pi r$, $\\pi$ to znana stała (zawsze $3.14159\\ldots$); tylko $r$, promień, jest zmienną. Symbol wyglądający jak litera nie jest automatycznie zmienną -- trzeba sprawdzić, czy jego wartość nie jest ustalona umownie.", "math": "2\\pi r" },
+        { "mode": "worked_example", "kpId": "ALG1-EXPR-VS-EQN", "text": "$3x + 5$ to wyrażenie -- mogę je obliczyć lub uprościć, ale nie ma nic do rozwiązania, ponieważ nie ma znaku równości.", "math": "3x + 5" },
+        { "mode": "worked_example", "kpId": "ALG1-EXPR-VS-EQN", "text": "$3x + 5 = 20$ to równanie -- twierdzi, że dwie rzeczy są sobie równe, więc mogę je rozwiązać, aby znaleźć wartość $x$, dla której jest ono prawdziwe.", "math": "3x + 5 = 20" },
+        { "mode": "non_example", "kpId": "ALG1-EXPR-RECOGNIZE", "text": "$x + 5 < 20$ to nierówność, a nie równanie ani zwykłe wyrażenie -- używa $<$, a nie $=$.", "math": "x + 5 < 20" },
+        { "mode": "think_aloud", "kpId": "ALG1-EXPR-VS-EQN", "text": "Mój jedyny test na 'równanie' brzmi: czy ma znak '='? Żadna inna cecha nie ma znaczenia -- ani liczba wyrazów, ani to, czy występuje zmienna." },
+        { "mode": "worked_example", "kpId": "ALG1-TERM-ID", "text": "$7 - 2x + y$ ma trzy wyrazy: $7$, $-2x$ i $y$. Dzielę wyrażenie tylko przy $+$ i $-$ na najwyższym poziomie i zawsze zostawiam znak przy wyrazie, który po nim następuje.", "math": "7 - 2x + y" },
+        { "mode": "non_example", "kpId": "ALG1-TERM-ID", "text": "W $3x$ nie dziel na '$3$' i '$x$' jako dwa wyrazy -- mnożenie nie tworzy granicy między wyrazami. $3x$ to jeden wyraz.", "math": "3x" },
+        { "mode": "non_example", "kpId": "ALG1-TERM-ID", "text": "W $2(x+3)$ całość to jeden wyraz -- nie można rozdzielić tego, co jest w nawiasie, dopóki nie zostanie rozłożone (ta umiejętność pojawi się w następnej lekcji).", "math": "2(x+3)" },
+        { "mode": "worked_example", "kpId": "ALG1-COEFF-CONST-ID", "text": "W $-3x + y - 8$: współczynnik przy $x$ to $-3$; współczynnik przy $y$ to niewidoczna $1$; wyraz wolny to $-8$.", "math": "-3x + y - 8" },
+        { "mode": "think_aloud", "kpId": "ALG1-COEFF-CONST-ID", "text": "Gdy przed zmienną nie jest zapisana żadna liczba, jej współczynnik to niewidoczna $1$ (albo $-1$, jeśli tuż przed nią stoi znak minus). Nigdy nie nazywam tego 'brakiem współczynnika.'" }
+      ]
+    },
+
+    {
+      "stepId": "step-02-guided-symbolic-foundations",
+      "type": "guided_practice",
+      "cluster": "symbolic_foundations",
+      "title": "Razem ćwiczymy: zmienne, wyrażenia, wyrazy",
+      "kpIds": ["ALG1-VAR-ID", "ALG1-VAR-MEANING", "ALG1-EXPR-RECOGNIZE", "ALG1-EXPR-VS-EQN", "ALG1-TERM-ID", "ALG1-COEFF-CONST-ID"],
+      "items": [
+        {
+          "id": "g-var-id-1",
+          "kpIds": ["ALG1-VAR-ID"],
+          "tier": 2,
+          "responseType": "short_answer",
+          "prompt": "Nazwij wszystkie zmienne w $3a - b + 7$.",
+          "correctAnswer": ["a", "b"],
+          "distractors": [
+            { "response": "3a, b", "misconception": "Nazywa 'zmienną' cały wyraz zamiast samej litery (KG: 'w 5x uważa, że 5x jako całość jest zmienną').", "feedback": "Blisko -- ale '3a' oznacza cały wyraz. Sama zmienna to tylko litera $a$; $3$ to jej współczynnik. Zmiennymi tutaj są $a$ i $b$." },
+            { "response": "a", "misconception": "Pomija drugą, odrębną zmienną w tym samym wyrażeniu.", "feedback": "Znalazłeś jedną, ale w tym wyrażeniu są dwie zmienne. Sprawdź każdy symbol literowy: $a$ i $b$ to obie zmienne; $7$ to stała." }
+          ],
+          "feedback": { "correct": "Tak -- $a$ i $b$ to zmienne; $7$ to wyraz wolny." }
+        },
+        {
+          "id": "g-var-id-2",
+          "kpIds": ["ALG1-VAR-ID"],
+          "tier": 3,
+          "responseType": "short_answer",
+          "prompt": "Nazwij wszystkie zmienne w $2\\pi r + h$.",
+          "correctAnswer": ["r", "h"],
+          "distractors": [
+            { "response": "\\pi, r, h", "misconception": "Nazywa zmienną znany symbol matematycznej stałej ($\\pi$).", "feedback": "$\\pi$ wygląda jak litera, ale to znana stała ($\\approx 3.14159$) -- nigdy się nie zmienia, więc nie jest zmienną. Zmiennymi tutaj są $r$ i $h$." }
+          ],
+          "feedback": { "correct": "Poprawnie -- $r$ i $h$ się zmieniają; $\\pi$ i domyślny współczynnik $2$ nie." }
+        },
+        {
+          "id": "g-var-meaning-1",
+          "kpIds": ["ALG1-VAR-MEANING"],
+          "tier": 2,
+          "responseType": "multiple_choice",
+          "prompt": "Cena w automacie z przekąskami to $p$ złotych. Co najlepiej wyjaśnia, dlaczego $p$ jest zmienną?",
+          "options": [
+            { "id": "A", "text": "$p$ jest zmienną, ponieważ nie znamy teraz jej wartości i nigdy jej nie poznamy." },
+            { "id": "B", "text": "$p$ jest zmienną, ponieważ może reprezentować różne liczby w zależności od automatu lub sytuacji." },
+            { "id": "C", "text": "$p$ jest zmienną, ponieważ to jedyna litera w zadaniu." }
+          ],
+          "correctAnswer": "B",
+          "distractors": [
+            { "response": "A", "misconception": "Uważa, że zmienna zawsze musi reprezentować wartość na zawsze nieznaną, a nie zmieniającą się lub uogólnioną.", "feedback": "Zmienna nie służy tylko do wartości 'na zawsze nieznanej'. $p$ może przyjmować różne liczby w różnych sytuacjach -- ten automat kosztuje 1,25 zł, tamten 2,00 zł -- i właśnie ta zmienność sprawia, że jest zmienną, a nie trwałą tajemnicą." },
+            { "response": "C", "misconception": "Powierzchowne dopasowanie wzorca do 'jedynej obecnej litery' zamiast do właściwej cechy definiującej.", "feedback": "Bycie jedyną literą nie jest powodem, dla którego $p$ jest zmienną. Jest zmienną, ponieważ cena naprawdę może się zmieniać w zależności od automatu -- to ta cecha ma znaczenie." }
+          ],
+          "feedback": { "correct": "Dokładnie -- zmienna reprezentuje wielkość, która może przyjmować różne wartości w różnych sytuacjach." }
+        },
+        {
+          "id": "g-expr-recognize-1",
+          "kpIds": ["ALG1-EXPR-RECOGNIZE"],
+          "tier": 2,
+          "responseType": "classification",
+          "prompt": "Rozklasyfikuj na Wyrażenie / Równanie / Nierówność: $x-2$, $\\quad x-2=9$, $\\quad x-2<9$",
+          "options": ["wyrażenie", "równanie", "nierówność"],
+          "correctAnswer": { "x-2": "wyrażenie", "x-2=9": "równanie", "x-2<9": "nierówność" },
+          "distractors": [
+            { "response": "x-2=9 -> wyrażenie", "misconception": "Nadmiernie uogólnia obecność zmiennej jako cechy definiującej zamiast symbolu relacyjnego.", "feedback": "$x-2=9$ zawiera znak '=', co czyni je równaniem -- stwierdzeniem równości -- niezależnie od zmiennej. Szukaj symbolu relacyjnego ($=,<,>,\\le,\\ge$), a nie tylko obecności zmiennej." },
+            { "response": "x-2<9 -> wyrażenie", "misconception": "Myli symbole nierówności ze znakiem '=' i wrzuca nierówności do kategorii 'wyrażenie.'", "feedback": "Symbol $<$ sprawia, że to nierówność, a nie wyrażenie. Wyrażenie w ogóle nie ma symbolu relacyjnego." }
+          ],
+          "feedback": { "correct": "Poprawnie -- tylko $x-2$ nie ma żadnego symbolu relacyjnego, więc jest tu jedynym wyrażeniem." }
+        },
+        {
+          "id": "g-expr-vs-eqn-1",
+          "kpIds": ["ALG1-EXPR-VS-EQN"],
+          "tier": 2,
+          "responseType": "multiple_choice",
+          "prompt": "Wyjaśnij, dlaczego $4x - 7 = 5$ jest równaniem, a $4x - 7$ nim nie jest.",
+          "options": [
+            { "id": "A", "text": "Ponieważ $4x-7=5$ ma znak równości, co stanowi stwierdzenie o równości, które można rozwiązać; $4x-7$ nie ma znaku równości, więc można je tylko obliczyć lub uprościć." },
+            { "id": "B", "text": "Ponieważ $4x-7=5$ ma więcej wyrazów." }
+          ],
+          "correctAnswer": "A",
+          "distractors": [
+            { "response": "B", "misconception": "Błędnie uznaje niepowiązaną cechę powierzchowną (liczbę wyrazów) za czynnik decydujący zamiast znaku '='.", "feedback": "Liczba wyrazów nie jest czynnikiem decydującym -- decyduje obecność znaku '='. $4x-7=5$ stwierdza równość (rozwiązujemy dla $x$); $4x-7$ po prostu daje wartość (obliczamy/upraszczamy)." }
+          ],
+          "feedback": { "correct": "Poprawnie -- '=' to cały test. Wszystko inne dotyczące rozwiązywania a obliczania wynika z tego jednego symbolu." }
+        },
+        {
+          "id": "g-expr-vs-eqn-2",
+          "kpIds": ["ALG1-EXPR-VS-EQN"],
+          "tier": 3,
+          "responseType": "multiple_choice",
+          "prompt": "Uczeń mówi: '$3n+2$ rozwiązuje się jako $n=1$.' Zidentyfikuj jego błąd.",
+          "options": [
+            { "id": "A", "text": "$3n+2$ to wyrażenie, a nie równanie -- nie ma nic do 'rozwiązania', ponieważ nie ma znaku równości." },
+            { "id": "B", "text": "Ich rachunek jest błędny; $n$ nie wynosi $1$." }
+          ],
+          "correctAnswer": "A",
+          "distractors": [
+            { "response": "B", "misconception": "Myli 'obliczanie' z 'rozwiązywaniem' i traktuje błąd jako rachunkowy zamiast kategorialnego.", "feedback": "Rachunek nie jest prawdziwym problemem. $3n+2$ to wyrażenie bez znaku '=', więc w ogóle nie ma nic do rozwiązania -- można je obliczyć dla danego $n$, ale nie można go 'rozwiązać.'" }
+          ],
+          "feedback": { "correct": "Dokładnie -- uczeń próbuje rozwiązać coś, co nigdy nie było równaniem." }
+        },
+        {
+          "id": "g-term-id-1",
+          "kpIds": ["ALG1-TERM-ID"],
+          "tier": 2,
+          "responseType": "short_answer",
+          "prompt": "Wypisz wyrazy $7 - 2x + y$.",
+          "correctAnswer": ["7", "-2x", "y"],
+          "distractors": [
+            { "response": "7, 2x, y", "misconception": "Pomija znak przypisany do wyrazu.", "feedback": "Znalazłeś właściwe elementy, ale $-2x$ musi zachować swój znak ujemny -- zapisz go jako $-2x$, nie jako $2x$. Każdy wyraz niesie znak znajdujący się tuż przed nim." },
+            { "response": "7, -2, x, y", "misconception": "Dzieli wewnątrz mnożenia, traktując współczynnik i zmienną jako dwa osobne wyrazy.", "feedback": "$-2x$ to jeden wyraz -- współczynnik i zmienna są przez siebie pomnożone, a mnożenie nie tworzy nowej granicy między wyrazami. Tylko $+$ i $-$ na najwyższym poziomie dzielą wyrazy." }
+          ],
+          "feedback": { "correct": "Poprawnie -- $7$, $-2x$ i $y$, każdy ze swoim znakiem." }
+        },
+        {
+          "id": "g-coeff-const-id-1",
+          "kpIds": ["ALG1-COEFF-CONST-ID"],
+          "tier": 2,
+          "responseType": "short_answer",
+          "prompt": "Nazwij współczynnik przy $x$ i wyraz wolny w $x - 6$.",
+          "correctAnswer": { "coefficient": "1", "constant": "-6" },
+          "distractors": [
+            { "response": "coefficient: 0 or none", "misconception": "Twierdzi, że współczynnik przy $x$ w wyrażeniu takim jak $x+3$ wynosi '0' lub 'brak', zamiast domyślnej $1$.", "feedback": "$x$ to to samo co $1x$ -- gdy przed zmienną nie jest zapisana żadna liczba, jej współczynnik to niewidocznie $1$. Tak więc współczynnik tutaj to $1$, a wyraz wolny to $-6$." }
+          ],
+          "feedback": { "correct": "Poprawnie -- współczynnik $1$ (niewidoczny), wyraz wolny $-6$." }
+        },
+        {
+          "id": "g-coeff-const-id-2",
+          "kpIds": ["ALG1-COEFF-CONST-ID"],
+          "tier": 3,
+          "responseType": "short_answer",
+          "prompt": "Nazwij wszystkie współczynniki i wyraz wolny w $-3x + y - 8$.",
+          "correctAnswer": { "coefficient_x": "-3", "coefficient_y": "1", "constant": "-8" },
+          "distractors": [
+            { "response": "współczynnik y: -3", "misconception": "Gdy obecne są dwa różne wyrazy ze zmiennymi, przypisuje niewłaściwy współczynnik do niewłaściwej zmiennej.", "feedback": "Każda zmienna ma swój własny współczynnik, odczytywany bezpośrednio przed nią. Współczynnik przy $x$ to $-3$; współczynnik przy $y$ to niewidoczna $1$ -- nie jest 'pożyczony' od $x$." }
+          ],
+          "feedback": { "correct": "Poprawnie -- współczynnik przy $x$ to $-3$, współczynnik przy $y$ to $1$, wyraz wolny to $-8$." }
+        }
+      ]
+    },
+
+    {
+      "stepId": "step-03-teach-translation",
+      "type": "explicit_teach",
+      "cluster": "translation",
+      "title": "Ja pokazuję: tłumaczenie między językiem polskim a algebrą",
+      "kpIds": ["ALG1-TRANS-ADD", "ALG1-TRANS-SUB", "ALG1-TRANS-MUL", "ALG1-TRANS-DIV", "ALG1-TRANS-MULTISTEP", "ALG1-TRANS-REVERSE"],
+      "modeling": [
+        { "mode": "worked_example", "kpId": "ALG1-TRANS-ADD", "text": "'Liczba zwiększona o 6.' Potrzebuję jednej zmiennej dla 'liczby' -- nazwę ją $n$. 'Zwiększona o 6' oznacza dodanie 6.", "math": "n + 6" },
+        { "mode": "worked_example", "kpId": "ALG1-TRANS-SUB", "text": "'Liczba pomniejszona o 7.' To zdanie pasuje do kolejności czytania -- zaczynam od liczby i odejmuję 7.", "math": "n - 7" },
+        { "mode": "think_aloud", "kpId": "ALG1-TRANS-SUB", "text": "'5 mniej niż liczba' to podchwytliwy przypadek. 'Mniej niż' odwraca kolejność: to, co pojawia się tuż przed 'mniej niż', jest odejmowane, a to, co następuje po, jest tym, od czego zaczynamy. Więc '5 mniej niż $x$' oznacza zacząć od $x$ i odjąć 5." },
+        { "mode": "worked_example", "kpId": "ALG1-TRANS-SUB", "text": "'5 mniej niż liczba' przekłada się na $x - 5$, a NIE na $5 - x$.", "math": "x - 5" },
+        { "mode": "non_example", "kpId": "ALG1-TRANS-SUB", "text": "$5 - x$ jest BŁĘDNE dla '5 mniej niż liczba' -- sprawdź to: jeśli liczba to 20, '5 mniej niż 20' powinno dać 15. $x-5 = 20-5=15$ się zgadza; $5-x=5-20=-15$ nie.", "math": "5 - x" },
+        { "mode": "worked_example", "kpId": "ALG1-TRANS-MUL", "text": "'Podwojona liczba' oznacza pomnożenie przez 2.", "math": "2n" },
+        { "mode": "non_example", "kpId": "ALG1-TRANS-MUL", "text": "'Podwojona liczba' to NIE $n + 2$ -- to błąd dodawania, a nie mnożenia. Unikaj też $2 \\times n$ czy $n2$ -- czysta notacja algebraiczna to $2n$, ze współczynnikiem na pierwszym miejscu.", "math": "n + 2" },
+        { "mode": "worked_example", "kpId": "ALG1-TRANS-DIV", "text": "'Liczba podzielona przez 5.'", "math": "\\tfrac{n}{5}" },
+        { "mode": "think_aloud", "kpId": "ALG1-TRANS-DIV", "text": "'Iloraz 20 i liczby' -- pierwsza wymieniona wielkość to dzielna (idzie na górę), druga to dzielnik (idzie na dół)." },
+        { "mode": "worked_example", "kpId": "ALG1-TRANS-DIV", "text": "'Iloraz 20 i liczby' przekłada się na $\\tfrac{20}{n}$, a nie na $\\tfrac{n}{20}$.", "math": "\\tfrac{20}{n}" },
+        { "mode": "think_aloud", "kpId": "ALG1-TRANS-MULTISTEP", "text": "'3 razy suma liczby i 7' -- 'suma liczby i 7' to jeden blok, więc potrzebuje nawiasu: $(n+7)$. Potem '3 razy' cały ten blok." },
+        { "mode": "worked_example", "kpId": "ALG1-TRANS-MULTISTEP", "text": "'3 razy suma liczby i 7' przekłada się na $3(n+7)$.", "math": "3(n+7)" },
+        { "mode": "non_example", "kpId": "ALG1-TRANS-MULTISTEP", "text": "$3n + 7$ jest BŁĘDNE -- to mnoży tylko 3 przez $n$ i osobno dodaje 7, tracąc grupowanie wymagane przez zdanie.", "math": "3n + 7" },
+        { "mode": "worked_example", "kpId": "ALG1-TRANS-REVERSE", "text": "Kierunek odwrotny: $x - 5$ staje się '5 mniej niż liczba' -- kolejność nadal ma znaczenie przy tłumaczeniu wstecz.", "math": "x - 5" },
+        { "mode": "non_example", "kpId": "ALG1-TRANS-REVERSE", "text": "'Różnica 5 i liczby' tłumaczy się z powrotem na $5 - x$, a NIE na $x-5$ -- więc to zdanie byłoby błędnym tłumaczeniem wstecznym dla $x-5$.", "math": "5 - x" }
+      ]
+    },
+
+    {
+      "stepId": "step-04-guided-translation",
+      "type": "guided_practice",
+      "cluster": "translation",
+      "title": "Razem ćwiczymy: tłumaczenie zdań",
+      "kpIds": ["ALG1-TRANS-ADD", "ALG1-TRANS-SUB", "ALG1-TRANS-MUL", "ALG1-TRANS-DIV", "ALG1-TRANS-MULTISTEP", "ALG1-TRANS-REVERSE"],
+      "items": [
+        {
+          "id": "g-trans-add-1",
+          "kpIds": ["ALG1-TRANS-ADD"],
+          "tier": 2,
+          "responseType": "short_answer",
+          "prompt": "Suma liczby i 12.",
+          "correctAnswer": ["n+12", "12+n"],
+          "distractors": [
+            { "response": "12", "misconception": "Pomija zmienną i podaje tylko podaną liczbę, gdy zdanie łączy znaną liczbę i opisaną niewiadomą.", "feedback": "Potrzebujesz zmiennej dla 'liczby' -- to zdanie ma jedną znaną wielkość (12) i jedną nieznaną (liczbę). Wyrażenie to $n+12$, a nie tylko $12$." }
+          ],
+          "feedback": { "correct": "Poprawnie -- $n+12$ (kolejność nie ma znaczenia przy dodawaniu)." }
+        },
+        {
+          "id": "g-trans-sub-1",
+          "kpIds": ["ALG1-TRANS-SUB"],
+          "tier": 2,
+          "responseType": "short_answer",
+          "prompt": "5 mniej niż liczba.",
+          "correctAnswer": ["n-5", "x-5"],
+          "distractors": [
+            { "response": "5-n", "misconception": "Błąd charakterystyczny: tłumaczy '5 mniej niż x' jako $5-x$ zamiast $x-5$, mapując słowa na symbole w kolejności czytania od lewej do prawej.", "feedback": "To klasyczna pułapka odwrócenia. 'Mniej niż' odwraca kolejność czytania: '5 mniej niż liczba' oznacza zacząć od liczby i odjąć 5 -> $n-5$. Sprawdź to dla $n=10$: '5 mniej niż 10' to 5, a $10-5=5$ się zgadza; $5-10=-5$ nie." }
+          ],
+          "feedback": { "correct": "Poprawnie -- $n-5$. Rozwiązałeś odwrócenie zamiast czytać od lewej do prawej." }
+        },
+        {
+          "id": "g-trans-sub-2",
+          "kpIds": ["ALG1-TRANS-SUB"],
+          "tier": 1,
+          "responseType": "short_answer",
+          "prompt": "Liczba pomniejszona o 7.",
+          "correctAnswer": ["n-7"],
+          "distractors": [
+            { "response": "7-n", "misconception": "Stosuje regułę odwrócenia przeznaczoną dla 'mniej niż' do zdania, które się nie odwraca, nadmiernie korygując.", "feedback": "Uwaga -- 'pomniejszona o' już pasuje do kolejności czytania (w przeciwieństwie do 'mniej niż'), więc nie odwraca się. 'Liczba pomniejszona o 7' to $n-7$, nie $7-n$." }
+          ],
+          "feedback": { "correct": "Poprawnie -- $n-7$. 'Pomniejszona o' czyta się wprost, bez potrzeby odwracania." }
+        },
+        {
+          "id": "g-trans-mul-1",
+          "kpIds": ["ALG1-TRANS-MUL"],
+          "tier": 2,
+          "responseType": "short_answer",
+          "prompt": "Iloczyn liczby i 8.",
+          "correctAnswer": ["8n"],
+          "distractors": [
+            { "response": "n8", "misconception": "Zapisuje zmienną przed współczynnikiem; nie przyswoił konwencji współczynnik-przed-zmienną.", "feedback": "Konwencja algebraiczna zapisuje współczynnik jako pierwszy: $8n$, nie $n8$. Ta sama wartość, ale $8n$ to standardowa czysta forma." },
+            { "response": "n+8", "misconception": "Odczytuje zdanie mnożeniowe ('iloczyn') jako addytywne.", "feedback": "'Iloczyn' wskazuje na mnożenie, nie na dodawanie. Iloczyn liczby i 8 to $8n$." }
+          ],
+          "feedback": { "correct": "Poprawnie -- $8n$." }
+        },
+        {
+          "id": "g-trans-div-1",
+          "kpIds": ["ALG1-TRANS-DIV"],
+          "tier": 3,
+          "responseType": "short_answer",
+          "prompt": "Iloraz 20 i liczby.",
+          "correctAnswer": ["\\tfrac{20}{n}", "20/n"],
+          "distractors": [
+            { "response": "n/20", "misconception": "Odwraca kolejność dzielnej i dzielnika.", "feedback": "W 'ilorazie A i B,' A jest na górze, a B na dole: $\\tfrac{A}{B}$. Więc 'iloraz 20 i liczby' to $\\tfrac{20}{n}$, nie $\\tfrac{n}{20}$." }
+          ],
+          "feedback": { "correct": "Poprawnie -- $\\tfrac{20}{n}$." }
+        },
+        {
+          "id": "g-trans-div-2",
+          "kpIds": ["ALG1-TRANS-DIV"],
+          "tier": 2,
+          "responseType": "short_answer",
+          "prompt": "Połowa liczby.",
+          "correctAnswer": ["\\tfrac{n}{2}", "n/2"],
+          "distractors": [
+            { "response": "n + 1/2", "misconception": "Myli 'połowę liczby' z 'liczbą i połową' z powodu powierzchownego podobieństwa słowa 'połowa.'", "feedback": "'Połowa liczby' oznacza podzielenie przez 2: $\\tfrac{n}{2}$. Nie myl tego z 'liczbą i połową' ($n + \\tfrac{1}{2}$), innym, addytywnym zdaniem." }
+          ],
+          "feedback": { "correct": "Poprawnie -- $\\tfrac{n}{2}$." }
+        },
+        {
+          "id": "g-trans-multistep-1",
+          "kpIds": ["ALG1-TRANS-MULTISTEP", "ALG1-TRANS-ADD", "ALG1-TRANS-MUL"],
+          "tier": 2,
+          "responseType": "short_answer",
+          "prompt": "5 więcej niż podwojona liczba.",
+          "correctAnswer": ["2n+5"],
+          "distractors": [
+            { "response": "2(n+5)", "misconception": "Stosuje działania w dosłownej kolejności zdania i dodaje nawiasy, o które zdanie nie prosi.", "feedback": "'Podwojona liczba' to tylko $2n$ samo w sobie. Potem '5 więcej niż' dodaje 5 do tego całego wyniku -> $2n+5$, nie $2(n+5)$." }
+          ],
+          "feedback": { "correct": "Poprawnie -- $2n+5$." }
+        },
+        {
+          "id": "g-trans-multistep-2",
+          "kpIds": ["ALG1-TRANS-MULTISTEP", "ALG1-TRANS-ADD", "ALG1-TRANS-MUL"],
+          "tier": 4,
+          "responseType": "short_answer",
+          "prompt": "3 razy suma liczby i 7.",
+          "correctAnswer": ["3(n+7)"],
+          "distractors": [
+            { "response": "3n+7", "misconception": "Poprawnie tłumaczy każdy element osobno, ale pomija wymagany nawias, zmieniając znaczenie wyrażenia.", "feedback": "'Suma liczby i 7' to jeden blok, który trzeba najpierw obliczyć -- potrzebuje nawiasu: $(n+7)$. Następnie mnożymy cały ten blok przez 3: $3(n+7)$. Zapisanie $3n+7$ mnoży tylko $n$, a nie całą sumę." }
+          ],
+          "feedback": { "correct": "Poprawnie -- $3(n+7)$. Zgrupowałeś przed mnożeniem." }
+        },
+        {
+          "id": "g-trans-reverse-1",
+          "kpIds": ["ALG1-TRANS-REVERSE", "ALG1-TRANS-SUB"],
+          "tier": 2,
+          "responseType": "free_response",
+          "prompt": "Napisz zdanie dla $x - 5$.",
+          "correctAnswer": ["5 mniej niż liczba", "liczba pomniejszona o 5", "5 mniej niż x"],
+          "distractors": [
+            { "response": "x mniej niż 5", "misconception": "Dla $x-5$ błędnie używa 'mniej niż' w kierunku odwrotnym, mówiąc '$x$ mniej niż 5' (co oznacza $5-x$) zamiast '5 mniej niż $x$.'", "feedback": "'$x$ mniej niż 5' w rzeczywistości opisuje $5-x$, przeciwieństwo tego, czego chcemy. Dla $x-5$ powiedz '5 mniej niż liczba' lub 'liczba pomniejszona o 5' -- wielkość, która jest pomniejszana ($x$), idzie pierwsza, a 5 to to, co się od niej odejmuje." }
+          ],
+          "feedback": { "correct": "Poprawnie -- a przy tłumaczeniu z powrotem daje $x-5$, co jest prawdziwym sprawdzianem dobrego tłumaczenia wstecznego." }
+        }
+      ]
+    },
+
+    {
+      "stepId": "step-05-retrieval",
+      "type": "retrieval",
+      "title": "Szybkie przypomnienie: liczby ze znakiem i kolejność działań",
+      "note": "Krótka rozgrzewka z arytmetyki poprzedzającej, uruchamiana bezpośrednio przed blokiem Obliczania, ponieważ zadania ALG1-EVAL-* bezpośrednio zależą od tych umiejętności. Bez podpowiedzi; natychmiastowa informacja zwrotna po każdym zadaniu.",
+      "kpIds": ["PRE-ARITH-OOO", "PRE-ARITH-INT-ADDSUB", "PRE-ARITH-INT-MULDIV"],
+      "items": [
+        {
+          "id": "r-ooo-1",
+          "kpIds": ["PRE-ARITH-OOO"],
+          "tier": 1,
+          "responseType": "short_answer",
+          "prompt": "Oblicz: $3 + 2 \\times 5$",
+          "correctAnswer": ["13"],
+          "distractors": [
+            { "response": "25", "misconception": "Oblicza ściśle od lewej do prawej, ignorując kolejność działań.", "feedback": "Mnożenie następuje przed dodawaniem: najpierw $2\\times5=10$, potem $3+10=13$. Kolejność działań mówi, by mnożyć/dzielić przed dodawaniem/odejmowaniem." }
+          ],
+          "feedback": { "correct": "Poprawnie -- 13." }
+        },
+        {
+          "id": "r-ooo-2",
+          "kpIds": ["PRE-ARITH-OOO"],
+          "tier": 2,
+          "responseType": "short_answer",
+          "prompt": "Oblicz: $(6-2) \\times 3$",
+          "correctAnswer": ["12"],
+          "distractors": [
+            { "response": "16", "misconception": "Wykonuje działanie zewnętrzne przed rozwiązaniem nawiasu.", "feedback": "Nawias idzie pierwszy: $6-2=4$, potem $4\\times3=12$." }
+          ],
+          "feedback": { "correct": "Poprawnie -- 12." }
+        },
+        {
+          "id": "r-addsub-1",
+          "kpIds": ["PRE-ARITH-INT-ADDSUB"],
+          "tier": 1,
+          "responseType": "short_answer",
+          "prompt": "Oblicz: $-8 + 3$",
+          "correctAnswer": ["-5"],
+          "distractors": [
+            { "response": "11", "misconception": "Dodaje wartości bezwzględne bez śledzenia znaku.", "feedback": "Pomyśl o tym jako o starcie w $-8$ i przesunięciu o 3 jednostki w stronę dodatnią: $-8+3=-5$." },
+            { "response": "5", "misconception": "Gubi znak ujemny wyniku.", "feedback": "Jesteś blisko co do wartości bezwzględnej, ale wynik pozostaje ujemny: $-8+3=-5$, nie $5$." }
+          ],
+          "feedback": { "correct": "Poprawnie -- $-5$." }
+        },
+        {
+          "id": "r-addsub-2",
+          "kpIds": ["PRE-ARITH-INT-ADDSUB"],
+          "tier": 2,
+          "responseType": "short_answer",
+          "prompt": "Oblicz: $4 - 9$",
+          "correctAnswer": ["-5"],
+          "distractors": [
+            { "response": "5", "misconception": "Odejmuje mniejszą wartość bezwzględną od większej niezależnie od kolejności, gubiąc znak.", "feedback": "$4-9$ oznacza start w 4 i zejście o 9: kończysz 5 poniżej zera, czyli na $-5$, nie na dodatnim 5." }
+          ],
+          "feedback": { "correct": "Poprawnie -- $-5$." }
+        },
+        {
+          "id": "r-muldiv-1",
+          "kpIds": ["PRE-ARITH-INT-MULDIV"],
+          "tier": 1,
+          "responseType": "short_answer",
+          "prompt": "Oblicz: $(-3) \\times (-4)$",
+          "correctAnswer": ["12"],
+          "distractors": [
+            { "response": "-12", "misconception": "Stosuje regułę pojedynczego znaku ujemnego do przypadku ujemny razy ujemny.", "feedback": "Ujemna razy ujemna daje dodatnią: $(-3)\\times(-4)=12$." }
+          ],
+          "feedback": { "correct": "Poprawnie -- 12." }
+        },
+        {
+          "id": "r-muldiv-2",
+          "kpIds": ["PRE-ARITH-INT-MULDIV"],
+          "tier": 2,
+          "responseType": "short_answer",
+          "prompt": "Oblicz: $(-12) \\div 3$",
+          "correctAnswer": ["-4"],
+          "distractors": [
+            { "response": "4", "misconception": "Gubi znak przy dzieleniu liczby ujemnej przez dodatnią.", "feedback": "Liczba ujemna podzielona przez dodatnią daje wynik ujemny: $-12 \\div 3 = -4$." }
+          ],
+          "feedback": { "correct": "Poprawnie -- $-4$." }
+        }
+      ]
+    },
+
+    {
+      "stepId": "step-06-teach-evaluation",
+      "type": "explicit_teach",
+      "cluster": "evaluation",
+      "title": "Ja pokazuję: podstawianie i obliczanie",
+      "kpIds": ["ALG1-EVAL-SUBST", "ALG1-EVAL-1OP", "ALG1-EVAL-MULTIOP", "ALG1-EVAL-NEGATIVE", "ALG1-EVAL-MULTIVAR"],
+      "modeling": [
+        { "mode": "worked_example", "kpId": "ALG1-EVAL-SUBST", "text": "Podstaw $x=4$ do $x+7$ (nie upraszczaj).", "math": "4 + 7" },
+        { "mode": "think_aloud", "kpId": "ALG1-EVAL-SUBST", "text": "Teraz tylko zamieniam literę na liczbę -- jeszcze nie wykonuję rachunku. Dzięki temu podstawianie i obliczanie pozostają dwoma osobnymi, możliwymi do sprawdzenia krokami." },
+        { "mode": "worked_example", "kpId": "ALG1-EVAL-SUBST", "text": "Podstaw $x=-5$ do $2x+9$ (nie upraszczaj): ponieważ $-5$ jest ujemne, ujmuję je w nawias.", "math": "2(-5) + 9" },
+        { "mode": "non_example", "kpId": "ALG1-EVAL-SUBST", "text": "$2\\cdot-5+9$ bez nawiasu to ryzykowna notacja -- zaprasza do błędów znaku w kolejnym kroku.", "math": "2\\cdot-5+9" },
+        { "mode": "worked_example", "kpId": "ALG1-EVAL-1OP", "text": "Oblicz $3x$ dla $x=6$: podstaw, a potem oblicz.", "math": "3(6) = 18" },
+        { "mode": "worked_example", "kpId": "ALG1-EVAL-MULTIOP", "text": "Oblicz $2(x-4)$ dla $x=9$: najpierw podstaw wewnątrz nawiasu.", "math": "2(9-4) = 2(5) = 10" },
+        { "mode": "think_aloud", "kpId": "ALG1-EVAL-MULTIOP", "text": "Symbole grupujące najpierw: podstawiam, a potem rozwiązuję to, co jest wewnątrz nawiasu, zanim pomnożę przez liczbę na zewnątrz." },
+        { "mode": "non_example", "kpId": "ALG1-EVAL-MULTIOP", "text": "$2(9)-4=14$ jest BŁĘDNE dla $2(x-4)$ przy $x=9$ -- to mnoży przed odjęciem wewnątrz nawiasu, ignorując, że $(x-4)$ jest zgrupowane.", "math": "2(9)-4 = 14" },
+        { "mode": "worked_example", "kpId": "ALG1-EVAL-NEGATIVE", "text": "Oblicz $2(x-3)$ dla $x=-4$: podstaw z nawiasem, a potem rozwiąż najpierw wnętrze.", "math": "2(-4-3) = 2(-7) = -14" },
+        { "mode": "think_aloud", "kpId": "ALG1-EVAL-NEGATIVE", "text": "Podstawianie wartości ujemnych wymaga dodatkowej dyscypliny znaków -- nawiasu wokół wartości i uważnego śledzenia znaku na każdym kroku." },
+        { "mode": "worked_example", "kpId": "ALG1-EVAL-MULTIVAR", "text": "Oblicz $2x+3y$ dla $x=4, y=2$: podstaw obie wartości przed jakimkolwiek obliczaniem.", "math": "2(4)+3(2) = 8+6 = 14" }
+      ]
+    },
+
+    {
+      "stepId": "step-07-guided-evaluation",
+      "type": "guided_practice",
+      "cluster": "evaluation",
+      "title": "Razem ćwiczymy: podstawianie i obliczanie",
+      "kpIds": ["ALG1-EVAL-SUBST", "ALG1-EVAL-1OP", "ALG1-EVAL-MULTIOP", "ALG1-EVAL-NEGATIVE", "ALG1-EVAL-MULTIVAR"],
+      "items": [
+        {
+          "id": "g-eval-subst-1",
+          "kpIds": ["ALG1-EVAL-SUBST"],
+          "tier": 2,
+          "responseType": "short_answer",
+          "prompt": "Podstaw $x=6$ do $3x-2$ (nie upraszczaj).",
+          "correctAnswer": ["3(6)-2"],
+          "distractors": [
+            { "response": "3 6-2", "misconception": "Pomija mnożenie domyślne między współczynnikiem a zmienną przy podstawianiu.", "feedback": "Nie stawiaj liczb po prostu obok siebie -- pokaż mnożenie: $3(6)-2$, nie '3 6-2'. Współczynnik 3 nadal mnoży podstawioną wartość." }
+          ],
+          "feedback": { "correct": "Poprawnie -- $3(6)-2$. Podstawione, jeszcze nieuproszczone." }
+        },
+        {
+          "id": "g-eval-subst-2",
+          "kpIds": ["ALG1-EVAL-SUBST"],
+          "tier": 3,
+          "responseType": "short_answer",
+          "prompt": "Podstaw $x=-5$ do $2x+9$, używając poprawnych nawiasów (nie upraszczaj).",
+          "correctAnswer": ["2(-5)+9"],
+          "distractors": [
+            { "response": "2\\cdot-5+9", "misconception": "Gdy wartość jest ujemna, podstawia bez nawiasu, co później powoduje błędy znaku.", "feedback": "Wartości ujemne potrzebują nawiasu przy podstawianiu: $2(-5)+9$, nie $2\\cdot-5+9$. Pominięcie nawiasu tutaj jest właśnie tym, co powoduje błędy znaku w kolejnym kroku." }
+          ],
+          "feedback": { "correct": "Poprawnie -- $2(-5)+9$." }
+        },
+        {
+          "id": "g-eval-1op-1",
+          "kpIds": ["ALG1-EVAL-1OP"],
+          "tier": 2,
+          "responseType": "short_answer",
+          "prompt": "Oblicz $3x$ dla $x=6$.",
+          "correctAnswer": ["18"],
+          "distractors": [
+            { "response": "9", "misconception": "Wykonuje niewłaściwe działanie, ponieważ odczytuje domyślne mnożenie w $3x$ jako dodawanie.", "feedback": "$3x$ oznacza 3 razy $x$, nie 3 plus $x$. Dla $x=6$: $3\\times6=18$, nie $3+6=9$." }
+          ],
+          "feedback": { "correct": "Poprawnie -- 18." }
+        },
+        {
+          "id": "g-eval-1op-2",
+          "kpIds": ["ALG1-EVAL-1OP"],
+          "tier": 3,
+          "responseType": "short_answer",
+          "prompt": "Oblicz $\\tfrac{x}{4}$ dla $x=20$.",
+          "correctAnswer": ["5"],
+          "distractors": [
+            { "response": "20/4", "misconception": "Oblicza poprawnie, ale jako odpowiedź końcową podaje formę podstawioną, jeszcze nieuproszczoną.", "feedback": "Nie zatrzymuj się na formie podstawionej -- dokończ dzielenie. $\\tfrac{20}{4}$ upraszcza się do $5$; to jest odpowiedź końcowa." }
+          ],
+          "feedback": { "correct": "Poprawnie -- 5." }
+        },
+        {
+          "id": "g-eval-multiop-1",
+          "kpIds": ["ALG1-EVAL-MULTIOP"],
+          "tier": 3,
+          "responseType": "short_answer",
+          "prompt": "Oblicz $2(x-4)$ dla $x=9$.",
+          "correctAnswer": ["10"],
+          "distractors": [
+            { "response": "14", "misconception": "Przy symbolach grupujących wykonuje działanie zewnętrzne przed rozwiązaniem wnętrza.", "feedback": "Nawias grupuje $(x-4)$ -- rozwiąż najpierw wnętrze: $9-4=5$, potem pomnóż: $2(5)=10$. Wykonanie $2\\times9-4=14$ mnoży przed rozwiązaniem odejmowania wewnątrz nawiasu." }
+          ],
+          "feedback": { "correct": "Poprawnie -- 10." }
+        },
+        {
+          "id": "g-eval-multiop-2",
+          "kpIds": ["ALG1-EVAL-MULTIOP"],
+          "tier": 4,
+          "responseType": "short_answer",
+          "prompt": "Oblicz $\\tfrac{x+3}{2}$ dla $x=7$.",
+          "correctAnswer": ["5"],
+          "distractors": [
+            { "response": "6.5", "misconception": "Błędnie rozdziela dzielenie na tylko część licznika zamiast traktować kreskę ułamkową jako grupującą całą sumę.", "feedback": "Kreska ułamkowa grupuje cały licznik $(x+3)$ nad 2 -- dodaj najpierw: $7+3=10$, potem podziel: $10\\div2=5$. Podzielenie samego $x$ przez 2 przed dodaniem 3 łamie grupowanie tworzone przez kreskę ułamkową." }
+          ],
+          "feedback": { "correct": "Poprawnie -- 5." }
+        },
+        {
+          "id": "g-eval-negative-1",
+          "kpIds": ["ALG1-EVAL-NEGATIVE"],
+          "tier": 3,
+          "responseType": "short_answer",
+          "prompt": "Oblicz $3x-2$ dla $x=-5$.",
+          "correctAnswer": ["-17"],
+          "distractors": [
+            { "response": "13", "misconception": "Całkowicie gubi znak ujemny przy podstawianiu, traktując $x=-5$ tak, jakby $x=5$.", "feedback": "Zachowaj znak ujemny przy podstawianiu: $3(-5)-2 = -15-2 = -17$. Traktowanie $x$ jakby było dodatnią 5 gubi znak i daje błędną odpowiedź." }
+          ],
+          "feedback": { "correct": "Poprawnie -- $-17$." }
+        },
+        {
+          "id": "g-eval-negative-2",
+          "kpIds": ["ALG1-EVAL-NEGATIVE"],
+          "tier": 4,
+          "responseType": "short_answer",
+          "prompt": "Oblicz $2(x-3)$ dla $x=-4$.",
+          "correctAnswer": ["-14"],
+          "distractors": [
+            { "response": "-11", "misconception": "Podstawia bez nawiasu i błędnie porządkuje wynikające działanie, powodując błąd znaku w środku wieloetapowego wyrażenia.", "feedback": "Podstaw z nawiasem: $2(-4-3)$. Rozwiąż najpierw wnętrze: $-4-3=-7$. Potem pomnóż: $2(-7)=-14$. Pominięcie nawiasu lub rozwiązanie w złej kolejności to właśnie to, co daje $-11$ zamiast poprawnej wartości." }
+          ],
+          "feedback": { "correct": "Poprawnie -- $-14$." }
+        },
+        {
+          "id": "g-eval-multivar-1",
+          "kpIds": ["ALG1-EVAL-MULTIVAR"],
+          "tier": 3,
+          "responseType": "short_answer",
+          "prompt": "Oblicz $2x+3y$ dla $x=4, y=2$.",
+          "correctAnswer": ["14"],
+          "distractors": [
+            { "response": "16", "misconception": "Zamienia miejscami, która wartość odpowiada której zmiennej.", "feedback": "Dopasuj każdą wartość do jej własnej litery: $x=4$ idzie z wyrazem $x$, $y=2$ idzie z wyrazem $y$. $2(4)+3(2)=8+6=14$. Zamiana ich miejscami daje inny, błędny wynik." }
+          ],
+          "feedback": { "correct": "Poprawnie -- 14." }
+        },
+        {
+          "id": "g-eval-multivar-2",
+          "kpIds": ["ALG1-EVAL-MULTIVAR"],
+          "tier": 4,
+          "responseType": "short_answer",
+          "prompt": "Oblicz $3x-2y$ dla $x=-2, y=5$.",
+          "correctAnswer": ["-16"],
+          "distractors": [
+            { "response": "y niepodstawione / -6", "misconception": "Podstawia tylko jedną z dwóch zmiennych, a drugą pozostawia symboliczną w odpowiedzi końcowej.", "feedback": "Obie zmienne potrzebują podstawionej wartości, zanim cokolwiek obliczysz: $3(-2)-2(5) = -6-10=-16$. Pozostawienie $y$ bez podstawienia albo zgubienie znaku ujemnego przy $x$ to dwa najczęstsze potknięcia." }
+          ],
+          "feedback": { "correct": "Poprawnie -- $-16$." }
+        }
+      ]
+    },
+
+    {
+      "stepId": "step-08-independent-practice",
+      "type": "independent_practice",
+      "title": "Ty ćwiczysz: praca samodzielna (brama opanowania)",
+      "kpIds": ["ALG1-VAR-ID", "ALG1-VAR-MEANING", "ALG1-EXPR-RECOGNIZE", "ALG1-EXPR-VS-EQN", "ALG1-TERM-ID", "ALG1-COEFF-CONST-ID", "ALG1-TRANS-ADD", "ALG1-TRANS-SUB", "ALG1-TRANS-MUL", "ALG1-TRANS-DIV", "ALG1-TRANS-MULTISTEP", "ALG1-TRANS-REVERSE", "ALG1-EVAL-SUBST", "ALG1-EVAL-1OP", "ALG1-EVAL-MULTIOP", "ALG1-EVAL-NEGATIVE", "ALG1-EVAL-MULTIVAR"],
+      "masteryGateRef": "masteryGates.byKp (patrz poziom najwyższy; brama opanowania każdego wymienionego KP musi zostać zdana, bez podpowiedzi, zanim ten krok zostanie uznany za zdany)",
+      "itemsByKp": [
+        {
+          "kpId": "ALG1-VAR-ID",
+          "items": [
+            { "id": "i-var-id-1", "kpIds": ["ALG1-VAR-ID"], "tier": 1, "responseType": "multiple_choice",
+              "prompt": "Zaznacz zmienną: $x + 4$",
+              "options": [ { "id": "A", "text": "$x$" }, { "id": "B", "text": "$4$" }, { "id": "C", "text": "$+$" } ],
+              "correctAnswer": "A",
+              "distractors": [ { "response": "B", "misconception": "Traktuje stały numeral tak, jakby mógł być zmienną.", "feedback": "$4$ to stała -- nigdy się nie zmienia. $x$ to symbol, który może się zmieniać, więc $x$ jest zmienną." } ],
+              "feedback": { "correct": "Poprawnie -- $x$ jest zmienną." } },
+            { "id": "i-var-id-2", "kpIds": ["ALG1-VAR-ID"], "tier": 3, "responseType": "short_answer",
+              "prompt": "Nazwij wszystkie zmienne w $2\\pi r + h$.",
+              "correctAnswer": ["r", "h"],
+              "distractors": [ { "response": "\\pi, r, h", "misconception": "Nazywa zmienną znany symbol matematycznej stałej ($\\pi$).", "feedback": "$\\pi$ to stała wartość ($\\approx3.14159$), a nie zmienna. Zmiennymi są $r$ i $h$." } ],
+              "feedback": { "correct": "Poprawnie -- $r$ i $h$." } },
+            { "id": "i-var-id-3", "kpIds": ["ALG1-VAR-ID"], "tier": 2, "responseType": "short_answer",
+              "prompt": "Nazwij wszystkie zmienne w $4t - t + 9$.",
+              "correctAnswer": ["t"],
+              "distractors": [ { "response": "t, t", "misconception": "Pomija fakt, że zmienna pojawiająca się więcej niż raz w tym samym wyrażeniu wciąż jest jedną zmienną, myśląc, że każde wystąpienie trzeba nazwać osobno jako 'inną' zmienną.", "feedback": "$t$ pojawia się dwa razy, ale to wciąż jedna zmienna -- każdą odrębną literę nazywamy raz, a nie raz na każde wystąpienie. Zmienną tutaj jest $t$." } ],
+              "feedback": { "correct": "Poprawnie -- $t$ to jedyna zmienna, mimo że pojawia się dwa razy." } },
+            { "id": "i-var-id-4", "kpIds": ["ALG1-VAR-ID"], "tier": 3, "responseType": "short_answer",
+              "prompt": "Nazwij wszystkie zmienne w $7x^2 + 1$.",
+              "correctAnswer": ["x"],
+              "distractors": [ { "response": "x, 2", "misconception": "Traktuje numeral w pozycji wykładnika tak, jakby był drugą zmienną.", "feedback": "$2$ w $x^2$ to wykładnik, nie dodatkowa zmienna -- to stała potęga. Jedyną zmienną tutaj jest $x$." } ],
+              "feedback": { "correct": "Poprawnie -- $x$ to jedyna zmienna; $7$ to współczynnik, a $2$ to wykładnik." } },
+            { "id": "i-var-id-5", "kpIds": ["ALG1-VAR-ID"], "tier": 2, "responseType": "short_answer",
+              "prompt": "Nazwij zmienną w $6m + 2$.",
+              "correctAnswer": ["m"],
+              "distractors": [ { "response": "6m", "misconception": "W 5x uważa, że '5x' jako całość to 'zmienna', zamiast zidentyfikować x jako zmienną, a 5 jako jej współczynnik.", "feedback": "$6m$ to cały wyraz, nie sama zmienna. Zmienną jest tylko litera $m$; $6$ to jej współczynnik." } ],
+              "feedback": { "correct": "Poprawnie -- $m$ jest zmienną." } }
+          ]
+        },
+        {
+          "kpId": "ALG1-VAR-MEANING",
+          "items": [
+            { "id": "i-var-meaning-1", "kpIds": ["ALG1-VAR-MEANING"], "tier": 1, "responseType": "multiple_choice",
+              "prompt": "W wyrażeniu $x + 9$, co reprezentuje $x$?",
+              "options": [ { "id": "A", "text": "Liczbę, która może się zmieniać -- może być inna w zależności od sytuacji." }, { "id": "B", "text": "Zawsze liczbę 1." } ],
+              "correctAnswer": "A",
+              "distractors": [ { "response": "B", "misconception": "Uważa, że zmienna może przyjąć tylko jedną ustaloną wartość, gdy raz pojawi się w zadaniu.", "feedback": "$x$ nie jest przypisana na stałe do jednej wartości -- reprezentuje dowolną liczbę pasującą do sytuacji, a ta liczba może być inna w różnych zadaniach." } ],
+              "feedback": { "correct": "Poprawnie -- $x$ reprezentuje liczbę, która może przyjmować różne wartości." } },
+            { "id": "i-var-meaning-2", "kpIds": ["ALG1-VAR-MEANING"], "tier": 3, "responseType": "short_answer",
+              "prompt": "W $2\\pi r$, który symbol jest zmienną, a który stałą? Uzasadnij.",
+              "correctAnswer": { "variable": "r", "constant": "\\pi" },
+              "distractors": [ { "response": "variable: \\pi", "misconception": "Uważa, że wszystkie litery w wyrażeniu matematycznym są automatycznie zmiennymi, bez sprawdzania kontekstu.", "feedback": "$\\pi$ to nazwana stała o ustalonej wartości; $r$ (promień) jest zmienną, ponieważ zmienia się od okręgu do okręgu." } ],
+              "feedback": { "correct": "Poprawnie -- $r$ się zmienia, $\\pi$ nie." } },
+            { "id": "i-var-meaning-3", "kpIds": ["ALG1-VAR-MEANING"], "tier": 2, "responseType": "multiple_choice",
+              "prompt": "Przepis skaluje się w zależności od $s$ porcji. Co najlepiej wyjaśnia, dlaczego $s$ jest zmienną?",
+              "options": [ { "id": "A", "text": "Jest zmienną, ponieważ obecnie jest nieznana i zawsze pozostanie tajemnicą." }, { "id": "B", "text": "Jest zmienną, ponieważ może reprezentować różną liczbę porcji w zależności od tego, dla ilu osób gotujesz." } ],
+              "correctAnswer": "B",
+              "distractors": [ { "response": "A", "misconception": "Uważa, że zmienna zawsze musi reprezentować wartość nieznaną, zamiast móc reprezentować także wartość zmieniającą się lub uogólnioną.", "feedback": "Zmienna nie musi być trwałą tajemnicą -- $s$ może naprawdę wynosić 2 porcje raz, a 8 innym razem. Ta zmienność jest tym, co czyni ją zmienną." } ],
+              "feedback": { "correct": "Poprawnie -- $s$ reprezentuje wielkość, która zmienia się w zależności od sytuacji." } },
+            { "id": "i-var-meaning-4", "kpIds": ["ALG1-VAR-MEANING"], "tier": 3, "responseType": "short_answer",
+              "prompt": "W wyrażeniu $8t$, czy '$8t$' jest zmienną, czy zmienną jest $t$? Wyjaśnij.",
+              "correctAnswer": ["t jest zmienną; 8 to jej współczynnik"],
+              "distractors": [ { "response": "8t to zmienna", "misconception": "Myli 'zmienną' z 'całym wyrazem', np. nazywa 3x 'zmienną' zamiast x.", "feedback": "$8t$ to cały wyraz -- samo $t$ jest zmienną, a $8$ to jej współczynnik (stały mnożnik). Nie wrzucaj współczynnika do pojęcia 'zmienna.'" } ],
+              "feedback": { "correct": "Poprawnie -- $t$ jest zmienną; $8$ to stały współczynnik." } },
+            { "id": "i-var-meaning-5", "kpIds": ["ALG1-VAR-MEANING"], "tier": 4, "responseType": "short_answer",
+              "prompt": "We wzorze $d=rt$ uczeń mówi: '$r$ nie jest tak naprawdę zmienną -- to po prostu ta jedna prawdziwa prędkość, której jeszcze nie znaleźliśmy.' Wyjaśnij, co jest błędne w tym twierdzeniu.",
+              "correctAnswer": ["r jest zmienną, ponieważ różne trasy naprawdę mają różne prędkości (prędkość samochodu, prędkość samolotu) -- to nie jest jedna ukryta prawdziwa wartość czekająca na odkrycie, lecz wielkość, która realnie zmienia się w zależności od sytuacji."],
+              "distractors": [ { "response": "Uczeń ma rację -- r to po prostu niewiadoma, którą wyznaczamy", "misconception": "Uważa, że zmienna zawsze musi reprezentować wartość nieznaną, zamiast móc reprezentować także wartość zmieniającą się lub uogólnioną.", "feedback": "$r$ nie jest jedną ukrytą liczbą czekającą na odkrycie -- różne scenariusze (samochód, samolot, biegacz) naprawdę mają różne prędkości. Ta zmienność między sytuacjami jest dokładnie tym, co czyni $r$ zmienną, a nie chwilowo tajemniczą stałą." } ],
+              "feedback": { "correct": "Poprawnie -- $r$ uogólnia wiele różnych rzeczywistych prędkości, dlatego jest zmienną, a nie zamaskowaną liczbą." } }
+          ]
+        },
+        {
+          "kpId": "ALG1-EXPR-RECOGNIZE",
+          "items": [
+            { "id": "i-expr-recognize-1", "kpIds": ["ALG1-EXPR-RECOGNIZE"], "tier": 1, "responseType": "multiple_choice",
+              "prompt": "Czy $3x+5$ to wyrażenie, czy równanie?",
+              "options": [ { "id": "A", "text": "Wyrażenie" }, { "id": "B", "text": "Równanie" } ],
+              "correctAnswer": "A",
+              "distractors": [ { "response": "B", "misconception": "Nadmiernie uogólnia obecność zmiennej i liczby jako cechy definiującej równanie.", "feedback": "Nie ma znaku '=' w $3x+5$, więc to wyrażenie, a nie równanie -- posiadanie zmiennej i liczby nie wystarcza, by być równaniem." } ],
+              "feedback": { "correct": "Poprawnie -- wyrażenie." } },
+            { "id": "i-expr-recognize-2", "kpIds": ["ALG1-EXPR-RECOGNIZE"], "tier": 3, "responseType": "classification",
+              "prompt": "Rozklasyfikuj na Wyrażenie / Równanie / Nierówność: $7$, $\\quad y$, $\\quad 2y+1=y-3$, $\\quad 4(n-1)$",
+              "options": ["wyrażenie", "równanie", "nierówność"],
+              "correctAnswer": { "7": "wyrażenie", "y": "wyrażenie", "2y+1=y-3": "równanie", "4(n-1)": "wyrażenie" },
+              "distractors": [
+                { "response": "7 -> nie jest wyrażeniem", "misconception": "Uważa, że wyrażenie musi mieć co najmniej jedną zmienną, błędnie wykluczając wyrażenia czysto liczbowe.", "feedback": "$7$ samo w sobie to wciąż poprawne wyrażenie -- wyrażenia nie wymagają zmiennej, tylko braku symbolu relacyjnego." },
+                { "response": "y -> nie jest wyrażeniem", "misconception": "Uważa, że wyrażenie musi zawierać działanie, błędnie wykluczając pojedynczy wyraz.", "feedback": "Pojedyncza zmienna jak $y$ to nadal pełne wyrażenie -- wyrażenie nie potrzebuje działania, tylko braku '=', '<', '>' itd." }
+              ],
+              "feedback": { "correct": "Poprawnie -- tylko $2y+1=y-3$ ma symbol relacyjny, więc jest jedynym równaniem; reszta to wyrażenia." } },
+            { "id": "i-expr-recognize-3", "kpIds": ["ALG1-EXPR-RECOGNIZE"], "tier": 2, "responseType": "classification",
+              "prompt": "Rozklasyfikuj na Wyrażenie / Równanie / Nierówność: $5+n$, $\\quad 5+n=12$, $\\quad 5+n>12$",
+              "options": ["wyrażenie", "równanie", "nierówność"],
+              "correctAnswer": { "5+n": "wyrażenie", "5+n=12": "równanie", "5+n>12": "nierówność" },
+              "distractors": [ { "response": "5+n>12 -> wyrażenie", "misconception": "Myli symbole nierówności ze znakiem '=' i wrzuca nierówności do kategorii 'wyrażenie.'", "feedback": "Symbol $>$ sprawia, że to nierówność, a nie wyrażenie. Wyrażenie w ogóle nie ma symbolu relacyjnego -- ani '=', ani '<', '>', '\\le' czy '\\ge'." } ],
+              "feedback": { "correct": "Poprawnie -- tylko $5+n$ nie ma żadnego symbolu relacyjnego." } },
+            { "id": "i-expr-recognize-4", "kpIds": ["ALG1-EXPR-RECOGNIZE"], "tier": 1, "responseType": "multiple_choice",
+              "prompt": "Czy $x - 2 < 9$ to wyrażenie, czy nierówność?",
+              "options": [ { "id": "A", "text": "Nierówność -- używa '<', symbolu relacyjnego." }, { "id": "B", "text": "Wyrażenie -- ma zmienną i liczbę." } ],
+              "correctAnswer": "A",
+              "distractors": [ { "response": "B", "misconception": "Myli symbole nierówności ze znakiem '=' i wrzuca nierówności do kategorii 'wyrażenie.'", "feedback": "Posiadanie zmiennej i liczby to nie test -- testem jest symbol $<$. Każdy symbol relacyjny, w tym $<$, wyklucza 'wyrażenie.'" } ],
+              "feedback": { "correct": "Poprawnie -- nierówność." } },
+            { "id": "i-expr-recognize-5", "kpIds": ["ALG1-EXPR-RECOGNIZE"], "tier": 2, "responseType": "multiple_choice",
+              "prompt": "Czy $12$ samo w sobie jest wyrażeniem?",
+              "options": [ { "id": "A", "text": "Tak -- wyrażenie potrzebuje tylko braku symbolu relacyjnego; nie potrzebuje działania ani zmiennej." }, { "id": "B", "text": "Nie -- nie ma żadnego działania, więc nie może być wyrażeniem." } ],
+              "correctAnswer": "A",
+              "distractors": [ { "response": "B", "misconception": "Uważa, że wyrażenie musi zawierać działanie; błędnie wyklucza pojedynczy wyraz jak x czy 7.", "feedback": "Pojedyncza liczba bez działania to nadal poprawne wyrażenie. Jedynym wymogiem jest brak symbolu relacyjnego." } ],
+              "feedback": { "correct": "Poprawnie -- $12$ to (bardzo proste) wyrażenie." } },
+            { "id": "i-expr-recognize-6", "kpIds": ["ALG1-EXPR-RECOGNIZE"], "tier": 3, "responseType": "short_answer",
+              "prompt": "Uczeń klasyfikuje $3k$ jako równanie, rozumując: 'ma zmienną i liczbę, więc musi być równaniem.' Wyjaśnij, co jest błędne w tym rozumowaniu, i poprawnie zaklasyfikuj $3k$.",
+              "correctAnswer": ["3k to wyrażenie, a nie równanie -- posiadanie zmiennej i liczby to nie test; tylko symbol relacyjny, taki jak '=', czyni coś równaniem, a 3k go nie ma."],
+              "distractors": [
+                { "response": "Uczeń ma rację -- każda kombinacja zmiennej i liczby jest równaniem", "misconception": "Zakłada, że każda kombinacja zmiennej i liczby musi być 'równaniem', nadmiernie uogólniając obecność zmiennej jako cechy definiującej zamiast symbolu relacyjnego.", "feedback": "Posiadanie zmiennej i liczby nigdy nie jest testem na 'równanie' -- testem jest symbol relacyjny. $3k$ nie ma '=' (ani '<','>','\\le','\\ge'), więc jest wyrażeniem, niezależnie od obecności zarówno zmiennej, jak i liczby." }
+              ],
+              "feedback": { "correct": "Poprawnie -- $3k$ to wyrażenie; sama obecność zmiennej i liczby nigdy nie czyni czegoś równaniem." } }
+          ]
+        },
+        {
+          "kpId": "ALG1-EXPR-VS-EQN",
+          "items": [
+            { "id": "i-expr-vs-eqn-1", "kpIds": ["ALG1-EXPR-VS-EQN"], "tier": 1, "responseType": "multiple_choice",
+              "prompt": "Czy $2x+1$ to wyrażenie, czy równanie? Dlaczego?",
+              "options": [ { "id": "A", "text": "Wyrażenie -- brak znaku '=', więc można je obliczyć lub uprościć, ale nie rozwiązać." }, { "id": "B", "text": "Równanie -- ma zmienną, więc musi dać się rozwiązać." } ],
+              "correctAnswer": "A",
+              "distractors": [ { "response": "B", "misconception": "Uważa, że można 'rozwiązać' wyrażenie, np. próbuje znaleźć 'wartość x' w wyrażeniu bez żadnego obecnego '='.", "feedback": "Nie ma tu nic do rozwiązania -- $2x+1$ nie ma znaku '='. Możesz je obliczyć dla danego $x$, ale 'rozwiązywanie dla x' ma sens tylko w równaniu." } ],
+              "feedback": { "correct": "Poprawnie -- wyrażenie, ponieważ nie ma '='." } },
+            { "id": "i-expr-vs-eqn-2", "kpIds": ["ALG1-EXPR-VS-EQN"], "tier": 3, "responseType": "multiple_choice",
+              "prompt": "Uczeń pisze: 'Dla $x+8$ odpowiedź to $x=-8$.' Co jest błędne w tym rozumowaniu?",
+              "options": [ { "id": "A", "text": "$x+8$ to wyrażenie, a nie równanie -- nie ma w nim '=', więc nie można go 'rozwiązać' dla $x$; można je tylko obliczyć dla danego $x$." }, { "id": "B", "text": "Znak powinien być dodatni: $x=8$." } ],
+              "correctAnswer": "A",
+              "distractors": [ { "response": "B", "misconception": "Myli obliczanie z rozwiązywaniem i traktuje błąd jako błąd znaku zamiast błędu kategorii.", "feedback": "Znak nie jest prawdziwym problemem -- $x+8$ w ogóle nie ma znaku '=', więc 'rozwiązywanie dla $x$' w ogóle tu nie ma zastosowania." } ],
+              "feedback": { "correct": "Poprawnie -- błędem jest samo założenie, że można 'rozwiązać' wyrażenie." } },
+            { "id": "i-expr-vs-eqn-3", "kpIds": ["ALG1-EXPR-VS-EQN"], "tier": 2, "responseType": "multiple_choice",
+              "prompt": "Uczeń widzi $2x+5=11$ i mówi: 'To ma znak równości i zmienną, więc powinienem to uprościć, a nie rozwiązać.' Jaki jest poprawny krok?",
+              "options": [ { "id": "A", "text": "Rozwiązać je -- równanie ze znakiem '=' należy rozwiązać dla wartości zmiennej, a nie upraszczać jak zwykłe wyrażenie." }, { "id": "B", "text": "Uprościć je -- skoro ma zmienną, upraszczanie zawsze jest właściwym krokiem." } ],
+              "correctAnswer": "A",
+              "distractors": [ { "response": "B", "misconception": "Uważa, że każde stwierdzenie ze znakiem '=', które ma też zmienną, jest automatycznie czymś do 'uproszczenia', a nie do 'rozwiązania.'", "feedback": "Obecność '=' jest właśnie sygnałem 'rozwiąż', a nie 'uprość.' $2x+5=11$ to równanie -- należy je rozwiązać dla $x$." } ],
+              "feedback": { "correct": "Poprawnie -- rozwiąż je; znak '=' jest sygnałem." } },
+            { "id": "i-expr-vs-eqn-4", "kpIds": ["ALG1-EXPR-VS-EQN"], "tier": 3, "responseType": "multiple_choice",
+              "prompt": "Rozwiązane zadanie pokazuje trzy znaki '=' przy rozwiązywaniu dla $x$: $2x+4=10 \\to 2x=6 \\to x=3$. Uczeń twierdzi, że to sprawia, iż zadanie wyjściowe jest 'bardziej równaniem' niż takie z tylko jednym '='. Czy to rozumowanie jest poprawne?",
+              "options": [ { "id": "A", "text": "Nie -- jeden znak '=' już wystarcza, by coś było równaniem; liczba znaków '=' pojawiających się w wieloetapowym rozwiązaniu nie zmienia tego, jakim obiektem był problem wyjściowy." }, { "id": "B", "text": "Tak -- więcej znaków '=' oznacza, że jest to silniej równanie." } ],
+              "correctAnswer": "A",
+              "distractors": [ { "response": "B", "misconception": "Myli liczbę znaków '=' pojawiających się w wieloetapowym zapisanym rozwiązaniu z tym, że coś jest 'bardziej równaniem.'", "feedback": "Bycie równaniem to właściwość tak/nie, decydowana przez posiadanie co najmniej jednego '=' -- nie ma stopni w zależności od tego, ile znaków '=' pojawia się podczas rozwiązywania." } ],
+              "feedback": { "correct": "Poprawnie -- jeden znak '=' to wszystko, czego potrzeba." } },
+            { "id": "i-expr-vs-eqn-5", "kpIds": ["ALG1-EXPR-VS-EQN"], "tier": 1, "responseType": "short_answer",
+              "prompt": "Klucz odpowiedzi do pracy domowej pokazuje '$5y-3 \\to y=1.6$' tak, jakby to było rozwiązane równanie. Wyjaśnij, co jest błędne w takim traktowaniu $5y-3$.",
+              "correctAnswer": ["5y-3 to wyrażenie, a nie równanie -- nie ma znaku '=', więc nie ma żadnego równania do rozwiązania ani jednej wartości y do znalezienia; można je tylko obliczyć dla danego y lub uprościć."],
+              "distractors": [ { "response": "Nic nie jest błędne -- trzeba tylko sprawdzić rachunek", "misconception": "Uważa, że można 'rozwiązać' wyrażenie, próbując znaleźć 'wartość zmiennej', gdy nie ma obecnego żadnego '='.", "feedback": "Rachunek nie jest problemem -- $5y-3$ nigdy nie miało znaku '=', więc w ogóle nie ma tu równania do rozwiązania. Podanie jednej rozwiązanej wartości dla $y$ na podstawie zwykłego wyrażenia traktuje je tak, jakby było równaniem." } ],
+              "feedback": { "correct": "Poprawnie -- bez znaku '=', $5y-3$ można tylko obliczyć lub uprościć, nigdy 'rozwiązać' dla jednej wartości y." } }
+          ]
+        },
+        {
+          "kpId": "ALG1-TERM-ID",
+          "items": [
+            { "id": "i-term-id-1", "kpIds": ["ALG1-TERM-ID"], "tier": 1, "responseType": "short_answer",
+              "prompt": "Wypisz wyrazy $3x + 5$.",
+              "correctAnswer": ["3x", "5"],
+              "distractors": [ { "response": "3, x, 5", "misconception": "Dzieli wewnątrz mnożenia, traktując współczynnik i zmienną jako dwa osobne wyrazy.", "feedback": "$3x$ to jeden wyraz -- mnożenie nie tworzy granicy między wyrazami." } ],
+              "feedback": { "correct": "Poprawnie -- $3x$ i $5$." } },
+            { "id": "i-term-id-2", "kpIds": ["ALG1-TERM-ID"], "tier": 3, "responseType": "short_answer",
+              "prompt": "Wypisz wyrazy $-x + 4y - 9$.",
+              "correctAnswer": ["-x", "4y", "-9"],
+              "distractors": [ { "response": "x, 4y, -9", "misconception": "Pomija wyraz z domyślnym znakiem, gubiąc minus przy wiodącym wyrazie.", "feedback": "Wiodący wyraz to $-x$, nie $x$ -- znak ujemny należy do tego wyrazu. Wyrazy: $-x$, $4y$, $-9$." } ],
+              "feedback": { "correct": "Poprawnie -- $-x$, $4y$, $-9$." } },
+            { "id": "i-term-id-3", "kpIds": ["ALG1-TERM-ID"], "tier": 2, "responseType": "short_answer",
+              "prompt": "Wypisz wyrazy $x - y$.",
+              "correctAnswer": ["x", "-y"],
+              "distractors": [ { "response": "x, y", "misconception": "Pomija wyraz z domyślnym znakiem, zapominając, że -y liczy się jako własny wyraz ze znakiem.", "feedback": "Drugi wyraz zachowuje swój znak ujemny: $-y$, nie $y$. Wyrazy: $x$ i $-y$." } ],
+              "feedback": { "correct": "Poprawnie -- $x$ i $-y$." } },
+            { "id": "i-term-id-4", "kpIds": ["ALG1-TERM-ID"], "tier": 3, "responseType": "short_answer",
+              "prompt": "Wypisz wyrazy $2(x+3)$.",
+              "correctAnswer": ["2(x+3)"],
+              "distractors": [ { "response": "2, x, 3", "misconception": "Dzieli wewnątrz nawiasu, który nie został jeszcze rozłożony, błędnie licząc wyrazy przed rozłożeniem.", "feedback": "$2(x+3)$ to jeden wyraz -- nie można rozdzielić tego, co jest w nawiasie, dopóki nie zostanie rozłożone (umiejętność z następnej lekcji). Na razie całość to jeden wyraz." } ],
+              "feedback": { "correct": "Poprawnie -- $2(x+3)$ to jeden wyraz." } },
+            { "id": "i-term-id-5", "kpIds": ["ALG1-TERM-ID"], "tier": 4, "responseType": "short_answer",
+              "prompt": "Uczeń wypisuje wyrazy $6 + 2x - x$ jako '$6$, $2x$, $x$.' Zidentyfikuj błąd ucznia i podaj poprawną listę wyrazów.",
+              "correctAnswer": ["Zgubił znak ujemny przy ostatnim wyrazie; poprawne wyrazy to 6, 2x, -x."],
+              "distractors": [ { "response": "Nic nie jest błędne -- ich lista jest poprawna", "misconception": "Pomija wyraz z domyślnym znakiem, zapominając, że końcowy wyraz złożony z samej zmiennej zachowuje minus tuż przed nim jako część wyrazu.", "feedback": "Ostatni wyraz to $-x$, nie $x$ -- minus tuż przed nim należy do tego wyrazu. Poprawne wyrazy: $6$, $2x$, $-x$." } ],
+              "feedback": { "correct": "Poprawnie -- $6$, $2x$, $-x$. Znak przed wyrazem zawsze jest częścią wyrazu." } }
+          ]
+        },
+        {
+          "kpId": "ALG1-COEFF-CONST-ID",
+          "items": [
+            { "id": "i-coeff-const-id-1", "kpIds": ["ALG1-COEFF-CONST-ID"], "tier": 1, "responseType": "short_answer",
+              "prompt": "Nazwij współczynnik przy $x$ i wyraz wolny w $4x + 9$.",
+              "correctAnswer": { "coefficient": "4", "constant": "9" },
+              "distractors": [ { "response": "constant: 4x+9", "misconception": "Myli 'wyraz wolny' ze 'współczynnikiem.'", "feedback": "Wyraz wolny to wyraz bez zmiennej: $9$. Współczynnik to liczba mnożąca $x$: $4$. Nie myl tych dwóch etykiet." } ],
+              "feedback": { "correct": "Poprawnie -- współczynnik 4, wyraz wolny 9." } },
+            { "id": "i-coeff-const-id-2", "kpIds": ["ALG1-COEFF-CONST-ID"], "tier": 3, "responseType": "short_answer",
+              "prompt": "Nazwij wszystkie współczynniki i wyraz wolny w $5x - y + 2$.",
+              "correctAnswer": { "coefficient_x": "5", "coefficient_y": "-1", "constant": "2" },
+              "distractors": [ { "response": "współczynnik y: 1", "misconception": "Twierdzi, że współczynnik wyrazu takiego jak $-y$ to $1$ zamiast $-1$, gubiąc znak.", "feedback": "$-y$ oznacza $-1y$ -- jego współczynnik to $-1$, nie $1$. Znak przed wyrazem należy do jego współczynnika." } ],
+              "feedback": { "correct": "Poprawnie -- współczynnik przy $x$ to 5, współczynnik przy $y$ to $-1$, wyraz wolny to 2." } },
+            { "id": "i-coeff-const-id-3", "kpIds": ["ALG1-COEFF-CONST-ID"], "tier": 2, "responseType": "short_answer",
+              "prompt": "Nazwij współczynnik przy $x$ i wyraz wolny w $x + 3$.",
+              "correctAnswer": { "coefficient": "1", "constant": "3" },
+              "distractors": [ { "response": "coefficient: 0 or none", "misconception": "Twierdzi, że współczynnik x w wyrażeniu takim jak x+3 to '0' lub 'brak', zamiast domyślnej 1.", "feedback": "$x$ to to samo co $1x$ -- bez żadnej liczby zapisanej z przodu, współczynnik to niewidocznie $1$. Współczynnik: $1$; wyraz wolny: $3$." } ],
+              "feedback": { "correct": "Poprawnie -- współczynnik $1$ (niewidoczny), wyraz wolny $3$." } },
+            { "id": "i-coeff-const-id-4", "kpIds": ["ALG1-COEFF-CONST-ID"], "tier": 3, "responseType": "short_answer",
+              "prompt": "Nazwij wszystkie współczynniki i wyraz wolny w $7a + 2b - 1$.",
+              "correctAnswer": { "coefficient_a": "7", "coefficient_b": "2", "constant": "-1" },
+              "distractors": [ { "response": "współczynnik b: 7", "misconception": "Gdy obecne są dwa różne wyrazy ze zmiennymi, przypisuje niewłaściwy współczynnik do niewłaściwej zmiennej.", "feedback": "Każda zmienna ma swój własny współczynnik, odczytywany tuż przed nią: współczynnik $a$ to $7$, współczynnik $b$ to $2$ -- nie są wymienne." } ],
+              "feedback": { "correct": "Poprawnie -- współczynnik przy $a$ to $7$, współczynnik przy $b$ to $2$, wyraz wolny to $-1$." } },
+            { "id": "i-coeff-const-id-5", "kpIds": ["ALG1-COEFF-CONST-ID"], "tier": 4, "responseType": "short_answer",
+              "prompt": "Nazwij współczynnik przy $x$ i wyraz wolny w $-x + 6$.",
+              "correctAnswer": { "coefficient": "-1", "constant": "6" },
+              "distractors": [ { "response": "coefficient: 1", "misconception": "Twierdzi, że współczynnik -x to '1' zamiast '-1,' gubiąc znak.", "feedback": "$-x$ oznacza $-1x$ -- jego współczynnik to $-1$, nie $1$. Minus należy do współczynnika." } ],
+              "feedback": { "correct": "Poprawnie -- współczynnik $-1$, wyraz wolny $6$." } }
+          ]
+        },
+        {
+          "kpId": "ALG1-TRANS-ADD",
+          "items": [
+            { "id": "i-trans-add-1", "kpIds": ["ALG1-TRANS-ADD"], "tier": 1, "responseType": "short_answer",
+              "prompt": "Liczba zwiększona o 6.",
+              "correctAnswer": ["n+6"],
+              "distractors": [ { "response": "6", "misconception": "Pomija zmienną, gdy zdanie łączy podaną liczbę i opisaną niewiadomą.", "feedback": "Potrzebujesz zmiennej dla 'liczby.' 'Liczba zwiększona o 6' to $n+6$, nie tylko $6$." } ],
+              "feedback": { "correct": "Poprawnie -- $n+6$." } },
+            { "id": "i-trans-add-2", "kpIds": ["ALG1-TRANS-ADD"], "tier": 3, "responseType": "short_answer",
+              "prompt": "Liczba dodana do sumy 3 i 9.",
+              "correctAnswer": ["n+12", "n+3+9"],
+              "distractors": [ { "response": "3+9", "misconception": "Pomija zmienną i po prostu dodaje dwie podane liczby, gdy zdanie łączy znane liczby i opisaną niewiadomą.", "feedback": "To zdanie nadal potrzebuje zmiennej dla 'liczby.' Suma 3 i 9 to 12, a my dodajemy nieznaną liczbę: $n+12$. Nie pomijaj zmiennej tylko dlatego, że wymieniono dwie liczby." } ],
+              "feedback": { "correct": "Poprawnie -- $n+12$." } },
+            { "id": "i-trans-add-3", "kpIds": ["ALG1-TRANS-ADD"], "tier": 2, "responseType": "short_answer",
+              "prompt": "Tempo biegacza zwiększa się o 3 km/h. Jeśli $r$ to tempo początkowe, zapisz wyrażenie na nowe tempo.",
+              "correctAnswer": ["r+3"],
+              "distractors": [ { "response": "3", "misconception": "Używa niewłaściwego działania, gdy zdanie zawiera słowo przypominające inne działanie ('zwiększa się o' mylone ze 'zwiększa się do').", "feedback": "'Zwiększa się o 3' oznacza dodanie 3 do początkowego tempa: $r+3$. Nie myl tego ze 'zwiększa się do 3', co zastąpiłoby całą wartość -- to nie jest to, co się tutaj dzieje." } ],
+              "feedback": { "correct": "Poprawnie -- $r+3$." } },
+            { "id": "i-trans-add-4", "kpIds": ["ALG1-TRANS-ADD"], "tier": 3, "responseType": "short_answer",
+              "prompt": "Suma liczby i 7.",
+              "correctAnswer": ["n+7", "7+n"],
+              "distractors": [ { "response": "n+m", "misconception": "Odczytuje 'sumę liczby i 7' tak, jakby potrzebowała dwóch osobnych zmiennych, zamiast jednej zmiennej i jednej znanej stałej.", "feedback": "Tylko 'liczba' jest tu nieznana -- $7$ to już znana stała, a nie druga zmienna. Suma liczby i 7 to $n+7$, przy użyciu jednej zmiennej." } ],
+              "feedback": { "correct": "Poprawnie -- $n+7$." } },
+            { "id": "i-trans-add-5", "kpIds": ["ALG1-TRANS-ADD"], "tier": 4, "responseType": "short_answer",
+              "prompt": "Liczba dodana do 20, gdzie liczba jest nieznana i jest reprezentowana konsekwentnie w całym dłuższym scenariuszu.",
+              "correctAnswer": ["n+20", "20+n"],
+              "distractors": [ { "response": "20n", "misconception": "Odczytuje zdanie addytywne ('dodana do') jako mnożeniowe, mylące je ze zdaniem 'razy.'", "feedback": "'Dodana do' oznacza dodawanie, nie mnożenie. Liczba dodana do 20 to $n+20$, nie $20n$." } ],
+              "feedback": { "correct": "Poprawnie -- $n+20$." } }
+          ]
+        },
+        {
+          "kpId": "ALG1-TRANS-SUB",
+          "items": [
+            { "id": "i-trans-sub-1", "kpIds": ["ALG1-TRANS-SUB"], "tier": 3, "responseType": "short_answer",
+              "prompt": "Różnica liczby i 9, odjęta od 20.",
+              "correctAnswer": ["20-(n-9)"],
+              "distractors": [ { "response": "(n-9)-20", "misconception": "Gubi, która wielkość jest odejmowana od której, gdy w zdaniu 'odjęte od' obecne są zarówno liczba, jak i zmienna.", "feedback": "'Różnica liczby i 9' to jeden blok: $(n-9)$. Ten cały blok jest odejmowany OD 20: $20-(n-9)$. Odwrócenie, który element jest 'od', daje inne, błędne wyrażenie." } ],
+              "feedback": { "correct": "Poprawnie -- $20-(n-9)$." } },
+            { "id": "i-trans-sub-2", "kpIds": ["ALG1-TRANS-SUB"], "tier": 2, "responseType": "short_answer",
+              "prompt": "9 odjęte od liczby.",
+              "correctAnswer": ["n-9"],
+              "distractors": [ { "response": "9-n", "misconception": "Gubi, która wielkość jest odejmowana od której w zdaniu 'odjęte od.'", "feedback": "'Odjęte od' odwraca się podobnie jak 'mniej niż': wielkość wymieniona tuż przed 'odjęte od' to ta, którą odejmuje się od drugiej wielkości. '9 odjęte od liczby' oznacza zacząć od liczby i odjąć 9: $n-9$, nie $9-n$." } ],
+              "feedback": { "correct": "Poprawnie -- $n-9$." } },
+            { "id": "i-trans-sub-3", "kpIds": ["ALG1-TRANS-SUB"], "tier": 2, "responseType": "short_answer",
+              "prompt": "12 mniej niż liczba.",
+              "correctAnswer": ["n-12"],
+              "distractors": [ { "response": "12-n", "misconception": "Błąd charakterystyczny dla tego KP: tłumaczy '12 mniej niż x' jako 12-x zamiast x-12, mapując słowa na symbole w kolejności czytania od lewej do prawej.", "feedback": "'Mniej niż' odwraca kolejność czytania: '12 mniej niż liczba' oznacza zacząć od liczby i odjąć 12 -> $n-12$, nie $12-n$." } ],
+              "feedback": { "correct": "Poprawnie -- $n-12$." } },
+            { "id": "i-trans-sub-4", "kpIds": ["ALG1-TRANS-SUB"], "tier": 3, "responseType": "short_answer",
+              "prompt": "Różnica liczby i 6.",
+              "correctAnswer": ["n-6"],
+              "distractors": [ { "response": "6-n", "misconception": "Stosuje regułę odwrócenia przeznaczoną dla 'mniej niż' do zdania, które się nie odwraca, nadmiernie korygując.", "feedback": "'Różnica liczby i 6' NIE jest zdaniem odwracającym się jak 'mniej niż' -- pasuje do kolejności czytania: $n-6$. Zastosowanie tu odwrócenia z 'mniej niż' nadmiernie koryguje do błędnego wyrażenia." } ],
+              "feedback": { "correct": "Poprawnie -- $n-6$." } },
+            { "id": "i-trans-sub-5", "kpIds": ["ALG1-TRANS-SUB"], "tier": 1, "responseType": "short_answer",
+              "prompt": "Liczba pomniejszona o 4.",
+              "correctAnswer": ["n-4"],
+              "distractors": [ { "response": "4-n", "misconception": "Myli 'pomniejszona o' (bezpieczne, pasuje do kolejności czytania) z 'mniej niż' (odwraca się) i stosuje niewłaściwy wzorzec.", "feedback": "'Pomniejszona o' czyta się wprost, bez potrzeby odwracania -- w przeciwieństwie do 'mniej niż.' 'Liczba pomniejszona o 4' to $n-4$, nie $4-n$." } ],
+              "feedback": { "correct": "Poprawnie -- $n-4$." } },
+            { "id": "i-trans-sub-6", "kpIds": ["ALG1-TRANS-SUB"], "tier": 4, "responseType": "short_answer",
+              "prompt": "Rzeczywista taryfa za przejazd jest o 7 złotych mniejsza niż szacowana taryfa pokazana w aplikacji. Niech $e$ oznacza szacowaną taryfę. Uczeń tłumaczy rzeczywistą taryfę jako $7-e$. Zidentyfikuj błąd ucznia i podaj poprawne wyrażenie.",
+              "correctAnswer": ["Odwrócił kolejność -- 'mniej niż' oznacza zacząć od e i odjąć 7; poprawne wyrażenie to e-7."],
+              "distractors": [ { "response": "Nic -- 7-e jest poprawne", "misconception": "Błąd charakterystyczny dla tego KP: tłumaczy '7 mniej niż x' jako 7-x zamiast x-7, mapując słowa na symbole w kolejności czytania od lewej do prawej.", "feedback": "'Mniej niż' odwraca kolejność czytania: rzeczywista taryfa jest o 7 mniejsza niż szacowana, więc zaczynamy od szacowanej $e$ i odejmujemy 7 -> $e-7$, nie $7-e$. Sprawdź to: jeśli $e=20$, rzeczywista taryfa powinna wynosić $13$; $e-7=13$ się zgadza, $7-e=-13$ nie." } ],
+              "feedback": { "correct": "Poprawnie -- $e-7$. Rozwiązałeś odwrócenie zamiast czytać od lewej do prawej, nawet przy realnym scenariuszu taryfowym." } }
+          ]
+        },
+        {
+          "kpId": "ALG1-TRANS-MUL",
+          "items": [
+            { "id": "i-trans-mul-1", "kpIds": ["ALG1-TRANS-MUL"], "tier": 1, "responseType": "short_answer",
+              "prompt": "Podwojona liczba.",
+              "correctAnswer": ["2n"],
+              "distractors": [ { "response": "n+2", "misconception": "Odczytuje 'podwojoną liczbę' jako podwojenie addytywne zamiast mnożeniowego.", "feedback": "'Podwojona' oznacza pomnożenie przez 2: $2n$, nie $n+2$." } ],
+              "feedback": { "correct": "Poprawnie -- $2n$." } },
+            { "id": "i-trans-mul-2", "kpIds": ["ALG1-TRANS-MUL"], "tier": 3, "responseType": "short_answer",
+              "prompt": "5 razy liczba, gdzie liczba jest nieznana i reprezentowana konsekwentnie w dwuczęściowym scenariuszu.",
+              "correctAnswer": ["5n"],
+              "distractors": [ { "response": "n5", "misconception": "Zapisuje zmienną przed współczynnikiem; nie przyswoił konwencji współczynnik-przed-zmienną.", "feedback": "Zapisz współczynnik jako pierwszy: $5n$, nie $n5$." } ],
+              "feedback": { "correct": "Poprawnie -- $5n$. Użycie jednej spójnej zmiennej dla 'liczby' w całym scenariuszu jest dokładnie poprawne." } },
+            { "id": "i-trans-mul-3", "kpIds": ["ALG1-TRANS-MUL"], "tier": 2, "responseType": "short_answer",
+              "prompt": "Iloczyn liczby i 6.",
+              "correctAnswer": ["6n"],
+              "distractors": [ { "response": "n, 6", "misconception": "Przy zdaniach typu 'iloczyn liczby i 4' zapisuje niemnożeniowe zestawienie zamiast czystego domyślnego mnożenia.", "feedback": "'Iloczyn' oznacza pomnożenie obu wielkości w jedno wyrażenie: $6n$, nie listę taką jak 'n, 6.'" } ],
+              "feedback": { "correct": "Poprawnie -- $6n$." } },
+            { "id": "i-trans-mul-4", "kpIds": ["ALG1-TRANS-MUL"], "tier": 2, "responseType": "short_answer",
+              "prompt": "Potrojona liczba.",
+              "correctAnswer": ["3n"],
+              "distractors": [ { "response": "3 \\times n", "misconception": "Zachowuje jawny symbol mnożenia zamiast używać domyślnego mnożenia, co później myli się ze zmienną x.", "feedback": "Czysta notacja algebraiczna pomija symbol mnożenia: $3n$, nie $3\\times n$ -- szczególnie przydatne, ponieważ '$\\times$' można wizualnie pomylić ze zmienną $x$." } ],
+              "feedback": { "correct": "Poprawnie -- $3n$." } },
+            { "id": "i-trans-mul-5", "kpIds": ["ALG1-TRANS-MUL"], "tier": 3, "responseType": "short_answer",
+              "prompt": "Mnożnik wyniku w grze podwaja podstawowy wynik gracza. Niech $b$ oznacza wynik podstawowy. Zapisz wyrażenie na pomnożony wynik.",
+              "correctAnswer": ["2b"],
+              "distractors": [ { "response": "b+2", "misconception": "Odczytuje zdanie o mnożeniowym podwajaniu jako język addytywny, mylące 'podwaja' z addytywnym '+2.'", "feedback": "'Podwaja' oznacza pomnożenie przez 2, nie dodanie 2: pomnożony wynik to $2b$, nie $b+2$." } ],
+              "feedback": { "correct": "Poprawnie -- $2b$." } }
+          ]
+        },
+        {
+          "kpId": "ALG1-TRANS-DIV",
+          "items": [
+            { "id": "i-trans-div-1", "kpIds": ["ALG1-TRANS-DIV"], "tier": 1, "responseType": "short_answer",
+              "prompt": "Liczba podzielona przez 5.",
+              "correctAnswer": ["\\tfrac{n}{5}", "n/5"],
+              "distractors": [ { "response": "5/n", "misconception": "Odwraca kolejność dzielnej i dzielnika.", "feedback": "'Liczba podzielona przez 5' stawia liczbę na górze: $\\tfrac{n}{5}$, nie $\\tfrac{5}{n}$." } ],
+              "feedback": { "correct": "Poprawnie -- $\\tfrac{n}{5}$." } },
+            { "id": "i-trans-div-2", "kpIds": ["ALG1-TRANS-DIV"], "tier": 3, "responseType": "short_answer",
+              "prompt": "Liczba podzielona na 6 równych części.",
+              "correctAnswer": ["\\tfrac{n}{6}", "n/6"],
+              "distractors": [ { "response": "6/n", "misconception": "Odwraca kolejność dzielnej i dzielnika.", "feedback": "Liczba, która jest dzielona, idzie na górę: $\\tfrac{n}{6}$, nie $\\tfrac{6}{n}$." } ],
+              "feedback": { "correct": "Poprawnie -- $\\tfrac{n}{6}$." } },
+            { "id": "i-trans-div-3", "kpIds": ["ALG1-TRANS-DIV"], "tier": 2, "responseType": "short_answer",
+              "prompt": "Liczba podzielona na pół.",
+              "correctAnswer": ["\\tfrac{n}{2}", "n/2"],
+              "distractors": [ { "response": "n + \\tfrac{1}{2}", "misconception": "Myli 'połowę liczby' z 'liczbą i połową' z powodu powierzchownego podobieństwa słowa 'połowa.'", "feedback": "Podzielenie liczby na pół oznacza podzielenie przez 2: $\\tfrac{n}{2}$. Nie myl tego z 'liczbą i połową', innym, addytywnym zdaniem." } ],
+              "feedback": { "correct": "Poprawnie -- $\\tfrac{n}{2}$." } },
+            { "id": "i-trans-div-4", "kpIds": ["ALG1-TRANS-DIV"], "tier": 3, "responseType": "short_answer",
+              "prompt": "Iloraz 15 i liczby.",
+              "correctAnswer": ["\\tfrac{15}{n}", "15/n"],
+              "distractors": [ { "response": "\\tfrac{n}{15}", "misconception": "W 'ilorazie 15 i liczby' nie rozpoznaje, że kolejność ma znaczenie, i odwraca dzielną z dzielnikiem.", "feedback": "W 'ilorazie A i B,' A idzie na górę: $\\tfrac{A}{B}$. Więc 'iloraz 15 i liczby' to $\\tfrac{15}{n}$, nie $\\tfrac{n}{15}$." } ],
+              "feedback": { "correct": "Poprawnie -- $\\tfrac{15}{n}$." } },
+            { "id": "i-trans-div-5", "kpIds": ["ALG1-TRANS-DIV"], "tier": 2, "responseType": "short_answer",
+              "prompt": "Liczba podzielona przez 3, zapisana jako czysty ułamek (nie za pomocą symbolu dzielenia).",
+              "correctAnswer": ["\\tfrac{n}{3}", "n/3"],
+              "distractors": [ { "response": "n \\div 3", "misconception": "Zapisuje dzielenie za pomocą symbolu dzielenia zamiast czystej notacji ułamkowej.", "feedback": "Czysta notacja algebraiczna używa kreski ułamkowej: $\\tfrac{n}{3}$, nie $n \\div 3$. Ułamek to standardowy sposób zapisywania dzielenia w algebrze." } ],
+              "feedback": { "correct": "Poprawnie -- $\\tfrac{n}{3}$." } }
+          ]
+        },
+        {
+          "kpId": "ALG1-TRANS-MULTISTEP",
+          "items": [
+            { "id": "i-trans-multistep-1", "kpIds": ["ALG1-TRANS-MULTISTEP", "ALG1-TRANS-DIV", "ALG1-TRANS-SUB"], "tier": 3, "responseType": "short_answer",
+              "prompt": "Połowa liczby, pomniejszona o 3.",
+              "correctAnswer": ["\\tfrac{n}{2}-3", "n/2-3"],
+              "distractors": [ { "response": "\\tfrac{n-3}{2}", "misconception": "Stosuje działania w dosłownej kolejności zdania i grupuje niewłaściwy element.", "feedback": "'Połowa liczby' idzie pierwsza jako własny blok: $\\tfrac{n}{2}$. Potem 'pomniejszona o 3' odejmuje 3 od tego całego wyniku: $\\tfrac{n}{2}-3$, nie $\\tfrac{n-3}{2}$." } ],
+              "feedback": { "correct": "Poprawnie -- $\\tfrac{n}{2}-3$." } },
+            { "id": "i-trans-multistep-2", "kpIds": ["ALG1-TRANS-MULTISTEP", "ALG1-TRANS-MUL", "ALG1-TRANS-SUB"], "tier": 4, "responseType": "short_answer",
+              "prompt": "7 mniej niż iloczyn liczby i 4.",
+              "correctAnswer": ["4n-7"],
+              "distractors": [ { "response": "7-4n", "misconception": "Łączy błąd odwrócenia odejmowania z ALG1-TRANS-SUB wewnątrz większego, dwuetapowego wyrażenia.", "feedback": "Reguła odwrócenia odejmowania nadal tu obowiązuje: '7 mniej niż [coś]' oznacza [coś]$-7$. Najpierw zbuduj iloczyn: $4n$. Potem zastosuj 'mniej niż': $4n-7$, nie $7-4n$." } ],
+              "feedback": { "correct": "Poprawnie -- $4n-7$." } },
+            { "id": "i-trans-multistep-3", "kpIds": ["ALG1-TRANS-MULTISTEP", "ALG1-TRANS-MUL", "ALG1-TRANS-ADD"], "tier": 2, "responseType": "short_answer",
+              "prompt": "4 więcej niż potrojona liczba.",
+              "correctAnswer": ["3n+4"],
+              "distractors": [ { "response": "3(n+4)", "misconception": "Niepotrzebnie dodaje nawiasy grupujące, o które zdanie nie prosi, zmieniając, które działanie następuje pierwsze.", "feedback": "'Potrojona liczba' to po prostu $3n$ samo w sobie -- nawias nie jest potrzebny. Potem '4 więcej niż' dodaje 4 do tego całego wyniku: $3n+4$, nie $3(n+4)$." } ],
+              "feedback": { "correct": "Poprawnie -- $3n+4$." } },
+            { "id": "i-trans-multistep-4", "kpIds": ["ALG1-TRANS-MULTISTEP", "ALG1-TRANS-DIV", "ALG1-TRANS-ADD"], "tier": 3, "responseType": "short_answer",
+              "prompt": "Drużyna sztafetowa dzieli po równo łączną zebraną kwotę między swoich dwóch biegaczy. Każdy biegacz otrzymuje potem stały bonus 3 złotych od sponsora. Jeśli $n$ to łącznie zebrana kwota, zapisz wyrażenie na całkowitą kwotę jednego biegacza.",
+              "correctAnswer": ["\\tfrac{n}{2}+3", "n/2+3"],
+              "distractors": [ { "response": "\\tfrac{n+3}{2}", "misconception": "Stosuje działania w dosłownej kolejności zdania zamiast rozstrzygnąć, które działanie jest 'wewnętrzne' -- grupuje bonus wewnątrz podziału zamiast zastosować go po nim.", "feedback": "Podział następuje pierwszy: udział każdego biegacza w całości to $\\tfrac{n}{2}$. Bonus sponsora dodaje się do tego udziału później: $\\tfrac{n}{2}+3$, nie $\\tfrac{n+3}{2}$, co niepoprawnie podzieliłoby także bonus." } ],
+              "feedback": { "correct": "Poprawnie -- $\\tfrac{n}{2}+3$. Podział dotyczy tylko całości; bonus dodaje się później." } },
+            { "id": "i-trans-multistep-5", "kpIds": ["ALG1-TRANS-MULTISTEP", "ALG1-TRANS-MUL", "ALG1-TRANS-ADD"], "tier": 4, "responseType": "short_answer",
+              "prompt": "Suma podwojonej liczby i 5.",
+              "correctAnswer": ["2n+5"],
+              "distractors": [ { "response": "2n \\times 5", "misconception": "Poprawnie tłumaczy każdy element osobno, ale łączy je za pomocą niewłaściwego działania.", "feedback": "Każdy element tłumaczy się poprawnie osobno -- 'podwojona liczba' to $2n$, a 'suma' oznacza, że elementy się dodaje: $2n+5$. Pomnożenie dwóch przetłumaczonych elementów przez siebie używa niewłaściwego działania łączącego." } ],
+              "feedback": { "correct": "Poprawnie -- $2n+5$." } }
+          ]
+        },
+        {
+          "kpId": "ALG1-TRANS-REVERSE",
+          "items": [
+            { "id": "i-trans-reverse-1", "kpIds": ["ALG1-TRANS-REVERSE", "ALG1-TRANS-ADD"], "tier": 1, "responseType": "free_response",
+              "prompt": "Napisz zdanie dla $n + 8$.",
+              "correctAnswer": ["liczba plus 8", "8 więcej niż liczba", "liczba zwiększona o 8"],
+              "distractors": [ { "response": "8", "misconception": "Podaje tylko liczbę, nie tworząc gramatycznie pełnego zdania.", "feedback": "Potrzebujesz pełnego zdania opisującego zarówno zmienną, jak i działanie, np. '8 więcej niż liczba', a nie tylko '8.'" } ],
+              "feedback": { "correct": "Poprawnie -- a przy tłumaczeniu z powrotem daje $n+8$." } },
+            { "id": "i-trans-reverse-2", "kpIds": ["ALG1-TRANS-REVERSE", "ALG1-TRANS-DIV"], "tier": 3, "responseType": "free_response",
+              "prompt": "Napisz zdanie dla $\\tfrac{n}{4}$.",
+              "correctAnswer": ["liczba podzielona przez 4", "iloraz liczby i 4"],
+              "distractors": [ { "response": "4 podzielone przez liczbę", "misconception": "Odwraca kolejność dzielnej i dzielnika w kierunku tłumaczenia wstecznego.", "feedback": "To zdanie opisuje $\\tfrac{4}{n}$, przeciwieństwo tego, czego chcemy. Dla $\\tfrac{n}{4}$ powiedz 'liczba podzielona przez 4' -- liczba, która jest dzielona ($n$), jest wymieniona pierwsza." } ],
+              "feedback": { "correct": "Poprawnie -- a przy tłumaczeniu z powrotem daje $\\tfrac{n}{4}$." } },
+            { "id": "i-trans-reverse-3", "kpIds": ["ALG1-TRANS-REVERSE", "ALG1-TRANS-SUB"], "tier": 2, "responseType": "free_response",
+              "prompt": "Napisz zdanie dla $y - 9$.",
+              "correctAnswer": ["9 mniej niż liczba", "liczba pomniejszona o 9", "9 mniej niż y"],
+              "distractors": [ { "response": "y mniej niż 9", "misconception": "Dla x-5 błędnie używa 'mniej niż' w kierunku odwrotnym, mówiąc 'x mniej niż 5' (co oznacza 5-x) zamiast '5 mniej niż x.'", "feedback": "'$y$ mniej niż 9' w rzeczywistości opisuje $9-y$, przeciwieństwo tego, czego chcemy. Dla $y-9$ powiedz '9 mniej niż liczba' lub 'liczba pomniejszona o 9' -- wielkość, która jest pomniejszana ($y$), idzie pierwsza." } ],
+              "feedback": { "correct": "Poprawnie -- a przy tłumaczeniu z powrotem daje $y-9$." } },
+            { "id": "i-trans-reverse-4", "kpIds": ["ALG1-TRANS-REVERSE", "ALG1-TRANS-MUL"], "tier": 3, "responseType": "free_response",
+              "prompt": "Napisz zdanie dla $3x$.",
+              "correctAnswer": ["trzy razy liczba", "iloczyn liczby i 3", "potrojona liczba"],
+              "distractors": [ { "response": "liczba plus 3", "misconception": "Dla wyrażeń mnożeniowych takich jak 3x, z przyzwyczajenia tworzy zdanie o addytywnym brzmieniu zamiast mnożeniowego.", "feedback": "$3x$ to mnożenie, nie dodawanie -- 'liczba plus 3' opisuje $x+3$, inne wyrażenie. Powiedz 'trzy razy liczba' lub 'potrojona liczba' zamiast tego." } ],
+              "feedback": { "correct": "Poprawnie -- a przy tłumaczeniu z powrotem daje $3x$." } },
+            { "id": "i-trans-reverse-5", "kpIds": ["ALG1-TRANS-REVERSE", "ALG1-TRANS-SUB"], "tier": 4, "responseType": "free_response",
+              "prompt": "Napisz zdanie dla $n - 6$.",
+              "correctAnswer": ["6 mniej niż liczba", "liczba pomniejszona o 6"],
+              "distractors": [ { "response": "różnica 6 i liczby", "misconception": "Tworzy zdanie, które technicznie da się opisać, ale jest niejednoznaczne, i przy tłumaczeniu z powrotem daje inne wyrażenie niż zamierzone.", "feedback": "To zdanie w rzeczywistości tłumaczy się z powrotem jako $6-n$, nie $n-6$ -- 'różnica 6 i liczby' wymienia 6 jako pierwsze. Dla $n-6$ powiedz 'liczba pomniejszona o 6' lub '6 mniej niż liczba,' gdzie wielkość, która jest pomniejszana, idzie pierwsza." } ],
+              "feedback": { "correct": "Poprawnie -- a przy tłumaczeniu z powrotem daje $n-6$." } }
+          ]
+        },
+        {
+          "kpId": "ALG1-EVAL-SUBST",
+          "items": [
+            { "id": "i-eval-subst-1", "kpIds": ["ALG1-EVAL-SUBST"], "tier": 1, "responseType": "short_answer",
+              "prompt": "Podstaw $x=4$ do $x+7$ (nie upraszczaj).",
+              "correctAnswer": ["4+7"],
+              "distractors": [ { "response": "11", "misconception": "Oblicza poprawnie, ale pomija podanie formy podstawionej, nieuproszczonej, gdy o tę formę wyraźnie proszono.", "feedback": "Ten krok to tylko podstawianie -- zapisz $4+7$, a nie odpowiedź końcową $11$. Rozdzielenie podstawiania i obliczania ułatwia wykrywanie błędów." } ],
+              "feedback": { "correct": "Poprawnie -- $4+7$." } },
+            { "id": "i-eval-subst-2", "kpIds": ["ALG1-EVAL-SUBST"], "tier": 3, "responseType": "short_answer",
+              "prompt": "Dwuzmienne wyrażenie $3x+2y$ ma $x=5, y=4$. Uczeń podstawia i zapisuje $3(5)+2$, zapominając o wartości $y$. Na czym polega błąd?",
+              "correctAnswer": ["Zapomnieli podstawić wartość za y."],
+              "distractors": [ { "response": "Wartość x jest zła", "misconception": "Podstawia wartość do niewłaściwej zmiennej lub nie podstawia do wszystkich obecnych zmiennych.", "feedback": "Podstawienie za $x$ jest w porządku -- prawdziwym problemem jest to, że za $y$ nigdy nie podstawiono wartości. Każda zmienna w wyrażeniu potrzebuje podstawionej wartości, nie tylko jedna." } ],
+              "feedback": { "correct": "Poprawnie -- nigdy nie podstawiono $y=4$." } },
+            { "id": "i-eval-subst-3", "kpIds": ["ALG1-EVAL-SUBST"], "tier": 2, "responseType": "short_answer",
+              "prompt": "Podstaw $a=9$ do $5a+1$ (nie upraszczaj).",
+              "correctAnswer": ["5(9)+1"],
+              "distractors": [ { "response": "5 9+1", "misconception": "Pomija mnożenie domyślne między współczynnikiem a zmienną przy podstawianiu.", "feedback": "Pokaż mnożenie: $5(9)+1$, nie '5 9+1'. Współczynnik 5 nadal mnoży podstawioną wartość." } ],
+              "feedback": { "correct": "Poprawnie -- $5(9)+1$." } },
+            { "id": "i-eval-subst-4", "kpIds": ["ALG1-EVAL-SUBST"], "tier": 3, "responseType": "short_answer",
+              "prompt": "Podstaw $x=-2$ do $4x-3$, używając poprawnych nawiasów (nie upraszczaj).",
+              "correctAnswer": ["4(-2)-3"],
+              "distractors": [ { "response": "4\\cdot-2-3", "misconception": "Gdy wartość jest ujemna, podstawia bez nawiasu, co później powoduje błędy znaku.", "feedback": "Wartości ujemne potrzebują nawiasu przy podstawianiu: $4(-2)-3$, nie $4\\cdot-2-3$." } ],
+              "feedback": { "correct": "Poprawnie -- $4(-2)-3$." } },
+            { "id": "i-eval-subst-5", "kpIds": ["ALG1-EVAL-SUBST"], "tier": 4, "responseType": "short_answer",
+              "prompt": "Podstaw $x=3, y=7$ do $x - y$ (nie upraszczaj). Uczeń zapisuje $7-3$. Na czym polega jego błąd?",
+              "correctAnswer": ["Zamienił miejscami, która wartość idzie z którą zmienną; powinno być 3-7."],
+              "distractors": [ { "response": "Nic -- 7-3 jest w porządku, bo kolejność odejmowania nie ma znaczenia", "misconception": "Podstawia wartość do niewłaściwej zmiennej w wyrażeniu dwuzmiennym.", "feedback": "Tutaj kolejność ma znaczenie: wartość $x$ (3) idzie tam, gdzie było $x$, a wartość $y$ (7) idzie tam, gdzie było $y$, dając $3-7$. Zamiana ich miejscami na $7-3$ zmienia znaczenie wyrażenia." } ],
+              "feedback": { "correct": "Poprawnie -- wartości zamieniono miejscami; powinno być $3-7$." } }
+          ]
+        },
+        {
+          "kpId": "ALG1-EVAL-1OP",
+          "items": [
+            { "id": "i-eval-1op-1", "kpIds": ["ALG1-EVAL-1OP"], "tier": 1, "responseType": "short_answer",
+              "prompt": "Oblicz $x+7$ dla $x=5$.",
+              "correctAnswer": ["12"],
+              "distractors": [ { "response": "57", "misconception": "Podstawowy błąd rachunkowy niezwiązany z algebraicznym ujęciem zadania.", "feedback": "$5+7=12$. Sprawdź jeszcze raz fakt dodawania -- samo podstawienie zostało ustawione poprawnie." } ],
+              "feedback": { "correct": "Poprawnie -- 12." } },
+            { "id": "i-eval-1op-2", "kpIds": ["ALG1-EVAL-1OP"], "tier": 3, "responseType": "short_answer",
+              "prompt": "Oblicz $x-4$ dla $x=-3$.",
+              "correctAnswer": ["-7"],
+              "distractors": [ { "response": "-1", "misconception": "Błąd znaku, gdy podana wartość jest ujemna, mimo że samo działanie nie jest umiejętnością docelową -- nie zauważa, że $x-4$ przy $x=-3$ wymaga $-3-4=-7$.", "feedback": "Podstaw uważnie: $(-3)-4$. Zaczynając w $-3$ i przesuwając się o 4 jednostki bardziej w stronę ujemną, dochodzimy do $-7$. Zapisz to najpierw jako $-3-4$, aby przypadkiem nie odwrócić znaku." } ],
+              "feedback": { "correct": "Poprawnie -- $-7$." } },
+            { "id": "i-eval-1op-3", "kpIds": ["ALG1-EVAL-1OP"], "tier": 2, "responseType": "short_answer",
+              "prompt": "Oblicz $5x$ dla $x=8$.",
+              "correctAnswer": ["40"],
+              "distractors": [ { "response": "13", "misconception": "Wykonuje niewłaściwe działanie, ponieważ odczytuje domyślne mnożenie w 5x jako dodawanie.", "feedback": "$5x$ oznacza 5 razy $x$, nie 5 plus $x$. Dla $x=8$: $5\\times8=40$, nie $5+8=13$." } ],
+              "feedback": { "correct": "Poprawnie -- 40." } },
+            { "id": "i-eval-1op-4", "kpIds": ["ALG1-EVAL-1OP"], "tier": 2, "responseType": "short_answer",
+              "prompt": "Oblicz $7x$ dla $x=6$.",
+              "correctAnswer": ["42"],
+              "distractors": [ { "response": "76", "misconception": "Odczytuje domyślne mnożenie w 7x tak, jakby współczynnik i wartość po prostu postawiono obok siebie, tworząc liczbę dwucyfrową.", "feedback": "$7x$ oznacza 7 razy $x$, a nie cyfry postawione obok siebie. Dla $x=6$: $7\\times6=42$, nie '76.'" } ],
+              "feedback": { "correct": "Poprawnie -- 42." } },
+            { "id": "i-eval-1op-5", "kpIds": ["ALG1-EVAL-1OP"], "tier": 3, "responseType": "short_answer",
+              "prompt": "Uczeń oblicza $x-6$ dla $x=-5$ i odpowiada $1$. Co zrobił źle i jaka jest poprawna wartość?",
+              "correctAnswer": ["Zgubił znak ujemny x (potraktował tak, jakby x=5) i odwrócił kolejność odejmowania; poprawna wartość to -11."],
+              "distractors": [ { "response": "Nic -- 1 jest poprawne", "misconception": "Błąd znaku, gdy podana wartość jest ujemna, mimo że samo działanie nie jest umiejętnością docelową -- nie zauważa, że x-6 przy x=-5 wymaga -5-6=-11.", "feedback": "Podstaw uważnie: $(-5)-6$. Zaczynając w $-5$ i przesuwając się o 6 jednostek bardziej w stronę ujemną, dochodzimy do $-11$, nie do $1$. Uczeń prawdopodobnie zgubił znak ujemny $x$ i/lub odwrócił kolejność odejmowania." } ],
+              "feedback": { "correct": "Poprawnie -- uczeń zgubił znak ujemny $x$; poprawna wartość to $-11$." } },
+            { "id": "i-eval-1op-6", "kpIds": ["ALG1-EVAL-1OP"], "tier": 4, "responseType": "short_answer",
+              "prompt": "Oblicz $\\tfrac{x}{6}$ dla $x=42$.",
+              "correctAnswer": ["7"],
+              "distractors": [ { "response": "42/6", "misconception": "Oblicza poprawnie, ale jako odpowiedź końcową podaje formę podstawioną, jeszcze nieuproszczoną.", "feedback": "Nie zatrzymuj się na formie podstawionej -- dokończ dzielenie. $\\tfrac{42}{6}$ upraszcza się do $7$; to jest odpowiedź końcowa." } ],
+              "feedback": { "correct": "Poprawnie -- 7." } }
+          ]
+        },
+        {
+          "kpId": "ALG1-EVAL-MULTIOP",
+          "items": [
+            { "id": "i-eval-multiop-1", "kpIds": ["ALG1-EVAL-MULTIOP"], "tier": 2, "responseType": "short_answer",
+              "prompt": "Oblicz $3x+5$ dla $x=4$.",
+              "correctAnswer": ["17"],
+              "distractors": [ { "response": "27", "misconception": "Oblicza od lewej do prawej, ignorując kolejność działań.", "feedback": "Pomnóż przed dodaniem: $3\\times4=12$, potem $12+5=17$." } ],
+              "feedback": { "correct": "Poprawnie -- 17." } },
+            { "id": "i-eval-multiop-2", "kpIds": ["ALG1-EVAL-MULTIOP"], "tier": 3, "responseType": "short_answer",
+              "prompt": "Uczeń oblicza $5+2x$ dla $x=3$, zapisując $(5+2)\\times3=21$. Zidentyfikuj błąd ucznia i podaj poprawną wartość.",
+              "correctAnswer": ["Dodał przed pomnożeniem; mnożenie idzie pierwsze: 2(3)=6, potem 5+6=11."],
+              "distractors": [ { "response": "Nic -- 21 jest poprawne", "misconception": "Oblicza od lewej do prawej, ignorując kolejność działań, licząc dodawanie przed mnożeniem.", "feedback": "Mnożenie następuje przed dodawaniem: najpierw oblicz $2\\times3=6$, potem dodaj $5+6=11$. Zgrupowanie $(5+2)$ najpierw i pomnożenie przez 3 ignoruje, że $\\times$ idzie przed $+$." } ],
+              "feedback": { "correct": "Poprawnie -- uczeń pomyłkowo dodał najpierw; poprawna wartość to $11$." } },
+            { "id": "i-eval-multiop-3", "kpIds": ["ALG1-EVAL-MULTIOP"], "tier": 3, "responseType": "short_answer",
+              "prompt": "Oblicz $3(x-2)$ dla $x=8$.",
+              "correctAnswer": ["18"],
+              "distractors": [ { "response": "22", "misconception": "Przy symbolach grupujących wykonuje działanie zewnętrzne przed rozwiązaniem wnętrza.", "feedback": "Nawias grupuje $(x-2)$ -- rozwiąż najpierw wnętrze: $8-2=6$, potem pomnóż: $3(6)=18$. Wykonanie $3\\times8-2=22$ mnoży przed rozwiązaniem odejmowania wewnątrz nawiasu." } ],
+              "feedback": { "correct": "Poprawnie -- 18." } },
+            { "id": "i-eval-multiop-4", "kpIds": ["ALG1-EVAL-MULTIOP"], "tier": 4, "responseType": "short_answer",
+              "prompt": "Oblicz $\\tfrac{x+5}{3}$ dla $x=10$.",
+              "correctAnswer": ["5"],
+              "distractors": [ { "response": "8.33", "misconception": "Błędnie rozdziela dzielenie na tylko część licznika zamiast traktować kreskę ułamkową jako grupującą całą sumę.", "feedback": "Kreska ułamkowa grupuje cały licznik $(x+5)$ nad 3 -- dodaj najpierw: $10+5=15$, potem podziel: $15\\div3=5$. Podzielenie samego $x$ przez 3 przed dodaniem 5 łamie grupowanie tworzone przez kreskę ułamkową." } ],
+              "feedback": { "correct": "Poprawnie -- 5." } },
+            { "id": "i-eval-multiop-5", "kpIds": ["ALG1-EVAL-MULTIOP"], "tier": 3, "responseType": "short_answer",
+              "prompt": "Oblicz $3x + 2 - 5$ dla $x=4$.",
+              "correctAnswer": ["9"],
+              "distractors": [ { "response": "14", "misconception": "Całkowicie gubi wyraz, gdy wyrażenie ma trzy lub więcej części.", "feedback": "To wyrażenie ma trzy wyrazy: $3x$, $2$ i $-5$ -- wszystkie trzy muszą zostać uwzględnione. $3(4)+2-5=12+2-5=9$. Pominięcie $-5$ daje $14$ zamiast tego." } ],
+              "feedback": { "correct": "Poprawnie -- 9." } },
+            { "id": "i-eval-multiop-6", "kpIds": ["ALG1-EVAL-MULTIOP"], "tier": 4, "responseType": "short_answer",
+              "prompt": "Oblicz $4(x+2)$ dla $x=3$.",
+              "correctAnswer": ["20"],
+              "distractors": [ { "response": "14", "misconception": "Błędnie rozdziela współczynnik na tylko część zgrupowanej sumy, traktując 4(x+2) tak, jakby to było 4x+2.", "feedback": "Rozwiąż najpierw wnętrze nawiasu: $3+2=5$, potem pomnóż: $4(5)=20$. Obliczenie tego jako $4(3)+2=14$ mnoży przez 4 tylko wyraz $x$ i zostawia $+2$ poza grupowaniem, co nie jest tym, co oznacza nawias." } ],
+              "feedback": { "correct": "Poprawnie -- 20." } }
+          ]
+        },
+        {
+          "kpId": "ALG1-EVAL-NEGATIVE",
+          "items": [
+            { "id": "i-eval-negative-1", "kpIds": ["ALG1-EVAL-NEGATIVE"], "tier": 2, "responseType": "short_answer",
+              "prompt": "Oblicz $x+6$ dla $x=-4$.",
+              "correctAnswer": ["2"],
+              "distractors": [ { "response": "10", "misconception": "Całkowicie gubi znak ujemny przy podstawianiu, traktując $x=-4$ tak, jakby $x=4$.", "feedback": "Zachowaj znak: $-4+6=2$, nie $4+6=10$." } ],
+              "feedback": { "correct": "Poprawnie -- 2." } },
+            { "id": "i-eval-negative-2", "kpIds": ["ALG1-EVAL-NEGATIVE"], "tier": 4, "responseType": "short_answer",
+              "prompt": "Oblicz $x-(-3)$ dla $x=5$.",
+              "correctAnswer": ["8"],
+              "distractors": [ { "response": "2", "misconception": "Nie rozwiązuje podwójnego znaku ujemnego: $x-(-3)$ błędnie odczytane jako $x-3$.", "feedback": "Odejmowanie liczby ujemnej zamienia się w dodawanie: $5-(-3)=5+3=8$. Potraktowanie tego jako $5-3=2$ gubi odwrócenie podwójnego minusa." } ],
+              "feedback": { "correct": "Poprawnie -- 8." } },
+            { "id": "i-eval-negative-3", "kpIds": ["ALG1-EVAL-NEGATIVE"], "tier": 2, "responseType": "short_answer",
+              "prompt": "Oblicz $3x$ dla $x=-2$.",
+              "correctAnswer": ["-6"],
+              "distractors": [ { "response": "-5", "misconception": "Podstawia bez nawiasu i błędnie porządkuje wynikające działanie.", "feedback": "Bez nawiasu łatwo błędnie uporządkować działanie. Zapisz to jako $3(-2)$: pomnożenie 3 przez $-2$ daje $-6$. Potraktowanie tego jak odejmowania (np. $3-2$ lub $-3-2$) miesza mnożenie z odejmowaniem." } ],
+              "feedback": { "correct": "Poprawnie -- $-6$." } },
+            { "id": "i-eval-negative-4", "kpIds": ["ALG1-EVAL-NEGATIVE"], "tier": 3, "responseType": "short_answer",
+              "prompt": "Oblicz $2x+7$ dla $x=-6$.",
+              "correctAnswer": ["-5"],
+              "distractors": [ { "response": "5", "misconception": "Myli 'podstawiona wartość zmiennej jest ujemna' z 'wartość końcowa wyrażenia musi być ujemna albo dodatnia', odwracając znak końcowy odruchowo.", "feedback": "Oblicz to do końca: $2(-6)+7=-12+7=-5$. Odpowiedź końcowa jest ujemna, ponieważ $-12$ przeważa nad $+7$ -- nie odwracaj znaku odruchowo tylko dlatego, że zmienna była ujemna; rozwiąż rachunek do końca." } ],
+              "feedback": { "correct": "Poprawnie -- $-5$." } },
+            { "id": "i-eval-negative-5", "kpIds": ["ALG1-EVAL-NEGATIVE"], "tier": 4, "responseType": "short_answer",
+              "prompt": "Oblicz $4(x+2)$ dla $x=-7$.",
+              "correctAnswer": ["-20"],
+              "distractors": [ { "response": "-26", "misconception": "Podstawia bez pełnej dyscypliny nawiasów i wykonuje działanie zewnętrzne przed rozwiązaniem wnętrza, pogłębiając błąd znaku.", "feedback": "Rozwiąż najpierw wnętrze nawiasu, zachowując znak: $(-7+2)=-5$, potem pomnóż: $4(-5)=-20$. Pomnożenie najpierw $4\\times(-7)$ i dodanie 2 później łamie grupowanie i daje inny, błędny wynik." } ],
+              "feedback": { "correct": "Poprawnie -- $-20$." } },
+            { "id": "i-eval-negative-6", "kpIds": ["ALG1-EVAL-NEGATIVE"], "tier": 3, "responseType": "short_answer",
+              "prompt": "Oblicz $\\tfrac{x-3}{2}$ dla $x=-5$.",
+              "correctAnswer": ["-4"],
+              "distractors": [ { "response": "-1", "misconception": "W wyrażeniu z wieloma działaniami poprawnie podstawia wartość ujemną, ale potem popełnia błąd znaku w kolejnym kroku.", "feedback": "Rozwiąż najpierw licznik z poprawnymi znakami: $-5-3=-8$. Potem podziel: $-8\\div2=-4$. Błędne potraktowanie znaku odejmowania tutaj (np. jako $-5+3$) daje błędny licznik i błędną odpowiedź końcową." } ],
+              "feedback": { "correct": "Poprawnie -- $-4$." } }
+          ]
+        },
+        {
+          "kpId": "ALG1-EVAL-MULTIVAR",
+          "items": [
+            { "id": "i-eval-multivar-1", "kpIds": ["ALG1-EVAL-MULTIVAR"], "tier": 2, "responseType": "short_answer",
+              "prompt": "Oblicz $x+y$ dla $x=3, y=5$.",
+              "correctAnswer": ["8"],
+              "distractors": [ { "response": "35", "misconception": "Skleja wartości zamiast je dodać.", "feedback": "To jest dodawanie, nie sklejanie: $3+5=8$." } ],
+              "feedback": { "correct": "Poprawnie -- 8." } },
+            { "id": "i-eval-multivar-2", "kpIds": ["ALG1-EVAL-MULTIVAR"], "tier": 4, "responseType": "multiple_choice",
+              "prompt": "Uczeń oblicza $2x+3y$ dla $x=4, y=2$, najpierw łącząc: '$2x+3y=5(x+y)$' przed podstawieniem. Co jest w tym błędne?",
+              "options": [ { "id": "A", "text": "$2x$ i $3y$ to niepodobne wyrazy (różne zmienne, różne współczynniki) -- nie można ich połączyć w $5(x+y)$. Podstaw do każdego wyrazu osobno: $2(4)+3(2)=8+6=14$." }, { "id": "B", "text": "Nic nie jest błędne -- $5(x+y)=5(4+2)=30$ to po prostu inny sposób zapisania tej samej odpowiedzi." } ],
+              "correctAnswer": "A",
+              "distractors": [ { "response": "B", "misconception": "Łączy dwa niepodobne wyrazy ze zmiennymi przed podstawieniem, próbując skrótu w stylu 'łączenia wyrazów podobnych' na zmiennych, które podobne nie są.", "feedback": "$x$ i $y$ to różne zmienne o różnych wartościach -- $2x+3y$ nie można zapisać jako $5(x+y)$. Ten skrót działa tylko wtedy, gdy wyrazy mają tę samą zmienną. Dowód, że to błędne: skrót daje $5(4+2)=30$, ale poprawne obliczenie to $2(4)+3(2)=14$ -- dwie różne liczby, więc obie nie mogą być poprawne. Podstaw do każdego wyrazu osobno: $2(4)+3(2)=14$." } ],
+              "feedback": { "correct": "Poprawnie -- niepodobnych wyrazów ze zmiennymi nie można łączyć przed podstawieniem." } },
+            { "id": "i-eval-multivar-3", "kpIds": ["ALG1-EVAL-MULTIVAR"], "tier": 3, "responseType": "short_answer",
+              "prompt": "Oblicz $4x+2y$ dla $x=3, y=-2$.",
+              "correctAnswer": ["8"],
+              "distractors": [ { "response": "-2", "misconception": "Zamienia miejscami, która wartość odpowiada której zmiennej.", "feedback": "Dopasuj każdą wartość do jej własnej litery: $x=3$ idzie z wyrazem $x$, $y=-2$ idzie z wyrazem $y$: $4(3)+2(-2)=12-4=8$. Zamiana ich miejscami (użycie $-2$ dla $x$ i $3$ dla $y$) daje inny, błędny wynik." } ],
+              "feedback": { "correct": "Poprawnie -- 8." } },
+            { "id": "i-eval-multivar-4", "kpIds": ["ALG1-EVAL-MULTIVAR"], "tier": 3, "responseType": "short_answer",
+              "prompt": "Oblicz $x - y$ dla $x=8, y=3$. Uczeń oblicza $3-8=-5$ zamiast $8-3=5$. Na czym polega jego błąd?",
+              "correctAnswer": ["Odjął w niewłaściwej kolejności -- powinno być wartość x minus wartość y (8-3), a nie odwrotnie."],
+              "distractors": [ { "response": "Nic -- oba dają tę samą odległość od zera, więc to nie ma znaczenia", "misconception": "Podstawia poprawnie, ale potem łączy dwie wynikowe liczby w niewłaściwej kolejności względem rzeczywistego działania w wyrażeniu.", "feedback": "W odejmowaniu kolejność ma znaczenie: wyrażenie to $x-y$, więc wartość $x$ musi iść pierwsza: $8-3=5$. Obliczenie $3-8=-5$ odwraca kolejność i myli zarówno wartość bezwzględną, jak i znak." } ],
+              "feedback": { "correct": "Poprawnie -- powinno być $8-3=5$." } },
+            { "id": "i-eval-multivar-5", "kpIds": ["ALG1-EVAL-MULTIVAR"], "tier": 4, "responseType": "short_answer",
+              "prompt": "Oblicz $5x+y$ dla $x=2, y=9$. Uczeń zapisuje '$5(2)+y = 10+y$' jako swoją odpowiedź końcową.",
+              "correctAnswer": ["19 -- zapomnieli podstawić y=9; odpowiedź końcowa powinna być liczbą, a nie wyrażeniem z wciąż obecnym y."],
+              "distractors": [ { "response": "10+y to dopuszczalna odpowiedź końcowa", "misconception": "Podstawia tylko jedną z dwóch zmiennych, a drugą pozostawia symboliczną w odpowiedzi końcowej.", "feedback": "Obie zmienne potrzebują podstawionej wartości, zanim skończysz: $5(2)+9=10+9=19$. Pozostawienie $y$ bez podstawienia oznacza, że obliczenie nie jest zakończone -- w pełni obliczone wyrażenie powinno kończyć się jedną liczbą." } ],
+              "feedback": { "correct": "Poprawnie -- $19$; obie zmienne wymagają podstawienia." } }
+          ]
+        }
+      ]
+    },
+
+    {
+      "stepId": "step-09-in-world-application",
+      "type": "in_world_application",
+      "title": "Certyfikacja: Brama Dystryktu",
+      "kpIds": ["ALG1-TRANS-ADD", "ALG1-TRANS-MUL", "ALG1-TRANS-MULTISTEP", "ALG1-EVAL-MULTIOP", "ALG1-EVAL-NEGATIVE", "ALG1-EXPR-VS-EQN"],
+      "framing": {
+        "location": "Meridian, Brama Dystryktu",
+        "npc": "Strażnik Bramy (łącznik AI Kratownicy)",
+        "toneNote": "Uprzejmy, cierpliwy, skrajnie dosłowny -- zgodnie z design/world.md §2.1/§3.3. Suchy rejestr w stylu Autostopem przez galaktykę, nigdy nie szydzący z gracza.",
+        "openingLine": "\"Zapytanie odebrane. Brama wymaga jednego certyfikowanego wyrażenia stabilizującego przed udzieleniem przejścia. Proszę wyrazić je w języku samej Kratownicy.\""
+      },
+      "items": [
+        {
+          "id": "aw-1",
+          "kpIds": ["ALG1-TRANS-MUL", "ALG1-TRANS-ADD", "ALG1-TRANS-MULTISTEP"],
+          "tier": 3,
+          "responseType": "short_answer",
+          "worldPrompt": "Strażnik Bramy: \"Ładunek stabilizujący definiuje się jako: podwojony ładunek wejściowy, zwiększony o 5. Niech $c$ oznacza ładunek wejściowy. Wyraź certyfikowane wyrażenie.\"",
+          "prompt": "Podwojony ładunek wejściowy, zwiększony o 5 (niech $c$ = ładunek wejściowy).",
+          "correctAnswer": ["2c+5"],
+          "distractors": [ { "response": "2(c+5)", "misconception": "Stosuje dosłowną kolejność zdania i grupuje niewłaściwy element, ten sam wzorzec co błąd charakterystyczny ALG1-TRANS-MULTISTEP.", "feedback": "'Podwojony ładunek wejściowy' to $2c$ samo w sobie. 'Zwiększony o 5' dodaje 5 do tego całego wyniku: $2c+5$, nie $2(c+5)$." } ],
+          "feedback": { "correct": "Strażnik Bramy: \"Wyrażenie zaakceptowane: $2c+5$. Przechodzę do kalibracji ładunku.\"" }
+        },
+        {
+          "id": "aw-2",
+          "kpIds": ["ALG1-EVAL-MULTIOP"],
+          "tier": 3,
+          "responseType": "short_answer",
+          "worldPrompt": "Strażnik Bramy: \"Aktualny odczyt Kratownicy: ładunek wejściowy $c=6$. Oblicz ładunek stabilizujący, aby zakończyć certyfikację.\"",
+          "prompt": "Oblicz $2c+5$ dla $c=6$.",
+          "correctAnswer": ["17"],
+          "distractors": [ { "response": "22", "misconception": "Oblicza od lewej do prawej, ignorując kolejność działań.", "feedback": "Pomnóż najpierw: $2\\times6=12$, potem dodaj: $12+5=17$." } ],
+          "feedback": { "correct": "Strażnik Bramy: \"Ładunek skalibrowany na 17 jednostek. W granicach tolerancji.\"" }
+        },
+        {
+          "id": "aw-3",
+          "kpIds": ["ALG1-EVAL-NEGATIVE"],
+          "tier": 4,
+          "responseType": "short_answer",
+          "worldPrompt": "Strażnik Bramy: \"Sąsiedni przekaźnik zgłasza odczyt awarii: ładunek wejściowy $c=-3$. Oblicz ładunek stabilizujący dla tego odczytu, zanim będę mógł wykluczyć przepływ zwrotny.\"",
+          "prompt": "Oblicz $2c+5$ dla $c=-3$.",
+          "correctAnswer": ["-1"],
+          "distractors": [ { "response": "11", "misconception": "Całkowicie gubi znak ujemny przy podstawianiu.", "feedback": "Zachowaj znak: $2(-3)+5 = -6+5=-1$, nie $2(3)+5=11$." } ],
+          "feedback": { "correct": "Strażnik Bramy: \"Odczyt $-1$ potwierdzony. Ten przekaźnik pobiera przepływ zwrotny, a nie nadwyżkę -- zgłoszony do konserwacji, to nie twoja sprawa. Certyfikacja bez zmian.\"" }
+        },
+        {
+          "id": "aw-4",
+          "kpIds": ["ALG1-EXPR-VS-EQN"],
+          "tier": 2,
+          "responseType": "multiple_choice",
+          "worldPrompt": "Strażnik Bramy: \"Jeszcze jedno pytanie, na potrzeby moich własnych rejestrów: czy '$4x-7=5$' to wyrażenie, które mogę po prostu obliczyć, czy równanie, które muszę rozwiązać, zanim będę mógł mu zaufać?\"",
+          "prompt": "Czy $4x-7=5$ to wyrażenie do obliczenia, czy równanie do rozwiązania?",
+          "options": [ { "id": "A", "text": "Równanie -- ma znak '=', więc musi zostać rozwiązane, a nie obliczone." }, { "id": "B", "text": "Wyrażenie -- ma zmienną, więc można je po prostu obliczyć." } ],
+          "correctAnswer": "A",
+          "distractors": [ { "response": "B", "misconception": "Nadmiernie uogólnia obecność zmiennej jako cechy definiującej zamiast symbolu relacyjnego.", "feedback": "Liczy się znak '=', a nie zmienna. $4x-7=5$ to równanie -- musi zostać rozwiązane. (Rozwiązywanie pojawi się w następnej lekcji; na razie poprawne oznaczenie go jako czegoś, 'co trzeba rozwiązać', jest całym sednem.)" } ],
+          "feedback": { "correct": "Strażnik Bramy: \"Poprawnie sklasyfikowane. Nie ufam niedowiedzionym równościom. Certyfikacja zaakceptowana. Przejście przyznane. Pozwól, że Kratownica poświęci chwilę, by przeliczyć cię na nowo.\"" }
+        }
+      ],
+      "onCompletion": {
+        "narrativeBeat": "Brama Dystryktu rozpływa się w efektownej animacji. Towarzysz Axion gracza kompiluje się po raz pierwszy i przyznaje zdolność Doładowanie (podwójny skok wspomagany przez towarzysza). Wskaźnik Biegłości rośnie na HUD-zie. Pasek postępu rangi przesuwa się w stronę Wschodzącego (Ranga 1 z 8).",
+        "unlocks": ["Towarzysz Axion (pierwsza kompilacja)", "Zdolność Axiona: Doładowanie (podwójny skok)", "Wskaźnik Biegłości: pierwszy przyrost", "Postęp rangi: -> Wschodzący (1 z 8)"]
+      }
+    }
+
+  ],
+
+  "kpCoverageTrace": {
+    "ALG1-VAR-ID":          { "explicitTeach": ["step-01-teach-symbolic-foundations"], "guidedPractice": ["g-var-id-1", "g-var-id-2"], "independentPractice": ["i-var-id-1", "i-var-id-2", "i-var-id-3", "i-var-id-4", "i-var-id-5"] },
+    "ALG1-VAR-MEANING":     { "explicitTeach": ["step-01-teach-symbolic-foundations"], "guidedPractice": ["g-var-meaning-1"], "independentPractice": ["i-var-meaning-1", "i-var-meaning-2", "i-var-meaning-3", "i-var-meaning-4", "i-var-meaning-5"] },
+    "ALG1-EXPR-RECOGNIZE":  { "explicitTeach": ["step-01-teach-symbolic-foundations"], "guidedPractice": ["g-expr-recognize-1"], "independentPractice": ["i-expr-recognize-1", "i-expr-recognize-2", "i-expr-recognize-3", "i-expr-recognize-4", "i-expr-recognize-5", "i-expr-recognize-6"] },
+    "ALG1-EXPR-VS-EQN":     { "explicitTeach": ["step-01-teach-symbolic-foundations"], "guidedPractice": ["g-expr-vs-eqn-1", "g-expr-vs-eqn-2"], "independentPractice": ["i-expr-vs-eqn-1", "i-expr-vs-eqn-2", "i-expr-vs-eqn-3", "i-expr-vs-eqn-4", "i-expr-vs-eqn-5"], "inWorldApplication": ["aw-4"] },
+    "ALG1-TERM-ID":         { "explicitTeach": ["step-01-teach-symbolic-foundations"], "guidedPractice": ["g-term-id-1"], "independentPractice": ["i-term-id-1", "i-term-id-2", "i-term-id-3", "i-term-id-4", "i-term-id-5"] },
+    "ALG1-COEFF-CONST-ID":  { "explicitTeach": ["step-01-teach-symbolic-foundations"], "guidedPractice": ["g-coeff-const-id-1", "g-coeff-const-id-2"], "independentPractice": ["i-coeff-const-id-1", "i-coeff-const-id-2", "i-coeff-const-id-3", "i-coeff-const-id-4", "i-coeff-const-id-5"] },
+    "ALG1-TRANS-ADD":       { "explicitTeach": ["step-03-teach-translation"], "guidedPractice": ["g-trans-add-1", "g-trans-multistep-1"], "independentPractice": ["i-trans-add-1", "i-trans-add-2", "i-trans-add-3", "i-trans-add-4", "i-trans-add-5"], "inWorldApplication": ["aw-1"] },
+    "ALG1-TRANS-SUB":       { "explicitTeach": ["step-03-teach-translation"], "guidedPractice": ["g-trans-sub-1", "g-trans-sub-2"], "independentPractice": ["i-trans-sub-1", "i-trans-sub-2", "i-trans-sub-3", "i-trans-sub-4", "i-trans-sub-5", "i-trans-sub-6"] },
+    "ALG1-TRANS-MUL":       { "explicitTeach": ["step-03-teach-translation"], "guidedPractice": ["g-trans-mul-1", "g-trans-multistep-1"], "independentPractice": ["i-trans-mul-1", "i-trans-mul-2", "i-trans-mul-3", "i-trans-mul-4", "i-trans-mul-5"], "inWorldApplication": ["aw-1"] },
+    "ALG1-TRANS-DIV":       { "explicitTeach": ["step-03-teach-translation"], "guidedPractice": ["g-trans-div-1", "g-trans-div-2"], "independentPractice": ["i-trans-div-1", "i-trans-div-2", "i-trans-div-3", "i-trans-div-4", "i-trans-div-5"] },
+    "ALG1-TRANS-MULTISTEP": { "explicitTeach": ["step-03-teach-translation"], "guidedPractice": ["g-trans-multistep-1", "g-trans-multistep-2"], "independentPractice": ["i-trans-multistep-1", "i-trans-multistep-2", "i-trans-multistep-3", "i-trans-multistep-4", "i-trans-multistep-5"], "inWorldApplication": ["aw-1"] },
+    "ALG1-TRANS-REVERSE":   { "explicitTeach": ["step-03-teach-translation"], "guidedPractice": ["g-trans-reverse-1"], "independentPractice": ["i-trans-reverse-1", "i-trans-reverse-2", "i-trans-reverse-3", "i-trans-reverse-4", "i-trans-reverse-5"] },
+    "ALG1-EVAL-SUBST":      { "explicitTeach": ["step-06-teach-evaluation"], "guidedPractice": ["g-eval-subst-1", "g-eval-subst-2"], "independentPractice": ["i-eval-subst-1", "i-eval-subst-2", "i-eval-subst-3", "i-eval-subst-4", "i-eval-subst-5"] },
+    "ALG1-EVAL-1OP":        { "explicitTeach": ["step-06-teach-evaluation"], "guidedPractice": ["g-eval-1op-1", "g-eval-1op-2"], "independentPractice": ["i-eval-1op-1", "i-eval-1op-2", "i-eval-1op-3", "i-eval-1op-4", "i-eval-1op-5", "i-eval-1op-6"] },
+    "ALG1-EVAL-MULTIOP":    { "explicitTeach": ["step-06-teach-evaluation"], "guidedPractice": ["g-eval-multiop-1", "g-eval-multiop-2"], "independentPractice": ["i-eval-multiop-1", "i-eval-multiop-2", "i-eval-multiop-3", "i-eval-multiop-4", "i-eval-multiop-5", "i-eval-multiop-6"], "inWorldApplication": ["aw-2"] },
+    "ALG1-EVAL-NEGATIVE":   { "explicitTeach": ["step-06-teach-evaluation"], "guidedPractice": ["g-eval-negative-1", "g-eval-negative-2"], "independentPractice": ["i-eval-negative-1", "i-eval-negative-2", "i-eval-negative-3", "i-eval-negative-4", "i-eval-negative-5", "i-eval-negative-6"], "inWorldApplication": ["aw-3"] },
+    "ALG1-EVAL-MULTIVAR":   { "explicitTeach": ["step-06-teach-evaluation"], "guidedPractice": ["g-eval-multivar-1", "g-eval-multivar-2"], "independentPractice": ["i-eval-multivar-1", "i-eval-multivar-2", "i-eval-multivar-3", "i-eval-multivar-4", "i-eval-multivar-5"] },
+    "PRE-ARITH-OOO":            { "retrieval": ["r-ooo-1", "r-ooo-2"] },
+    "PRE-ARITH-INT-ADDSUB":     { "retrieval": ["r-addsub-1", "r-addsub-2"] },
+    "PRE-ARITH-INT-MULDIV":     { "retrieval": ["r-muldiv-1", "r-muldiv-2"] }
+  }
+}
