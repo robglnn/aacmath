@@ -1,0 +1,26 @@
+import { chromium } from "playwright";
+import fs from "node:fs";
+import path from "node:path";
+const [outPath, a, b] = process.argv.slice(2);
+const mime = (p) => (p.toLowerCase().endsWith(".jpg") || p.toLowerCase().endsWith(".jpeg") ? "image/jpeg" : "image/png");
+const da = `data:${mime(a)};base64,` + fs.readFileSync(a).toString("base64");
+const db = `data:${mime(b)};base64,` + fs.readFileSync(b).toString("base64");
+fs.mkdirSync(path.dirname(outPath), { recursive: true });
+const browser = await chromium.launch();
+const page = await browser.newPage();
+const url = await page.evaluate(async ([x, y]) => {
+  const load = async (d) => { const i = new Image(); i.src = d; await i.decode(); return i; };
+  const ia = await load(x), ib = await load(y);
+  const W = 1400;
+  const ha = Math.round((ia.height / ia.width) * W), hb = Math.round((ib.height / ib.width) * W);
+  const c = document.createElement("canvas");
+  c.width = W; c.height = ha + hb + 8;
+  const ctx = c.getContext("2d");
+  ctx.fillStyle = "#111"; ctx.fillRect(0, 0, c.width, c.height);
+  ctx.drawImage(ia, 0, 0, W, ha);
+  ctx.drawImage(ib, 0, ha + 8, W, hb);
+  return c.toDataURL("image/png");
+}, [da, db]);
+fs.writeFileSync(outPath, Buffer.from(url.split(",")[1], "base64"));
+await browser.close();
+console.log("wrote " + outPath);

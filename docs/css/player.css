@@ -99,6 +99,27 @@ body {
   color: var(--ink-soft);
 }
 
+/* Link across to the 3D hub world published at docs/game/. Sits in the same topbar as the
+   language selector so the two halves of the project are reachable from each other. */
+.hub-link {
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0.35rem 0.8rem;
+  margin-right: 0.75rem;
+  white-space: nowrap;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.hub-link:hover,
+.hub-link:focus-visible {
+  border-color: currentColor;
+  color: var(--accent, var(--ink));
+}
+
 select, input[type="text"], textarea {
   font: inherit;
   border: 1px solid var(--line);

@@ -1,0 +1,12 @@
+# Dependencies — reinstallable from package-lock.json, ~71 MB.
+node_modules/
+
+# Throwaway render output from the visual-review loop. The screenshot tooling writes here
+# constantly during builder/critic rounds; none of it is a deliverable.
+scratch_shots/
+game/scratch/shots/
+
+# Vite's default build dir. The real build target is docs/game (see game/vite.config.js), which
+# IS committed because GitHub Pages deploys the docs/ folder.
+game/dist/
+game/scripts/critic6b_out.txt
