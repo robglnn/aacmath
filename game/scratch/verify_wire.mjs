@@ -18,6 +18,10 @@
 //      never served, no unlock is recited, the gate stays sealed, and the closing beat is localized
 //  10. the miss offers a REMEDIAL re-teach scoped to the failed clusters, not a full replay
 //  11. clearing the remedial pass finally earns the certification ceremony and opens the gate
+//  14. switching LANGUAGE mid-run and mid-remedial preserves the whole run (mastery, history,
+//      step, seen/wrong, the saved run and the remedial draw) instead of resetting it, and the
+//      per-KP pills on a hinted miss agree with worldGateState() rather than contradicting the
+//      headline above them
 //  12/13. the standalone player at the docs root is unaffected and ends just as honestly
 import { chromium } from "playwright";
 import http from "node:http";
@@ -452,8 +456,9 @@ const DRIVER = ({ sabotage, mode }) => {
   };
 };
 
-// Boots a fresh browser context, walks to the terminal, opens it in `locale`, drives a run.
-async function failingRun(locale) {
+// Boots a fresh browser context, walks to the terminal and opens it in `locale`, with the lesson
+// started. Everything below drives a run through the REAL in-world iframe from here.
+async function openWorldTerminal(locale, tag) {
   const ctx = await browser.newContext({ viewport: { width: 1280, height: 720 } });
   const pg = await ctx.newPage();
   // Headless software GL renders this scene at a few FPS and each of these contexts boots a full
@@ -461,8 +466,8 @@ async function failingRun(locale) {
   pg.setDefaultNavigationTimeout(120000);
   // One shared sink, so console errors raised later (during the remedial sections, which run on the
   // en context after this function has returned) are still counted.
-  pg.on("console", (m) => m.type() === "error" && missErrors.push(`[${locale}] ${m.text()}`));
-  pg.on("pageerror", (e) => missErrors.push(`[${locale}] ${String(e)}`));
+  pg.on("console", (m) => m.type() === "error" && missErrors.push(`[${tag || locale}] ${m.text()}`));
+  pg.on("pageerror", (e) => missErrors.push(`[${tag || locale}] ${String(e)}`));
   await pg.goto(`http://localhost:${port}/game/`, { waitUntil: "load" });
   await pg.waitForTimeout(6000);
   await pg.evaluate(() => {
@@ -485,6 +490,11 @@ async function failingRun(locale) {
   }
   await fr.click("#start-btn");
   await pg.waitForTimeout(500);
+  return { ctx, pg, fr };
+}
+
+async function failingRun(locale) {
+  const { ctx, pg, fr } = await openWorldTerminal(locale);
   const facts = await fr.evaluate(DRIVER, { sabotage: SABOTAGE, mode: "fail" });
   await pg.waitForTimeout(1200);
   facts.world = await pg.evaluate(() => ({
@@ -649,6 +659,314 @@ if (shotsDir) await rp.screenshot({ path: path.join(shotsDir, "fixfail_22_remedi
 
 await missRuns.en.ctx.close();
 
+// ================================================================================================
+// 14. THE LANGUAGE SELECTOR, AND THE PER-KP PILLS ON A HINTED MISS.
+//
+// Everything above hopped locales either BEFORE the run started (§4, which then reset) or on the
+// boot screen (failingRun), so none of it could see what the selector did once a run was underway:
+// it called resetRun(). 16/17 gates certified and 124 items answered became 0/17 and 0, the saved
+// run was overwritten with an empty mastery map, and mid-remedial the weak-points-only playlist
+// was replaced by the full 90-item sequence — the exact re-proving design/world.md forbids and the
+// exact full replay the remedial system exists to prevent. This section switches language mid-run
+// AND mid-remedial, inside the real in-world terminal, and asserts the run survives both.
+//
+// The same run carries the pill check. One "Show model answer" on `i-trans-reverse-1` used to
+// leave the miss screen rendering 17 green pills under a lede reading "1 of 17 ... still
+// unproven", because the pills were painted from hint-blind kpPassed() while the headline and the
+// Gate outside were computed from worldGateState(). `pillsWouldHaveLied` records the hint-blind
+// count so the assertion below is provably exercising that case and not a run where the two views
+// happen to agree. It also pins the hint SCOPE: `i-trans-reverse-1` is tagged
+// [TRANS-REVERSE, TRANS-ADD], and a reveal on it must not un-certify ALG1-TRANS-ADD, which the
+// player proved clean on its own five items.
+// ================================================================================================
+
+// Everything a language switch is forbidden to destroy, plus enough of the screen to tell
+// "preserved" apart from "preserved but rendering nothing".
+const SNAP = () => {
+  const d = window.__axiomPlayerDebug;
+  const g = d.worldGateState();
+  const app = document.getElementById("app");
+  let saved = null;
+  try {
+    saved = JSON.parse(localStorage.getItem("axiom-run-v1") || "null");
+  } catch {
+    saved = null;
+  }
+  const step = d.sequence()[d.state.stepIndex];
+  const indepStep = d.sequence().find((s) => s.stepId === "remedial-independent");
+  return {
+    locale: d.state.lesson.locale,
+    passedCount: g.passedCount,
+    total: g.total,
+    passedKps: g.kps.filter((k) => k.passed).map((k) => k.kp),
+    masteryKeys: Object.keys(d.state.mastery).length,
+    mastery: Object.fromEntries(
+      Object.entries(d.state.mastery).map(([k, v]) => [k, `${v.correct}/${v.total}`])
+    ),
+    hinted: Object.keys(d.state.hinted).sort(),
+    historyLen: d.state.history.length,
+    seenCount: Object.keys(d.state.seen).length,
+    wrongCount: Object.keys(d.state.wrong).length,
+    stepIndex: d.state.stepIndex,
+    itemIndex: d.state.itemIndex,
+    answered: d.state.answered,
+    currentItemId: step ? (d.flattenItems(step)[d.state.itemIndex] || {}).id ?? null : null,
+    playlistIds: d.sequence().map((s) => s.stepId),
+    remedial: d.state.remedial
+      ? {
+          cycle: d.state.remedial.cycle,
+          kps: d.state.remedial.kps,
+          guidedIds: d.state.remedial.plan.guided.map((i) => i.id),
+          indepIds: d.flattenItems(indepStep || { items: [] }).map((i) => i.id),
+          draw: d.state.remedial.plan.draw,
+        }
+      : null,
+    // The saved run is what makes the old wipe unrecoverable, so it is snapshotted too.
+    savedLocale: saved?.locale ?? null,
+    savedStepIndex: saved?.stepIndex ?? null,
+    savedMasteryKeys: saved ? Object.keys(saved.mastery || {}).length : null,
+    savedHistoryLen: saved ? (saved.history || []).length : null,
+    savedRemedialKps: saved?.remedial?.kps ?? null,
+    chip: app.querySelector(".step-chip")?.textContent?.trim() ?? null,
+    h2: app.querySelector("h2")?.textContent?.trim() ?? null,
+    prompt: app.querySelector(".prompt")?.textContent?.trim().slice(0, 70) ?? null,
+    lede: app.querySelector(".lede")?.textContent?.trim().slice(0, 60) ?? null,
+    feedback: app.querySelector(".feedback")?.textContent?.trim().slice(0, 50) ?? null,
+  };
+};
+
+// Drives the ACTIVE playlist correctly. `hintKp`: reveal the model answer on the first
+// free_response independent item assessed for that KP. `stopAfterIndep`: stop after N independent
+// answers, deliberately leaving the feedback banner up and `answered` true, so the switch lands on
+// an answered item rather than a clean one. Adapted from scratch/fixcritic_probe.mjs.
+const HINT_DRIVER = ({ hintKp, stopAfterIndep }) => {
+  const d = window.__axiomPlayerDebug;
+  const app = document.getElementById("app");
+  const click = (a) => {
+    const b = app.querySelector(`[data-action="${a}"]`);
+    if (b) b.click();
+    return !!b;
+  };
+  const txt = (ca) =>
+    Array.isArray(ca)
+      ? ca.join(", ")
+      : ca && typeof ca === "object"
+        ? Object.values(ca).join(", ")
+        : String(ca);
+  const hinted = [];
+  let indepAnswered = 0;
+  let guard = 0;
+  while (d.state.stepIndex < d.sequence().length && guard++ < 5000) {
+    const step = d.sequence()[d.state.stepIndex];
+    const items = d.flattenItems(step);
+    if (!items.length || !items[d.state.itemIndex]) {
+      if (!click("next-step")) break;
+      continue;
+    }
+    const item = items[d.state.itemIndex];
+    const isIndep = step.type === "independent_practice";
+    const assessed = item._kpGroup || (item.kpIds || [])[0];
+    if (isIndep && hintKp && assessed === hintKp && item.responseType === "free_response" && !hinted.length) {
+      hinted.push(item.id);
+      click("reveal");
+      indepAnswered++;
+      if (!click("next-item")) if (!click("next-step")) break;
+      continue;
+    }
+    if (item.responseType === "multiple_choice") {
+      const el = app.querySelector(
+        `input[name="answer"][value="${CSS.escape(String(item.correctAnswer))}"]`
+      );
+      if (el) el.checked = true;
+    } else if (item.responseType === "classification") {
+      for (const sel of app.querySelectorAll("[data-classify-key]")) {
+        sel.value = item.correctAnswer[sel.getAttribute("data-classify-key")];
+      }
+    } else {
+      const inp = app.querySelector("#answer-input");
+      if (inp) inp.value = txt(item.correctAnswer);
+    }
+    click("check");
+    if (isIndep) indepAnswered++;
+    if (isIndep && stopAfterIndep && indepAnswered >= stopAfterIndep) {
+      return { hinted, indepAnswered, stoppedOn: item.id };
+    }
+    if (!click("next-item")) if (!click("next-step")) break;
+  }
+  return { hinted, indepAnswered, stoppedOn: null };
+};
+
+// What the completion screen's per-KP pills say, next to what worldGateState() says.
+const PILL_CHECK = () => {
+  const d = window.__axiomPlayerDebug;
+  const g = d.worldGateState();
+  const hero = document.querySelector(".complete-hero");
+  const pills = [...hero.querySelectorAll(".mastery-pill")].map((e) => ({
+    kp: e.textContent.trim().split(/\s+/)[0],
+    cls: e.classList.contains("pass") ? "pass" : e.classList.contains("fail") ? "fail" : "none",
+    text: e.textContent.trim(),
+  }));
+  const failedByGate = g.kps.filter((k) => !k.passed).map((k) => k.kp).sort();
+  const failPills = pills.filter((p) => p.cls === "fail").map((p) => p.kp).sort();
+  const passPills = pills.filter((p) => p.cls === "pass").map((p) => p.kp).sort();
+  const lede = hero.querySelector(".lede")?.textContent?.trim() ?? "";
+  return {
+    marker: hero.getAttribute("data-complete"),
+    lede: lede.slice(0, 90),
+    ledeMissed: g.total - g.passedCount,
+    // The headline number and the red-pill count are the two readouts that contradicted each other.
+    ledeStartsWithMissedCount: lede.startsWith(String(g.total - g.passedCount)),
+    passedCount: g.passedCount,
+    total: g.total,
+    pillCount: pills.length,
+    failedByGate,
+    failPills,
+    passPills,
+    agrees:
+      JSON.stringify(failedByGate) === JSON.stringify(failPills) &&
+      passPills.length === g.passedCount &&
+      pills.length === g.total,
+    hinted: Object.keys(d.state.hinted).sort(),
+    // The OLD pill source. 17 here is the proof this run is the case that used to lie.
+    pillsWouldHaveLied: g.kps.filter((k) => d.kpPassed(k.kp)).length,
+    hintNoted: pills.filter((p) => p.text.includes("·")).map((p) => p.text),
+  };
+};
+
+const PL_REMEDIAL_TEACH_TITLE = "Jeszcze raz od początku: punkty wciąż nieudowodnione";
+const ES_YOU_DO_CHIP = "Tú lo haces";
+
+{
+  const lt = await openWorldTerminal("en", "locale-switch");
+
+  // ---- 14a. mid-run: 70 independent items deep, one model answer revealed ---------------------
+  results.localeMidRun = { drive: await lt.fr.evaluate(HINT_DRIVER, { hintKp: "ALG1-TRANS-REVERSE", stopAfterIndep: 70 }) };
+  const beforeSwitch = await lt.fr.evaluate(SNAP);
+  if (shotsDir) await lt.pg.screenshot({ path: path.join(shotsDir, "localefix_30_midrun_before_en.png") });
+  await lt.fr.selectOption("#locale", "es");
+  await lt.fr.waitForFunction(
+    () => window.__axiomPlayerDebug?.state?.lesson?.locale?.startsWith("es"),
+    null,
+    { timeout: 20000 }
+  );
+  await lt.pg.waitForTimeout(700);
+  const afterSwitch = await lt.fr.evaluate(SNAP);
+  if (shotsDir) await lt.pg.screenshot({ path: path.join(shotsDir, "localefix_31_midrun_after_es.png") });
+  results.localeMidRun.before = beforeSwitch;
+  results.localeMidRun.after = afterSwitch;
+
+  // ---- 14b. finish the run in Spanish; the pills must agree with the gate ---------------------
+  results.localeMidRun.finish = await lt.fr.evaluate(HINT_DRIVER, {});
+  await lt.pg.waitForTimeout(800);
+  results.hintedPills = await lt.fr.evaluate(PILL_CHECK);
+  results.hintedPills.world = await lt.pg.evaluate(() => ({
+    sealed: window.__axiomDebug.districtGate.sealed,
+    toastShown: !!document.querySelector(".ax-lt-toast")?.classList.contains("show"),
+  }));
+  if (shotsDir) await lt.pg.screenshot({ path: path.join(shotsDir, "localefix_32_hinted_pills_es.png") });
+
+  // ---- 14c. mid-REMEDIAL: the drawn set and the weak-points-only playlist must survive --------
+  await lt.fr.evaluate(() => document.querySelector('[data-action="remedial"]').click());
+  await lt.pg.waitForTimeout(500);
+  const beforeRem = await lt.fr.evaluate(SNAP);
+  await lt.fr.selectOption("#locale", "pl");
+  await lt.fr.waitForFunction(
+    () => window.__axiomPlayerDebug?.state?.lesson?.locale?.startsWith("pl"),
+    null,
+    { timeout: 20000 }
+  );
+  await lt.pg.waitForTimeout(700);
+  const afterRem = await lt.fr.evaluate(SNAP);
+  if (shotsDir) await lt.pg.screenshot({ path: path.join(shotsDir, "localefix_33_midremedial_pl.png") });
+  results.localeMidRemedial = { before: beforeRem, after: afterRem };
+
+  // ---- 14d. and the switched-locale remedial cycle is still PLAYABLE to the ceremony ----------
+  results.localeMidRemedial.finish = await lt.fr.evaluate(HINT_DRIVER, {});
+  await lt.pg.waitForTimeout(1500);
+  results.localeMidRemedial.end = await lt.fr.evaluate(() => {
+    const d = window.__axiomPlayerDebug;
+    return {
+      ...d.worldGateState(),
+      kps: undefined,
+      marker: document.querySelector("[data-complete]")?.getAttribute("data-complete"),
+    };
+  });
+  results.localeMidRemedial.world = await lt.pg.evaluate(() => ({
+    sealed: window.__axiomDebug.districtGate.sealed,
+    toastShown: !!document.querySelector(".ax-lt-toast")?.classList.contains("show"),
+  }));
+  if (shotsDir) await lt.pg.screenshot({ path: path.join(shotsDir, "localefix_34_remedial_passed_pl.png") });
+
+  await lt.ctx.close();
+}
+
+const lmr = results.localeMidRun;
+const lrem = results.localeMidRemedial;
+const hp = results.hintedPills;
+const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+results.localeVerdict = {
+  // the setup actually happened: deep in step-08, with one hint and a live feedback banner
+  probeIsRealistic:
+    lmr.before.passedCount >= 12 &&
+    lmr.before.historyLen >= 70 &&
+    lmr.before.answered === true &&
+    lmr.before.hinted.length === 1,
+  // NOTHING the run is made of may change across the switch
+  midRunPreserved:
+    lmr.after.passedCount === lmr.before.passedCount &&
+    same(lmr.after.passedKps, lmr.before.passedKps) &&
+    same(lmr.after.mastery, lmr.before.mastery) &&
+    same(lmr.after.hinted, lmr.before.hinted) &&
+    lmr.after.historyLen === lmr.before.historyLen &&
+    lmr.after.seenCount === lmr.before.seenCount &&
+    lmr.after.wrongCount === lmr.before.wrongCount &&
+    lmr.after.stepIndex === lmr.before.stepIndex &&
+    lmr.after.itemIndex === lmr.before.itemIndex &&
+    lmr.after.currentItemId === lmr.before.currentItemId,
+  // ...including the answered flag, so the switch is not a second scoring shot at the same item
+  answeredItemNotReopened: lmr.after.answered === true && lmr.after.feedback !== null,
+  // the saved run is not wiped; it is re-saved under the new locale, still complete
+  savedRunIntact:
+    lmr.after.savedLocale === "es" &&
+    lmr.after.savedMasteryKeys === lmr.before.savedMasteryKeys &&
+    lmr.after.savedStepIndex === lmr.before.stepIndex &&
+    lmr.after.savedHistoryLen === lmr.before.historyLen,
+  // and the page really did repaint in the new language, in place
+  repaintedInPlace:
+    lmr.after.locale.startsWith("es") &&
+    lmr.after.chip === ES_YOU_DO_CHIP &&
+    lmr.after.prompt !== lmr.before.prompt &&
+    !!lmr.after.prompt,
+  // the pills now say exactly what the gate says, on the case that used to lie
+  pillsAgreeWithGate: hp.agrees && hp.marker === "missed" && hp.ledeStartsWithMissedCount,
+  pillsWereTheLyingCase: hp.pillsWouldHaveLied === hp.total && hp.failPills.length > 0,
+  // the hint is scoped to the KP the item was ASSESSED for, not every KP it is tagged with
+  hintScopedToAssessedKp:
+    same(hp.hinted, ["ALG1-TRANS-REVERSE"]) &&
+    same(hp.failPills, ["ALG1-TRANS-REVERSE"]) &&
+    hp.passPills.includes("ALG1-TRANS-ADD") &&
+    hp.passedCount === hp.total - 1,
+  // mid-remedial: the weak-points-only playlist and its DRAWN SET survive, and so does the tally
+  midRemedialPreserved:
+    same(lrem.after.playlistIds, lrem.before.playlistIds) &&
+    same(lrem.after.remedial, lrem.before.remedial) &&
+    lrem.after.passedCount === lrem.before.passedCount &&
+    same(lrem.after.mastery, lrem.before.mastery) &&
+    lrem.after.stepIndex === lrem.before.stepIndex &&
+    lrem.after.historyLen === lrem.before.historyLen &&
+    lrem.after.savedRemedialKps !== null &&
+    // never dropped back onto the base 10-step sequence
+    !lrem.after.playlistIds.includes("step-00-objective") &&
+    lrem.after.playlistIds.length < 6,
+  midRemedialRepainted:
+    lrem.after.locale.startsWith("pl") && lrem.after.h2 === PL_REMEDIAL_TEACH_TITLE,
+  // and the cycle is still playable through to the ceremony after the switch
+  switchedRemedialStillEarnsTheGate:
+    lrem.end.gatePassed === true &&
+    lrem.end.marker === "passed" &&
+    lrem.world.sealed === false,
+};
+
 // ---- 12. the STANDALONE player at the docs root is unaffected ---------------------------------
 await page.goto(`http://localhost:${port}/`, { waitUntil: "load" });
 await page.waitForSelector("#start-btn:not([disabled])", { timeout: 20000 });
@@ -687,6 +1005,34 @@ results.standaloneMiss.hasReturnToGate = await page.evaluate(
 results.standaloneMiss.runKeyUntouched =
   (await page.evaluate(() => localStorage.getItem("axiom-run-v1"))) === savedBefore;
 await shot("fixfail_23_standalone_miss.png");
+
+// The in-place locale switch calls saveRun(), so the embed-only property of `axiom-run-v1` has to
+// be re-proved on the standalone page: the run survives the switch in memory, and nothing is
+// written to storage (saveRun/loadRun early-return on !EMBED, and the key here belongs to the
+// embedded run this same context played in section 5).
+{
+  const before = await page.evaluate(SNAP);
+  await page.selectOption("#locale", "pl");
+  await page.waitForFunction(
+    () => window.__axiomPlayerDebug?.state?.lesson?.locale?.startsWith("pl"),
+    null,
+    { timeout: 20000 }
+  );
+  await page.waitForTimeout(400);
+  const after = await page.evaluate(SNAP);
+  results.standaloneLocale = {
+    preserved:
+      after.passedCount === before.passedCount &&
+      after.historyLen === before.historyLen &&
+      after.stepIndex === before.stepIndex &&
+      JSON.stringify(after.mastery) === JSON.stringify(before.mastery),
+    repainted: after.locale.startsWith("pl") && !!after.lede && after.lede !== before.lede,
+    runKeyUntouched:
+      (await page.evaluate(() => localStorage.getItem("axiom-run-v1"))) === savedBefore,
+    passedCount: after.passedCount,
+  };
+  await shot("localefix_35_standalone_locale_pl.png");
+}
 
 results.errors = errors.concat(missErrors);
 results.failedRequests = failed;
@@ -774,6 +1120,7 @@ const pass =
   results.resume?.stepIndex > 0 &&
   Object.values(results.missVerdict).every(Boolean) &&
   Object.values(results.remedialVerdict).every(Boolean) &&
+  Object.values(results.localeVerdict).every(Boolean) &&
   // the standalone player must not have gained embed chrome or a saved run
   results.standalone.bodyEmbedClass === false &&
   results.standalone.hubLinkVisible === true &&
@@ -786,6 +1133,9 @@ const pass =
   results.standaloneMiss.hasRemedialBtn === true &&
   results.standaloneMiss.hasReturnToGate === false &&
   results.standaloneMiss.runKeyUntouched === true &&
+  results.standaloneLocale.preserved &&
+  results.standaloneLocale.repainted &&
+  results.standaloneLocale.runKeyUntouched &&
   results.errors.length === 0 &&
   failed.length === 0;
 

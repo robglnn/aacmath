@@ -81,6 +81,8 @@ const COPY = {
     missLede: (missed, total, passed) =>
       `${missed} of ${total} knowledge points are still unproven, so the Gate stays exactly as it is. The ${passed} you certified stay certified — you will not be asked for them again. Nothing has unlocked yet.`,
     remedialBtn: "Re-teach the weak points",
+    // Why a pill can read 4/4 and still be red: hintsAllowed is false on every KP in this lesson.
+    hintUsed: "hint used",
     remedialTeachTitle: "Again, from the top: the points still unproven",
     remedialGuidedTitle: "Guided practice on those points",
     remedialIndepTitle: "Independent check — those points only",
@@ -131,6 +133,7 @@ const COPY = {
     missLede: (missed, total, passed) =>
       `${missed} de ${total} puntos de conocimiento siguen sin demostrarse, así que la Puerta se queda exactamente como está. Los ${passed} que certificaste siguen certificados: no se te volverán a pedir. Todavía no se ha desbloqueado nada.`,
     remedialBtn: "Repasar los puntos débiles",
+    hintUsed: "con pista",
     remedialTeachTitle: "Otra vez desde el principio: los puntos aún sin demostrar",
     remedialGuidedTitle: "Práctica guiada de esos puntos",
     remedialIndepTitle: "Comprobación independiente: solo esos puntos",
@@ -181,6 +184,7 @@ const COPY = {
     missLede: (missed, total, passed) =>
       `${missed} z ${total} punktów wiedzy pozostaje nieudowodnionych, więc Brama pozostaje dokładnie taka, jaka jest. ${passed} już zaliczonych pozostaje zaliczonych — nikt cię o nie ponownie nie poprosi. Nic jeszcze nie zostało odblokowane.`,
     remedialBtn: "Powtórz słabe punkty",
+    hintUsed: "z podpowiedzią",
     remedialTeachTitle: "Jeszcze raz od początku: punkty wciąż nieudowodnione",
     remedialGuidedTitle: "Ćwiczenia z prowadzeniem na tych punktach",
     remedialIndepTitle: "Sprawdzian samodzielny — tylko te punkty",
@@ -419,6 +423,19 @@ function markSeen(item, ok) {
   if (!ok) state.wrong[item.id] = (state.wrong[item.id] || 0) + 1;
 }
 
+// The single knowledge point an item is being ASSESSED for.
+//
+// step-08 (and the remedial independent step) present items inside a per-KP group, and that
+// group's kpId is the acquisition attempt the response belongs to: adaptive-engine.md §6.2 reads
+// `hint_used` off `kp_state.acquisition_attempt_log`, which is the attempt log OF ONE KP. An
+// item's remaining `kpIds` are encompassing credit (§5's `EncompassingCredit` — evidence that
+// flows to an upstream KP), not an acquisition attempt on it. Ungrouped items fall back to their
+// primary (first) tag, which is how the authored content orders them (`i-trans-reverse-1` is
+// ["ALG1-TRANS-REVERSE", "ALG1-TRANS-ADD"] — a REVERSE item that also exercises ADD).
+function assessedKp(item) {
+  return item?._kpGroup || (item?.kpIds || [])[0] || null;
+}
+
 function recordMastery(item, ok) {
   const kpIds = item.kpIds || (item._kpGroup ? [item._kpGroup] : []);
   // Inside a remedial cycle only the KPs being re-taught may be scored. Several independent items
@@ -435,6 +452,9 @@ function recordMastery(item, ok) {
   }
 }
 
+// The arithmetic half of a KP's acquisition gate: quota met, threshold met. It is deliberately
+// hint-BLIND, and it is not a pass on its own — worldGateState() below is the only verdict, and
+// every readout in the UI reads that one.
 function kpPassed(kpId) {
   const gate = state.lesson?.masteryGates?.byKp?.[kpId];
   const stats = state.mastery[kpId] || { correct: 0, total: 0 };
@@ -445,9 +465,11 @@ function kpPassed(kpId) {
   );
 }
 
-// The world-facing view of the same tally kpPassed() renders, with the one extra condition the
-// world gate has to honour: hintsAllowed:false. Kept separate from kpPassed() on purpose — the
-// in-page mastery pills keep rendering exactly what they always rendered.
+// THE verdict on every knowledge point: kpPassed()'s quota arithmetic AND the condition the world
+// gate has to honour, hintsAllowed:false (adaptive-engine.md §6.2 — "'no hints' is a hard
+// requirement, not a scoring weight"). The world gate, the completion headline and the per-KP
+// pills all read this, so a student can never be shown a green pill for a KP the Gate outside is
+// still refusing to accept.
 function worldGateState() {
   const gates = Object.entries(state.lesson?.masteryGates?.byKp || {});
   const kps = gates.map(([kp, gate]) => {
@@ -460,10 +482,7 @@ function worldGateState() {
       itemsRequired: gate.itemsRequired,
       correctRequired: gate.correctRequired,
       hinted,
-      passed:
-        stats.total >= gate.itemsRequired &&
-        stats.correct >= gate.correctRequired &&
-        (gate.hintsAllowed === false ? !hinted : true),
+      passed: kpPassed(kp) && (gate.hintsAllowed === false ? !hinted : true),
     };
   });
   const passedCount = kps.filter((k) => k.passed).length;
@@ -848,17 +867,22 @@ function renderPractice(step) {
     ? `<div class="feedback ${state.lastFeedback.kind}">${escapeHtml(state.lastFeedback.text)}</div>`
     : "";
 
-  const masteryHtml =
-    step.type === "independent_practice"
-      ? `<div class="mastery">${(step.kpIds || [])
-          .map((kp) => {
-            const stats = state.mastery[kp] || { correct: 0, total: 0 };
-            const gate = state.lesson.masteryGates.byKp[kp];
-            const cls = kpPassed(kp) ? "pass" : stats.total ? "fail" : "";
-            return `<div class="mastery-pill ${cls}">${escapeHtml(kp)} ${stats.correct}/${gate?.correctRequired ?? "?"}</div>`;
-          })
-          .join("")}</div>`
-      : "";
+  // Live per-KP pills during the independent check. Same verdict as the completion screen's
+  // (worldGateState), so a KP whose model answer was revealed does not sit there green while the
+  // gate it feeds is already lost. A KP not yet attempted stays neutral rather than red.
+  const gateView = step.type === "independent_practice" ? worldGateState() : null;
+  const masteryHtml = gateView
+    ? `<div class="mastery">${(step.kpIds || [])
+        .map((kp) => {
+          const k = gateView.kps.find((e) => e.kp === kp);
+          const stats = state.mastery[kp] || { correct: 0, total: 0 };
+          const gate = state.lesson.masteryGates.byKp[kp];
+          const cls = k?.passed ? "pass" : stats.total ? "fail" : "";
+          const note = k?.hinted ? ` · ${escapeHtml(t().hintUsed)}` : "";
+          return `<div class="mastery-pill ${cls}">${escapeHtml(kp)} ${stats.correct}/${gate?.correctRequired ?? "?"}${note}</div>`;
+        })
+        .join("")}</div>`
+    : "";
 
   return shell(`
     <h2>${escapeHtml(step.title)}</h2>
@@ -900,13 +924,19 @@ function sealedReadoutLine() {
   return (quoted ? quoted[1] : trigger).trim().replace(/\s*--\s*/g, " — ");
 }
 
-function masteryPills(gates) {
-  return gates
-    .map(([kp]) => {
-      const stats = state.mastery[kp] || { correct: 0, total: 0 };
-      const gate = state.lesson.masteryGates.byKp[kp];
-      return `<div class="mastery-pill ${kpPassed(kp) ? "pass" : "fail"}">${escapeHtml(kp)} ${stats.correct}/${gate.correctRequired}</div>`;
-    })
+// The per-KP readout, rendered off worldGateState() — the same verdict the headline above it and
+// the Gate outside are both computed from. It used to render hint-blind kpPassed(), so a run with
+// one revealed model answer painted 17 green pills under a lede that said two knowledge points
+// were still unproven: the only per-KP readout in the UI contradicting its own headline, in a
+// teaching tool, on the screen a student reads to find out what to work on next.
+function masteryPills(gate) {
+  return gate.kps
+    .map(
+      (k) =>
+        `<div class="mastery-pill ${k.passed ? "pass" : "fail"}">${escapeHtml(k.kp)} ${k.correct}/${k.correctRequired}${
+          k.hinted ? ` · ${escapeHtml(t().hintUsed)}` : ""
+        }</div>`
+    )
     .join("");
 }
 
@@ -955,7 +985,7 @@ function renderCertified(gate) {
              <ul class="criteria" data-unlocks style="text-align:left">${unlocks}</ul>`
           : ""
       }
-      <div class="mastery" style="text-align:left;margin-top:1.25rem">${masteryPills(gates)}</div>
+      <div class="mastery" style="text-align:left;margin-top:1.25rem">${masteryPills(gate)}</div>
       <div class="actions" style="justify-content:center">
         <button class="btn primary" data-action="restart">${escapeHtml(c.playAgain)}</button>
         ${EMBED ? `<button class="btn ghost" data-action="return-to-gate">${escapeHtml(c.returnToGate)}</button>` : ""}
@@ -979,7 +1009,7 @@ function renderStillSealed(gate) {
       <p class="big">${escapeHtml(sealedReadoutLine())}</p>
       <p class="lede">${escapeHtml(c.missLede(missed, gate.total, gate.passedCount))}</p>
       <p class="meta">${escapeHtml(c.gatesCleared(gate.passedCount, gates.length))}</p>
-      <div class="mastery" style="text-align:left;margin-top:1.25rem">${masteryPills(gates)}</div>
+      <div class="mastery" style="text-align:left;margin-top:1.25rem">${masteryPills(gate)}</div>
       <div class="actions" style="justify-content:center">
         <button class="btn primary" data-action="remedial">${escapeHtml(c.remedialBtn)}</button>
         ${EMBED ? `<button class="btn ghost" data-action="return-to-gate">${escapeHtml(c.returnToGate)}</button>` : ""}
@@ -1145,8 +1175,13 @@ app.addEventListener("click", (e) => {
     if (currentStep().type === "independent_practice") {
       // Reveal does not count as correct for mastery
       recordMastery(item, false);
-      // ...and, for the WORLD gate only, it is a hint: hintsAllowed is false on every KP here.
-      for (const kp of item.kpIds || (item._kpGroup ? [item._kpGroup] : [])) state.hinted[kp] = true;
+      // ...and it is a hint, which hintsAllowed:false makes fatal to that KP's gate. Flagged
+      // against the KP the item is being ASSESSED for and no other (see assessedKp): flagging
+      // every tag meant one reveal on `i-trans-reverse-1` also un-certified ALG1-TRANS-ADD, a
+      // knowledge point the player had just proved clean on its own five items — punishing them
+      // twice for one hint, on a KP they were never hinted about.
+      const assessed = assessedKp(item);
+      if (assessed) state.hinted[assessed] = true;
     }
     paint();
   }
@@ -1227,18 +1262,124 @@ startBtn.addEventListener("click", () => {
   paint();
 });
 
-localeSelect.addEventListener("change", async () => {
-  state.locale = localeSelect.value;
-  localStorage.setItem("axiom-locale", state.locale);
-  postToHost("axiom-lesson-locale", { locale: state.locale });
-  bootStatus.textContent = t().bootLoading;
-  syncStaticChrome();
-  startBtn.disabled = true;
-  await boot();
-  if (state.lesson && !app.querySelector("#boot")) {
-    resetRun();
-    paint();
+// The feedback banner under an answered item is authored copy in the OUTGOING language. It is
+// re-derived in the incoming one from the item's own localized feedback plus the answer the player
+// actually gave (state.history), rather than being cleared — and `state.answered` is deliberately
+// left standing, because dropping it would let the player answer the same item a second time and
+// score it twice.
+function relocalizeFeedback() {
+  if (!state.lastFeedback) return;
+  const item = flattenItems(currentStep())[state.itemIndex];
+  if (!item) {
+    state.lastFeedback = null;
+    return;
   }
+  if (state.lastFeedback.kind === "info") {
+    // Two different info banners: the revealed model answer (answered), and "type something first".
+    state.lastFeedback = state.answered
+      ? { kind: "info", text: `${t().modelAnswer}: ${acceptList(item.correctAnswer).join(" · ")}` }
+      : { kind: "info", text: t().enterAnswer };
+    return;
+  }
+  if (state.lastFeedback.kind === "ok") {
+    state.lastFeedback = { kind: "ok", text: item.feedback?.correct || t().correct };
+    return;
+  }
+  const last = [...state.history].reverse().find((h) => h.id === item.id);
+  state.lastFeedback = {
+    kind: "bad",
+    text: (last ? findDistractorFeedback(item, last.user) : null) || t().notQuite,
+  };
+}
+
+// ---------------------------------------------------------------------------------------------
+// SWITCHING LANGUAGE — IN PLACE, NEVER A WIPE
+//
+// This handler used to call resetRun(). Picking "Español" 124 items into a run threw away all of
+// it: 16 of 17 gates certified became 0 of 17, the history emptied, stepIndex fell back to 0, and
+// `axiom-run-v1` was overwritten with an empty mastery map — silently, with no confirm and nothing
+// in the console. That is the exact re-proving design/world.md rules out ("a player never
+// re-proves a knowledge point they've already mastered"), and it contradicted the sentence printed
+// on the very screen it could be triggered from: "The 15 you certified stay certified — you will
+// not be asked for them again." Mid-remedial it was worse still, discarding the weak-points-only
+// playlist and dropping the player back onto the full 10-step, 90-item sequence — precisely the
+// full replay the remedial system exists to prevent.
+//
+// So the lesson JSON is swapped underneath a run that keeps going. Every item carries the same id
+// in all three locale files (verified: 128 ids, identical order, en/es/pl), which is what makes
+// this safe — mastery, hinted, history, seen/wrong, stepIndex and itemIndex are all keyed on ids
+// and KP ids, never on the localized strings. The only thing that has to be rebuilt is the
+// remedial cycle, because its plan holds ITEM OBJECTS from the outgoing locale; it is snapshotted
+// to ids (the same shape saveRun persists) and restored against the incoming lesson, so the player
+// resumes the SAME drawn set in the new language rather than a freshly rolled one.
+// ---------------------------------------------------------------------------------------------
+async function switchLocale(locale) {
+  const previous = state.locale;
+  if (!LOCALE_FILES[locale] || locale === previous) return;
+  // Before the run starts, `#boot` is still on screen and there is nothing to repaint.
+  const onBootScreen = !!app.querySelector("#boot");
+
+  state.locale = locale;
+  localStorage.setItem("axiom-locale", locale);
+  syncStaticChrome();
+  bootStatus.textContent = t().bootLoading;
+  startBtn.disabled = true;
+
+  let lesson;
+  try {
+    lesson = await loadLesson(locale);
+  } catch (err) {
+    // Roll back to the language we can still render. The run is untouched either way — a failed
+    // fetch must not cost the player anything.
+    state.locale = previous;
+    localeSelect.value = previous;
+    localStorage.setItem("axiom-locale", previous);
+    syncStaticChrome();
+    bootStatus.textContent = t().bootFailed(err.message);
+    startBtn.disabled = !state.lesson;
+    return;
+  }
+
+  const remedialSnapshot = state.remedial
+    ? {
+        cycle: state.remedial.cycle,
+        kps: state.remedial.kps,
+        guidedIds: state.remedial.plan.guided.map((i) => i.id),
+        indepIds: Object.fromEntries(
+          state.remedial.plan.indep.map((g) => [g.kpId, g.items.map((i) => i.id)])
+        ),
+        draw: state.remedial.plan.draw,
+      }
+    : null;
+
+  state.lesson = lesson;
+  state.items = [];
+  state.playlist = null;
+  state.remedial = null;
+  bootStatus.textContent = t().bootLoaded(lesson.title, lesson.sequence.length);
+  startBtn.disabled = false;
+  postToHost("axiom-lesson-locale", { locale });
+  postToHost("axiom-lesson-ready", { locale, title: lesson.title });
+
+  if (remedialSnapshot && !restoreRemedial(remedialSnapshot)) {
+    // Should not happen (ids are locale-invariant), but if the cycle cannot be rebuilt the honest
+    // fallback is the sealed completion screen, whose "Re-teach the weak points" button plans a
+    // fresh cycle off the mastery tally that is still intact. Never a reset.
+    state.stepIndex = activeSequence().length;
+    state.itemIndex = 0;
+    state.answered = false;
+    state.lastFeedback = null;
+  } else {
+    state.stepIndex = Math.min(state.stepIndex, activeSequence().length);
+    relocalizeFeedback();
+  }
+
+  saveRun();
+  if (!onBootScreen) paint();
+}
+
+localeSelect.addEventListener("change", () => {
+  switchLocale(localeSelect.value);
 });
 
 // Esc inside the iframe belongs to the host: the player expects it to close the in-world terminal,

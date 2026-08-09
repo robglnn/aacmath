@@ -123,6 +123,42 @@ Fix dispatched: branch completion on `gatePassed`, suppress the Warden on a miss
 
 Critic also confirmed the hints rule is genuinely enforced, not merely claimed.
 
+### ✅ FIXED AND PUBLISHED — commit `8b7dfea`, deploy 17s
+
+Only `docs/js/player.js` needed behaviour changes; the world side was already correct. `renderComplete` split into `renderCertified`/`renderStillSealed` branched on the same `gatePassed` the world gate reads, `advanceStep` now refuses to serve `in_world_application` unless the gate passed (so a failing run can't reach step-09 at all), and the pass path now reads its copy out of the JSON (`exitBeat.gateWardenClosingLine`, `exitBeat.unlocksOnMastery`, `sequence[9].framing.npc`) so the five consequences can't drift from the contract and localize for free.
+
+`resetRun()`-on-miss replaced by a genuine remedial cycle per `adaptive-engine.md` §6.2: re-teach → guided → independent re-check **of only the failed KPs** — 4 steps and **17 items instead of replaying all 10 steps and 90**. `recordMastery()` is scoped to the remedial set so cross-tagged items can't silently reopen a cleared KP, and draws persist as item IDs so resuming mid-cycle returns the same set. Plus a full EN/ES/PL copy table replacing hardcoded English in `STEP_LABELS`, controls, feedback and the completion hero.
+
+**Independently verified by me** against the production build over HTTP at `/game/` — miss path in **all three languages**: `wardenMentioned: false`, `closingMentioned: false`, `unlocksMentioned: 0`, `awServed: 0`, gate `sealed: true`, 14/17. Remedial: `indepCount 17` vs `baselineFullReplay 90`, `indepFromClearedKp: 0`. Happy path still 17/17 with the gate opening. `VERIFY WIRE: PASS`, 0 console errors, 0 failed requests. No rendering or HUD code touched, so visual invariants hold by construction.
+
+The harness now covers exactly what its absence let through: miss path × 3 locales, remedial scope, mid-remedial reload, remedial pass earning the ceremony, and the standalone player.
+
+### 🔴 HONEST CONTENT GAP FOUND — item pools cannot support fresh draws (task #18)
+
+The builder instrumented its own draw machinery rather than assuming, and it self-reports:
+
+```
+ALG1-VAR-MEANING   poolSize 5  required 5  unseenAvailable 0
+ALG1-TRANS-SUB     poolSize 6  required 6  unseenAvailable 0
+ALG1-EVAL-NEGATIVE poolSize 6  required 6  unseenAvailable 0
+```
+
+`designNotes.itemPoolTradeoff` sizes every KP's independent pool to `itemsRequired` **exactly** (90 items = 12 KPs × 5 + 5 KPs × 6). So after a completed mastery gate there are literally **zero unseen independent items left**, and a remedial re-check re-presents the same 5-6 surface forms reordered. That directly contradicts `in-world-integration.md` §5's claim that the pool is "sized precisely to support this… so a retry never repeats a seen item verbatim" — the shipped content does not satisfy its own spec.
+
+`drawFresh()` does the best available thing (unseen first, then wrong-answered first, so weak surface forms lead) and the guided re-teach items *are* genuinely re-presented after a re-teach. Closing it properly needs roughly 2× pool depth per KP, in all three languages — a content change, not a code one. The draw accounting is persisted and asserted by the harness, so it will start reporting real freshness the moment the pools deepen, with no code change.
+
+### 🐛 CRITIC FAILED THE FIX — two more defects, both invisible to the harness
+
+A fresh critic confirmed the failure-path fix genuinely works (Warden silent on a miss, no unlocks, step-09 never served, gate sealed, verified in all three locales; repeated remedial failure degrades cleanly with no escalation or soft-lock across 3 consecutive failures; cross-tag scoping correct in both directions; standalone player safe) — then found two things it left behind:
+
+**1. Switching language inside the terminal silently destroys the entire run.** The `localeSelect` handler still calls `resetRun()`. Reproduced in the real in-world terminal against the production build: **16/17 gates → 0/17**, 124 items answered → 0, stepIndex 10 → 0, `axiom-run-v1` overwritten with `"mastery":{}` — unrecoverable, no warning, no confirm, zero console errors. It violates world.md's "a player never re-proves a knowledge point they've already mastered", and it contradicts the fix's *own new copy on the very screen it was written for*: "The 15 you certified stay certified — you will not be asked for them again." Mid-remedial it is strictly worse: it discards the remedial playlist and drops the player back onto the full 10-step, 90-item sequence — precisely the replay the remedial system was built to eliminate. The previous fix edited this exact handler and left the wipe in place.
+
+**2. The per-KP pills contradict the honest headline.** `masteryPills()` uses hint-blind `kpPassed()` rather than `worldGateState()`, so with one revealed answer the miss screen renders **17 green pills and 0 red** while its own lede says "2 of 17 are still unproven". In a teaching tool, the only per-KP readout telling a student they passed everything is worse than no readout. Related: hint-flagging currently marks *every* `kpId` an item carries, so revealing one TRANS-REVERSE item also un-certifies `ALG1-TRANS-ADD` at 8/9 clean.
+
+**Why the harness missed both** — and this is the second time this pattern has bitten: `verify_wire.mjs` does all its locale hops *before* the run and explicitly resets afterward "so the locale hops above don't count against the tally", and `failingRun()` switches locale pre-`#start-btn`. The tests exercise locale switching in the one arrangement where the bug cannot appear. Fix dispatched, with mandatory mid-run and mid-remedial locale coverage plus a pills-vs-`worldGateState` assertion.
+
+Two real assertion bugs were also caught while building the harness: `innerText` applies `.eyebrow`'s `text-transform: uppercase`, which was silently making the Warden-leak check always report "absent"; and `state.history` is cumulative, so the "no replayed cleared KP" check had to slice from the remedial click. Both would have produced falsely-passing tests.
+
 | # | Piece | Status | Notes |
 |---|-------|--------|-------|
 | 3 | Wire Lesson 1 into the 3D world | ✅ | In flight. The lesson JSON turned out to already carry a `worldIntegration` block written for exactly this: entry beat at the *District Gate (Algebra Ring)*, triggered by approach, with the readout "UNPROVEN PASSAGE — THE LATTICE IS NOT CONVINCED", delivered through an in-world *Axion terminal* rather than a menu screen, and an exit beat where the gate dissolves on mastery. Builder briefed to **reuse `docs/js/player.js`** rather than re-implement the lesson renderer — it already passed its own gauntlet, and reforking it would risk regressing the pedagogy sequence, KaTeX, or the mastery-gate logic. |
