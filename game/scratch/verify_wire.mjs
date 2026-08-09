@@ -13,6 +13,12 @@
 //   5. answering all 128 items correctly clears all 17 of masteryGates.byKp and opens the gate
 //   6. the now-open gate lets the player walk through
 //   7. the unlock survives a full page reload
+//   8. re-opening the terminal resumes the saved run
+//   9. a PARTIAL run (14/17) ends honestly in en/es/pl: the Gate Warden never speaks, step-09 is
+//      never served, no unlock is recited, the gate stays sealed, and the closing beat is localized
+//  10. the miss offers a REMEDIAL re-teach scoped to the failed clusters, not a full replay
+//  11. clearing the remedial pass finally earns the certification ceremony and opens the gate
+//  12/13. the standalone player at the docs root is unaffected and ends just as honestly
 import { chromium } from "playwright";
 import http from "node:http";
 import fs from "node:fs";
@@ -295,28 +301,54 @@ await page.waitForTimeout(4000);
   await page.keyboard.press("Escape");
 }
 
-// ---- 9. a run that misses the bar leaves the Gate sealed (§5: no escalation, no scolding) ------
-// Fresh context => fresh localStorage, so this is a genuinely first-time player who fails.
-const ctx = await browser.newContext({ viewport: { width: 1280, height: 720 } });
-const p2 = await ctx.newPage();
-const failErrors = [];
-p2.on("console", (m) => m.type() === "error" && failErrors.push(m.text()));
-p2.on("pageerror", (e) => failErrors.push(String(e)));
-await p2.goto(`http://localhost:${port}/game/`, { waitUntil: "load" });
-await p2.waitForTimeout(6000);
-await p2.evaluate(() => {
-  const d = window.__axiomDebug;
-  d.player.position.set(-13.5, 2.0, -13.5);
-  d.player.yaw = Math.atan2(-4.5, -4.5);
-});
-await p2.waitForTimeout(1200);
-await p2.keyboard.press("KeyE");
-await p2.waitForTimeout(4500);
-const f3 = p2.frames().find((fr) => fr.url().includes("embed=1"));
-await f3.waitForSelector("#start-btn:not([disabled])", { timeout: 20000 });
-await f3.click("#start-btn");
-await p2.waitForTimeout(600);
-results.failedRun = await f3.evaluate(() => {
+// ================================================================================================
+// 9-11. THE FAILURE PATH.
+//
+// The old section 9 only asked "does the gate stay sealed" — the mechanics — and passed while the
+// completion screen was congratulating the failing student in the Gate Warden's voice and reciting
+// five unlocks that had not fired. What is asserted below is what the player is SHOWN:
+//
+//   §2/§5  the Gate Warden never speaks on a miss, and step-09 is never served
+//   §4     the unlock list is not recited when nothing unlocked
+//   §5 + adaptive-engine.md §6.2  a miss buys a remedial re-teach of the WEAK CLUSTER with a fresh
+//          draw — not resetRun(), and never a re-proof of an already-cleared KP
+//   full EN/ES/PL fidelity on the closing beat and on the step chrome around it
+// ================================================================================================
+
+// One partial run, driven off the item data: every KP answered correctly except `sabotage`, whose
+// independent items are answered wrong throughout. 3 sabotaged KPs => 14/17, the critic's own run.
+const SABOTAGE = ["ALG1-EVAL-NEGATIVE", "ALG1-TRANS-SUB", "ALG1-VAR-MEANING"];
+
+// Written out by hand rather than imported from the player's own COPY table on purpose: a test that
+// reads the same table the renderer reads only proves the renderer called a function. `readout` is
+// each locale's own approved gate readout from worldIntegration.entryBeat.trigger — the miss screen
+// must show the string the Gate outside is still displaying, unchanged (§5).
+const COPY_EXPECT = {
+  en: {
+    mentorWho: "Lumen mentor",
+    readout: "UNPROVEN PASSAGE — THE LATTICE IS NOT CONVINCED.",
+    remedialBtn: "Re-teach the weak points",
+    youDo: "You Do",
+    stepWord: "Step",
+  },
+  es: {
+    mentorWho: "Mentor de Lumen",
+    readout: "PASO NO DEMOSTRADO — LA RETÍCULA NO ESTÁ CONVENCIDA.",
+    remedialBtn: "Repasar los puntos débiles",
+    youDo: "Tú lo haces",
+    stepWord: "Paso",
+  },
+  pl: {
+    mentorWho: "Mentor z Lumen",
+    readout: "PRZEJŚCIE NIEUDOWODNIONE — KRATOWNICA NIE JEST PRZEKONANA.",
+    remedialBtn: "Powtórz słabe punkty",
+    youDo: "Ty ćwiczysz",
+    stepWord: "Krok",
+  },
+};
+
+// Shared in-page driver. Returns the facts the assertions below are made of.
+const DRIVER = ({ sabotage, mode }) => {
   const d = window.__axiomPlayerDebug;
   const app = document.getElementById("app");
   const click = (a) => {
@@ -324,39 +356,300 @@ results.failedRun = await f3.evaluate(() => {
     if (b) b.click();
     return !!b;
   };
+  const answerText = (ca) =>
+    Array.isArray(ca)
+      ? ca.join(", ")
+      : ca && typeof ca === "object"
+        ? Object.values(ca).join(", ")
+        : String(ca);
+
+  const chips = {};
+  const served = [];
+  const historyStart = d.state.history.length;
   let guard = 0;
-  while (d.state.stepIndex < d.state.lesson.sequence.length && guard++ < 4000) {
-    const step = d.state.lesson.sequence[d.state.stepIndex];
+  while (d.state.stepIndex < d.sequence().length && guard++ < 5000) {
+    const step = d.sequence()[d.state.stepIndex];
     const items = d.flattenItems(step);
+    chips[step.stepId] = {
+      chip: app.querySelector(".step-chip")?.textContent?.trim(),
+      progress: app.querySelector(".progress-meta span")?.textContent?.trim(),
+      title: app.querySelector("#app h2, h2")?.textContent?.trim(),
+    };
     if (!items.length || !items[d.state.itemIndex]) {
       if (!click("next-step")) break;
       continue;
     }
     const item = items[d.state.itemIndex];
+    served.push({ id: item.id, step: step.stepId, kp: item._kpGroup || (item.kpIds || [])[0] });
+    // Sabotage applies to the mastery gate only — the guided steps are answered honestly so this
+    // reads as a real student who is weak on three knowledge points, not one who typed junk.
+    const kp = item._kpGroup || null;
+    const wrongOnPurpose =
+      mode === "fail" && step.type === "independent_practice" && sabotage.includes(kp);
+
     if (item.responseType === "multiple_choice") {
+      const right = app.querySelector(
+        `input[name="answer"][value="${CSS.escape(String(item.correctAnswer))}"]`
+      );
       const wrong = [...app.querySelectorAll('input[name="answer"]')].find(
         (i) => i.value !== String(item.correctAnswer)
       );
-      if (wrong) wrong.checked = true;
+      const pick = wrongOnPurpose ? wrong || right : right;
+      if (pick) pick.checked = true;
     } else if (item.responseType === "classification") {
-      for (const sel of app.querySelectorAll("[data-classify-key]")) sel.selectedIndex = 1;
+      for (const sel of app.querySelectorAll("[data-classify-key]")) {
+        const key = sel.getAttribute("data-classify-key");
+        const want = item.correctAnswer[key];
+        if (wrongOnPurpose) {
+          const other = [...sel.options].find((o) => o.value && o.value !== want);
+          sel.value = other ? other.value : want;
+        } else sel.value = want;
+      }
     } else {
       const inp = app.querySelector("#answer-input");
-      if (inp) inp.value = "zzz";
+      if (inp) inp.value = wrongOnPurpose ? "zzz" : answerText(item.correctAnswer);
     }
+    const before = d.state.stepIndex * 1000 + d.state.itemIndex;
     click("check");
     click("next-item");
+    if (d.state.stepIndex * 1000 + d.state.itemIndex === before) break;
   }
-  return d.worldGateState();
+
+  // ---- what the completion screen actually says -------------------------------------------
+  const lesson = d.state.lesson;
+  const cert = lesson.sequence.find((s) => s.type === "in_world_application");
+  const warden = (cert?.framing?.npc || "").replace(/\s*\([^)]*\)\s*$/, "").trim();
+  const exit = lesson.worldIntegration.exitBeat;
+  const closing = String(exit.gateWardenClosingLine).replace(/^["']|["']$/g, "");
+  const closingFirst = closing.split(/(?<=\.)\s+/)[0];
+  // textContent, NOT innerText: .eyebrow is `text-transform: uppercase`, so innerText hands back
+  // "GATE WARDEN" and every leak check for the Warden's name silently reports "not present".
+  const text = app.textContent;
+  const hero = app.querySelector("[data-complete]");
+
+  return {
+    locale: lesson.locale,
+    gate: d.worldGateState(),
+    completeKind: hero?.getAttribute("data-complete") ?? null,
+    eyebrow: app.querySelector(".eyebrow")?.textContent?.trim(),
+    big: app.querySelector(".big")?.textContent?.trim(),
+    lede: app.querySelector(".lede")?.textContent?.trim(),
+    meta: app.querySelector(".meta")?.textContent?.trim(),
+    primaryBtn: app.querySelector(".actions .btn.primary")?.textContent?.trim(),
+    hasUnlockList: !!app.querySelector("[data-unlocks]"),
+    hasRemedialBtn: !!app.querySelector('[data-action="remedial"]'),
+    hasRestartBtn: !!app.querySelector('[data-action="restart"]'),
+    // Leak detectors: none of the Warden's authored copy may appear on a miss.
+    wardenName: warden,
+    wardenMentioned: !!warden && text.includes(warden),
+    closingMentioned: text.includes(closingFirst),
+    unlocksMentioned: exit.unlocksOnMastery.filter((u) => text.includes(u.slice(0, 36))).length,
+    // Step-09 is the Warden's scene. If any aw-* item was served, the player met him.
+    awServed: d.state.history.slice(historyStart).filter((h) => String(h.id).startsWith("aw-")).length,
+    servedCount: served.length,
+    servedIndependent: served.filter((s) => s.step === "step-08-independent-practice").length,
+    chips,
+  };
+};
+
+// Boots a fresh browser context, walks to the terminal, opens it in `locale`, drives a run.
+async function failingRun(locale) {
+  const ctx = await browser.newContext({ viewport: { width: 1280, height: 720 } });
+  const pg = await ctx.newPage();
+  // Headless software GL renders this scene at a few FPS and each of these contexts boots a full
+  // 3D world, so the default 30s navigation budget is not enough once another context is alive.
+  pg.setDefaultNavigationTimeout(120000);
+  // One shared sink, so console errors raised later (during the remedial sections, which run on the
+  // en context after this function has returned) are still counted.
+  pg.on("console", (m) => m.type() === "error" && missErrors.push(`[${locale}] ${m.text()}`));
+  pg.on("pageerror", (e) => missErrors.push(`[${locale}] ${String(e)}`));
+  await pg.goto(`http://localhost:${port}/game/`, { waitUntil: "load" });
+  await pg.waitForTimeout(6000);
+  await pg.evaluate(() => {
+    const d = window.__axiomDebug;
+    d.player.position.set(-13.5, 2.0, -13.5);
+    d.player.yaw = Math.atan2(-4.5, -4.5);
+  });
+  await pg.waitForTimeout(1200);
+  await pg.keyboard.press("KeyE");
+  await pg.waitForTimeout(4500);
+  const fr = pg.frames().find((f) => f.url().includes("embed=1"));
+  await fr.waitForSelector("#start-btn:not([disabled])", { timeout: 20000 });
+  if (locale !== "en") {
+    await fr.selectOption("#locale", locale);
+    await fr.waitForFunction(
+      (l) => window.__axiomPlayerDebug?.state?.lesson?.locale?.startsWith(l),
+      locale,
+      { timeout: 20000 }
+    );
+  }
+  await fr.click("#start-btn");
+  await pg.waitForTimeout(500);
+  const facts = await fr.evaluate(DRIVER, { sabotage: SABOTAGE, mode: "fail" });
+  await pg.waitForTimeout(1200);
+  facts.world = await pg.evaluate(() => ({
+    sealed: window.__axiomDebug.districtGate.sealed,
+    saved: localStorage.getItem("axiom.world.lesson1.v1"),
+    barState: document.querySelector(".ax-lt-bar .state")?.textContent?.trim(),
+    toastShown: !!document.querySelector(".ax-lt-toast")?.classList.contains("show"),
+  }));
+  return { ctx, pg, fr, facts };
+}
+
+// ---- 9. the miss path, in all three locales ---------------------------------------------------
+// The main page's 3D scene is parked first: three simultaneous headless-WebGL worlds starve each
+// other badly enough to blow the navigation budget. Section 12 brings this page back for the
+// standalone check, and localStorage (which that check depends on) survives the blank navigation.
+await page.goto("about:blank");
+results.miss = {};
+const missRuns = {};
+const missErrors = [];
+// es/pl are rendered, asserted, shot and closed one at a time; en is kept open because sections 10
+// and 11 carry on from its miss screen.
+for (const loc of ["es", "pl", "en"]) {
+  const run = await failingRun(loc);
+  results.miss[loc] = run.facts;
+  if (shotsDir) {
+    await run.pg.screenshot({ path: path.join(shotsDir, `fixfail_20_miss_${loc}.png`) });
+  }
+  if (loc === "en") missRuns.en = run;
+  else await run.ctx.close();
+}
+
+// ---- 10. the remedial re-teach (EN context, carried on from its miss screen) -------------------
+const rp = missRuns.en.pg;
+let rf = missRuns.en.fr;
+
+results.remedialPlan = await rf.evaluate(() => {
+  const d = window.__axiomPlayerDebug;
+  const before = d.worldGateState();
+  const failed = d.failedKps();
+  const historyLen = d.state.history.length;
+  document.querySelector('[data-action="remedial"]').click();
+  const seq = d.sequence();
+  const s8 = d.state.lesson.sequence.find((s) => s.type === "independent_practice");
+  const poolOf = (kp) => (s8.itemsByKp.find((g) => g.kpId === kp)?.items || []).map((i) => i.id);
+  const clearedKps = before.kps.filter((k) => k.passed).map((k) => k.kp);
+  const clearedItemIds = new Set(clearedKps.flatMap(poolOf));
+  const indepStep = seq.find((s) => s.stepId === "remedial-independent");
+  const indepIds = d.flattenItems(indepStep).map((i) => i.id);
+  const guidedStep = seq.find((s) => s.stepId === "remedial-guided");
+  const teachStep = seq.find((s) => s.stepId === "remedial-teach");
+  return {
+    failed,
+    historyLen,
+    cycle: d.state.remedial.cycle,
+    // The cleared KPs' tallies must survive the reset — §6.2 clears the FAILED KP's log only.
+    passedCountBefore: before.passedCount,
+    passedCountAfterReset: d.worldGateState().passedCount,
+    playlist: seq.map((s) => ({
+      stepId: s.stepId,
+      type: s.type,
+      kpIds: s.kpIds,
+      items: d.flattenItems(s).length,
+    })),
+    // Re-teach content must be scoped to the failed clusters only.
+    teachModelingKps: [...new Set((teachStep?.modeling || []).map((m) => m.kpId))],
+    teachOffScope: (teachStep?.modeling || []).filter((m) => !failed.includes(m.kpId)).length,
+    guidedIds: d.flattenItems(guidedStep || { items: [] }).map((i) => i.id),
+    guidedOffScope: d
+      .flattenItems(guidedStep || { items: [] })
+      .filter((i) => !(i.kpIds || []).some((k) => failed.includes(k))).length,
+    indepCount: indepIds.length,
+    indepKpIds: indepStep.kpIds,
+    // THE key assertion: not one independent item belonging to an already-cleared KP is replayed.
+    indepFromClearedKp: indepIds.filter((id) => clearedItemIds.has(id)).length,
+    baselineFullReplay: d.flattenItems(s8).length,
+    requiredSum: failed.reduce((a, kp) => a + d.state.lesson.masteryGates.byKp[kp].itemsRequired, 0),
+    // Honest freshness accounting for the draw (see the report note on pool depth).
+    draw: d.state.remedial.plan.draw,
+    chip: document.querySelector(".step-chip")?.textContent?.trim(),
+    stepTitle: document.querySelector("#app h2")?.textContent?.trim(),
+  };
 });
-await p2.waitForTimeout(1200);
-results.failedRunWorld = await p2.evaluate(() => ({
+await rp.waitForTimeout(600);
+if (shotsDir) await rp.screenshot({ path: path.join(shotsDir, "fixfail_21_remedial_en.png") });
+
+// ---- 10b. a remedial cycle survives walking away and coming back -------------------------------
+// The remedial playlist is not in the lesson JSON, so resuming it means rebuilding it from the
+// saved draw. If that rebuild rolled a NEW draw, a player who closed the terminal mid-remedial
+// would come back to a different set of items; if it failed outright they would resume into a step
+// that does not exist. Both are checked here, against a real page reload.
+await rf.evaluate(() => {
+  const app = document.getElementById("app");
+  app.querySelector('[data-action="next-step"]').click(); // through the re-teach cards
+});
+await rp.waitForTimeout(400);
+const beforeReload = await rf.evaluate(() => {
+  const d = window.__axiomPlayerDebug;
+  return {
+    stepIds: d.sequence().map((s) => s.stepId),
+    indepIds: d.flattenItems(d.sequence().find((s) => s.stepId === "remedial-independent")).map((i) => i.id),
+    guidedIds: d.flattenItems(d.sequence().find((s) => s.stepId === "remedial-guided")).map((i) => i.id),
+    stepIndex: d.state.stepIndex,
+    kps: d.state.remedial.kps,
+  };
+});
+await rp.reload({ waitUntil: "load" });
+await rp.waitForTimeout(7000);
+await rp.evaluate(() => {
+  const d = window.__axiomDebug;
+  d.player.position.set(-13.5, 2.0, -13.5);
+  d.player.yaw = Math.atan2(-4.5, -4.5);
+});
+await rp.waitForTimeout(1200);
+await rp.keyboard.press("KeyE");
+await rp.waitForTimeout(5000);
+rf = rp.frames().find((f) => f.url().includes("embed=1"));
+const afterReload = await rf.evaluate(() => {
+  const d = window.__axiomPlayerDebug;
+  return {
+    stepIds: d.sequence().map((s) => s.stepId),
+    indepIds: d.flattenItems(d.sequence().find((s) => s.stepId === "remedial-independent")).map((i) => i.id),
+    guidedIds: d.flattenItems(d.sequence().find((s) => s.stepId === "remedial-guided")).map((i) => i.id),
+    stepIndex: d.state.stepIndex,
+    kps: d.state.remedial?.kps ?? null,
+    passedCount: d.worldGateState().passedCount,
+  };
+});
+results.remedialResume = {
+  before: beforeReload,
+  after: afterReload,
+  sameDraw:
+    JSON.stringify(beforeReload.indepIds) === JSON.stringify(afterReload.indepIds) &&
+    JSON.stringify(beforeReload.guidedIds) === JSON.stringify(afterReload.guidedIds) &&
+    JSON.stringify(beforeReload.stepIds) === JSON.stringify(afterReload.stepIds) &&
+    JSON.stringify(beforeReload.kps) === JSON.stringify(afterReload.kps),
+  stepPreserved: beforeReload.stepIndex === afterReload.stepIndex,
+  clearedKpsStillCleared: afterReload.passedCount === results.remedialPlan.passedCountBefore,
+  sealed: await rp.evaluate(() => window.__axiomDebug.districtGate.sealed),
+};
+
+// ---- 11. driving the remedial pass correctly earns the ceremony -------------------------------
+results.remedialRun = await rf.evaluate(DRIVER, { sabotage: [], mode: "pass" });
+results.remedialRun.replayedClearedKp = await rf.evaluate((from) => {
+  const d = window.__axiomPlayerDebug;
+  const s8 = d.state.lesson.sequence.find((s) => s.type === "independent_practice");
+  const failed = d.state.remedial.kps;
+  const clearedIds = new Set(
+    s8.itemsByKp.filter((g) => !failed.includes(g.kpId)).flatMap((g) => g.items.map((i) => i.id))
+  );
+  // `history` is cumulative across the whole session — the first, failing run's 90 independent
+  // answers are still in it — so only the slice AFTER the remedial click is the remedial pass.
+  return d.state.history.slice(from).filter((h) => clearedIds.has(h.id)).length;
+}, results.remedialPlan.historyLen);
+await rp.waitForTimeout(1500);
+results.remedialWorld = await rp.evaluate(() => ({
   sealed: window.__axiomDebug.districtGate.sealed,
   saved: localStorage.getItem("axiom.world.lesson1.v1"),
+  toastShown: !!document.querySelector(".ax-lt-toast")?.classList.contains("show"),
+  barState: document.querySelector(".ax-lt-bar .state")?.textContent?.trim(),
 }));
-await ctx.close();
+if (shotsDir) await rp.screenshot({ path: path.join(shotsDir, "fixfail_22_remedial_passed_en.png") });
 
-// ---- 10. the STANDALONE player at the docs root is unaffected ---------------------------------
+await missRuns.en.ctx.close();
+
+// ---- 12. the STANDALONE player at the docs root is unaffected ---------------------------------
 await page.goto(`http://localhost:${port}/`, { waitUntil: "load" });
 await page.waitForSelector("#start-btn:not([disabled])", { timeout: 20000 });
 // The embedded run above left a saved run in localStorage, which the standalone page SHARES
@@ -379,8 +672,88 @@ results.standalone = await page.evaluate(() => ({
 }));
 results.standalone.showedBootScreen = standaloneShowedBoot;
 
-results.errors = errors.concat(failErrors);
+// ---- 13. the same honesty on the STANDALONE player -------------------------------------------
+// docs/index.html shares player.js with the embedded terminal, so the miss path is the same code
+// with EMBED=false. It has to reach the same ending — minus the "Return to the Gate" button, which
+// only means anything inside the world — and it must still not write a saved run.
+await page.goto(`http://localhost:${port}/`, { waitUntil: "load" });
+await page.waitForSelector("#start-btn:not([disabled])", { timeout: 20000 });
+const savedBefore = await page.evaluate(() => localStorage.getItem("axiom-run-v1"));
+await page.click("#start-btn");
+results.standaloneMiss = await page.evaluate(DRIVER, { sabotage: SABOTAGE, mode: "fail" });
+results.standaloneMiss.hasReturnToGate = await page.evaluate(
+  () => !!document.querySelector('[data-action="return-to-gate"]')
+);
+results.standaloneMiss.runKeyUntouched =
+  (await page.evaluate(() => localStorage.getItem("axiom-run-v1"))) === savedBefore;
+await shot("fixfail_23_standalone_miss.png");
+
+results.errors = errors.concat(missErrors);
 results.failedRequests = failed;
+
+// ---- assertions on the failure path ------------------------------------------------------------
+const missOk = (loc) => {
+  const m = results.miss[loc];
+  return (
+    m.gate.gatePassed === false &&
+    m.gate.passedCount === m.gate.total - SABOTAGE.length &&
+    // §2/§5: the Warden's scene is never served and the Warden never speaks.
+    m.awServed === 0 &&
+    m.wardenMentioned === false &&
+    m.closingMentioned === false &&
+    // §4: nothing unlocked, so nothing is recited.
+    m.unlocksMentioned === 0 &&
+    m.hasUnlockList === false &&
+    m.completeKind === "missed" &&
+    // §5 + §6.2: the offered next step is a remedial re-teach, not a full replay.
+    m.hasRemedialBtn === true &&
+    m.hasRestartBtn === false &&
+    // full localization: the closing beat and the step chrome are in the player's language.
+    m.locale.startsWith(loc) &&
+    m.eyebrow === COPY_EXPECT[loc].mentorWho &&
+    m.big === COPY_EXPECT[loc].readout &&
+    m.primaryBtn === COPY_EXPECT[loc].remedialBtn &&
+    m.chips["step-08-independent-practice"]?.chip === COPY_EXPECT[loc].youDo &&
+    (m.chips["step-00-objective"]?.progress || "").startsWith(COPY_EXPECT[loc].stepWord) &&
+    // the world side stayed sealed and said nothing celebratory
+    m.world.sealed === true &&
+    m.world.toastShown === false
+  );
+};
+results.missVerdict = Object.fromEntries(["en", "es", "pl"].map((l) => [l, missOk(l)]));
+
+const rp2 = results.remedialPlan;
+const rr = results.remedialRun;
+results.remedialVerdict = {
+  // only the failed clusters are re-taught
+  scopedTeach: rp2.teachOffScope === 0 && rp2.teachModelingKps.every((k) => rp2.failed.includes(k)),
+  scopedGuided: rp2.guidedOffScope === 0,
+  scopedIndependent:
+    rp2.indepFromClearedKp === 0 &&
+    JSON.stringify(rp2.indepKpIds) === JSON.stringify(rp2.failed) &&
+    rp2.indepCount === rp2.requiredSum &&
+    rp2.indepCount < rp2.baselineFullReplay / 4,
+  // cleared KPs keep their tallies through the §6.2 log reset
+  clearedKpsKept: rp2.passedCountAfterReset === rp2.passedCountBefore,
+  // and are never re-served during the remedial pass
+  noReplayOfClearedKps: rr.replayedClearedKp === 0,
+  // a remedial pass that succeeds finally earns the ceremony the first run was handed for free
+  ceremonyEarned:
+    rr.gate.gatePassed === true &&
+    rr.completeKind === "passed" &&
+    rr.awServed === 4 &&
+    rr.hasUnlockList === true &&
+    rr.wardenMentioned === true &&
+    rr.closingMentioned === true &&
+    rr.unlocksMentioned === 5,
+  gateOpened: results.remedialWorld.sealed === false && results.remedialWorld.toastShown === true,
+  // the cycle survives a reload with the same drawn set and the cleared KPs still cleared
+  resumesIdentically:
+    results.remedialResume.sameDraw &&
+    results.remedialResume.stepPreserved &&
+    results.remedialResume.clearedKpsStillCleared &&
+    results.remedialResume.sealed === true,
+};
 
 const pass =
   results.boot.booted &&
@@ -399,13 +772,20 @@ const pass =
   results.openWalk.peakR > 28 &&
   results.afterReload.sealed === false &&
   results.resume?.stepIndex > 0 &&
-  results.failedRun.gatePassed === false &&
-  results.failedRunWorld.sealed === true &&
+  Object.values(results.missVerdict).every(Boolean) &&
+  Object.values(results.remedialVerdict).every(Boolean) &&
   // the standalone player must not have gained embed chrome or a saved run
   results.standalone.bodyEmbedClass === false &&
   results.standalone.hubLinkVisible === true &&
   results.standalone.katexNodes > 0 &&
   results.standalone.showedBootScreen === true &&
+  results.standaloneMiss.completeKind === "missed" &&
+  results.standaloneMiss.wardenMentioned === false &&
+  results.standaloneMiss.unlocksMentioned === 0 &&
+  results.standaloneMiss.awServed === 0 &&
+  results.standaloneMiss.hasRemedialBtn === true &&
+  results.standaloneMiss.hasReturnToGate === false &&
+  results.standaloneMiss.runKeyUntouched === true &&
   results.errors.length === 0 &&
   failed.length === 0;
 

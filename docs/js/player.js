@@ -30,14 +30,181 @@ function postToHost(type, payload) {
   }
 }
 
-const STEP_LABELS = {
-  objective_intro: "Objective",
-  explicit_teach: "I Do",
-  guided_practice: "We Do",
-  retrieval: "Retrieval",
-  independent_practice: "You Do",
-  in_world_application: "Certification",
+// ---------------------------------------------------------------------------------------------
+// UI CHROME STRINGS, PER LOCALE
+//
+// Everything a player can READ that is not authored lesson content lives here. It used to be
+// hardcoded English inline in the renderers (STEP_LABELS, the completion hero, every button), so
+// the Spanish and Polish builds shipped an English shell around localized content. The lesson's own
+// copy is NOT duplicated here — the Gate Warden's closing line, the unlock list, the gate readout,
+// step titles and NPC names are all read out of the locale JSON at render time.
+//
+// The step-label wording deliberately tracks each locale's own step titles in the lesson JSON
+// ("Yo hago" / "Nosotros hacemos" / "Tú lo haces"; "Ja pokazuję" / "Razem ćwiczymy" / "Ty ćwiczysz")
+// so the chip above a screen reads as the same voice as the heading under it.
+// ---------------------------------------------------------------------------------------------
+const COPY = {
+  en: {
+    stepLabels: {
+      objective_intro: "Objective",
+      explicit_teach: "I Do",
+      guided_practice: "We Do",
+      retrieval: "Retrieval",
+      independent_practice: "You Do",
+      in_world_application: "Certification",
+      remedial_teach: "I Do · again",
+      remedial_guided: "We Do · again",
+      remedial_independent: "You Do · weak points only",
+    },
+    stepOf: (a, b) => `Step ${a} of ${b}`,
+    itemOf: (a, b) => `Item ${a} of ${b}`,
+    successCriteria: "Success criteria",
+    continue: "Continue",
+    continueToPractice: "Continue to practice",
+    check: "Check",
+    next: "Next",
+    reveal: "Show model answer",
+    modelAnswer: "Model answer",
+    noItems: "No items in this step.",
+    enterAnswer: "Enter an answer before checking.",
+    correct: "Correct.",
+    notQuite: "Not quite — try again, or continue and revisit this idea in the next items.",
+    placeholderShort: "Type your answer…",
+    placeholderLong: "Write your explanation…",
+    choose: "Choose…",
+    gatesCleared: (a, b) => `Mastery gates cleared in this run: ${a} / ${b}`,
+    unlocksTitle: "What this opens",
+    playAgain: "Play again",
+    returnToGate: "Return to the Gate",
+    // Miss path. The voice is the Lumen mentor's terminal, never the Gate Warden.
+    mentorWho: "Lumen mentor",
+    missLede: (missed, total, passed) =>
+      `${missed} of ${total} knowledge points are still unproven, so the Gate stays exactly as it is. The ${passed} you certified stay certified — you will not be asked for them again. Nothing has unlocked yet.`,
+    remedialBtn: "Re-teach the weak points",
+    remedialTeachTitle: "Again, from the top: the points still unproven",
+    remedialGuidedTitle: "Guided practice on those points",
+    remedialIndepTitle: "Independent check — those points only",
+    bootLoaded: (title, n) => `${title} · ${n} steps loaded.`,
+    bootLoading: "Loading…",
+    bootFailed: (m) => `Could not load lesson: ${m}`,
+    bootEyebrow: "Lattice Axion Terminal",
+    bootTitle: "Lesson 1 is ready",
+    bootLede:
+      "Variables, expressions, and the language of algebra — taught, practiced, and certified at the District Gate.",
+    bootStart: "Begin Lesson",
+    langLabel: "Language",
+    hubLink: "Enter the Hub World →",
+  },
+  es: {
+    stepLabels: {
+      objective_intro: "Objetivo",
+      explicit_teach: "Yo hago",
+      guided_practice: "Nosotros hacemos",
+      retrieval: "Recuperación",
+      independent_practice: "Tú lo haces",
+      in_world_application: "Certificación",
+      remedial_teach: "Yo hago · otra vez",
+      remedial_guided: "Nosotros hacemos · otra vez",
+      remedial_independent: "Tú lo haces · solo los puntos débiles",
+    },
+    stepOf: (a, b) => `Paso ${a} de ${b}`,
+    itemOf: (a, b) => `Ejercicio ${a} de ${b}`,
+    successCriteria: "Criterios de logro",
+    continue: "Continuar",
+    continueToPractice: "Continuar a la práctica",
+    check: "Comprobar",
+    next: "Siguiente",
+    reveal: "Ver la respuesta modelo",
+    modelAnswer: "Respuesta modelo",
+    noItems: "Este paso no tiene ejercicios.",
+    enterAnswer: "Escribe una respuesta antes de comprobar.",
+    correct: "Correcto.",
+    notQuite: "No exactamente: inténtalo de nuevo, o sigue y retoma esta idea en los próximos ejercicios.",
+    placeholderShort: "Escribe tu respuesta…",
+    placeholderLong: "Escribe tu explicación…",
+    choose: "Elige…",
+    gatesCleared: (a, b) => `Puertas de dominio superadas en esta partida: ${a} / ${b}`,
+    unlocksTitle: "Lo que esto abre",
+    playAgain: "Jugar otra vez",
+    returnToGate: "Volver a la Puerta",
+    mentorWho: "Mentor de Lumen",
+    missLede: (missed, total, passed) =>
+      `${missed} de ${total} puntos de conocimiento siguen sin demostrarse, así que la Puerta se queda exactamente como está. Los ${passed} que certificaste siguen certificados: no se te volverán a pedir. Todavía no se ha desbloqueado nada.`,
+    remedialBtn: "Repasar los puntos débiles",
+    remedialTeachTitle: "Otra vez desde el principio: los puntos aún sin demostrar",
+    remedialGuidedTitle: "Práctica guiada de esos puntos",
+    remedialIndepTitle: "Comprobación independiente: solo esos puntos",
+    bootLoaded: (title, n) => `${title} · ${n} pasos cargados.`,
+    bootLoading: "Cargando…",
+    bootFailed: (m) => `No se pudo cargar la lección: ${m}`,
+    bootEyebrow: "Terminal Axion de la Retícula",
+    bootTitle: "La lección 1 está lista",
+    bootLede:
+      "Variables, expresiones y el lenguaje del álgebra: se enseñan, se practican y se certifican en la Puerta del Distrito.",
+    bootStart: "Empezar la lección",
+    langLabel: "Idioma",
+    hubLink: "Entrar al mundo central →",
+  },
+  pl: {
+    stepLabels: {
+      objective_intro: "Cel",
+      explicit_teach: "Ja pokazuję",
+      guided_practice: "Razem ćwiczymy",
+      retrieval: "Przypomnienie",
+      independent_practice: "Ty ćwiczysz",
+      in_world_application: "Certyfikacja",
+      remedial_teach: "Ja pokazuję · jeszcze raz",
+      remedial_guided: "Razem ćwiczymy · jeszcze raz",
+      remedial_independent: "Ty ćwiczysz · tylko słabe punkty",
+    },
+    stepOf: (a, b) => `Krok ${a} z ${b}`,
+    itemOf: (a, b) => `Zadanie ${a} z ${b}`,
+    successCriteria: "Kryteria sukcesu",
+    continue: "Dalej",
+    continueToPractice: "Przejdź do ćwiczeń",
+    check: "Sprawdź",
+    next: "Następne",
+    reveal: "Pokaż wzorcową odpowiedź",
+    modelAnswer: "Wzorcowa odpowiedź",
+    noItems: "Ten krok nie ma zadań.",
+    enterAnswer: "Wpisz odpowiedź przed sprawdzeniem.",
+    correct: "Poprawnie.",
+    notQuite: "Niezupełnie — spróbuj ponownie albo idź dalej i wróć do tej myśli w kolejnych zadaniach.",
+    placeholderShort: "Wpisz odpowiedź…",
+    placeholderLong: "Napisz wyjaśnienie…",
+    choose: "Wybierz…",
+    gatesCleared: (a, b) => `Zaliczone bramy opanowania w tym podejściu: ${a} / ${b}`,
+    unlocksTitle: "Co to otwiera",
+    playAgain: "Zagraj jeszcze raz",
+    returnToGate: "Wróć do Bramy",
+    mentorWho: "Mentor z Lumen",
+    missLede: (missed, total, passed) =>
+      `${missed} z ${total} punktów wiedzy pozostaje nieudowodnionych, więc Brama pozostaje dokładnie taka, jaka jest. ${passed} już zaliczonych pozostaje zaliczonych — nikt cię o nie ponownie nie poprosi. Nic jeszcze nie zostało odblokowane.`,
+    remedialBtn: "Powtórz słabe punkty",
+    remedialTeachTitle: "Jeszcze raz od początku: punkty wciąż nieudowodnione",
+    remedialGuidedTitle: "Ćwiczenia z prowadzeniem na tych punktach",
+    remedialIndepTitle: "Sprawdzian samodzielny — tylko te punkty",
+    bootLoaded: (title, n) => `${title} · załadowano kroków: ${n}.`,
+    bootLoading: "Wczytywanie…",
+    bootFailed: (m) => `Nie udało się wczytać lekcji: ${m}`,
+    bootEyebrow: "Terminal Axion Kratownicy",
+    bootTitle: "Lekcja 1 jest gotowa",
+    bootLede:
+      "Zmienne, wyrażenia i język algebry — nauczane, ćwiczone i certyfikowane przy Bramie Dystryktu.",
+    bootStart: "Zacznij lekcję",
+    langLabel: "Język",
+    hubLink: "Wejdź do świata centralnego →",
+  },
 };
+
+function t() {
+  return COPY[state.locale] || COPY.en;
+}
+
+function stepLabel(step) {
+  const labels = t().stepLabels;
+  return labels[step._labelKey] || labels[step.type] || step.type;
+}
 
 const state = {
   // Embedded, the host seeds the language the world is already speaking; standalone this is
@@ -60,6 +227,17 @@ const state = {
   hinted: {},
   history: [],
   completeEmitted: false,
+  // How many times each item has been answered, and how many of those were wrong. Feeds the
+  // remedial draw (design/adaptive-engine.md §6.2 wants FRESH items on a re-teach, not a replay),
+  // so an item the player has never seen always outranks one they have.
+  seen: {},
+  wrong: {},
+  // The live playlist. Normally the lesson's own `sequence`; during a remedial cycle it is replaced
+  // by [re-teach, guided, independent(weak KPs only), certification] so the player never walks back
+  // through the 14 knowledge points they already proved (design/world.md: "a player never re-proves
+  // a knowledge point they've already mastered").
+  playlist: null,
+  remedial: null,
 };
 
 const app = document.getElementById("app");
@@ -233,9 +411,24 @@ function findDistractorFeedback(item, userRaw) {
   return null;
 }
 
+// Item exposure, used only by the remedial draw. Counted on the player's answer rather than on the
+// render so a repaint (feedback banner, locale hop) does not inflate it.
+function markSeen(item, ok) {
+  if (!item?.id) return;
+  state.seen[item.id] = (state.seen[item.id] || 0) + 1;
+  if (!ok) state.wrong[item.id] = (state.wrong[item.id] || 0) + 1;
+}
+
 function recordMastery(item, ok) {
   const kpIds = item.kpIds || (item._kpGroup ? [item._kpGroup] : []);
+  // Inside a remedial cycle only the KPs being re-taught may be scored. Several independent items
+  // are authored against more than one KP (i-trans-multistep-* also carry ADD/SUB/MUL/DIV), so
+  // without this filter a remedial pass on ALG1-TRANS-MULTISTEP would silently reopen the tally on
+  // four knowledge points the player had already certified — exactly the re-proving design/world.md
+  // rules out ("a player never re-proves a knowledge point they've already mastered").
+  const scope = state.remedial?.kps || null;
   for (const kp of kpIds) {
+    if (scope && !scope.includes(kp)) continue;
     if (!state.mastery[kp]) state.mastery[kp] = { correct: 0, total: 0 };
     state.mastery[kp].total += 1;
     if (ok) state.mastery[kp].correct += 1;
@@ -298,6 +491,22 @@ function saveRun() {
         hinted: state.hinted,
         history: state.history,
         completeEmitted: state.completeEmitted,
+        seen: state.seen,
+        wrong: state.wrong,
+        // Item IDs only, never the item objects: the drawn set has to survive a reload byte-for-byte
+        // (re-running the draw would hand the player a different set mid-pass), but 90 inlined item
+        // objects would not fit comfortably in localStorage.
+        remedial: state.remedial
+          ? {
+              cycle: state.remedial.cycle,
+              kps: state.remedial.kps,
+              guidedIds: state.remedial.plan.guided.map((i) => i.id),
+              indepIds: Object.fromEntries(
+                state.remedial.plan.indep.map((g) => [g.kpId, g.items.map((i) => i.id)])
+              ),
+              draw: state.remedial.plan.draw,
+            }
+          : null,
       })
     );
   } catch {
@@ -333,15 +542,23 @@ function resetRun() {
   state.hinted = {};
   state.history = [];
   state.completeEmitted = false;
+  state.seen = {};
+  state.wrong = {};
+  state.playlist = null;
+  state.remedial = null;
   saveRun();
 }
 
+function activeSequence() {
+  return state.playlist || state.lesson?.sequence || [];
+}
+
 function currentStep() {
-  return state.lesson.sequence[state.stepIndex];
+  return activeSequence()[state.stepIndex];
 }
 
 function progressPct() {
-  const totalSteps = state.lesson.sequence.length;
+  const totalSteps = activeSequence().length;
   const step = currentStep();
   const items = flattenItems(step);
   if (!items.length) return ((state.stepIndex) / totalSteps) * 100;
@@ -351,20 +568,184 @@ function progressPct() {
 
 function shell(inner) {
   const step = currentStep();
-  const label = STEP_LABELS[step.type] || step.type;
   return `
     <section class="panel">
       <div class="progress-wrap">
         <div class="progress-meta">
-          <span>Step ${state.stepIndex + 1} of ${state.lesson.sequence.length}</span>
+          <span>${escapeHtml(t().stepOf(state.stepIndex + 1, activeSequence().length))}</span>
           <span>${escapeHtml(state.lesson.title)}</span>
         </div>
         <div class="progress-track"><div class="progress-fill" style="width:${progressPct()}%"></div></div>
       </div>
-      <div class="step-chip">${escapeHtml(label)}</div>
+      <div class="step-chip">${escapeHtml(stepLabel(step))}</div>
       ${inner}
     </section>
   `;
+}
+
+// ---------------------------------------------------------------------------------------------
+// REMEDIAL RE-TEACH (design/adaptive-engine.md §6.2, design/in-world-integration.md §5)
+//
+// `on_acquisition_result(FAIL)` clears the FAILED KP's acquisition_attempt_log and calls
+// `trigger_remedial_reteach(kp_id)` — for that KP, not for the lesson. §5 spells out what the
+// pedagogy layer is supposed to do with that hook: "a fresh explicit-teach/guided-practice pass on
+// the weak cluster and a freshly-drawn set of independent items", entirely inside the Lumen
+// mentor's terminal, with the Gate Warden never on screen. What used to happen instead was a
+// single "Play again" button wired to resetRun() — a full 32-minute replay that re-proved the KPs
+// the player had already cleared, which design/world.md forbids outright.
+// ---------------------------------------------------------------------------------------------
+
+// Ranks a pool so the freshest material comes first: never-seen items beat seen ones, and among
+// equally-seen items the ones the player actually got wrong come first (that is the weak surface
+// form, and it is the one worth re-presenting).
+function drawFresh(pool, n) {
+  return pool
+    .map((item, i) => ({ item, i, seen: state.seen[item.id] || 0, wrong: state.wrong[item.id] || 0 }))
+    .sort((a, b) => a.seen - b.seen || b.wrong - a.wrong || a.i - b.i)
+    .slice(0, n)
+    .map((e) => e.item);
+}
+
+function stepsOfType(...types) {
+  return (state.lesson?.sequence || []).filter((s) => types.includes(s.type));
+}
+
+function failedKps() {
+  return worldGateState().kps.filter((k) => !k.passed).map((k) => k.kp);
+}
+
+function buildRemedialPlan(kps) {
+  // 1. Re-teach: only the modeling cards authored for the failed KPs. A card whose kpId already
+  //    passed is left out, so the player is not re-taught what they demonstrated.
+  const teach = [];
+  for (const step of stepsOfType("explicit_teach")) {
+    for (const m of step.modeling || []) if (kps.includes(m.kpId)) teach.push(m);
+  }
+
+  // 2. Guided: up to two guided/retrieval items per failed KP, freshest first, de-duplicated.
+  const guidedPool = stepsOfType("guided_practice", "retrieval").flatMap((s) => flattenItems(s));
+  const guided = [];
+  const takenIds = new Set();
+  for (const kp of kps) {
+    const cands = guidedPool.filter((it) => (it.kpIds || []).includes(kp) && !takenIds.has(it.id));
+    for (const it of drawFresh(cands, 2)) {
+      takenIds.add(it.id);
+      guided.push(it);
+    }
+  }
+
+  // 3. Independent: a freshly-drawn set from each failed KP's own pool, sized to that KP's
+  //    itemsRequired. `draw` records how much genuine freshness the authored pool could supply —
+  //    see the honesty note in the report; en.json sizes each pool to itemsRequired EXACTLY, so a
+  //    player who worked through all of step-08 has no unseen items left to draw.
+  const s8 = stepsOfType("independent_practice")[0];
+  const indep = [];
+  const draw = [];
+  for (const kp of kps) {
+    const group = (s8?.itemsByKp || []).find((g) => g.kpId === kp);
+    const pool = (group?.items || []).map((it) => ({ ...it, _kpGroup: kp }));
+    const need = state.lesson.masteryGates?.byKp?.[kp]?.itemsRequired ?? pool.length;
+    const picked = drawFresh(pool, need);
+    indep.push({ kpId: kp, items: picked });
+    draw.push({
+      kp,
+      poolSize: pool.length,
+      required: need,
+      unseenAvailable: pool.filter((it) => !state.seen[it.id]).length,
+      drawnUnseen: picked.filter((it) => !state.seen[it.id]).length,
+    });
+  }
+
+  return { kps, teach, guided, indep, draw };
+}
+
+function remedialPlaylist(plan) {
+  const c = t();
+  const steps = [];
+  if (plan.teach.length) {
+    steps.push({
+      stepId: "remedial-teach",
+      type: "explicit_teach",
+      _labelKey: "remedial_teach",
+      _remedial: true,
+      title: c.remedialTeachTitle,
+      kpIds: plan.kps,
+      modeling: plan.teach,
+    });
+  }
+  if (plan.guided.length) {
+    steps.push({
+      stepId: "remedial-guided",
+      type: "guided_practice",
+      _labelKey: "remedial_guided",
+      _remedial: true,
+      title: c.remedialGuidedTitle,
+      kpIds: plan.kps,
+      items: plan.guided,
+    });
+  }
+  steps.push({
+    stepId: "remedial-independent",
+    type: "independent_practice",
+    _labelKey: "remedial_independent",
+    _remedial: true,
+    title: c.remedialIndepTitle,
+    kpIds: plan.kps,
+    itemsByKp: plan.indep,
+  });
+  // The certification step is appended, not granted: advanceStep()'s gate check still refuses to
+  // serve it unless every one of the 17 KPs is clear (§2 — step-09 fires "only after step-08's
+  // mastery gate is fully met for all 17 KPs").
+  const cert = stepsOfType("in_world_application")[0];
+  if (cert) steps.push(cert);
+  return steps;
+}
+
+function startRemedial() {
+  const kps = failedKps();
+  if (!kps.length) return;
+  const plan = buildRemedialPlan(kps);
+  // §6.2's `kp_state.acquisition_attempt_log = []`, applied to the FAILED KPs only. The cleared
+  // KPs' tallies are deliberately left standing — that is what makes them un-re-provable.
+  for (const kp of kps) {
+    delete state.mastery[kp];
+    delete state.hinted[kp];
+  }
+  state.remedial = { cycle: (state.remedial?.cycle || 0) + 1, kps, plan };
+  state.playlist = remedialPlaylist(plan);
+  state.stepIndex = 0;
+  state.itemIndex = 0;
+  state.answered = false;
+  state.lastFeedback = null;
+  // A remedial pass that succeeds must be able to fire the world's unlock ceremony, which paint()
+  // emits exactly once per completion. Without this reset the gate could never open on a retry.
+  state.completeEmitted = false;
+  saveRun();
+  paint();
+}
+
+// Rebuilds a remedial cycle from the saved item IDs so closing the terminal mid-remedial and
+// walking back to it resumes the SAME drawn set rather than re-rolling it.
+function restoreRemedial(saved) {
+  if (!saved) return false;
+  const byId = new Map();
+  for (const step of state.lesson.sequence) for (const it of flattenItems(step)) byId.set(it.id, it);
+  const plan = {
+    kps: saved.kps || [],
+    teach: stepsOfType("explicit_teach").flatMap((s) =>
+      (s.modeling || []).filter((m) => (saved.kps || []).includes(m.kpId))
+    ),
+    guided: (saved.guidedIds || []).map((id) => byId.get(id)).filter(Boolean),
+    indep: (saved.kps || []).map((kp) => ({
+      kpId: kp,
+      items: ((saved.indepIds || {})[kp] || []).map((id) => byId.get(id)).filter(Boolean),
+    })),
+    draw: saved.draw || [],
+  };
+  if (!plan.indep.length) return false;
+  state.remedial = { cycle: saved.cycle || 1, kps: plan.kps, plan };
+  state.playlist = remedialPlaylist(plan);
+  return true;
 }
 
 function renderObjective(step) {
@@ -374,10 +755,10 @@ function renderObjective(step) {
   return shell(`
     <h2>${escapeHtml(step.title)}</h2>
     <p class="prompt">${escapeHtml(step.content?.objective || "")}</p>
-    <p class="meta">Success criteria</p>
+    <p class="meta">${escapeHtml(t().successCriteria)}</p>
     <ul class="criteria">${criteria}</ul>
     <div class="actions">
-      <button class="btn primary" data-action="next-step">Continue</button>
+      <button class="btn primary" data-action="next-step">${escapeHtml(t().continue)}</button>
     </div>
   `);
 }
@@ -396,7 +777,7 @@ function renderTeach(step) {
     <h2>${escapeHtml(step.title)}</h2>
     <ul class="modeling">${cards}</ul>
     <div class="actions">
-      <button class="btn primary" data-action="next-step">Continue to practice</button>
+      <button class="btn primary" data-action="next-step">${escapeHtml(t().continueToPractice)}</button>
     </div>
   `);
 }
@@ -432,7 +813,7 @@ function renderItemUI(item) {
           <div class="classify-row">
             <div>$${escapeHtml(label)}$</div>
             <select data-classify-key="${escapeHtml(label)}">
-              <option value="">Choose…</option>
+              <option value="">${escapeHtml(t().choose)}</option>
               ${opts}
             </select>
           </div>`;
@@ -442,9 +823,7 @@ function renderItemUI(item) {
   }
 
   const placeholder =
-    item.responseType === "free_response"
-      ? "Write your explanation…"
-      : "Type your answer…";
+    item.responseType === "free_response" ? t().placeholderLong : t().placeholderShort;
   const control =
     item.responseType === "free_response"
       ? `<textarea id="answer-input" rows="4" placeholder="${placeholder}"></textarea>`
@@ -460,8 +839,8 @@ function renderPractice(step) {
   if (!item) {
     return shell(`
       <h2>${escapeHtml(step.title)}</h2>
-      <p class="lede">No items in this step.</p>
-      <div class="actions"><button class="btn primary" data-action="next-step">Continue</button></div>
+      <p class="lede">${escapeHtml(t().noItems)}</p>
+      <div class="actions"><button class="btn primary" data-action="next-step">${escapeHtml(t().continue)}</button></div>
     `);
   }
 
@@ -483,7 +862,7 @@ function renderPractice(step) {
 
   return shell(`
     <h2>${escapeHtml(step.title)}</h2>
-    <p class="meta">Item ${state.itemIndex + 1} of ${items.length}${item.kpIds ? ` · ${item.kpIds.join(", ")}` : ""}</p>
+    <p class="meta">${escapeHtml(t().itemOf(state.itemIndex + 1, items.length))}${item.kpIds ? ` · ${escapeHtml(item.kpIds.join(", "))}` : ""}</p>
     ${masteryHtml}
     <div class="item-card">
       ${renderItemUI(item)}
@@ -491,12 +870,12 @@ function renderPractice(step) {
       <div class="actions">
         ${
           state.answered
-            ? `<button class="btn primary" data-action="next-item">Next</button>`
-            : `<button class="btn primary" data-action="check">Check</button>`
+            ? `<button class="btn primary" data-action="next-item">${escapeHtml(t().next)}</button>`
+            : `<button class="btn primary" data-action="check">${escapeHtml(t().check)}</button>`
         }
         ${
           item.responseType === "free_response" && !state.answered
-            ? `<button class="btn ghost" data-action="reveal">Show model answer</button>`
+            ? `<button class="btn ghost" data-action="reveal">${escapeHtml(t().reveal)}</button>`
             : ""
         }
       </div>
@@ -504,27 +883,106 @@ function renderPractice(step) {
   `);
 }
 
+// The Gate Warden's own name, as the locale authors it (framing.npc), with the parenthetical role
+// gloss trimmed: "Gate Warden (Lattice AI liaison)" -> "Gate Warden".
+function wardenName() {
+  const npc = stepsOfType("in_world_application")[0]?.framing?.npc || "";
+  return npc.replace(/\s*\([^)]*\)\s*$/, "").trim();
+}
+
+// The sealed readout, pulled out of the locale's own entryBeat.trigger exactly the way
+// game/src/LessonTerminal.js pulls it — §5 is explicit that on a miss this readout "does not
+// change, escalate, or add a scolding message", so the honest thing to show is the same string
+// the Gate outside is still displaying.
+function sealedReadoutLine() {
+  const trigger = state.lesson?.worldIntegration?.entryBeat?.trigger || "";
+  const quoted = trigger.match(/'([^']+)'/);
+  return (quoted ? quoted[1] : trigger).trim().replace(/\s*--\s*/g, " — ");
+}
+
+function masteryPills(gates) {
+  return gates
+    .map(([kp]) => {
+      const stats = state.mastery[kp] || { correct: 0, total: 0 };
+      const gate = state.lesson.masteryGates.byKp[kp];
+      return `<div class="mastery-pill ${kpPassed(kp) ? "pass" : "fail"}">${escapeHtml(kp)} ${stats.correct}/${gate.correctRequired}</div>`;
+    })
+    .join("");
+}
+
+// ---------------------------------------------------------------------------------------------
+// THE COMPLETION SCREEN — two genuinely different endings.
+//
+// This function used to emit the Gate Warden's "Certification accepted / Passage granted" hero
+// UNCONDITIONALLY, including the five unlocks, for a player who had cleared 14 of 17 gates and was
+// about to walk back out to a Gate still reading UNPROVEN PASSAGE. That broke four clauses at once:
+// in-world-integration.md §2 and §5 ("the Gate Warden does not speak until step-09"; "a player only
+// ever meets the Gate Warden once they're about to succeed... there is no designed 'meet the
+// Warden, fail, get turned away' beat"), §4 (the unlock list recited as fact when none of it
+// fired), and §5 + adaptive-engine.md §6.2 (a missed KP owes the player a remedial re-teach, not a
+// full replay).
+//
+// So: the hero is branched on the same `gatePassed` the world gate itself is wired to, and on a
+// miss the Warden is silent — the Lumen mentor's terminal, which has been the voice for steps
+// 00-08, stays the voice.
+// ---------------------------------------------------------------------------------------------
 function renderComplete() {
+  const gate = worldGateState();
+  return gate.gatePassed ? renderCertified(gate) : renderStillSealed(gate);
+}
+
+function renderCertified(gate) {
+  const c = t();
   const gates = Object.entries(state.lesson.masteryGates?.byKp || {});
-  const passed = gates.filter(([kp]) => kpPassed(kp)).length;
+  const exit = state.lesson.worldIntegration?.exitBeat || {};
+  // The closing beat is the locale's OWN approved line, not a paraphrase of it. Same for the unlock
+  // list: §4's five consequences are read straight out of exitBeat.unlocksOnMastery, so they are
+  // localized for free and can never drift from the contract the world layer honours.
+  const closing = String(exit.gateWardenClosingLine || "").replace(/^["']|["']$/g, "");
+  const sentences = closing.split(/(?<=\.)\s+/).filter(Boolean);
+  const unlocks = (exit.unlocksOnMastery || [])
+    .map((u) => `<li>${escapeHtml(u)}</li>`)
+    .join("");
   return `
-    <section class="panel complete-hero">
-      <p class="eyebrow">Gate Warden</p>
-      <p class="big">Certification accepted.</p>
-      <p class="lede">Passage granted. The Lattice is recomputing you — Fluency Rating up, Axion Boost unlocked, progress toward Riser.</p>
-      <p class="meta">Mastery gates cleared in this run: ${passed} / ${gates.length}</p>
-      <div class="mastery" style="text-align:left;margin-top:1.25rem">
-        ${gates
-          .map(([kp]) => {
-            const stats = state.mastery[kp] || { correct: 0, total: 0 };
-            const gate = state.lesson.masteryGates.byKp[kp];
-            return `<div class="mastery-pill ${kpPassed(kp) ? "pass" : "fail"}">${escapeHtml(kp)} ${stats.correct}/${gate.correctRequired}</div>`;
-          })
-          .join("")}
-      </div>
+    <section class="panel complete-hero" data-complete="passed">
+      <p class="eyebrow">${escapeHtml(wardenName())}</p>
+      <p class="big">${escapeHtml(sentences[0] || closing)}</p>
+      <p class="lede">${escapeHtml(sentences.slice(1).join(" "))}</p>
+      <p class="meta">${escapeHtml(c.gatesCleared(gate.passedCount, gates.length))}</p>
+      ${
+        unlocks
+          ? `<p class="meta" style="margin-top:1.1rem">${escapeHtml(c.unlocksTitle)}</p>
+             <ul class="criteria" data-unlocks style="text-align:left">${unlocks}</ul>`
+          : ""
+      }
+      <div class="mastery" style="text-align:left;margin-top:1.25rem">${masteryPills(gates)}</div>
       <div class="actions" style="justify-content:center">
-        <button class="btn primary" data-action="restart">Play again</button>
-        ${EMBED ? `<button class="btn ghost" data-action="return-to-gate">Return to the Gate</button>` : ""}
+        <button class="btn primary" data-action="restart">${escapeHtml(c.playAgain)}</button>
+        ${EMBED ? `<button class="btn ghost" data-action="return-to-gate">${escapeHtml(c.returnToGate)}</button>` : ""}
+      </div>
+    </section>
+  `;
+}
+
+function renderStillSealed(gate) {
+  const c = t();
+  const gates = Object.entries(state.lesson.masteryGates?.byKp || {});
+  const missed = gate.total - gate.passedCount;
+  // No Gate Warden eyebrow, no closing line, no unlock list — none of it happened. The mentor
+  // reports the state plainly: world.md §2.1's tone law plays failure "completely straight-faced...
+  // as a mildly annoying bureaucratic inconvenience rather than a tragedy", and the Warden's own
+  // persona is one that "simply will not act on an unproven request" — which it does by saying
+  // nothing at all.
+  return `
+    <section class="panel complete-hero" data-complete="missed">
+      <p class="eyebrow">${escapeHtml(c.mentorWho)}</p>
+      <p class="big">${escapeHtml(sealedReadoutLine())}</p>
+      <p class="lede">${escapeHtml(c.missLede(missed, gate.total, gate.passedCount))}</p>
+      <p class="meta">${escapeHtml(c.gatesCleared(gate.passedCount, gates.length))}</p>
+      <div class="mastery" style="text-align:left;margin-top:1.25rem">${masteryPills(gates)}</div>
+      <div class="actions" style="justify-content:center">
+        <button class="btn primary" data-action="remedial">${escapeHtml(c.remedialBtn)}</button>
+        ${EMBED ? `<button class="btn ghost" data-action="return-to-gate">${escapeHtml(c.returnToGate)}</button>` : ""}
       </div>
     </section>
   `;
@@ -532,7 +990,7 @@ function renderComplete() {
 
 function paint() {
   if (!state.lesson) return;
-  if (state.stepIndex >= state.lesson.sequence.length) {
+  if (state.stepIndex >= activeSequence().length) {
     app.innerHTML = renderComplete();
     renderMath(app);
     // Completing the sequence means step-09 (in_world_application) is finished, which
@@ -599,22 +1057,21 @@ function checkCurrent() {
   if (empty) {
     state.lastFeedback = {
       kind: "info",
-      text: "Enter an answer before checking.",
+      text: t().enterAnswer,
     };
     paint();
     return;
   }
 
   const ok = answersMatch(item, user);
+  markSeen(item, ok);
   if (step.type === "independent_practice") recordMastery(item, ok);
 
   let text;
   if (ok) {
-    text = item.feedback?.correct || "Correct.";
+    text = item.feedback?.correct || t().correct;
   } else {
-    text =
-      findDistractorFeedback(item, user) ||
-      "Not quite — try again, or continue and revisit this idea in the next items.";
+    text = findDistractorFeedback(item, user) || t().notQuite;
   }
 
   state.answered = true;
@@ -623,27 +1080,44 @@ function checkCurrent() {
   paint();
 }
 
-function nextItemOrStep() {
-  const step = currentStep();
-  const items = flattenItems(step);
+// Advances off `state.stepIndex`, refusing to serve the certification ceremony unless it has
+// actually been earned.
+//
+// design/in-world-integration.md §2: step-09 "fires only after step-08's mastery gate is fully met
+// for all 17 KPs", and its two call-outs are that "the Gate Warden does not speak until step-09"
+// and, §5, that "a player only ever meets the Gate Warden once they're about to succeed... there is
+// no designed 'meet the Warden, fail, get turned away' beat". Before this guard existed the player
+// walked 8 -> 9 -> 10 with no gate check at all, so a failing run got the whole Warden scene —
+// worldPrompt dialogue, "stabilizer load" framing, closing line — that it had not earned. Skipping
+// straight past it lands on the completion screen, which renders the honest sealed ending.
+function advanceStep() {
+  const seq = activeSequence();
+  let next = state.stepIndex + 1;
+  while (seq[next] && seq[next].type === "in_world_application" && !worldGateState().gatePassed) {
+    next += 1;
+  }
+  state.stepIndex = next;
+  state.itemIndex = 0;
   state.answered = false;
   state.lastFeedback = null;
-  if (state.itemIndex + 1 < items.length) {
-    state.itemIndex += 1;
-    paint();
-    return;
-  }
-  state.itemIndex = 0;
-  state.stepIndex += 1;
   paint();
 }
 
+function nextItemOrStep() {
+  const step = currentStep();
+  const items = flattenItems(step);
+  if (state.itemIndex + 1 < items.length) {
+    state.itemIndex += 1;
+    state.answered = false;
+    state.lastFeedback = null;
+    paint();
+    return;
+  }
+  advanceStep();
+}
+
 function nextStep() {
-  state.stepIndex += 1;
-  state.itemIndex = 0;
-  state.answered = false;
-  state.lastFeedback = null;
-  paint();
+  advanceStep();
 }
 
 app.addEventListener("click", (e) => {
@@ -657,15 +1131,17 @@ app.addEventListener("click", (e) => {
     resetRun();
     paint();
   }
+  if (action === "remedial") startRemedial();
   if (action === "return-to-gate") postToHost("axiom-lesson-close", {});
   if (action === "reveal") {
     const item = flattenItems(currentStep())[state.itemIndex];
     const model = acceptList(item.correctAnswer).join(" · ");
     state.lastFeedback = {
       kind: "info",
-      text: `Model answer: ${model}`,
+      text: `${t().modelAnswer}: ${model}`,
     };
     state.answered = true;
+    markSeen(item, false);
     if (currentStep().type === "independent_practice") {
       // Reveal does not count as correct for mastery
       recordMastery(item, false);
@@ -684,14 +1160,33 @@ app.addEventListener("keydown", (e) => {
   }
 });
 
+// The boot screen and topbar are authored in index.html in English. They are the first and last
+// thing a Spanish or Polish player reads, so they get localized here off the same COPY table rather
+// than being left as an English frame around localized content.
+function syncStaticChrome() {
+  const c = t();
+  document.documentElement.lang = state.locale;
+  const set = (sel, text) => {
+    const el = document.querySelector(sel);
+    if (el) el.textContent = text;
+  };
+  set("#boot .eyebrow", c.bootEyebrow);
+  set("#boot h1", c.bootTitle);
+  set("#boot .lede", c.bootLede);
+  set("#start-btn", c.bootStart);
+  set(".locale-label", c.langLabel);
+  set("a.hub-link", c.hubLink);
+}
+
 async function boot() {
   try {
     state.lesson = await loadLesson(state.locale);
-    bootStatus.textContent = `${state.lesson.title} · ${state.lesson.sequence.length} steps loaded.`;
+    bootStatus.textContent = t().bootLoaded(state.lesson.title, state.lesson.sequence.length);
     startBtn.disabled = false;
+    syncStaticChrome();
     postToHost("axiom-lesson-ready", { locale: state.locale, title: state.lesson.title });
   } catch (err) {
-    bootStatus.textContent = `Could not load lesson: ${err.message}`;
+    bootStatus.textContent = t().bootFailed(err.message);
     startBtn.disabled = true;
   }
 }
@@ -708,6 +1203,18 @@ function resumeSavedRun() {
   state.hinted = saved.hinted || {};
   state.history = saved.history || [];
   state.completeEmitted = !!saved.completeEmitted;
+  state.seen = saved.seen || {};
+  state.wrong = saved.wrong || {};
+  // A remedial cycle is a playlist the lesson JSON does not contain, so it has to be rebuilt from
+  // the saved draw before stepIndex means anything. If it cannot be rebuilt (older save, missing
+  // ids), fall back to the base sequence rather than resuming into a step that does not exist.
+  state.playlist = null;
+  state.remedial = null;
+  if (saved.remedial && !restoreRemedial(saved.remedial)) {
+    state.stepIndex = 0;
+    state.itemIndex = 0;
+  }
+  if (state.stepIndex > activeSequence().length) state.stepIndex = activeSequence().length;
   // Deliberately not restored: `answered` / `lastFeedback`. Re-entering the terminal should
   // re-present the current item cleanly, not resurrect a feedback banner from another session.
   state.answered = false;
@@ -724,7 +1231,8 @@ localeSelect.addEventListener("change", async () => {
   state.locale = localeSelect.value;
   localStorage.setItem("axiom-locale", state.locale);
   postToHost("axiom-lesson-locale", { locale: state.locale });
-  bootStatus.textContent = "Loading…";
+  bootStatus.textContent = t().bootLoading;
+  syncStaticChrome();
   startBtn.disabled = true;
   await boot();
   if (state.lesson && !app.querySelector("#boot")) {
@@ -746,7 +1254,18 @@ if (EMBED) {
 // full 128-item lesson from the item data instead of scraping rendered text, which is the only way
 // a mastery-gate run is verifiable end to end in reasonable time. Read-only from the outside; the
 // player never consults it.
-window.__axiomPlayerDebug = { state, flattenItems, worldGateState, kpPassed };
+window.__axiomPlayerDebug = {
+  state,
+  flattenItems,
+  worldGateState,
+  kpPassed,
+  // The live playlist, which is the base sequence outside a remedial cycle and the re-teach
+  // playlist inside one. A harness driving the lesson must read THIS, not lesson.sequence.
+  sequence: activeSequence,
+  failedKps,
+  startRemedial,
+  copy: t,
+};
 
 startBtn.disabled = true;
 boot().then(() => {

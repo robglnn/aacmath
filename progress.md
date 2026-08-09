@@ -83,7 +83,49 @@ Also added `.gitignore` — `node_modules` alone was 71 MB, and the visual-revie
 |---|-------|--------|-------|
 | 1 | Build 3D game for Pages | ✅ | `game/vite.config.js` added: `base: "./"` (relative, so it works at a Pages subpath, a custom domain, or off the filesystem without hardcoding the repo name) and `outDir: "../docs/game"` so it lands inside the folder the workflow already deploys, alongside the lesson player rather than replacing it. Build verified working (20 modules, ~614 kB — three.js dominates, warning limit raised to 900 kB rather than silenced). **Not yet built for real: the materials agent is mid-edit on World.js and building now would publish a half-finished state.** |
 | 2 | Cross-link the two halves | ✅ | Added an "Enter the Hub World →" link in the lesson player's topbar (`docs/index.html` + `.hub-link` style in `docs/css/player.css`), so the published lesson and the published hub reach each other. Lesson player deliberately stays at the docs root so the existing published URL does not break. |
-| 3 | Wire Lesson 1 into the 3D world | 🔶 | In flight. The lesson JSON turned out to already carry a `worldIntegration` block written for exactly this: entry beat at the *District Gate (Algebra Ring)*, triggered by approach, with the readout "UNPROVEN PASSAGE — THE LATTICE IS NOT CONVINCED", delivered through an in-world *Axion terminal* rather than a menu screen, and an exit beat where the gate dissolves on mastery. Builder briefed to **reuse `docs/js/player.js`** rather than re-implement the lesson renderer — it already passed its own gauntlet, and reforking it would risk regressing the pedagogy sequence, KaTeX, or the mastery-gate logic. |
+### 🚀 LESSON 1 NOW PLAYABLE INSIDE THE HUB WORLD — published, commit `869f6f4`
+
+The two halves of this project are connected. Walk to the District Gate at the plaza rim, press `E` at the Axion terminal, and Lesson 1 runs *in the world*; clear all 17 knowledge-point gates and the seal dissolves and lets you through.
+
+**The key architectural decision: the lesson renderer was reused, not reimplemented.** The terminal iframes the already-published player (`docs/index.html?embed=1&locale=xx`). Zero lines of grading, sequencing or paint logic were copied — changes to `docs/js/player.js` are additive and `EMBED`-gated. `game/src/lessonSource.js` resolves `../` in production (`docs/game/` → `docs/`) and a read-only vite mount in dev, so dev and prod point at *one copy* rather than a fork. That mattered because the renderer had already passed its own critic gauntlet; a fork would have silently drifted from the pedagogy sequence, KaTeX handling and mastery logic that were won there.
+
+**Independently verified by me against the production build served over HTTP at `/game/`** (not the dev server):
+
+| Check | Result |
+|---|---|
+| Sealed gate blocks a running player | peak r **24.47** vs seal face 25.33 |
+| KaTeX in each language | **37 nodes** in EN, ES and PL |
+| All 128 items answered from the lesson's own model answers | **0 grading failures** |
+| Knowledge-point gates | **17/17**, `gatePassed: true` |
+| Seal dissolves and collider is spliced | colliders **81 → 80** |
+| Player walks through | peak r **47.07** |
+| State survives reload | `sealed: false`, `sealVisible: false` |
+| Deliberate failing run (negative control) | 0/17, `gatePassed: false`, gate stays **sealed** |
+| Console errors / failed requests | **0 / 0** |
+
+No visual regression: head/crown 0.00% near-clipped, sun invariant 1.610 (baseline 1.610), hero shadow aspect 2.8 (baseline 2.8).
+
+Deploy succeeded in 41s; new bundle `index-BJn4QqYr.js` confirmed live.
+
+**Honest flag from the builder, now task #17:** walking through the *open* gate leads off the 42-unit ground disc, so the player falls and respawns. That rim behaviour is pre-existing — but the gate now actively invites players in that direction, so the district beyond it is the obvious next piece.
+
+### 🐛 CRITIC FAILED IT — the failure path lied to the player
+
+A fresh critic drove a real **partial** run (one KP wrong throughout, plus a model-answer reveal on another) and found the wiring's *mechanics* were correct — `gatePassed:false`, `passedCount:14/17`, gate still sealed, persistence right — but what the player is **shown** was not.
+
+The terminal's title bar read "District Gate · sealed · 14/17 gates cleared" while four lines below, the completion screen said: *"**GATE WARDEN** — Certification accepted. Passage granted. The Lattice is recomputing you — Fluency Rating up, Axion Boost unlocked, progress toward Riser."* `renderComplete` emitted that hero **unconditionally**, never consulting `gatePassed`. So a failing student was congratulated, told all five unlocks fired, then walked into a gate still reading "UNPROVEN PASSAGE."
+
+That breaks four spec clauses at once: the Gate Warden must not speak until step-09 and only after all 17 KPs pass; there is explicitly "no designed 'meet the Warden, fail, get turned away' beat"; a missed KP must trigger a **remedial re-teach of the weak cluster with freshly-drawn items** (what existed was one "restart" button wiping `stepIndex` to 0 and replaying the whole ~32-minute lesson, re-proving 14 already-cleared KPs — itself a violation of "a player never re-proves a knowledge point they've already mastered"); and the unlock list was recited as fact when none of it fired.
+
+**Why it shipped:** `verify_wire.mjs` only asserted the all-correct happy path. The branch where the world and the fiction disagree was untested. This is the sharpest illustration in the whole project of why the critic must be a *separate* agent — the builder's harness tested exactly the path it was designed for.
+
+Fix dispatched: branch completion on `gatePassed`, suppress the Warden on a miss, replace `resetRun()` with a remedial re-teach of only the failed clusters using fresh items, and localize the closing beat (`renderComplete` hero copy and `STEP_LABELS` were hardcoded English, so ES/PL players got an untranslated ending even though `gateWardenClosingLine` *is* localized). Harness to be extended to cover the miss path, the remedial path, and the localized ending — the gap that let this through.
+
+Critic also confirmed the hints rule is genuinely enforced, not merely claimed.
+
+| # | Piece | Status | Notes |
+|---|-------|--------|-------|
+| 3 | Wire Lesson 1 into the 3D world | ✅ | In flight. The lesson JSON turned out to already carry a `worldIntegration` block written for exactly this: entry beat at the *District Gate (Algebra Ring)*, triggered by approach, with the readout "UNPROVEN PASSAGE — THE LATTICE IS NOT CONVINCED", delivered through an in-world *Axion terminal* rather than a menu screen, and an exit beat where the gate dissolves on mastery. Builder briefed to **reuse `docs/js/player.js`** rather than re-implement the lesson renderer — it already passed its own gauntlet, and reforking it would risk regressing the pedagogy sequence, KaTeX, or the mastery-gate logic. |
 | 4 | Wire knowledge graph / standards / adaptive spec | ⬜ | `content/knowledge-graph/`, `content/standards/`, `design/adaptive-engine.md` all critic-passed but inert. Mastery gating is part of piece 3; graph-driven sequencing and standards reporting follow. |
 | 5 | Commit + push to publish | ✅ | Done — see above. Republish after each wiring round. |
 
