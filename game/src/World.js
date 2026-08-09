@@ -433,7 +433,7 @@ function contactShadowTexture(strength) {
   return tex;
 }
 
-function makeContactShadow(radius, strength = 0.7, y = 0.014) {
+export function makeContactShadow(radius, strength = 0.7, y = 0.014) {
   const mesh = new THREE.Mesh(
     new THREE.PlaneGeometry(radius * 2, radius * 2),
     new THREE.MeshBasicMaterial({
@@ -485,6 +485,45 @@ const HAZE_COLOR = 0x96c6e4;
 const HAZE_R0 = 22;
 const HAZE_R1 = 42; // the ground disc's rim
 const HAZE_MAX = 0.93;
+
+// ---------------------------------------------------------------------------------------------
+// LESSON 1'S DISTRICT GATE — world anchor.
+//
+// design/in-world-integration.md §1 places Lesson 1 at "Meridian, District Gate (Algebra Ring)",
+// the threshold a Null-Candidate clears before the Ring's interior opens, and world.md §4's 4:00
+// beat has the player *walk* to it after the build-prompt tutorial. So it terminates one of the
+// four processional walkways rather than sitting in the middle of the plaza:
+//
+//   theta 225deg  — the walkway that runs off the player's forward-left at spawn. It already
+//                   carries a ceremonial gate arch at r=17.5, so the approach reads as a
+//                   processional one (arch -> mentor terminal -> sealed gate) instead of a prop
+//                   dropped on open ground. It is inside the default ~94deg view cone at spawn,
+//                   so the gate is visible from the moment the player arrives.
+//   r = 25.5      — just past the 25-unit paved plaza's rim, i.e. literally at the district
+//                   threshold. Kept under r=27 deliberately: hubHaze() starts washing geometry
+//                   out at r=22 and reaches 21% by r=30, and this is the one structure in the
+//                   hub whose SIGNAGE has to stay legible. At 25.5 the haze term is 3.5%.
+//   terminal 21.6 — the Lumen mentor's Axion terminal stands ~4 units in front of the seal, on
+//                   the plaza proper, so the player meets the mentor before the Gate Warden's
+//                   readout (in-world-integration.md §2: the Warden does not speak until step-09).
+//
+// Exported because DistrictGate.js builds against it and buildWorld() below needs it to keep
+// scatter props (trees, pylons, crowd knots) out of the approach.
+export const DISTRICT_GATE = {
+  theta: (5 * Math.PI) / 4,
+  radius: 25.5,
+  terminalOffset: 3.9,
+  // radius of the prop keep-out around the gate's own footprint
+  clearRadius: 13,
+  // half-width of the approach corridor: the sightline down the walkway from the ceremonial arch
+  // to the gate readout. Measured, not guessed — the mid-ring heraldry banner at r=20 sits 0.14
+  // units off this centreline and stood squarely in front of the readout.
+  corridorHalfWidth: 4.6,
+};
+DISTRICT_GATE.x = Math.cos(DISTRICT_GATE.theta) * DISTRICT_GATE.radius;
+DISTRICT_GATE.z = Math.sin(DISTRICT_GATE.theta) * DISTRICT_GATE.radius;
+DISTRICT_GATE.ux = Math.cos(DISTRICT_GATE.theta);
+DISTRICT_GATE.uz = Math.sin(DISTRICT_GATE.theta);
 function hubHaze(r) {
   const t = Math.max(0, Math.min(1, (r - HAZE_R0) / (HAZE_R1 - HAZE_R0)));
   return Math.pow(t, 1.6) * HAZE_MAX;
@@ -620,7 +659,7 @@ function facetTint(geo, segments, seed, spread, coreDir, coreGain) {
 // so the low raking sun lights one wall of every joint and shadows the other, and each paver
 // picks up its own slightly different shading. That is the difference between "a beige expanse
 // with hairline seams" and stone.
-function normalMapFromHeight(draw, size, strength) {
+export function normalMapFromHeight(draw, size, strength) {
   const canvas = document.createElement("canvas");
   canvas.width = size;
   canvas.height = size;
@@ -656,7 +695,7 @@ function normalMapFromHeight(draw, size, strength) {
 }
 
 // Wrap a canvas painted by `draw` as a linear (data) texture — used for roughness maps.
-function makeDataTexture(draw, size, height = size) {
+export function makeDataTexture(draw, size, height = size) {
   const canvas = document.createElement("canvas");
   canvas.width = size;
   canvas.height = height;
@@ -1520,7 +1559,7 @@ function makeDaisTexture(emissiveOnly) {
   return texture;
 }
 
-function addCollider(colliders, mesh, opts = {}) {
+export function addCollider(colliders, mesh, opts = {}) {
   mesh.updateMatrixWorld(true);
   const box = new THREE.Box3().setFromObject(mesh);
   colliders.push({ mesh, box, static: true, ...opts });
@@ -4093,6 +4132,19 @@ export function buildWorld(scene) {
   // hub centre so its cloth reads broadside rather than edge-on.
   const bannerColors = [0x2b6fd1, 0xd13b3b, 0xe0b23a, 0x5a3bd1];
   const banners = [];
+
+  // The District Gate stands at the end of one processional walkway and the player has to be able
+  // to see its readout and reach its terminal on foot. Everything scattered around the hub —
+  // banners, trees, obelisk pylons, crowd knots — is therefore placed by rejection out of two
+  // regions: the gate's own footprint, and the sightline corridor leading up to it. The gate is
+  // not moved to dodge the scatter; the scatter is moved, because the gate's position is fixed by
+  // the walkway it terminates and the scatter's is not.
+  const clearsGate = (x, z, pad = 0) => {
+    if (Math.hypot(x - DISTRICT_GATE.x, z - DISTRICT_GATE.z) <= DISTRICT_GATE.clearRadius + pad) return false;
+    const along = x * DISTRICT_GATE.ux + z * DISTRICT_GATE.uz;
+    const across = Math.abs(x * DISTRICT_GATE.uz - z * DISTRICT_GATE.ux);
+    return !(across < DISTRICT_GATE.corridorHalfWidth + pad && along > 8 && along < DISTRICT_GATE.radius + 1);
+  };
   // r=15 keeps the inner ring clear of the 13-unit tier so pole bases aren't buried in it.
   // The per-ring colour rotation stops one bearing from showing the same colour at all
   // three depths, which is what made the first pass look like a wall of gold on one side.
@@ -4104,7 +4156,13 @@ export function buildWorld(scene) {
   for (let ri = 0; ri < bannerRings.length; ri++) {
     const ring = bannerRings[ri];
     for (let i = 0; i < ring.count; i++) {
-      const angle = (i / ring.count) * Math.PI * 2 + ring.offset;
+      let angle = (i / ring.count) * Math.PI * 2 + ring.offset;
+      // Exactly one banner in the set (mid ring, r=20, bearing 225.4deg) lands 0.14 units off the
+      // gate's centreline, i.e. dead in front of the readout. Walked around its own ring in
+      // fixed steps rather than deleted, so the ring keeps its count and its depth read.
+      for (let t = 0; t < 8 && !clearsGate(Math.cos(angle) * ring.r, Math.sin(angle) * ring.r, 1.0); t++) {
+        angle += Math.PI / 10;
+      }
       const bx = Math.cos(angle) * ring.r;
       const bz = Math.sin(angle) * ring.r;
       banners.push(
@@ -4124,8 +4182,14 @@ export function buildWorld(scene) {
   for (let i = 0; i < 4; i++) buildGateArch(scene, colliders, Math.PI / 4 + (i / 4) * Math.PI * 2, 17.5);
 
   for (let i = 0; i < 30; i++) {
-    const angle = rng() * Math.PI * 2;
-    const r = 14 + rng() * 26;
+    let angle = rng() * Math.PI * 2;
+    let r = 14 + rng() * 26;
+    // Bounded retry, not a while(true): the keep-out covers ~4% of the belt's area, so a handful
+    // of attempts is overwhelmingly enough, and a fixed bound cannot hang the build.
+    for (let t = 0; t < 12 && !clearsGate(Math.cos(angle) * r, Math.sin(angle) * r); t++) {
+      angle = rng() * Math.PI * 2;
+      r = 14 + rng() * 26;
+    }
     const x = Math.cos(angle) * r;
     const z = Math.sin(angle) * r;
     const { group: treeGroup, trunk } = buildTree(rng, x, z);
@@ -4156,9 +4220,14 @@ export function buildWorld(scene) {
     // figure ended up 1.15 units from the lens, filling the bottom-right corner as an
     // unidentifiable pale wedge. Clusters now start at 15, so the closest a member can get is
     // r~12.5, comfortably outside the camera and reading as mid-ground crowd.
-    const cR = 15 + rng() * 23;
-    const cx = Math.cos(cAngle) * cR;
-    const cz = Math.sin(cAngle) * cR;
+    let cR = 15 + rng() * 23;
+    let cAngle2 = cAngle;
+    for (let t = 0; t < 12 && !clearsGate(Math.cos(cAngle2) * cR, Math.sin(cAngle2) * cR, 1.5); t++) {
+      cAngle2 = rng() * Math.PI * 2;
+      cR = 15 + rng() * 23;
+    }
+    const cx = Math.cos(cAngle2) * cR;
+    const cz = Math.sin(cAngle2) * cR;
     // taller/closer clusters sit on the tier top, so lift them onto whichever deck they land on
     const deckY = cR < 12.4 ? 0.45 : 0;
     const members = 2 + Math.floor(rng() * 4);
@@ -4177,8 +4246,12 @@ export function buildWorld(scene) {
   }
 
   for (let i = 0; i < 9; i++) {
-    const angle = rng() * Math.PI * 2;
-    const r = 20 + rng() * 14;
+    let angle = rng() * Math.PI * 2;
+    let r = 20 + rng() * 14;
+    for (let t = 0; t < 12 && !clearsGate(Math.cos(angle) * r, Math.sin(angle) * r, 1.0); t++) {
+      angle = rng() * Math.PI * 2;
+      r = 20 + rng() * 14;
+    }
     const { group: pylonGroup, shaft } = buildPylon(rng);
     pylonGroup.position.set(Math.cos(angle) * r, 0, Math.sin(angle) * r);
     recedeIntoHaze(pylonGroup, r);

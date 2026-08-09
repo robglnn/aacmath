@@ -4,6 +4,32 @@ const LOCALE_FILES = {
   pl: "./data/pl.json",
 };
 
+// ---------------------------------------------------------------------------------------------
+// EMBEDDED MODE (?embed=1)
+//
+// This page is also the lesson surface inside the 3D hub: the game opens it in an iframe as the
+// Lumen mentor's in-world Axion terminal (game/src/LessonTerminal.js). Everything below is
+// ADDITIVE and gated on `EMBED` — the standalone player's boot flow, rendering, answer matching,
+// feedback and mastery tally are untouched, because that behaviour passed its own critic gauntlet
+// and the game must not fork it.
+//
+// What embedded mode adds: (a) a saved run so closing the terminal and walking away doesn't lose
+// progress, (b) a postMessage feed so the world can seal/unseal the District Gate off the lesson's
+// own masteryGates.byKp, (c) small chrome trims so the page reads as a terminal rather than a site.
+// ---------------------------------------------------------------------------------------------
+const QUERY = new URLSearchParams(location.search);
+const EMBED = QUERY.get("embed") === "1";
+const RUN_KEY = "axiom-run-v1";
+
+function postToHost(type, payload) {
+  if (!EMBED || window.parent === window) return;
+  try {
+    window.parent.postMessage({ type, ...payload }, window.location.origin);
+  } catch {
+    /* host went away; the lesson keeps working standalone */
+  }
+}
+
 const STEP_LABELS = {
   objective_intro: "Objective",
   explicit_teach: "I Do",
@@ -14,7 +40,12 @@ const STEP_LABELS = {
 };
 
 const state = {
-  locale: localStorage.getItem("axiom-locale") || "en",
+  // Embedded, the host seeds the language the world is already speaking; standalone this is
+  // exactly the previous behaviour.
+  locale:
+    (EMBED && LOCALE_FILES[QUERY.get("locale")] ? QUERY.get("locale") : null) ||
+    localStorage.getItem("axiom-locale") ||
+    "en",
   lesson: null,
   stepIndex: 0,
   itemIndex: 0,
@@ -22,7 +53,13 @@ const state = {
   answered: false,
   lastFeedback: null,
   mastery: {},
+  // KPs on which the model answer was revealed. masteryGates.byKp[...].hintsAllowed is false for
+  // every KP in this lesson, and design/adaptive-engine.md is explicit that "no hints" is a hard
+  // requirement rather than a scoring weight — so a revealed KP cannot clear its world gate even
+  // if the remaining items are answered correctly.
+  hinted: {},
   history: [],
+  completeEmitted: false,
 };
 
 const app = document.getElementById("app");
@@ -215,6 +252,70 @@ function kpPassed(kpId) {
   );
 }
 
+// The world-facing view of the same tally kpPassed() renders, with the one extra condition the
+// world gate has to honour: hintsAllowed:false. Kept separate from kpPassed() on purpose — the
+// in-page mastery pills keep rendering exactly what they always rendered.
+function worldGateState() {
+  const gates = Object.entries(state.lesson?.masteryGates?.byKp || {});
+  const kps = gates.map(([kp, gate]) => {
+    const stats = state.mastery[kp] || { correct: 0, total: 0 };
+    const hinted = !!state.hinted[kp];
+    return {
+      kp,
+      correct: stats.correct,
+      total: stats.total,
+      itemsRequired: gate.itemsRequired,
+      correctRequired: gate.correctRequired,
+      hinted,
+      passed:
+        stats.total >= gate.itemsRequired &&
+        stats.correct >= gate.correctRequired &&
+        (gate.hintsAllowed === false ? !hinted : true),
+    };
+  });
+  const passedCount = kps.filter((k) => k.passed).length;
+  return {
+    kps,
+    passedCount,
+    total: kps.length,
+    // The lesson-level gate, per masteryGates.policy: every KP's acquisition gate must be met.
+    gatePassed: kps.length > 0 && passedCount === kps.length,
+    locale: state.locale,
+  };
+}
+
+function saveRun() {
+  if (!EMBED) return;
+  try {
+    localStorage.setItem(
+      RUN_KEY,
+      JSON.stringify({
+        v: 1,
+        locale: state.locale,
+        stepIndex: state.stepIndex,
+        itemIndex: state.itemIndex,
+        mastery: state.mastery,
+        hinted: state.hinted,
+        history: state.history,
+        completeEmitted: state.completeEmitted,
+      })
+    );
+  } catch {
+    /* quota/private mode — the run just won't survive a reload */
+  }
+}
+
+function loadRun() {
+  if (!EMBED) return null;
+  try {
+    const raw = localStorage.getItem(RUN_KEY);
+    const saved = raw ? JSON.parse(raw) : null;
+    return saved && saved.v === 1 ? saved : null;
+  } catch {
+    return null;
+  }
+}
+
 async function loadLesson(locale) {
   const url = LOCALE_FILES[locale] || LOCALE_FILES.en;
   const res = await fetch(url);
@@ -229,7 +330,10 @@ function resetRun() {
   state.answered = false;
   state.lastFeedback = null;
   state.mastery = {};
+  state.hinted = {};
   state.history = [];
+  state.completeEmitted = false;
+  saveRun();
 }
 
 function currentStep() {
@@ -420,6 +524,7 @@ function renderComplete() {
       </div>
       <div class="actions" style="justify-content:center">
         <button class="btn primary" data-action="restart">Play again</button>
+        ${EMBED ? `<button class="btn ghost" data-action="return-to-gate">Return to the Gate</button>` : ""}
       </div>
     </section>
   `;
@@ -430,6 +535,17 @@ function paint() {
   if (state.stepIndex >= state.lesson.sequence.length) {
     app.innerHTML = renderComplete();
     renderMath(app);
+    // Completing the sequence means step-09 (in_world_application) is finished, which
+    // design/in-world-integration.md §4 names as the moment the world-layer unlocks fire — gated
+    // on step-08's per-KP acquisition gates, which is what `gatePassed` reports. Emitted once per
+    // completion so a repaint can't re-fire the ceremony.
+    const gate = worldGateState();
+    if (!state.completeEmitted) {
+      state.completeEmitted = true;
+      postToHost("axiom-lesson-complete", gate);
+    }
+    postToHost("axiom-lesson-progress", { stepIndex: state.stepIndex, stepType: "complete", ...gate });
+    saveRun();
     return;
   }
   const step = currentStep();
@@ -445,6 +561,13 @@ function paint() {
       el.querySelector("input").checked = true;
     });
   });
+
+  postToHost("axiom-lesson-progress", {
+    stepIndex: state.stepIndex,
+    stepType: step.type,
+    ...worldGateState(),
+  });
+  saveRun();
 }
 
 function readUserAnswer(item) {
@@ -534,6 +657,7 @@ app.addEventListener("click", (e) => {
     resetRun();
     paint();
   }
+  if (action === "return-to-gate") postToHost("axiom-lesson-close", {});
   if (action === "reveal") {
     const item = flattenItems(currentStep())[state.itemIndex];
     const model = acceptList(item.correctAnswer).join(" · ");
@@ -545,6 +669,8 @@ app.addEventListener("click", (e) => {
     if (currentStep().type === "independent_practice") {
       // Reveal does not count as correct for mastery
       recordMastery(item, false);
+      // ...and, for the WORLD gate only, it is a hint: hintsAllowed is false on every KP here.
+      for (const kp of item.kpIds || (item._kpGroup ? [item._kpGroup] : [])) state.hinted[kp] = true;
     }
     paint();
   }
@@ -563,10 +689,30 @@ async function boot() {
     state.lesson = await loadLesson(state.locale);
     bootStatus.textContent = `${state.lesson.title} · ${state.lesson.sequence.length} steps loaded.`;
     startBtn.disabled = false;
+    postToHost("axiom-lesson-ready", { locale: state.locale, title: state.lesson.title });
   } catch (err) {
     bootStatus.textContent = `Could not load lesson: ${err.message}`;
     startBtn.disabled = true;
   }
+}
+
+// Embedded, the terminal is an in-world object the player walks away from and comes back to, so a
+// run has to survive being closed. Standalone, loadRun() returns null and this is a no-op.
+function resumeSavedRun() {
+  const saved = loadRun();
+  if (!saved || saved.locale !== state.locale) return false;
+  if (!saved.stepIndex && !saved.itemIndex && !saved.history?.length) return false;
+  state.stepIndex = saved.stepIndex || 0;
+  state.itemIndex = saved.itemIndex || 0;
+  state.mastery = saved.mastery || {};
+  state.hinted = saved.hinted || {};
+  state.history = saved.history || [];
+  state.completeEmitted = !!saved.completeEmitted;
+  // Deliberately not restored: `answered` / `lastFeedback`. Re-entering the terminal should
+  // re-present the current item cleanly, not resurrect a feedback banner from another session.
+  state.answered = false;
+  state.lastFeedback = null;
+  return true;
 }
 
 startBtn.addEventListener("click", () => {
@@ -577,6 +723,7 @@ startBtn.addEventListener("click", () => {
 localeSelect.addEventListener("change", async () => {
   state.locale = localeSelect.value;
   localStorage.setItem("axiom-locale", state.locale);
+  postToHost("axiom-lesson-locale", { locale: state.locale });
   bootStatus.textContent = "Loading…";
   startBtn.disabled = true;
   await boot();
@@ -586,5 +733,22 @@ localeSelect.addEventListener("change", async () => {
   }
 });
 
+// Esc inside the iframe belongs to the host: the player expects it to close the in-world terminal,
+// and a keydown in a nested browsing context never reaches the parent on its own.
+if (EMBED) {
+  document.body.classList.add("embed");
+  window.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") postToHost("axiom-lesson-close", {});
+  });
+}
+
+// Test seam, mirroring window.__axiomDebug in the 3D client: lets a headless harness drive the
+// full 128-item lesson from the item data instead of scraping rendered text, which is the only way
+// a mastery-gate run is verifiable end to end in reasonable time. Read-only from the outside; the
+// player never consults it.
+window.__axiomPlayerDebug = { state, flattenItems, worldGateState, kpPassed };
+
 startBtn.disabled = true;
-boot();
+boot().then(() => {
+  if (state.lesson && resumeSavedRun()) paint();
+});

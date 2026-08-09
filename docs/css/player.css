@@ -410,3 +410,32 @@ h2 { font-size: clamp(1.35rem, 3vw, 1.75rem); }
     align-items: flex-start;
   }
 }
+
+/* ---------------------------------------------------------------------------------------------
+   EMBEDDED MODE (?embed=1) — this page rendered inside the 3D hub as the Lumen mentor's in-world
+   Axion terminal (game/src/LessonTerminal.js). Trims only the SITE chrome; the lesson surface
+   itself is untouched, because design/in-world-integration.md §3's cognitive-load rule wants the
+   instructional content rendered exactly as bare as it already is.
+   --------------------------------------------------------------------------------------------- */
+
+/* The hub link points at docs/game/ — inside the terminal that would load the 3D world inside its
+   own lesson iframe. The language selector next to it stays: it is how EN/ES/PL work in-game. */
+body.embed .hub-link { display: none; }
+
+/* Stays sticky (as it is standalone) on purpose: the language selector lives in this bar and it is
+   the only way to switch EN/ES/PL from inside the game, so it must not scroll away mid-lesson. */
+body.embed .topbar { padding: 0.6rem 1rem; }
+
+body.embed .brand-mark { width: 1.6rem; height: 1.6rem; border-radius: 0.45rem; }
+body.embed .brand-name { font-size: 0.98rem; }
+body.embed .brand-sub { font-size: 0.7rem; }
+
+body.embed main {
+  width: min(760px, calc(100% - 1.5rem));
+  margin: 1rem auto 2rem;
+}
+
+/* The terminal frame supplies the surround, so the panel does not need a second drop shadow
+   floating on top of it. */
+body.embed .boot-screen,
+body.embed .panel { box-shadow: 0 8px 24px rgba(26, 35, 50, 0.08); }

@@ -9,6 +9,10 @@ export class InputManager {
     this.mouseButtonsDown = new Set();
     this.mouseButtonsPressed = new Set();
     this.wheelDelta = 0;
+    // Set while a modal in-world surface (the Axion terminal) owns the keyboard. Without it,
+    // typing an algebra answer containing "w"/"a"/"s"/"d" would also walk the character around
+    // behind the overlay, and Space would make him jump mid-sentence.
+    this.blocked = false;
 
     domElement.addEventListener("click", () => {
       if (!this.pointerLocked) domElement.requestPointerLock();
@@ -19,6 +23,7 @@ export class InputManager {
     });
 
     window.addEventListener("keydown", (e) => {
+      if (this.blocked) return;
       const key = e.code;
       if (!this.keys.has(key)) this.keysPressed.add(key);
       this.keys.add(key);
@@ -52,6 +57,21 @@ export class InputManager {
       },
       { passive: true }
     );
+  }
+
+  // Blocking also RELEASES everything currently held: the key that was down when the overlay
+  // opened would otherwise never see its keyup and the character would run on forever.
+  setBlocked(blocked) {
+    this.blocked = blocked;
+    if (blocked) {
+      this.keys.clear();
+      this.keysPressed.clear();
+      this.mouseButtonsDown.clear();
+      this.mouseButtonsPressed.clear();
+      this.mouseDX = 0;
+      this.mouseDY = 0;
+      this.wheelDelta = 0;
+    }
   }
 
   isDown(code) {

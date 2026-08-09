@@ -68,11 +68,24 @@ User redirected here: publish the latest game to GitHub Pages, and build/wire th
 
 | # | Piece | Status | Notes |
 |---|-------|--------|-------|
-| 1 | Build 3D game for Pages | 🔶 | `game/vite.config.js` added: `base: "./"` (relative, so it works at a Pages subpath, a custom domain, or off the filesystem without hardcoding the repo name) and `outDir: "../docs/game"` so it lands inside the folder the workflow already deploys, alongside the lesson player rather than replacing it. Build verified working (20 modules, ~614 kB — three.js dominates, warning limit raised to 900 kB rather than silenced). **Not yet built for real: the materials agent is mid-edit on World.js and building now would publish a half-finished state.** |
+### 🚀 PUBLISHED AND VERIFIED LIVE
+
+- **https://robglnn.github.io/aacmath/** — Lesson 1 player (EN/ES/PL), with a new "Enter the Hub World →" link
+- **https://robglnn.github.io/aacmath/game/** — the 3D hub world
+
+Commit `6c83b25`, 44 files, deploy run succeeded in 16s. Verified after deploy: both URLs return 200, the game's hashed asset bundle returns 200, and the cross-link is present in the served HTML.
+
+Verification was done *before* pushing, not just after, using a purpose-built harness (`game/scratch/verify_build.mjs`) that serves `docs/` over plain HTTP and loads `/game/` exactly the way Pages will. This catches what a dev-server screenshot cannot: a wrong base path, a missing asset, or a runtime error that only appears in the minified production bundle. Result: booted, canvas present, 75 colliders, player at y=2.2, **zero console errors, zero failed requests**.
+
+Also added `.gitignore` — `node_modules` alone was 71 MB, and the visual-review loop generates render output continuously that is not a deliverable.
+
+| # | Piece | Status | Notes |
+|---|-------|--------|-------|
+| 1 | Build 3D game for Pages | ✅ | `game/vite.config.js` added: `base: "./"` (relative, so it works at a Pages subpath, a custom domain, or off the filesystem without hardcoding the repo name) and `outDir: "../docs/game"` so it lands inside the folder the workflow already deploys, alongside the lesson player rather than replacing it. Build verified working (20 modules, ~614 kB — three.js dominates, warning limit raised to 900 kB rather than silenced). **Not yet built for real: the materials agent is mid-edit on World.js and building now would publish a half-finished state.** |
 | 2 | Cross-link the two halves | ✅ | Added an "Enter the Hub World →" link in the lesson player's topbar (`docs/index.html` + `.hub-link` style in `docs/css/player.css`), so the published lesson and the published hub reach each other. Lesson player deliberately stays at the docs root so the existing published URL does not break. |
-| 3 | Wire Lesson 1 into the 3D world | ⬜ | `design/in-world-integration.md` already specifies the intended integration (spatial placement, triggers, diegetic framing, unlocks, retry state) and passed a 6-round gauntlet. Needs an in-world trigger that opens Lesson 1 with language switching and mastery tracking per `design/adaptive-engine.md`. Blocked on the materials agent releasing `main.js`. |
-| 4 | Wire knowledge graph / standards / adaptive spec | ⬜ | `content/knowledge-graph/`, `content/standards/`, `design/adaptive-engine.md` all critic-passed but inert. |
-| 5 | Commit + push to publish | ⬜ | Repo `github.com/robglnn/aacmath`, branch `main`. Everything in `game/` is still untracked. |
+| 3 | Wire Lesson 1 into the 3D world | 🔶 | In flight. The lesson JSON turned out to already carry a `worldIntegration` block written for exactly this: entry beat at the *District Gate (Algebra Ring)*, triggered by approach, with the readout "UNPROVEN PASSAGE — THE LATTICE IS NOT CONVINCED", delivered through an in-world *Axion terminal* rather than a menu screen, and an exit beat where the gate dissolves on mastery. Builder briefed to **reuse `docs/js/player.js`** rather than re-implement the lesson renderer — it already passed its own gauntlet, and reforking it would risk regressing the pedagogy sequence, KaTeX, or the mastery-gate logic. |
+| 4 | Wire knowledge graph / standards / adaptive spec | ⬜ | `content/knowledge-graph/`, `content/standards/`, `design/adaptive-engine.md` all critic-passed but inert. Mastery gating is part of piece 3; graph-driven sequencing and standards reporting follow. |
+| 5 | Commit + push to publish | ✅ | Done — see above. Republish after each wiring round. |
 
 ---
 

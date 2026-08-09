@@ -5,6 +5,8 @@ import { UnrealBloomPass } from "three/addons/postprocessing/UnrealBloomPass.js"
 import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { buildWorld } from "./World.js";
+import { buildDistrictGate } from "./DistrictGate.js";
+import { LessonTerminal } from "./LessonTerminal.js";
 import { Player } from "./Player.js";
 import { BuildSystem } from "./BuildSystem.js";
 import { InputManager } from "./InputManager.js";
@@ -83,6 +85,26 @@ const input = new InputManager(renderer.domElement);
 const buildSystem = new BuildSystem(scene, world.colliders, input);
 const player = new Player(scene, camera, world.colliders, buildSystem, input);
 
+// Lesson 1's District Gate. Built after buildWorld() rather than inside it so the dependency runs
+// one way only — DistrictGate.js imports World.js's texture/collider helpers, and World.js imports
+// nothing back.
+const districtGate = buildDistrictGate(scene, world.colliders);
+world.districtGate = districtGate;
+
+const lessonTerminal = new LessonTerminal({
+  gate: districtGate,
+  input,
+  onUnlock: (info) => {
+    // design/in-world-integration.md §4: the acquisition-gate pass is what fires the world-layer
+    // unlocks. The Gate dissolve is implemented (DistrictGate.open); First Compile, Boost, the
+    // Fluency Rating tick and the rank bar are systems this prototype does not have yet, so the
+    // event is emitted for them rather than faked. §7's note asks for exactly this shape: one
+    // `lesson-1-acquisition-passed` event that the world layer chains off.
+    window.dispatchEvent(new CustomEvent("lesson-1-acquisition-passed", { detail: info }));
+  },
+});
+world.lessonTerminal = lessonTerminal;
+
 player.setSpawn(world.spawnPoint);
 
 window.addEventListener("resize", () => {
@@ -104,8 +126,10 @@ function animate() {
   const dt = Math.min(clock.getDelta(), 1 / 30);
 
   world.update(dt, clock.elapsedTime);
+  districtGate.update(dt, clock.elapsedTime);
   player.update(dt);
   buildSystem.update(camera, player);
+  lessonTerminal.update(player.position);
   input.postUpdate();
 
   frameCount++;
@@ -140,4 +164,4 @@ animate();
 // `renderer` and `composer` are exposed alongside the scene graph so headless probes can inspect
 // render state (shadow-map contents, compiled program defines, capabilities) instead of inferring
 // it from pixels — see scratch/shadowdiag.mjs.
-window.__axiomDebug = { scene, camera, player, world, buildSystem, renderer, composer };
+window.__axiomDebug = { scene, camera, player, world, buildSystem, renderer, composer, districtGate, lessonTerminal };
