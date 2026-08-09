@@ -1,0 +1,967 @@
+{
+ "_generatedBy": "pipeline/build-player-data.mjs",
+ "_sources": {
+  "knowledgeGraph": "content/knowledge-graph/algebra-1-opening.md",
+  "thresholds": "design/adaptive-engine.md §6.1"
+ },
+ "_note": "Generated. Edit the markdown sources and re-run the pipeline; do not hand-edit this file. Every field here is parsed out of an approved document, and the build fails if §2's Prerequisites column, §4's DAG and adaptive-engine §6.1 disagree with each other or with the shipped lesson's masteryGates.byKp.",
+ "constants": {
+  "MIN_RETENTION_ITEMS": 5,
+  "INITIAL_POST_MASTERY_HALF_LIFE_MULTIPLIER": 4,
+  "GAMMA_FAIL": 0.5,
+  "BETA": 0.5,
+  "W_DUE": 5,
+  "W_RETENTION": 3,
+  "W_INTERLEAVE": 1,
+  "KP_TIER_BASE": {
+   "1": -1.5,
+   "2": -0.5,
+   "3": 0.5,
+   "4": 1.5
+  },
+  "ITEM_TIER_OFFSET": {
+   "1": -0.5,
+   "2": 0,
+   "3": 0.5,
+   "4": 1
+  },
+  "RECENT_SURFACE_FORM_WINDOW": 10
+ },
+ "nodes": {
+  "ALG1-VAR-ID": {
+   "id": "ALG1-VAR-ID",
+   "title": "Identify the variable(s) in an expression",
+   "tier": 1,
+   "hardPrereqs": [],
+   "softPrereqs": [],
+   "dependents": [
+    "ALG1-VAR-MEANING"
+   ],
+   "stub": false,
+   "gate": {
+    "acquisitionItems": 5,
+    "acquisitionCorrect": 4,
+    "acquisitionComposition": "none beyond mixed 1/2-variable, no repeat surface form",
+    "retentionWindowDays": 3,
+    "retentionAccuracy": 0.85,
+    "retentionComposition": "embedded in harder items"
+   }
+  },
+  "ALG1-VAR-MEANING": {
+   "id": "ALG1-VAR-MEANING",
+   "title": "State what a variable represents; distinguish variable from constant",
+   "tier": 1,
+   "hardPrereqs": [
+    "ALG1-VAR-ID"
+   ],
+   "softPrereqs": [],
+   "dependents": [
+    "ALG1-EVAL-SUBST",
+    "ALG1-EXPR-RECOGNIZE",
+    "ALG1-TRANS-ADD",
+    "ALG1-TRANS-DIV",
+    "ALG1-TRANS-MUL",
+    "ALG1-TRANS-SUB"
+   ],
+   "stub": false,
+   "gate": {
+    "acquisitionItems": 5,
+    "acquisitionCorrect": 4,
+    "acquisitionComposition": "+ one-sentence justification",
+    "retentionWindowDays": 3,
+    "retentionAccuracy": 0.85,
+    "retentionComposition": "—"
+   }
+  },
+  "ALG1-EXPR-RECOGNIZE": {
+   "id": "ALG1-EXPR-RECOGNIZE",
+   "title": "Recognize a written statement as an algebraic expression",
+   "tier": 2,
+   "hardPrereqs": [
+    "ALG1-VAR-MEANING"
+   ],
+   "softPrereqs": [],
+   "dependents": [
+    "ALG1-EXPR-VS-EQN",
+    "ALG1-TERM-ID"
+   ],
+   "stub": false,
+   "gate": {
+    "acquisitionItems": 6,
+    "acquisitionCorrect": 5,
+    "acquisitionComposition": "mixed expr/eqn/ineq/non-math",
+    "retentionWindowDays": 3,
+    "retentionAccuracy": 0.85,
+    "retentionComposition": "—"
+   }
+  },
+  "ALG1-EXPR-VS-EQN": {
+   "id": "ALG1-EXPR-VS-EQN",
+   "title": "Distinguish an equation from an expression by presence of \"=\"",
+   "tier": 2,
+   "hardPrereqs": [
+    "ALG1-EXPR-RECOGNIZE"
+   ],
+   "softPrereqs": [],
+   "dependents": [
+    "ALG2-INEQ-VS-EQN",
+    "ALG2-SOLVE-1STEP-ADDSUB",
+    "ALG2-SOLVE-1STEP-MULDIV"
+   ],
+   "stub": false,
+   "gate": {
+    "acquisitionItems": 5,
+    "acquisitionCorrect": 4,
+    "acquisitionComposition": "+ justification referencing \"=\"",
+    "retentionWindowDays": 3,
+    "retentionAccuracy": 0.85,
+    "retentionComposition": "probes solve-vs-evaluate consequence, not rote"
+   }
+  },
+  "ALG1-TERM-ID": {
+   "id": "ALG1-TERM-ID",
+   "title": "Identify the terms of an expression",
+   "tier": 2,
+   "hardPrereqs": [
+    "ALG1-EXPR-RECOGNIZE"
+   ],
+   "softPrereqs": [],
+   "dependents": [
+    "ALG1-COEFF-CONST-ID",
+    "ALG2-DISTRIB-PROP"
+   ],
+   "stub": false,
+   "gate": {
+    "acquisitionItems": 5,
+    "acquisitionCorrect": 4,
+    "acquisitionComposition": "2–4 terms, mixed signs",
+    "retentionWindowDays": 3,
+    "retentionAccuracy": 0.85,
+    "retentionComposition": "≥1 leading-negative-term item"
+   }
+  },
+  "ALG1-COEFF-CONST-ID": {
+   "id": "ALG1-COEFF-CONST-ID",
+   "title": "Identify the coefficient(s) and constant term of an expression",
+   "tier": 3,
+   "hardPrereqs": [
+    "ALG1-TERM-ID"
+   ],
+   "softPrereqs": [],
+   "dependents": [
+    "ALG2-COMBINE-LIKE-TERMS"
+   ],
+   "stub": false,
+   "gate": {
+    "acquisitionItems": 5,
+    "acquisitionCorrect": 4,
+    "acquisitionComposition": "—",
+    "retentionWindowDays": 3,
+    "retentionAccuracy": 0.85,
+    "retentionComposition": "≥1 implicit-coefficient (1 or −1) item"
+   }
+  },
+  "ALG1-TRANS-ADD": {
+   "id": "ALG1-TRANS-ADD",
+   "title": "Translate a one-step addition phrase into an algebraic expression",
+   "tier": 2,
+   "hardPrereqs": [
+    "ALG1-VAR-MEANING"
+   ],
+   "softPrereqs": [],
+   "dependents": [
+    "ALG1-TRANS-MULTISTEP",
+    "ALG1-TRANS-REVERSE",
+    "ALG2-SOLVE-1STEP-ADDSUB"
+   ],
+   "stub": false,
+   "gate": {
+    "acquisitionItems": 5,
+    "acquisitionCorrect": 4,
+    "acquisitionComposition": "no repeated vocab/structure",
+    "retentionWindowDays": 3,
+    "retentionAccuracy": 0.85,
+    "retentionComposition": "interleaved with other translation KPs"
+   }
+  },
+  "ALG1-TRANS-SUB": {
+   "id": "ALG1-TRANS-SUB",
+   "title": "Translate a one-step subtraction phrase into an algebraic expression",
+   "tier": 2,
+   "hardPrereqs": [
+    "ALG1-VAR-MEANING"
+   ],
+   "softPrereqs": [],
+   "dependents": [
+    "ALG1-TRANS-MULTISTEP",
+    "ALG1-TRANS-REVERSE",
+    "ALG2-SOLVE-1STEP-ADDSUB"
+   ],
+   "stub": false,
+   "gate": {
+    "acquisitionItems": 6,
+    "acquisitionCorrect": 5,
+    "acquisitionComposition": "≥half reversing-phrase items",
+    "retentionWindowDays": 3,
+    "retentionAccuracy": 0.85,
+    "retentionComposition": "reversing phrasing specifically re-tested"
+   }
+  },
+  "ALG1-TRANS-MUL": {
+   "id": "ALG1-TRANS-MUL",
+   "title": "Translate a one-step multiplication phrase into an algebraic expression",
+   "tier": 2,
+   "hardPrereqs": [
+    "ALG1-VAR-MEANING"
+   ],
+   "softPrereqs": [],
+   "dependents": [
+    "ALG1-TRANS-MULTISTEP",
+    "ALG1-TRANS-REVERSE",
+    "ALG2-SOLVE-1STEP-MULDIV"
+   ],
+   "stub": false,
+   "gate": {
+    "acquisitionItems": 5,
+    "acquisitionCorrect": 4,
+    "acquisitionComposition": "—",
+    "retentionWindowDays": 3,
+    "retentionAccuracy": 0.85,
+    "retentionComposition": "—"
+   }
+  },
+  "ALG1-TRANS-DIV": {
+   "id": "ALG1-TRANS-DIV",
+   "title": "Translate a one-step division phrase into an algebraic expression",
+   "tier": 3,
+   "hardPrereqs": [
+    "ALG1-VAR-MEANING"
+   ],
+   "softPrereqs": [
+    "PRE-ARITH-FRACDEC"
+   ],
+   "dependents": [
+    "ALG1-TRANS-MULTISTEP",
+    "ALG1-TRANS-REVERSE",
+    "ALG2-SOLVE-1STEP-MULDIV"
+   ],
+   "stub": false,
+   "gate": {
+    "acquisitionItems": 5,
+    "acquisitionCorrect": 4,
+    "acquisitionComposition": "≥2 dividend/divisor-order items",
+    "retentionWindowDays": 3,
+    "retentionAccuracy": 0.85,
+    "retentionComposition": "—"
+   }
+  },
+  "ALG1-TRANS-MULTISTEP": {
+   "id": "ALG1-TRANS-MULTISTEP",
+   "title": "Translate a two-step (two-operation) English phrase into an algebraic expression",
+   "tier": 4,
+   "hardPrereqs": [
+    "ALG1-TRANS-ADD",
+    "ALG1-TRANS-SUB",
+    "ALG1-TRANS-MUL",
+    "ALG1-TRANS-DIV"
+   ],
+   "softPrereqs": [],
+   "dependents": [
+    "ALG2-WRITE-EXPR-CONTEXT"
+   ],
+   "stub": false,
+   "gate": {
+    "acquisitionItems": 5,
+    "acquisitionCorrect": 4,
+    "acquisitionComposition": "≥3 distinct operation-pairings, correct parens",
+    "retentionWindowDays": 5,
+    "retentionAccuracy": 0.8,
+    "retentionComposition": "—"
+   }
+  },
+  "ALG1-TRANS-REVERSE": {
+   "id": "ALG1-TRANS-REVERSE",
+   "title": "Translate a given algebraic expression back into an English phrase",
+   "tier": 3,
+   "hardPrereqs": [
+    "ALG1-TRANS-ADD",
+    "ALG1-TRANS-SUB",
+    "ALG1-TRANS-MUL",
+    "ALG1-TRANS-DIV"
+   ],
+   "softPrereqs": [],
+   "dependents": [
+    "ALG2-WRITE-EXPR-CONTEXT"
+   ],
+   "stub": false,
+   "gate": {
+    "acquisitionItems": 5,
+    "acquisitionCorrect": 4,
+    "acquisitionComposition": "round-trip-check grading",
+    "retentionWindowDays": 3,
+    "retentionAccuracy": 0.85,
+    "retentionComposition": "—"
+   }
+  },
+  "ALG1-EVAL-SUBST": {
+   "id": "ALG1-EVAL-SUBST",
+   "title": "Substitute a given numeric value for a variable in an expression",
+   "tier": 1,
+   "hardPrereqs": [
+    "ALG1-VAR-MEANING"
+   ],
+   "softPrereqs": [],
+   "dependents": [
+    "ALG1-EVAL-1OP"
+   ],
+   "stub": false,
+   "gate": {
+    "acquisitionItems": 5,
+    "acquisitionCorrect": 5,
+    "acquisitionComposition": "near-ceiling, no simplification",
+    "retentionWindowDays": 3,
+    "retentionAccuracy": 0.9,
+    "retentionComposition": "embedded in `ALG1-EVAL-*` items"
+   }
+  },
+  "ALG1-EVAL-1OP": {
+   "id": "ALG1-EVAL-1OP",
+   "title": "Evaluate a one-variable, one-operation expression for a given value",
+   "tier": 2,
+   "hardPrereqs": [
+    "ALG1-EVAL-SUBST",
+    "PRE-ARITH-INT-ADDSUB",
+    "PRE-ARITH-INT-MULDIV"
+   ],
+   "softPrereqs": [],
+   "dependents": [
+    "ALG1-EVAL-MULTIOP",
+    "ALG2-SOLVE-1STEP-ADDSUB",
+    "ALG2-SOLVE-1STEP-MULDIV"
+   ],
+   "stub": false,
+   "gate": {
+    "acquisitionItems": 6,
+    "acquisitionCorrect": 5,
+    "acquisitionComposition": "spans all 4 operations",
+    "retentionWindowDays": 3,
+    "retentionAccuracy": 0.85,
+    "retentionComposition": "—"
+   }
+  },
+  "ALG1-EVAL-MULTIOP": {
+   "id": "ALG1-EVAL-MULTIOP",
+   "title": "Evaluate a one-variable, multi-operation expression for a given value (order of operations)",
+   "tier": 3,
+   "hardPrereqs": [
+    "ALG1-EVAL-1OP",
+    "PRE-ARITH-OOO"
+   ],
+   "softPrereqs": [],
+   "dependents": [
+    "ALG1-EVAL-MULTIVAR",
+    "ALG1-EVAL-NEGATIVE",
+    "ALG2-DISTRIB-PROP",
+    "ALG2-EVAL-EXPONENTS"
+   ],
+   "stub": false,
+   "gate": {
+    "acquisitionItems": 6,
+    "acquisitionCorrect": 5,
+    "acquisitionComposition": "distributed/non-distributed, grouped/ungrouped",
+    "retentionWindowDays": 3,
+    "retentionAccuracy": 0.85,
+    "retentionComposition": "—"
+   }
+  },
+  "ALG1-EVAL-NEGATIVE": {
+   "id": "ALG1-EVAL-NEGATIVE",
+   "title": "Evaluate an expression for a *negative* value of the variable",
+   "tier": 4,
+   "hardPrereqs": [
+    "ALG1-EVAL-MULTIOP"
+   ],
+   "softPrereqs": [],
+   "dependents": [],
+   "stub": false,
+   "gate": {
+    "acquisitionItems": 6,
+    "acquisitionCorrect": 5,
+    "acquisitionComposition": "varied structures, negative inputs",
+    "retentionWindowDays": 5,
+    "retentionAccuracy": 0.8,
+    "retentionComposition": "—"
+   }
+  },
+  "ALG1-EVAL-MULTIVAR": {
+   "id": "ALG1-EVAL-MULTIVAR",
+   "title": "Evaluate a two-variable expression for given values of both variables",
+   "tier": 4,
+   "hardPrereqs": [
+    "ALG1-EVAL-MULTIOP"
+   ],
+   "softPrereqs": [],
+   "dependents": [],
+   "stub": false,
+   "gate": {
+    "acquisitionItems": 5,
+    "acquisitionCorrect": 4,
+    "acquisitionComposition": "≥1 negative-value item",
+    "retentionWindowDays": 5,
+    "retentionAccuracy": 0.8,
+    "retentionComposition": "—"
+   }
+  },
+  "PRE-ARITH-OOO": {
+   "id": "PRE-ARITH-OOO",
+   "title": "Apply order of operations (PEMDAS/GEMS) to evaluate a numeric expression with no variables",
+   "tier": null,
+   "hardPrereqs": [],
+   "softPrereqs": [],
+   "dependents": [
+    "ALG1-EVAL-MULTIOP"
+   ],
+   "stub": true,
+   "gate": null
+  },
+  "PRE-ARITH-INT-ADDSUB": {
+   "id": "PRE-ARITH-INT-ADDSUB",
+   "title": "Add and subtract signed integers fluently",
+   "tier": null,
+   "hardPrereqs": [],
+   "softPrereqs": [],
+   "dependents": [
+    "ALG1-EVAL-1OP"
+   ],
+   "stub": true,
+   "gate": null
+  },
+  "PRE-ARITH-INT-MULDIV": {
+   "id": "PRE-ARITH-INT-MULDIV",
+   "title": "Multiply and divide signed integers fluently",
+   "tier": null,
+   "hardPrereqs": [],
+   "softPrereqs": [],
+   "dependents": [
+    "ALG1-EVAL-1OP"
+   ],
+   "stub": true,
+   "gate": null
+  },
+  "PRE-ARITH-EXPONENT": {
+   "id": "PRE-ARITH-EXPONENT",
+   "title": "Evaluate whole-number exponents of an integer base (e.g., $3^2$, $(-2)^3$)",
+   "tier": null,
+   "hardPrereqs": [],
+   "softPrereqs": [],
+   "dependents": [
+    "ALG2-EVAL-EXPONENTS"
+   ],
+   "stub": true,
+   "gate": null
+  },
+  "PRE-ARITH-FRACDEC": {
+   "id": "PRE-ARITH-FRACDEC",
+   "title": "Add, subtract, multiply, and divide fractions and decimals fluently",
+   "tier": null,
+   "hardPrereqs": [],
+   "softPrereqs": [],
+   "dependents": [
+    "ALG1-TRANS-DIV"
+   ],
+   "stub": true,
+   "gate": null
+  },
+  "ALG2-COMBINE-LIKE-TERMS": {
+   "id": "ALG2-COMBINE-LIKE-TERMS",
+   "title": "Combine like terms in an expression",
+   "tier": null,
+   "hardPrereqs": [
+    "ALG1-COEFF-CONST-ID"
+   ],
+   "softPrereqs": [],
+   "dependents": [
+    "ALG2-SOLVE-2STEP"
+   ],
+   "stub": true,
+   "gate": null
+  },
+  "ALG2-DISTRIB-PROP": {
+   "id": "ALG2-DISTRIB-PROP",
+   "title": "Apply the distributive property to expand $a(b+c)$-form expressions",
+   "tier": null,
+   "hardPrereqs": [
+    "ALG1-TERM-ID",
+    "ALG1-EVAL-MULTIOP"
+   ],
+   "softPrereqs": [],
+   "dependents": [],
+   "stub": true,
+   "gate": null
+  },
+  "ALG2-EVAL-EXPONENTS": {
+   "id": "ALG2-EVAL-EXPONENTS",
+   "title": "Evaluate algebraic expressions involving integer exponents",
+   "tier": null,
+   "hardPrereqs": [
+    "PRE-ARITH-EXPONENT",
+    "ALG1-EVAL-MULTIOP"
+   ],
+   "softPrereqs": [],
+   "dependents": [],
+   "stub": true,
+   "gate": null
+  },
+  "ALG2-INEQ-VS-EQN": {
+   "id": "ALG2-INEQ-VS-EQN",
+   "title": "Distinguish an inequality from an equation and an expression",
+   "tier": null,
+   "hardPrereqs": [
+    "ALG1-EXPR-VS-EQN"
+   ],
+   "softPrereqs": [],
+   "dependents": [],
+   "stub": true,
+   "gate": null
+  },
+  "ALG2-WRITE-EXPR-CONTEXT": {
+   "id": "ALG2-WRITE-EXPR-CONTEXT",
+   "title": "Write an algebraic expression to model a multi-sentence real-world context",
+   "tier": null,
+   "hardPrereqs": [
+    "ALG1-TRANS-MULTISTEP",
+    "ALG1-TRANS-REVERSE"
+   ],
+   "softPrereqs": [],
+   "dependents": [],
+   "stub": true,
+   "gate": null
+  },
+  "ALG2-SOLVE-1STEP-ADDSUB": {
+   "id": "ALG2-SOLVE-1STEP-ADDSUB",
+   "title": "Solve a one-step equation using the addition/subtraction inverse property",
+   "tier": null,
+   "hardPrereqs": [
+    "ALG1-EXPR-VS-EQN",
+    "ALG1-TRANS-ADD",
+    "ALG1-TRANS-SUB",
+    "ALG1-EVAL-1OP"
+   ],
+   "softPrereqs": [],
+   "dependents": [
+    "ALG2-SOLVE-2STEP"
+   ],
+   "stub": true,
+   "gate": null
+  },
+  "ALG2-SOLVE-1STEP-MULDIV": {
+   "id": "ALG2-SOLVE-1STEP-MULDIV",
+   "title": "Solve a one-step equation using the multiplication/division inverse property",
+   "tier": null,
+   "hardPrereqs": [
+    "ALG1-EXPR-VS-EQN",
+    "ALG1-TRANS-MUL",
+    "ALG1-TRANS-DIV",
+    "ALG1-EVAL-1OP"
+   ],
+   "softPrereqs": [],
+   "dependents": [
+    "ALG2-SOLVE-2STEP"
+   ],
+   "stub": true,
+   "gate": null
+  },
+  "ALG2-SOLVE-2STEP": {
+   "id": "ALG2-SOLVE-2STEP",
+   "title": "Solve a two-step linear equation",
+   "tier": null,
+   "hardPrereqs": [
+    "ALG2-SOLVE-1STEP-ADDSUB",
+    "ALG2-SOLVE-1STEP-MULDIV",
+    "ALG2-COMBINE-LIKE-TERMS"
+   ],
+   "softPrereqs": [],
+   "dependents": [],
+   "stub": true,
+   "gate": null
+  }
+ },
+ "hardEdges": [
+  {
+   "from": "PRE-ARITH-OOO",
+   "to": "ALG1-EVAL-MULTIOP"
+  },
+  {
+   "from": "PRE-ARITH-INT-ADDSUB",
+   "to": "ALG1-EVAL-1OP"
+  },
+  {
+   "from": "PRE-ARITH-INT-MULDIV",
+   "to": "ALG1-EVAL-1OP"
+  },
+  {
+   "from": "PRE-ARITH-EXPONENT",
+   "to": "ALG2-EVAL-EXPONENTS"
+  },
+  {
+   "from": "ALG1-VAR-ID",
+   "to": "ALG1-VAR-MEANING"
+  },
+  {
+   "from": "ALG1-VAR-MEANING",
+   "to": "ALG1-EXPR-RECOGNIZE"
+  },
+  {
+   "from": "ALG1-VAR-MEANING",
+   "to": "ALG1-TRANS-ADD"
+  },
+  {
+   "from": "ALG1-VAR-MEANING",
+   "to": "ALG1-TRANS-SUB"
+  },
+  {
+   "from": "ALG1-VAR-MEANING",
+   "to": "ALG1-TRANS-MUL"
+  },
+  {
+   "from": "ALG1-VAR-MEANING",
+   "to": "ALG1-TRANS-DIV"
+  },
+  {
+   "from": "ALG1-VAR-MEANING",
+   "to": "ALG1-EVAL-SUBST"
+  },
+  {
+   "from": "ALG1-EXPR-RECOGNIZE",
+   "to": "ALG1-EXPR-VS-EQN"
+  },
+  {
+   "from": "ALG1-EXPR-RECOGNIZE",
+   "to": "ALG1-TERM-ID"
+  },
+  {
+   "from": "ALG1-EXPR-VS-EQN",
+   "to": "ALG2-INEQ-VS-EQN"
+  },
+  {
+   "from": "ALG1-EXPR-VS-EQN",
+   "to": "ALG2-SOLVE-1STEP-ADDSUB"
+  },
+  {
+   "from": "ALG1-EXPR-VS-EQN",
+   "to": "ALG2-SOLVE-1STEP-MULDIV"
+  },
+  {
+   "from": "ALG1-TERM-ID",
+   "to": "ALG1-COEFF-CONST-ID"
+  },
+  {
+   "from": "ALG1-TERM-ID",
+   "to": "ALG2-DISTRIB-PROP"
+  },
+  {
+   "from": "ALG1-COEFF-CONST-ID",
+   "to": "ALG2-COMBINE-LIKE-TERMS"
+  },
+  {
+   "from": "ALG1-TRANS-ADD",
+   "to": "ALG1-TRANS-MULTISTEP"
+  },
+  {
+   "from": "ALG1-TRANS-ADD",
+   "to": "ALG1-TRANS-REVERSE"
+  },
+  {
+   "from": "ALG1-TRANS-ADD",
+   "to": "ALG2-SOLVE-1STEP-ADDSUB"
+  },
+  {
+   "from": "ALG1-TRANS-SUB",
+   "to": "ALG1-TRANS-MULTISTEP"
+  },
+  {
+   "from": "ALG1-TRANS-SUB",
+   "to": "ALG1-TRANS-REVERSE"
+  },
+  {
+   "from": "ALG1-TRANS-SUB",
+   "to": "ALG2-SOLVE-1STEP-ADDSUB"
+  },
+  {
+   "from": "ALG1-TRANS-MUL",
+   "to": "ALG1-TRANS-MULTISTEP"
+  },
+  {
+   "from": "ALG1-TRANS-MUL",
+   "to": "ALG1-TRANS-REVERSE"
+  },
+  {
+   "from": "ALG1-TRANS-MUL",
+   "to": "ALG2-SOLVE-1STEP-MULDIV"
+  },
+  {
+   "from": "ALG1-TRANS-DIV",
+   "to": "ALG1-TRANS-MULTISTEP"
+  },
+  {
+   "from": "ALG1-TRANS-DIV",
+   "to": "ALG1-TRANS-REVERSE"
+  },
+  {
+   "from": "ALG1-TRANS-DIV",
+   "to": "ALG2-SOLVE-1STEP-MULDIV"
+  },
+  {
+   "from": "ALG1-TRANS-MULTISTEP",
+   "to": "ALG2-WRITE-EXPR-CONTEXT"
+  },
+  {
+   "from": "ALG1-TRANS-REVERSE",
+   "to": "ALG2-WRITE-EXPR-CONTEXT"
+  },
+  {
+   "from": "ALG1-EVAL-SUBST",
+   "to": "ALG1-EVAL-1OP"
+  },
+  {
+   "from": "ALG1-EVAL-1OP",
+   "to": "ALG1-EVAL-MULTIOP"
+  },
+  {
+   "from": "ALG1-EVAL-1OP",
+   "to": "ALG2-SOLVE-1STEP-ADDSUB"
+  },
+  {
+   "from": "ALG1-EVAL-1OP",
+   "to": "ALG2-SOLVE-1STEP-MULDIV"
+  },
+  {
+   "from": "ALG1-EVAL-MULTIOP",
+   "to": "ALG1-EVAL-NEGATIVE"
+  },
+  {
+   "from": "ALG1-EVAL-MULTIOP",
+   "to": "ALG1-EVAL-MULTIVAR"
+  },
+  {
+   "from": "ALG1-EVAL-MULTIOP",
+   "to": "ALG2-DISTRIB-PROP"
+  },
+  {
+   "from": "ALG1-EVAL-MULTIOP",
+   "to": "ALG2-EVAL-EXPONENTS"
+  },
+  {
+   "from": "ALG2-SOLVE-1STEP-ADDSUB",
+   "to": "ALG2-SOLVE-2STEP"
+  },
+  {
+   "from": "ALG2-SOLVE-1STEP-MULDIV",
+   "to": "ALG2-SOLVE-2STEP"
+  },
+  {
+   "from": "ALG2-COMBINE-LIKE-TERMS",
+   "to": "ALG2-SOLVE-2STEP"
+  }
+ ],
+ "softEdges": [
+  {
+   "from": "PRE-ARITH-FRACDEC",
+   "to": "ALG1-TRANS-DIV"
+  }
+ ],
+ "encompassingCredits": [
+  {
+   "row": 1,
+   "downstreamKpId": "ALG1-EVAL-1OP",
+   "upstreamKpId": "ALG1-EVAL-SUBST",
+   "fraction": 0.5,
+   "conditionTag": null,
+   "note": "Every 1-op evaluation item requires a correct substitution as its first sub-step."
+  },
+  {
+   "row": 2,
+   "downstreamKpId": "ALG1-EVAL-1OP",
+   "upstreamKpId": "PRE-ARITH-INT-ADDSUB",
+   "fraction": 0.3,
+   "conditionTag": null,
+   "note": "Items using $+/-$ are direct signed-arithmetic practice."
+  },
+  {
+   "row": 3,
+   "downstreamKpId": "ALG1-EVAL-1OP",
+   "upstreamKpId": "PRE-ARITH-INT-MULDIV",
+   "fraction": 0.3,
+   "conditionTag": null,
+   "note": "Items using $\\times/\\div$ are direct signed-arithmetic practice."
+  },
+  {
+   "row": 4,
+   "downstreamKpId": "ALG1-EVAL-MULTIOP",
+   "upstreamKpId": "ALG1-EVAL-1OP",
+   "fraction": 0.5,
+   "conditionTag": null,
+   "note": "Multi-op evaluation subsumes a single-op evaluation as an intermediate step."
+  },
+  {
+   "row": 5,
+   "downstreamKpId": "ALG1-EVAL-MULTIOP",
+   "upstreamKpId": "ALG1-EVAL-SUBST",
+   "fraction": 0.25,
+   "conditionTag": null,
+   "note": "Still requires the initial substitution step, one layer removed."
+  },
+  {
+   "row": 6,
+   "downstreamKpId": "ALG1-EVAL-MULTIOP",
+   "upstreamKpId": "PRE-ARITH-OOO",
+   "fraction": 0.4,
+   "conditionTag": null,
+   "note": "The item *is* an order-of-operations execution, just with one substituted symbol."
+  },
+  {
+   "row": 7,
+   "downstreamKpId": "ALG1-EVAL-NEGATIVE",
+   "upstreamKpId": "ALG1-EVAL-MULTIOP",
+   "fraction": 0.45,
+   "conditionTag": null,
+   "note": "Identical procedure; only the sign of the input changes."
+  },
+  {
+   "row": 8,
+   "downstreamKpId": "ALG1-EVAL-NEGATIVE",
+   "upstreamKpId": "PRE-ARITH-INT-ADDSUB",
+   "fraction": 0.35,
+   "conditionTag": null,
+   "note": "Negative-value substitution concentrates signed-addition/subtraction practice."
+  },
+  {
+   "row": 9,
+   "downstreamKpId": "ALG1-EVAL-NEGATIVE",
+   "upstreamKpId": "PRE-ARITH-INT-MULDIV",
+   "fraction": 0.35,
+   "conditionTag": null,
+   "note": "Concentrates signed-multiplication/division practice (e.g., negative × negative)."
+  },
+  {
+   "row": 10,
+   "downstreamKpId": "ALG1-EVAL-MULTIVAR",
+   "upstreamKpId": "ALG1-EVAL-MULTIOP",
+   "fraction": 0.4,
+   "conditionTag": null,
+   "note": "Same evaluation procedure, applied twice within one item."
+  },
+  {
+   "row": 11,
+   "downstreamKpId": "ALG1-EVAL-MULTIVAR",
+   "upstreamKpId": "ALG1-EVAL-SUBST",
+   "fraction": 0.2,
+   "conditionTag": null,
+   "note": "Two substitutions instead of one, same mechanical step."
+  },
+  {
+   "row": 12,
+   "downstreamKpId": "ALG1-TRANS-MULTISTEP",
+   "upstreamKpId": "ALG1-TRANS-ADD",
+   "fraction": 0.3,
+   "conditionTag": "uses_add",
+   "note": "The composite phrase draws directly on the addition sub-vocabulary."
+  },
+  {
+   "row": 13,
+   "downstreamKpId": "ALG1-TRANS-MULTISTEP",
+   "upstreamKpId": "ALG1-TRANS-SUB",
+   "fraction": 0.3,
+   "conditionTag": "uses_sub",
+   "note": "Same, for subtraction sub-vocabulary — including reversal handling."
+  },
+  {
+   "row": 14,
+   "downstreamKpId": "ALG1-TRANS-MULTISTEP",
+   "upstreamKpId": "ALG1-TRANS-MUL",
+   "fraction": 0.3,
+   "conditionTag": "uses_mul",
+   "note": "Same, for multiplication sub-vocabulary."
+  },
+  {
+   "row": 15,
+   "downstreamKpId": "ALG1-TRANS-MULTISTEP",
+   "upstreamKpId": "ALG1-TRANS-DIV",
+   "fraction": 0.3,
+   "conditionTag": "uses_div",
+   "note": "Same, for division sub-vocabulary."
+  },
+  {
+   "row": 16,
+   "downstreamKpId": "ALG1-TRANS-REVERSE",
+   "upstreamKpId": "ALG1-TRANS-ADD",
+   "fraction": 0.25,
+   "conditionTag": "uses_add",
+   "note": "Reverse translation reinforces the same phrase↔symbol association bidirectionally."
+  },
+  {
+   "row": 17,
+   "downstreamKpId": "ALG1-COEFF-CONST-ID",
+   "upstreamKpId": "ALG1-TERM-ID",
+   "fraction": 0.4,
+   "conditionTag": null,
+   "note": "Naming a coefficient requires first correctly parsing the expression into terms."
+  },
+  {
+   "row": 18,
+   "downstreamKpId": "ALG1-EXPR-VS-EQN",
+   "upstreamKpId": "ALG1-EXPR-RECOGNIZE",
+   "fraction": 0.25,
+   "conditionTag": null,
+   "note": "Every classification item re-exercises the \"what counts as an expression\" definition by contrast."
+  },
+  {
+   "row": 19,
+   "downstreamKpId": "ALG2-COMBINE-LIKE-TERMS",
+   "upstreamKpId": "ALG1-TERM-ID",
+   "fraction": 0.35,
+   "conditionTag": null,
+   "note": "Combining like terms requires re-identifying each term every item."
+  },
+  {
+   "row": 20,
+   "downstreamKpId": "ALG2-COMBINE-LIKE-TERMS",
+   "upstreamKpId": "ALG1-COEFF-CONST-ID",
+   "fraction": 0.3,
+   "conditionTag": null,
+   "note": "Combining requires reading off each term's coefficient before adding."
+  },
+  {
+   "row": 21,
+   "downstreamKpId": "ALG2-DISTRIB-PROP",
+   "upstreamKpId": "ALG1-EVAL-MULTIOP",
+   "fraction": 0.25,
+   "conditionTag": null,
+   "note": "Distributing and then evaluating re-exercises order-of-operations judgment."
+  },
+  {
+   "row": 22,
+   "downstreamKpId": "ALG2-SOLVE-1STEP-ADDSUB",
+   "upstreamKpId": "ALG1-EVAL-1OP",
+   "fraction": 0.25,
+   "conditionTag": null,
+   "note": "Checking a candidate solution by substitution is literally an `ALG1-EVAL-1OP` item."
+  },
+  {
+   "row": 23,
+   "downstreamKpId": "ALG2-SOLVE-1STEP-ADDSUB",
+   "upstreamKpId": "ALG1-EXPR-VS-EQN",
+   "fraction": 0.15,
+   "conditionTag": null,
+   "note": "Continual re-exposure to the \"=\" boundary that defines what's being solved."
+  },
+  {
+   "row": 24,
+   "downstreamKpId": "ALG2-WRITE-EXPR-CONTEXT",
+   "upstreamKpId": "ALG1-TRANS-MULTISTEP",
+   "fraction": 0.4,
+   "conditionTag": null,
+   "note": "Context/word-problem modeling is an extended multi-step translation."
+  }
+ ]
+}

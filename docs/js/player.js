@@ -1,3 +1,8 @@
+import { createSlate, slateLabel } from "./slate.js";
+import { progress } from "./progress.js";
+import * as A from "./adaptive.js";
+import * as G from "./graph.js";
+
 const LOCALE_FILES = {
   en: "./data/en.json",
   es: "./data/es.json",
@@ -81,6 +86,10 @@ const COPY = {
     missLede: (missed, total, passed) =>
       `${missed} of ${total} knowledge points are still unproven, so the Gate stays exactly as it is. The ${passed} you certified stay certified — you will not be asked for them again. Nothing has unlocked yet.`,
     remedialBtn: "Re-teach the weak points",
+    // The knowledge graph's hard edges, said out loud on the one screen where they change what the
+    // player should do next.
+    blockedNote: (kp, blockers) =>
+      `${kp} builds on ${blockers}, which is also unproven. The re-teach starts with the prerequisite — a slip there makes the harder items wrong even when the harder step itself was handled correctly.`,
     // Why a pill can read 4/4 and still be red: hintsAllowed is false on every KP in this lesson.
     hintUsed: "hint used",
     remedialTeachTitle: "Again, from the top: the points still unproven",
@@ -133,6 +142,8 @@ const COPY = {
     missLede: (missed, total, passed) =>
       `${missed} de ${total} puntos de conocimiento siguen sin demostrarse, así que la Puerta se queda exactamente como está. Los ${passed} que certificaste siguen certificados: no se te volverán a pedir. Todavía no se ha desbloqueado nada.`,
     remedialBtn: "Repasar los puntos débiles",
+    blockedNote: (kp, blockers) =>
+      `${kp} se apoya en ${blockers}, que tampoco está demostrado. El repaso empieza por el requisito previo: un fallo ahí deja mal los ejercicios más difíciles aunque el paso difícil se haya hecho bien.`,
     hintUsed: "con pista",
     remedialTeachTitle: "Otra vez desde el principio: los puntos aún sin demostrar",
     remedialGuidedTitle: "Práctica guiada de esos puntos",
@@ -184,6 +195,8 @@ const COPY = {
     missLede: (missed, total, passed) =>
       `${missed} z ${total} punktów wiedzy pozostaje nieudowodnionych, więc Brama pozostaje dokładnie taka, jaka jest. ${passed} już zaliczonych pozostaje zaliczonych — nikt cię o nie ponownie nie poprosi. Nic jeszcze nie zostało odblokowane.`,
     remedialBtn: "Powtórz słabe punkty",
+    blockedNote: (kp, blockers) =>
+      `${kp} opiera się na ${blockers}, który też pozostaje nieudowodniony. Powtórka zaczyna się od wymagania wstępnego — potknięcie tam psuje trudniejsze zadania nawet wtedy, gdy sam trudniejszy krok został wykonany dobrze.`,
     hintUsed: "z podpowiedzią",
     remedialTeachTitle: "Jeszcze raz od początku: punkty wciąż nieudowodnione",
     remedialGuidedTitle: "Ćwiczenia z prowadzeniem na tych punktach",
@@ -248,8 +261,54 @@ const app = document.getElementById("app");
 const localeSelect = document.getElementById("locale");
 const startBtn = document.getElementById("start-btn");
 const bootStatus = document.getElementById("boot-status");
+const slateBtn = document.getElementById("slate-btn");
 
 localeSelect.value = state.locale;
+
+// ---------------------------------------------------------------------------------------------
+// THE SLATE (design/progress-visualization.md) — an overlay, never part of `#app`.
+//
+// It reads the same three things the lesson itself does — `state.mastery`, `worldGateState()` and
+// the item bank — through the context below, so the Axiom Chart, the Compact Ledger and the
+// retention queue are provably rendering the run that is actually happening rather than a parallel
+// tally of their own. `docs/js/progress.js` owns the knowledge-graph state; this object is just the
+// seam between it and the lesson renderer.
+// ---------------------------------------------------------------------------------------------
+const slate = createSlate({
+  locale: () => state.locale,
+  tallyFor: (kpId) => state.mastery[kpId] || { correct: 0, total: 0 },
+  poolOf: (kpId) => practicePoolFor(kpId),
+  renderItemUI: (item) => renderItemUI(item, "slate-answer"),
+  readAnswer: (root, item) => readUserAnswer(item, root, "slate-answer"),
+  answersMatch: (item, raw) => answersMatch(item, raw),
+  enterAnswerText: () => t().enterAnswer,
+  renderMath: (root) => renderMath(root),
+  onProgressChanged: () => {
+    saveRun();
+    postToHost("axiom-lesson-progress", {
+      stepIndex: state.stepIndex,
+      stepType: "slate",
+      ...worldGateState(),
+    });
+  },
+});
+
+// Every authored item that assesses this KP, minus the certification ceremony's own items (step-09
+// is a scripted world beat, not a practice bank). This is the pool §3's item selection picks from
+// for a retrieval drill.
+function practicePoolFor(kpId) {
+  const out = [];
+  for (const step of state.lesson?.sequence || []) {
+    if (!["guided_practice", "retrieval", "independent_practice"].includes(step.type)) continue;
+    for (const item of flattenItems(step)) {
+      if (item._kpGroup === kpId || (item.kpIds || []).includes(kpId)) out.push(item);
+    }
+  }
+  const seen = new Set();
+  return out.filter((i) => (seen.has(i.id) ? false : seen.add(i.id)));
+}
+
+if (slateBtn) slateBtn.addEventListener("click", () => slate.toggle());
 
 function renderMath(root = document) {
   if (typeof renderMathInElement !== "function") return;
@@ -436,6 +495,31 @@ function assessedKp(item) {
   return item?._kpGroup || (item?.kpIds || [])[0] || null;
 }
 
+// ---------------------------------------------------------------------------------------------
+// THE ADAPTIVE / KNOWLEDGE-GRAPH SIDE OF A GRADED RESPONSE.
+//
+// Additive and non-authoritative by construction. `recordMastery` above and `worldGateState()`
+// below are unchanged and remain the only verdict on whether a gate opened; this function feeds the
+// second, slower model design/adaptive-engine.md specifies — ability estimate, decay clock,
+// encompassing credit — and then asks that model to APPLY §6.2's side effects using the verdict
+// `worldGateState()` already reached. If the graph data failed to load, `progress.ready` is false
+// and every call here is a no-op, so the lesson is exactly what it was before this milestone.
+// ---------------------------------------------------------------------------------------------
+function recordAdaptive(item, ok, step, hintUsed) {
+  if (!progress.ready) return;
+  const assessed = assessedKp(item);
+  if (!assessed) return;
+  const context =
+    step.type === "independent_practice"
+      ? "acquisition"
+      : step.type === "retrieval"
+        ? "retrieval"
+        : "practice";
+  progress.recordItemResponse({ item, assessedKp: assessed, correct: ok, hintUsed, context });
+  if (step.type === "independent_practice") progress.syncAcquisition(worldGateState().kps);
+  slate.repaint();
+}
+
 function recordMastery(item, ok) {
   const kpIds = item.kpIds || (item._kpGroup ? [item._kpGroup] : []);
   // Inside a remedial cycle only the KPs being re-taught may be scored. Several independent items
@@ -526,6 +610,11 @@ function saveRun() {
               draw: state.remedial.plan.draw,
             }
           : null,
+        // The knowledge-graph state: per-KP status, decay clocks and the Testimony log. Same
+        // embed-only contract as everything else in this record — the spaced-repetition schedule
+        // only means anything across sessions, and the in-world terminal is the surface a player
+        // walks away from and comes back to days later.
+        progress: progress.ready ? progress.serialize() : null,
       })
     );
   } catch {
@@ -565,6 +654,8 @@ function resetRun() {
   state.wrong = {};
   state.playlist = null;
   state.remedial = null;
+  progress.reset();
+  slate.repaint();
   saveRun();
 }
 
@@ -629,8 +720,34 @@ function stepsOfType(...types) {
   return (state.lesson?.sequence || []).filter((s) => types.includes(s.type));
 }
 
+// The knowledge points a remedial cycle owes the player — IN PREREQUISITE ORDER.
+//
+// This used to be `masteryGates.byKp` insertion order, which happens to be topologically valid for
+// Lesson 1's authored KP list and so hid the problem: the moment a lesson authors its gate map in
+// any other order (or a remedial cycle is planned for a subset picked by the scheduler rather than
+// by the lesson), a player could be re-taught `ALG1-TRANS-MULTISTEP` before the
+// `ALG1-TRANS-SUB` it is built on. `graph.topoOrder` sorts the failed set by the DAG's own hard
+// edges, tie-broken by KG Tier, so the re-teach always walks prerequisites first regardless of what
+// order the failures arrived in.
 function failedKps() {
-  return worldGateState().kps.filter((k) => !k.passed).map((k) => k.kp);
+  const failed = worldGateState().kps.filter((k) => !k.passed).map((k) => k.kp);
+  if (!progress.ready) return failed;
+  return G.topoOrder(progress.graph, failed);
+}
+
+// A failed KP whose own hard prerequisite ALSO failed is not really an independent failure — the
+// student may simply be compounding the upstream error (the KG names exactly this under
+// ALG1-TRANS-MULTISTEP's misconceptions). Surfaced on the miss screen so the player is told which
+// point to fix first instead of being handed a flat list.
+function blockedByPrereq() {
+  if (!progress.ready) return {};
+  const failed = new Set(failedKps());
+  const out = {};
+  for (const kp of failed) {
+    const blockers = G.hardPrereqs(progress.graph, kp).filter((p) => failed.has(p));
+    if (blockers.length) out[kp] = blockers;
+  }
+  return out;
 }
 
 function buildRemedialPlan(kps) {
@@ -801,7 +918,10 @@ function renderTeach(step) {
   `);
 }
 
-function renderItemUI(item) {
+// `group` names the radio group. Radio names are DOCUMENT-scoped, so when the Slate renders a
+// retrieval drill on top of a live lesson item both sets of radios would otherwise join one group
+// and selecting a drill answer would silently clear the player's pending lesson answer.
+function renderItemUI(item, group = "answer") {
   const world = item.worldPrompt
     ? `<p class="world-line">${escapeHtml(item.worldPrompt)}</p>`
     : "";
@@ -812,7 +932,7 @@ function renderItemUI(item) {
       .map(
         (o) => `
         <label class="option">
-          <input type="radio" name="answer" value="${escapeHtml(o.id)}" />
+          <input type="radio" name="${escapeHtml(group)}" value="${escapeHtml(o.id)}" />
           <span>${escapeHtml(o.text)}</span>
         </label>`
       )
@@ -843,10 +963,14 @@ function renderItemUI(item) {
 
   const placeholder =
     item.responseType === "free_response" ? t().placeholderLong : t().placeholderShort;
+  // The lesson's control keeps `id="answer-input"` (the Enter-key handler and the headless harness
+  // both address it by id); the Slate's drill copy gets the class only, because two elements with
+  // the same id in one document is exactly the kind of thing that works until it doesn't.
+  const idAttr = group === "answer" ? ' id="answer-input"' : "";
   const control =
     item.responseType === "free_response"
-      ? `<textarea id="answer-input" rows="4" placeholder="${placeholder}"></textarea>`
-      : `<input id="answer-input" type="text" autocomplete="off" placeholder="${placeholder}" />`;
+      ? `<textarea${idAttr} class="answer-input" rows="4" placeholder="${placeholder}"></textarea>`
+      : `<input${idAttr} class="answer-input" type="text" autocomplete="off" placeholder="${placeholder}" />`;
 
   return `${world}${prompt}<div class="answer-row">${control}</div>`;
 }
@@ -1009,6 +1133,14 @@ function renderStillSealed(gate) {
       <p class="big">${escapeHtml(sealedReadoutLine())}</p>
       <p class="lede">${escapeHtml(c.missLede(missed, gate.total, gate.passedCount))}</p>
       <p class="meta">${escapeHtml(c.gatesCleared(gate.passedCount, gates.length))}</p>
+      ${Object.entries(blockedByPrereq())
+        .map(
+          ([kp, blockers]) =>
+            `<p class="meta" data-prereq-note style="text-align:left">${escapeHtml(
+              c.blockedNote(kp, blockers.join(", "))
+            )}</p>`
+        )
+        .join("")}
       <div class="mastery" style="text-align:left;margin-top:1.25rem">${masteryPills(gate)}</div>
       <div class="actions" style="justify-content:center">
         <button class="btn primary" data-action="remedial">${escapeHtml(c.remedialBtn)}</button>
@@ -1058,19 +1190,23 @@ function paint() {
   saveRun();
 }
 
-function readUserAnswer(item) {
+// `root` defaults to the lesson surface. The Slate's retrieval drills render the SAME item UI
+// inside their own overlay and read it back through this same function rather than a second copy —
+// a drill and an independent-practice item are graded by identical code, which is the only way the
+// retention log can mean the same thing the acquisition log does.
+function readUserAnswer(item, root = app, group = "answer") {
   if (item.responseType === "multiple_choice") {
-    const checked = app.querySelector('input[name="answer"]:checked');
+    const checked = root.querySelector(`input[name="${group}"]:checked`);
     return checked ? checked.value : "";
   }
   if (item.responseType === "classification") {
     const out = {};
-    app.querySelectorAll("[data-classify-key]").forEach((sel) => {
+    root.querySelectorAll("[data-classify-key]").forEach((sel) => {
       out[sel.getAttribute("data-classify-key")] = sel.value;
     });
     return out;
   }
-  const input = app.querySelector("#answer-input");
+  const input = root.querySelector(".answer-input");
   return input ? input.value : "";
 }
 
@@ -1096,6 +1232,7 @@ function checkCurrent() {
   const ok = answersMatch(item, user);
   markSeen(item, ok);
   if (step.type === "independent_practice") recordMastery(item, ok);
+  recordAdaptive(item, ok, step, false);
 
   let text;
   if (ok) {
@@ -1183,6 +1320,9 @@ app.addEventListener("click", (e) => {
       const assessed = assessedKp(item);
       if (assessed) state.hinted[assessed] = true;
     }
+    // A revealed model answer is a hint AND a wrong response; the Testimony log records both, so a
+    // parent reading the ledger sees "8/9 ✗ i-trans-reverse-1 · hint used" rather than a silent gap.
+    recordAdaptive(item, false, currentStep(), true);
     paint();
   }
 });
@@ -1211,7 +1351,17 @@ function syncStaticChrome() {
   set("#start-btn", c.bootStart);
   set(".locale-label", c.langLabel);
   set("a.hub-link", c.hubLink);
+  set("#slate-btn", slateLabel(state.locale));
+  slate.repaint();
 }
+
+// The knowledge graph loads ALONGSIDE the lesson, never in front of it. Two reasons, both learned
+// the hard way: a failure to load it must not be fatal — the lesson, its mastery gates and the
+// District Gate all worked before this milestone and keep working without it (`progress.ready`
+// stays false, every adaptive hook no-ops, and the Slate says plainly that it cannot show progress
+// honestly) — and putting a second fetch in front of `state.lesson` measurably delays the moment
+// the terminal has a lesson to show, which is the thing the in-world open animation is racing.
+const graphReady = progress.init();
 
 async function boot() {
   try {
@@ -1240,6 +1390,10 @@ function resumeSavedRun() {
   state.completeEmitted = !!saved.completeEmitted;
   state.seen = saved.seen || {};
   state.wrong = saved.wrong || {};
+  if (saved.progress) progress.restore(saved.progress);
+  // Days may have passed while the terminal was closed. §4.1's sweep is what turns that elapsed
+  // time into Due-for-Review flags, so it runs on resume rather than only on a drill.
+  progress.sweep();
   // A remedial cycle is a playlist the lesson JSON does not contain, so it has to be rebuilt from
   // the saved draw before stepIndex means anything. If it cannot be rebuilt (older save, missing
   // ids), fall back to the base sequence rather than resuming into a step that does not exist.
@@ -1404,11 +1558,38 @@ window.__axiomPlayerDebug = {
   // playlist inside one. A harness driving the lesson must read THIS, not lesson.sequence.
   sequence: activeSequence,
   failedKps,
+  blockedByPrereq,
   startRemedial,
   copy: t,
+  // ---- the knowledge-graph / adaptive / standards layer ---------------------------------------
+  progress,
+  slate,
+  graph: () => progress.graph,
+  practicePoolFor,
+  topoOrder: (kps) => G.topoOrder(progress.graph, kps),
+  hardPrereqs: (kp) => G.hardPrereqs(progress.graph, kp),
+  inferOpTags: (text) => [...G.inferOpTags(text)],
+  // The retention window is a hard CALENDAR floor (adaptive-engine.md §7) — no amount of ability
+  // shortens it — so the only way to exercise the retention half of the state machine in a test is
+  // to move the clock. This is a debug seam of exactly the same kind as `state` above it: never
+  // wired to anything the player can reach, never persisted, and gone on reload.
+  advanceDays: (n) => {
+    const off = A.advanceDays(n);
+    progress.sweep();
+    slate.repaint();
+    saveRun();
+    return off;
+  },
+  clockOffsetDays: A.clockOffsetDays,
 };
 
 startBtn.disabled = true;
-boot().then(() => {
-  if (state.lesson && resumeSavedRun()) paint();
-});
+boot()
+  // Resuming has to wait for the graph, because a saved run carries knowledge-graph state
+  // (statuses, decay clocks, Testimony) and §4.1's catch-up sweep needs the per-KP thresholds to
+  // know what has decayed while the terminal was closed. The lesson and the Begin button are
+  // already live by this point, so nothing the player can see is waiting on it.
+  .then(() => graphReady)
+  .then(() => {
+    if (state.lesson && resumeSavedRun()) paint();
+  });

@@ -1,0 +1,394 @@
+/* THE SLATE — presentation only. Every state it shows is decided in docs/js/{ledger,adaptive,
+   progress}.js; nothing here may imply a state the data does not contain.
+
+   design/progress-visualization.md §4's accessibility rules are load-bearing, not decoration:
+   every clause status and every star state is carried by a GLYPH first (●/◐/◌ for clauses,
+   ✺/✧/○ for stars) with colour as reinforcement only, so a grayscale screenshot stays readable —
+   §4 calls that a build acceptance check. The Due-for-Review amber ring is the one animated
+   signal, and it collapses to a static ring under prefers-reduced-motion. */
+
+.slate-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: clamp(0.5rem, 2vw, 2rem);
+  background: rgba(26, 35, 50, 0.55);
+  backdrop-filter: blur(4px);
+  overflow: auto;
+}
+
+.slate-overlay[hidden] { display: none; }
+
+.slate-panel {
+  width: min(1040px, 100%);
+  background: var(--panel, #fffcf5);
+  border: 1px solid var(--line);
+  border-radius: calc(var(--radius) + 4px);
+  box-shadow: var(--shadow);
+  padding: clamp(1rem, 2.5vw, 1.6rem);
+}
+
+.slate-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.slate-title {
+  margin: 0;
+  font-family: var(--display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  flex: 0 0 auto;
+}
+
+.slate-tabs { display: flex; gap: 0.35rem; flex: 1 1 auto; flex-wrap: wrap; }
+
+.slate-tab, .slate-filter {
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--ink-soft);
+}
+
+.slate-tab.on, .slate-filter.on {
+  background: var(--accent-glow);
+  border-color: var(--accent);
+  color: var(--accent-deep);
+}
+
+.slate-guardian {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+}
+
+.slate-close {
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--ink);
+}
+
+.slate-body { padding-top: 1rem; }
+
+.slate-meta, .slate-lede, .slate-warn, .slate-counts {
+  margin: 0 0 0.5rem;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+
+.slate-lede { max-width: 62rem; }
+.slate-warn { color: var(--warn); }
+.slate-warn.small { font-size: 0.78rem; }
+
+.slate-aggregate {
+  margin: 0.15rem 0 0.35rem;
+  font-family: var(--display);
+  font-size: clamp(1.1rem, 2.6vw, 1.5rem);
+  font-weight: 700;
+}
+
+.slate-counts { font-family: var(--mono); font-size: 0.78rem; }
+
+.slate-charter-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 0.9rem;
+}
+
+.slate-charter-bar label { font-size: 0.82rem; color: var(--ink-soft); font-weight: 600; }
+
+.slate-headline {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: #fff;
+  padding: 0.9rem 1rem;
+  margin-bottom: 1.1rem;
+}
+
+.slate-section { margin-bottom: 1.4rem; }
+.slate-section h3 {
+  margin: 0 0 0.4rem;
+  font-family: var(--display);
+  font-size: 1rem;
+}
+
+/* ---- clause rows (§3.3) ---------------------------------------------------------------------
+   The seal glyph is the primary signal. `.missing` uses a DASHED border to carry "empty seal,
+   dashed outline" as a second non-colour channel, and `.withheld` (a NEEDS_VERIFICATION row) is
+   given no seal character at all — an em dash — so there is nothing on screen that could be read
+   as a status. */
+
+.slate-clause {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: #fff;
+  margin-bottom: 0.45rem;
+  overflow: hidden;
+}
+
+.slate-clause.missing { border-style: dashed; }
+.slate-clause.withheld { border-style: dashed; background: #fffaf0; }
+
+.slate-clause-head {
+  display: grid;
+  grid-template-columns: 1.6rem minmax(6rem, auto) 1fr 1.2rem;
+  gap: 0.6rem;
+  align-items: center;
+  width: 100%;
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+  padding: 0.7rem 0.85rem;
+  background: transparent;
+  border: 0;
+  color: var(--ink);
+}
+
+.slate-seal { font-size: 1.05rem; }
+.slate-clause.fully_evidenced .slate-seal { color: var(--good); }
+.slate-clause.partially_evidenced .slate-seal { color: var(--warn); }
+.slate-clause.missing .slate-seal { color: var(--ink-soft); }
+
+.slate-code { font-family: var(--mono); font-size: 0.82rem; font-weight: 600; }
+.slate-status { font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-soft); }
+.slate-status em { font-style: italic; text-transform: none; letter-spacing: 0; }
+.slate-caret { color: var(--ink-soft); }
+
+.slate-clause-body {
+  padding: 0 0.85rem 0.85rem;
+  border-top: 1px solid var(--line);
+}
+
+.slate-official { margin: 0.7rem 0 0.5rem; font-size: 0.9rem; line-height: 1.55; }
+
+.slate-chips { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 0.7rem; }
+
+.slate-kp-chip {
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  padding: 0.28rem 0.45rem;
+  border-radius: 8px;
+  background: var(--paper-2);
+  color: var(--ink-soft);
+}
+
+.slate-kp-chip i { font-style: normal; opacity: 0.7; }
+.slate-kp-chip.slate-chip-due { box-shadow: inset 0 0 0 1.5px var(--warn); }
+
+.slate-testimony, .slate-nocode {
+  list-style: none;
+  margin: 0 0 0.7rem;
+  padding: 0;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  line-height: 1.7;
+  color: var(--ink-soft);
+}
+
+.slate-nocode { font-family: var(--sans); font-size: 0.8rem; }
+.slate-nocode li { margin-bottom: 0.35rem; }
+
+/* ---- Axiom Chart (§2.5) ---------------------------------------------------------------------- */
+
+.slate-rank {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: #fff;
+  padding: 0.9rem 1rem;
+  margin-bottom: 1rem;
+}
+
+.slate-filters { display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center; margin-bottom: 0.9rem; }
+
+.slate-star {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: #fff;
+  margin-bottom: 0.45rem;
+  overflow: hidden;
+}
+
+.slate-star.not_introduced { border-style: dashed; opacity: 0.85; }
+
+.slate-star-head {
+  display: grid;
+  grid-template-columns: 1.9rem minmax(9rem, auto) 1fr minmax(9rem, auto) 1.2rem;
+  gap: 0.6rem;
+  align-items: center;
+  width: 100%;
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+  padding: 0.6rem 0.85rem;
+  background: transparent;
+  border: 0;
+  color: var(--ink);
+}
+
+.slate-glyph { position: relative; font-size: 1.05rem; display: inline-block; width: 1.4rem; }
+.slate-star.mastered .slate-glyph { color: #9a7318; }
+.slate-star.due .slate-glyph { color: #9a7318; }
+.slate-star.in_progress .slate-glyph { color: var(--accent); }
+.slate-star.not_introduced .slate-glyph { color: var(--ink-soft); }
+
+/* Due for Review = Mastered's gold core PLUS an amber ring layered outside it (§2.5's explicit
+   rationale: never demote the core, that would misrepresent history). */
+.slate-ring {
+  position: absolute;
+  inset: -0.28rem;
+  border: 2px solid var(--warn);
+  border-radius: 50%;
+  animation: slate-pulse 1.8s ease-in-out infinite;
+}
+
+@keyframes slate-pulse {
+  0%, 100% { opacity: 0.45; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.12); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slate-ring { animation: none; opacity: 1; }
+}
+
+.slate-kp-id { font-family: var(--mono); font-size: 0.75rem; font-weight: 600; }
+.slate-kp-title { font-size: 0.82rem; color: var(--ink-soft); }
+.slate-kp-state { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink-soft); }
+
+.slate-fill { height: 4px; background: var(--paper-2); }
+.slate-fill i { display: block; height: 100%; background: linear-gradient(90deg, var(--accent), #2aa39b); }
+.slate-star.mastered .slate-fill i, .slate-star.due .slate-fill i { background: linear-gradient(90deg, #b8912f, #e0c266); }
+
+.slate-star-body { padding: 0.75rem 0.85rem 0.9rem; border-top: 1px solid var(--line); }
+
+.slate-conduits { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 0.6rem; }
+
+.slate-conduit {
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  padding: 0.25rem 0.45rem;
+  border-radius: 8px;
+  background: var(--paper-2);
+  color: var(--ink-soft);
+}
+
+.slate-conduit.soft { border: 1px dashed var(--line); background: transparent; }
+.slate-conduit i { font-style: italic; opacity: 0.75; }
+
+/* ---- drills ---------------------------------------------------------------------------------- */
+
+.slate-drill-row {
+  display: grid;
+  grid-template-columns: minmax(9rem, auto) minmax(7rem, auto) 1fr minmax(9rem, auto) minmax(11rem, auto);
+  gap: 0.5rem;
+  align-items: center;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: #fff;
+  padding: 0.55rem 0.8rem;
+  margin-bottom: 0.4rem;
+}
+
+.slate-drill-row.waiting { border-style: dashed; }
+.slate-drill-row .slate-meta { margin: 0; font-size: 0.75rem; }
+.slate-btn { padding: 0.45rem 0.9rem; font-size: 0.82rem; }
+
+.slate-drill-runner .item-card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 0.9rem 1rem;
+}
+
+.slate-notice {
+  margin: 0.8rem 0 0;
+  padding: 0.7rem 0.9rem;
+  border-radius: 12px;
+  background: var(--good-bg);
+  color: var(--good);
+  font-size: 0.86rem;
+}
+
+/* ---- Guardian Mode (§3.5) --------------------------------------------------------------------
+   Not a lesser view and not a different query — the same DOM with the game presentation removed:
+   no gradients, no animation, no tint, larger type, flat borders. */
+
+.slate-panel.guardian {
+  background: #fff;
+  box-shadow: none;
+  font-size: 1.05rem;
+}
+
+.slate-panel.guardian .slate-clause,
+.slate-panel.guardian .slate-star,
+.slate-panel.guardian .slate-headline,
+.slate-panel.guardian .slate-rank,
+.slate-panel.guardian .slate-drill-row {
+  border-color: #333;
+  border-radius: 0;
+  background: #fff;
+}
+
+.slate-panel.guardian .slate-meta,
+.slate-panel.guardian .slate-lede,
+.slate-panel.guardian .slate-kp-title,
+.slate-panel.guardian .slate-kp-state,
+.slate-panel.guardian .slate-testimony,
+.slate-panel.guardian .slate-counts { color: #1a1a1a; font-size: 0.95rem; }
+
+.slate-panel.guardian .slate-warn { color: #6b3d00; }
+.slate-panel.guardian .slate-fill,
+.slate-panel.guardian .slate-ring { display: none; }
+.slate-panel.guardian .slate-kp-chip,
+.slate-panel.guardian .slate-conduit { background: #fff; border: 1px solid #555; color: #1a1a1a; }
+.slate-panel.guardian .slate-glyph,
+.slate-panel.guardian .slate-seal { color: #1a1a1a; }
+.slate-panel.guardian .slate-tab.on,
+.slate-panel.guardian .slate-filter.on { background: #1a1a1a; color: #fff; border-color: #1a1a1a; }
+
+/* The Slate's own entry point in the topbar. */
+.slate-link {
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  color: var(--ink);
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0.35rem 0.8rem;
+  margin-right: 0.5rem;
+  white-space: nowrap;
+  font-family: inherit;
+}
+
+.slate-link:hover, .slate-link:focus-visible { border-color: currentColor; color: var(--accent); }
+
+@media (max-width: 720px) {
+  .slate-clause-head { grid-template-columns: 1.4rem 1fr 1.2rem; }
+  .slate-clause-head .slate-status { grid-column: 1 / -1; }
+  .slate-star-head { grid-template-columns: 1.6rem 1fr 1.2rem; }
+  .slate-star-head .slate-kp-title, .slate-star-head .slate-kp-state { grid-column: 1 / -1; }
+  .slate-drill-row { grid-template-columns: 1fr; }
+}

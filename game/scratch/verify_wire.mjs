@@ -62,6 +62,28 @@ page.on("requestfailed", (r) => failed.push(`${r.url()} :: ${r.failure()?.errorT
 const results = {};
 const shot = async (n) => shotsDir && page.screenshot({ path: path.join(shotsDir, n) });
 
+// The in-world terminal's iframe loads the published player: an HTML document, a stylesheet, five
+// ES modules and two JSON fetches, all while a headless-software-GL 3D scene is chewing the main
+// thread. A fixed `waitForTimeout` after pressing E is therefore a coin flip, and the coin landed
+// badly often enough to be worth removing: this waits for the player to actually be ready.
+async function readyFrame(pg, timeout = 45000) {
+  const deadline = Date.now() + timeout;
+  let fr = null;
+  while (Date.now() < deadline) {
+    fr = pg.frames().find((f) => f.url().includes("embed=1"));
+    if (fr) {
+      try {
+        await fr.waitForFunction(() => !!window.__axiomPlayerDebug?.state?.lesson, null, { timeout: 5000 });
+        return fr;
+      } catch {
+        /* frame swapped or still booting — look again */
+      }
+    }
+    await pg.waitForTimeout(400);
+  }
+  return fr;
+}
+
 // Hold a key for a number of GAME frames rather than wall-clock ms: headless software GL renders
 // this scene at a few FPS and main.js clamps dt to 1/30, so a wall-clock wait moves the character
 // a few centimetres and makes every movement test a false negative.
@@ -147,8 +169,7 @@ await shot("wire_10_built_at_gate.png");
 
 // ---- 4. open the terminal, check all three locales --------------------------------------------
 await page.keyboard.press("KeyE");
-await page.waitForTimeout(4000);
-const frame = page.frames().find((f) => f.url().includes("embed=1"));
+const frame = await readyFrame(page);
 results.frameUrl = frame ? frame.url().replace(`http://localhost:${port}`, "") : null;
 if (!frame) {
   console.log(JSON.stringify({ results, errors, failed }, null, 2));
@@ -294,9 +315,8 @@ results.afterReload = await page.evaluate(() => ({
 await teleport(-13.5, -13.5, results.boot.gatePos[0], results.boot.gatePos[2]);
 await page.waitForTimeout(1200);
 await page.keyboard.press("KeyE");
-await page.waitForTimeout(4000);
 {
-  const f2 = page.frames().find((fr) => fr.url().includes("embed=1"));
+  const f2 = await readyFrame(page);
   results.resume = f2
     ? await f2.evaluate(() => {
         const s = window.__axiomPlayerDebug.state;
@@ -478,8 +498,7 @@ async function openWorldTerminal(locale, tag) {
   });
   await pg.waitForTimeout(1200);
   await pg.keyboard.press("KeyE");
-  await pg.waitForTimeout(4500);
-  const fr = pg.frames().find((f) => f.url().includes("embed=1"));
+  const fr = await readyFrame(pg);
   await fr.waitForSelector("#start-btn:not([disabled])", { timeout: 20000 });
   if (locale !== "en") {
     await fr.selectOption("#locale", locale);
@@ -610,8 +629,7 @@ await rp.evaluate(() => {
 });
 await rp.waitForTimeout(1200);
 await rp.keyboard.press("KeyE");
-await rp.waitForTimeout(5000);
-rf = rp.frames().find((f) => f.url().includes("embed=1"));
+rf = await readyFrame(rp);
 const afterReload = await rf.evaluate(() => {
   const d = window.__axiomPlayerDebug;
   return {
@@ -968,6 +986,524 @@ results.localeVerdict = {
     lrem.world.sealed === false,
 };
 
+// ================================================================================================
+// 15. THE SLATE: KNOWLEDGE GRAPH, STANDARDS LEDGER, SPACED REPETITION.
+//
+// Everything above verifies the ACQUISITION half of the system. This section verifies the three
+// artefacts wired in this pass, and it is written against the states where each could lie rather
+// than the state where it obviously works:
+//
+//   15a  partial run  — a 14/17 miss must not certify anything, and the graph must name which
+//                       failed KP is blocked by another failed KP (prerequisite ordering)
+//   15b  post-acquisition — ALL 17 gates cleared and STILL nothing is Mastered and no clause in any
+//                       of the 13 jurisdictions is Fully Evidenced. This is the assertion that
+//                       catches the roll-up bug found while building (partial per-KP scores summing
+//                       past 1.0 and certifying a clause nobody had earned).
+//   15c  the calendar floor — nothing is drillable before the retention window elapses, and at
+//                       exactly 3 days the ≥5-day KPs are STILL not drillable (a partial state)
+//   15d  ignition + the §4.1 half-life re-seed, checked numerically against the spec's own formula
+//   15e  decay to Due, and Design Tension #2: encompassing credit moves the clock but CANNOT clear
+//                       the amber ring; only a direct correct response does
+//   15f  a wrong answer on a Mastered KP applies GAMMA_FAIL and flips it to Due immediately
+//   15g  ledger invariants across every jurisdiction, including the ones where the honest answer is
+//                       "zero counted clauses"
+//   15h  all of it survives a real page reload inside the world
+// ================================================================================================
+
+// Drives the whole authored lesson correctly inside whatever surface it is given.
+const FULL_RUN = () => {
+  const d = window.__axiomPlayerDebug;
+  const app = document.getElementById("app");
+  const click = (a) => {
+    const b = app.querySelector(`[data-action="${a}"]`);
+    if (b) b.click();
+    return !!b;
+  };
+  const txt = (ca) =>
+    Array.isArray(ca) ? ca.join(", ") : ca && typeof ca === "object" ? Object.values(ca).join(", ") : String(ca);
+  let guard = 0;
+  while (d.state.stepIndex < d.sequence().length && guard++ < 5000) {
+    const step = d.sequence()[d.state.stepIndex];
+    const items = d.flattenItems(step);
+    if (!items.length || !items[d.state.itemIndex]) {
+      if (!click("next-step")) break;
+      continue;
+    }
+    const item = items[d.state.itemIndex];
+    if (item.responseType === "multiple_choice") {
+      const el = app.querySelector(`input[name="answer"][value="${CSS.escape(String(item.correctAnswer))}"]`);
+      if (el) el.checked = true;
+    } else if (item.responseType === "classification") {
+      for (const sel of app.querySelectorAll("[data-classify-key]")) {
+        sel.value = item.correctAnswer[sel.getAttribute("data-classify-key")];
+      }
+    } else {
+      const inp = app.querySelector("#answer-input");
+      if (inp) inp.value = txt(item.correctAnswer);
+    }
+    const before = d.state.stepIndex * 1000 + d.state.itemIndex;
+    click("check");
+    click("next-item");
+    if (d.state.stepIndex * 1000 + d.state.itemIndex === before) break;
+  }
+  return d.worldGateState();
+};
+
+// Answers ONE retrieval drill on a named KP through the Slate's own UI, exactly as a player would:
+// the item is rendered by the lesson's renderer, read back by the lesson's reader and graded by the
+// lesson's matcher. `wrong` deliberately mis-answers it.
+const DRILL_ONE = ({ kpId, wrong }) => {
+  const d = window.__axiomPlayerDebug;
+  const s = d.slate;
+  s.debug.startDrill(kpId);
+  const item = s.view.drill?.item;
+  if (!item) return { served: false };
+  const panel = document.querySelector(".slate-panel");
+  const txt = (ca) =>
+    Array.isArray(ca) ? ca.join(", ") : ca && typeof ca === "object" ? Object.values(ca).join(", ") : String(ca);
+  if (item.responseType === "multiple_choice") {
+    const right = panel.querySelector(`input[name="slate-answer"][value="${CSS.escape(String(item.correctAnswer))}"]`);
+    const other = [...panel.querySelectorAll('input[name="slate-answer"]')].find(
+      (i) => i.value !== String(item.correctAnswer)
+    );
+    const pick = wrong ? other || right : right;
+    if (pick) pick.checked = true;
+  } else if (item.responseType === "classification") {
+    for (const sel of panel.querySelectorAll("[data-classify-key]")) {
+      const key = sel.getAttribute("data-classify-key");
+      const want = item.correctAnswer[key];
+      sel.value = wrong ? [...sel.options].find((o) => o.value && o.value !== want)?.value || want : want;
+    }
+  } else {
+    const inp = panel.querySelector(".answer-input");
+    if (inp) inp.value = wrong ? "zzz" : txt(item.correctAnswer);
+  }
+  s.debug.checkDrill();
+  const st = d.progress.store.kp[kpId];
+  s.view.drill = null;
+  return { served: true, itemId: item.id, status: st.status, halfLifeDays: st.halfLifeDays };
+};
+
+// Every honesty invariant the ledger has to hold in EVERY jurisdiction, evaluated in-page so the
+// harness asserts on facts rather than on screenshots.
+const LEDGER_AUDIT = () => {
+  const d = window.__axiomPlayerDebug;
+  const s = d.slate;
+  const rows = [];
+  let sealedUnverified = 0;
+  let noDirectCodeAsClause = 0;
+  let unverifiedInDenominator = 0;
+  for (const j of ["CCSS", "CA", "NJ", "MI", "TX", "NY", "IL", "MO", "FL", "WA", "DC", "OH", "MN"]) {
+    const l = s.debug.buildLedger(j);
+    for (const c of l.charter.concat(l.prerequisiteRecap)) {
+      if (c.tag.verificationStatus === "NEEDS_VERIFICATION") unverifiedInDenominator += 1;
+    }
+    for (const c of l.unverified) {
+      if (c.claimedStatus !== null) sealedUnverified += 1;
+      if (!c.withheldReason) sealedUnverified += 1;
+    }
+    for (const c of l.charter.concat(l.prerequisiteRecap, l.unverified)) {
+      if (c.mappings.some((m) => m.coverageType === "SUPPORTS_NO_DIRECT_CODE")) noDirectCodeAsClause += 1;
+    }
+    // §3.4's actual claim: switching Charter changes the LEDGER and nothing else. The per-KP layer
+    // is re-fingerprinted after each jurisdiction's ledger is built, and all 13 must be identical.
+    rows.push({
+      ...s.debug.fingerprint(j),
+      unverified: l.unverified.length,
+      noDirectCode: l.noDirectCode.length,
+      kpFingerprint: JSON.stringify(
+        Object.entries(s.debug.kpViews()).map(([k, v]) => [k, v.status, v.fillPercent])
+      ),
+    });
+  }
+  const kpFingerprints = [...new Set(rows.map((r) => r.kpFingerprint))];
+  return {
+    rows: rows.map(({ kpFingerprint, ...r }) => r),
+    sealedUnverified,
+    noDirectCodeAsClause,
+    unverifiedInDenominator,
+    distinctKpFingerprints: kpFingerprints.length,
+    kpFingerprint: kpFingerprints[0],
+  };
+};
+
+{
+  const sl = await openWorldTerminal("en", "slate");
+  // DRILL_ONE is used from inside several page evaluations; install it once in the frame rather
+  // than re-serialising it into each one.
+  await sl.fr.evaluate((src) => {
+    // eslint-disable-next-line no-eval
+    window.__DRILL_ONE = eval(`(${src})`);
+  }, DRILL_ONE.toString());
+
+  // ---- 15a. the PARTIAL state: a 14/17 miss certifies nothing, and the graph says why ----------
+  results.slatePartial = await sl.fr.evaluate(
+    ({ sabotage }) => {
+      const d = window.__axiomPlayerDebug;
+      const app = document.getElementById("app");
+      const click = (a) => {
+        const b = app.querySelector(`[data-action="${a}"]`);
+        if (b) b.click();
+        return !!b;
+      };
+      const txt = (ca) =>
+        Array.isArray(ca) ? ca.join(", ") : ca && typeof ca === "object" ? Object.values(ca).join(", ") : String(ca);
+      let guard = 0;
+      while (d.state.stepIndex < d.sequence().length && guard++ < 5000) {
+        const step = d.sequence()[d.state.stepIndex];
+        const items = d.flattenItems(step);
+        if (!items.length || !items[d.state.itemIndex]) {
+          if (!click("next-step")) break;
+          continue;
+        }
+        const item = items[d.state.itemIndex];
+        const kp = item._kpGroup || null;
+        const bad = step.type === "independent_practice" && sabotage.includes(kp);
+        if (item.responseType === "multiple_choice") {
+          const right = app.querySelector(`input[name="answer"][value="${CSS.escape(String(item.correctAnswer))}"]`);
+          const other = [...app.querySelectorAll('input[name="answer"]')].find(
+            (i) => i.value !== String(item.correctAnswer)
+          );
+          const pick = bad ? other || right : right;
+          if (pick) pick.checked = true;
+        } else if (item.responseType === "classification") {
+          for (const sel of app.querySelectorAll("[data-classify-key]")) {
+            const key = sel.getAttribute("data-classify-key");
+            const want = item.correctAnswer[key];
+            sel.value = bad ? [...sel.options].find((o) => o.value && o.value !== want)?.value || want : want;
+          }
+        } else {
+          const inp = app.querySelector("#answer-input");
+          if (inp) inp.value = bad ? "zzz" : txt(item.correctAnswer);
+        }
+        const before = d.state.stepIndex * 1000 + d.state.itemIndex;
+        click("check");
+        click("next-item");
+        if (d.state.stepIndex * 1000 + d.state.itemIndex === before) break;
+      }
+      const status = Object.fromEntries(Object.values(d.progress.store.kp).map((s) => [s.kpId, s.status]));
+      return {
+        gate: { ...d.worldGateState(), kps: undefined },
+        failedOrder: d.failedKps(),
+        blocked: d.blockedByPrereq(),
+        // The DAG's own ordering, exercised on a deliberately REVERSED input so the assertion is
+        // not satisfied by the lesson's authored KP order happening to already be topological.
+        topoOfReversed: d.topoOrder([
+          "ALG1-TRANS-MULTISTEP",
+          "ALG1-TRANS-SUB",
+          "ALG1-EVAL-NEGATIVE",
+          "ALG1-VAR-MEANING",
+          "ALG1-EVAL-MULTIOP",
+          "ALG1-VAR-ID",
+        ]),
+        prereqNoteInDom: !!document.querySelector("[data-prereq-note]"),
+        sabotagedStatuses: sabotage.map((k) => status[k]),
+        acquiredCount: d.progress.riserRank().acquiredCount,
+        ignitedCount: d.progress.riserRank().ignitedCount,
+      };
+    },
+    { sabotage: SABOTAGE }
+  );
+
+  // Open the Slate and audit the ledger on this partial state.
+  await sl.fr.click("#slate-btn");
+  await sl.pg.waitForTimeout(900);
+  results.slatePartialLedger = await sl.fr.evaluate(LEDGER_AUDIT);
+  if (shotsDir) await sl.pg.screenshot({ path: path.join(shotsDir, "wire2_40_ledger_partial_en.png") });
+
+  // ---- 15b. clear the remedial, then re-audit: all 17 acquired, still nothing Mastered ---------
+  await sl.fr.evaluate(() => {
+    window.__axiomPlayerDebug.slate.close();
+    document.querySelector('[data-action="remedial"]').click();
+  });
+  await sl.pg.waitForTimeout(400);
+  await sl.fr.evaluate(FULL_RUN);
+  await sl.pg.waitForTimeout(900);
+  await sl.fr.click("#slate-btn");
+  await sl.pg.waitForTimeout(700);
+  results.slateAcquired = await sl.fr.evaluate(() => {
+    const d = window.__axiomPlayerDebug;
+    const byStatus = {};
+    for (const s of Object.values(d.progress.store.kp)) byStatus[s.status] = (byStatus[s.status] || 0) + 1;
+    const q = d.progress.drillQueue();
+    return {
+      gatePassed: d.worldGateState().gatePassed,
+      byStatus,
+      rank: d.progress.riserRank(),
+      // Nothing is drillable yet: the retention window has not elapsed for a single KP.
+      eligibleNow: q.filter((r) => r.eligible || r.due).length,
+      minDaysRemaining: Math.min(...q.map((r) => r.daysRemaining ?? 99)),
+      nextDrill: d.progress.nextDrill((kp) => d.practicePoolFor(kp)) ? true : false,
+      creditEvents: d.progress.store.testimony.filter((t) => t.kind === "credit").length,
+      creditSkipped: d.progress.store.testimony.filter((t) => t.kind === "credit_skipped").length,
+      inferredCredits: d.progress.store.testimony.filter((t) => t.kind === "credit" && t.inferred).length,
+      // The §5 conditional rows genuinely fired on the right operations, and only those.
+      inferTagProbe: {
+        additive: d.inferOpTags("2n + 5"),
+        subtractive: d.inferOpTags("x - 5"),
+        quotient: d.inferOpTags("\\tfrac{n}{4}"),
+      },
+    };
+  });
+  results.slateAcquiredLedger = await sl.fr.evaluate(LEDGER_AUDIT);
+  if (shotsDir) await sl.pg.screenshot({ path: path.join(shotsDir, "wire2_41_ledger_acquired_en.png") });
+
+  // The Compact Ledger in all three languages, plus Guardian Mode. Codes and published text must
+  // stay untranslated; the chrome around them must not.
+  results.slateLocales = {};
+  for (const loc of ["en", "es", "pl"]) {
+    await sl.fr.selectOption("#locale", loc);
+    await sl.fr.waitForFunction((l) => window.__axiomPlayerDebug?.state?.lesson?.locale?.startsWith(l), loc, {
+      timeout: 20000,
+    });
+    await sl.pg.waitForTimeout(600);
+    results.slateLocales[loc] = await sl.fr.evaluate(() => {
+      const panel = document.querySelector(".slate-panel");
+      return {
+        open: !document.getElementById("slate").hasAttribute("hidden"),
+        title: panel.querySelector(".slate-title")?.textContent?.trim(),
+        tabs: [...panel.querySelectorAll(".slate-tab")].map((e) => e.textContent.trim()),
+        headline: panel.querySelector(".slate-aggregate")?.textContent?.trim(),
+        counts: panel.querySelector("[data-ledger-counts]")?.textContent?.trim(),
+        firstCode: panel.querySelector(".slate-code")?.textContent?.trim(),
+        firstStatus: panel.querySelector(".slate-status")?.textContent?.trim(),
+        // The Slate must never bleed into the lesson surface.
+        outsideApp: !document.getElementById("app").querySelector(".slate-panel"),
+        appStillRendered: !!document.getElementById("app").querySelector(".panel, .complete-hero"),
+      };
+    });
+    if (shotsDir) await sl.pg.screenshot({ path: path.join(shotsDir, `wire2_42_ledger_${loc}.png`) });
+  }
+  await sl.fr.selectOption("#locale", "en");
+  await sl.fr.waitForFunction(() => window.__axiomPlayerDebug?.state?.lesson?.locale?.startsWith("en"), null, {
+    timeout: 20000,
+  });
+  await sl.pg.waitForTimeout(500);
+
+  // Switching Charter to a jurisdiction whose every code is unverified: the DOM must show no
+  // percentage, no seal and no status word — not "0%", which would read as a verdict on the
+  // student rather than on the dataset.
+  await sl.fr.selectOption("#slate-jurisdiction", "NJ");
+  await sl.pg.waitForTimeout(400);
+  results.slateWithheld = await sl.fr.evaluate(() => {
+    const panel = document.querySelector(".slate-panel");
+    return {
+      jurisdiction: panel.querySelector(".slate-ledger")?.getAttribute("data-jurisdiction"),
+      noCountableShown: !!panel.querySelector("[data-no-countable]"),
+      headline: panel.querySelector(".slate-aggregate")?.textContent?.trim(),
+      // Every rendered clause row for NJ is an unverified one, so every seal is the em dash and
+      // every status reads "Status withheld".
+      seals: [...panel.querySelectorAll(".slate-seal")].map((e) => e.textContent.trim()),
+      statuses: [...new Set([...panel.querySelectorAll(".slate-status")].map((e) => e.textContent.trim()))],
+      withheldReasonsShown: panel.querySelectorAll(".slate-clause.withheld .slate-warn").length,
+      expandedAny: (() => {
+        const head = panel.querySelector(".slate-clause.withheld .slate-clause-head");
+        head?.click();
+        const body = document.querySelector(".slate-clause.withheld .slate-clause-body");
+        return { opened: !!body, reason: body?.querySelector(".slate-warn")?.textContent?.slice(0, 40) || null };
+      })(),
+    };
+  });
+  if (shotsDir) await sl.pg.screenshot({ path: path.join(shotsDir, "wire2_46_ledger_withheld_nj.png") });
+  await sl.fr.selectOption("#slate-jurisdiction", "CCSS");
+  await sl.pg.waitForTimeout(400);
+
+  results.slateGuardian = await sl.fr.evaluate(() => {
+    const before = document.querySelectorAll(".slate-clause").length;
+    document.querySelector('[data-slate-action="guardian"]').click();
+    const panel = document.querySelector(".slate-panel");
+    return {
+      guardianClass: panel.classList.contains("guardian"),
+      // §3.5: "not a lesser view" — the same rows, the same count, the same data.
+      clausesBefore: before,
+      clausesAfter: document.querySelectorAll(".slate-clause").length,
+      noteShown: !!panel.querySelector(".guardian-note"),
+    };
+  });
+  if (shotsDir) await sl.pg.screenshot({ path: path.join(shotsDir, "wire2_43_guardian_en.png") });
+  await sl.fr.evaluate(() => document.querySelector('[data-slate-action="guardian"]').click());
+
+  // ---- 15c. the calendar floor, including the PARTIAL day-3 state ------------------------------
+  results.slateFloor = await sl.fr.evaluate(() => {
+    const d = window.__axiomPlayerDebug;
+    const snap = () => {
+      const q = d.progress.drillQueue();
+      return {
+        eligible: q.filter((r) => r.eligible || r.due).map((r) => r.kpId).sort(),
+        blocked: q.filter((r) => !r.eligible && !r.due).map((r) => r.kpId).sort(),
+      };
+    };
+    const at0 = snap();
+    d.advanceDays(2);
+    const at2 = snap();
+    d.advanceDays(1.01); // just past the 3-day floor, still short of the 5-day one
+    const at3 = snap();
+    return { at0, at2, at3 };
+  });
+
+  // ---- 15d/15e/15f. ignition, the half-life re-seed, decay, and what may clear a decayed star ---
+  results.slateRetention = await sl.fr.evaluate((probeKp) => {
+    const d = window.__axiomPlayerDebug;
+    const graph = d.graph();
+    const mult = graph.constants.INITIAL_POST_MASTERY_HALF_LIFE_MULTIPLIER;
+    d.advanceDays(3); // past every window, including the 5-day ones
+    const s = d.slate;
+    s.view.tab = "drills";
+    s.repaint();
+
+    // Drill everything to Mastered through the Slate's own UI.
+    const answered = [];
+    let guard = 0;
+    while (guard++ < 3000) {
+      const row = d.progress.drillQueue().find((r) => r.eligible || r.due);
+      if (!row) break;
+      const before = d.progress.store.kp[row.kpId].status;
+      const r = window.__DRILL_ONE({ kpId: row.kpId, wrong: false });
+      if (!r.served) break;
+      answered.push({ kp: row.kpId, before, after: r.status });
+    }
+
+    const byStatus = {};
+    for (const st of Object.values(d.progress.store.kp)) byStatus[st.status] = (byStatus[st.status] || 0) + 1;
+    const ignitions = d.progress.store.testimony.filter((t) => t.event === "ignition");
+
+    // §4.1's re-seed, checked against the spec's own arithmetic rather than against a magic number:
+    // at ignition h must equal retentionWindowDays * MULTIPLIER, and the resulting time-to-due
+    // (h * -log2(threshold)) must be materially longer than the un-reseeded value would have been.
+    const reseed = ignitions.map((e) => {
+      const cfg = graph.nodes[e.kp].gate;
+      const toDue = (h) => h * -Math.log2(cfg.retentionAccuracy);
+      return {
+        kp: e.kp,
+        halfLifeBefore: +e.halfLifeBefore.toFixed(4),
+        halfLifeDays: +e.halfLifeDays.toFixed(4),
+        multiplier: e.multiplier,
+        seedWas: cfg.retentionWindowDays,
+        // The re-seed multiplies whatever the clock says at ignition. For most KPs that is the
+        // acquisition seed; for the ones that received encompassing credit during their retention
+        // window it is already higher, and it must be — resetting to the seed would throw away
+        // real evidence. Both are asserted: exact multiplication, and never below the seeded floor.
+        ok: Math.abs(e.halfLifeDays - e.halfLifeBefore * mult) < 1e-6,
+        atOrAboveSeededFloor: e.halfLifeDays >= cfg.retentionWindowDays * mult - 1e-9,
+        creditBoostedBeforeIgnition: e.halfLifeBefore > cfg.retentionWindowDays + 1e-9,
+        daysToDueWithReseed: +toDue(e.halfLifeDays).toFixed(3),
+        daysToDueWithoutReseed: +toDue(e.halfLifeBefore).toFixed(3),
+      };
+    });
+
+    // Decay: push past the re-seeded half-lives so real stars flip to Due.
+    d.advanceDays(4);
+    d.progress.sweep();
+    const dueAfterDecay = Object.values(d.progress.store.kp)
+      .filter((st) => st.status === "DUE_FOR_REVIEW")
+      .map((st) => st.kpId)
+      .sort();
+
+    // Design Tension #2: credit moves the clock, only a drill clears the seal.
+    const upstream = probeKp.upstream;
+    const downstream = probeKp.downstream;
+    const beforeCredit = {
+      status: d.progress.store.kp[upstream].status,
+      lastPracticedAt: d.progress.store.kp[upstream].lastPracticedAt,
+      halfLifeDays: d.progress.store.kp[upstream].halfLifeDays,
+    };
+    const creditDrill = window.__DRILL_ONE({ kpId: downstream, wrong: false });
+    const afterCredit = {
+      status: d.progress.store.kp[upstream].status,
+      lastPracticedAt: d.progress.store.kp[upstream].lastPracticedAt,
+      halfLifeDays: d.progress.store.kp[upstream].halfLifeDays,
+    };
+    const directDrill = window.__DRILL_ONE({ kpId: upstream, wrong: false });
+
+    // A wrong answer on a Mastered KP: GAMMA_FAIL and an immediate flip to Due (§4.1).
+    const missTarget = Object.values(d.progress.store.kp).find((st) => st.status === "MASTERED");
+    const beforeMiss = missTarget ? { kp: missTarget.kpId, h: missTarget.halfLifeDays } : null;
+    const missResult = missTarget ? window.__DRILL_ONE({ kpId: missTarget.kpId, wrong: true }) : null;
+
+    return {
+      drillsAnswered: answered.length,
+      byStatus,
+      ignitionCount: ignitions.length,
+      reseed,
+      dueAfterDecay,
+      credit: {
+        upstream,
+        downstream,
+        served: creditDrill.served,
+        statusBefore: beforeCredit.status,
+        statusAfterCredit: afterCredit.status,
+        clockMovedDays: +((afterCredit.lastPracticedAt - beforeCredit.lastPracticedAt) / 86400000).toFixed(3),
+        statusAfterDirect: d.progress.store.kp[upstream].status,
+        directServed: directDrill.served,
+      },
+      miss: beforeMiss
+        ? {
+            kp: beforeMiss.kp,
+            halfLifeBefore: +beforeMiss.h.toFixed(3),
+            halfLifeAfter: +d.progress.store.kp[beforeMiss.kp].halfLifeDays.toFixed(3),
+            statusAfter: missResult.status,
+            gammaFail: graph.constants.GAMMA_FAIL,
+          }
+        : null,
+      rank: d.progress.riserRank(),
+      bankWarnings: d.progress.warnings.length,
+    };
+  }, { upstream: "ALG1-EVAL-1OP", downstream: "ALG1-EVAL-MULTIOP" });
+
+  results.slateMasteredLedger = await sl.fr.evaluate(LEDGER_AUDIT);
+  await sl.fr.evaluate(() => {
+    const s = window.__axiomPlayerDebug.slate;
+    s.view.tab = "ledger";
+    s.repaint();
+  });
+  await sl.pg.waitForTimeout(500);
+  if (shotsDir) await sl.pg.screenshot({ path: path.join(shotsDir, "wire2_44_ledger_mastered_en.png") });
+  await sl.fr.evaluate(() => {
+    const s = window.__axiomPlayerDebug.slate;
+    s.view.tab = "chart";
+    s.repaint();
+  });
+  await sl.pg.waitForTimeout(500);
+  if (shotsDir) await sl.pg.screenshot({ path: path.join(shotsDir, "wire2_45_chart_en.png") });
+
+  // ---- 15h. it all survives a reload of the world ----------------------------------------------
+  const beforeReloadSlate = await sl.fr.evaluate(() => {
+    const d = window.__axiomPlayerDebug;
+    return {
+      statuses: Object.fromEntries(Object.values(d.progress.store.kp).map((s) => [s.kpId, s.status])),
+      halfLives: Object.fromEntries(
+        Object.values(d.progress.store.kp).map((s) => [s.kpId, s.halfLifeDays ? +s.halfLifeDays.toFixed(3) : null])
+      ),
+      testimony: d.progress.store.testimony.length,
+    };
+  });
+  await sl.pg.reload({ waitUntil: "load" });
+  await sl.pg.waitForTimeout(7000);
+  await sl.pg.evaluate(() => {
+    const d = window.__axiomDebug;
+    d.player.position.set(-13.5, 2.0, -13.5);
+    d.player.yaw = Math.atan2(-4.5, -4.5);
+  });
+  await sl.pg.waitForTimeout(1200);
+  await sl.pg.keyboard.press("KeyE");
+  const sf2 = await readyFrame(sl.pg);
+  const afterReloadSlate = await sf2.evaluate(() => {
+    const d = window.__axiomPlayerDebug;
+    return {
+      statuses: Object.fromEntries(Object.values(d.progress.store.kp).map((s) => [s.kpId, s.status])),
+      halfLives: Object.fromEntries(
+        Object.values(d.progress.store.kp).map((s) => [s.kpId, s.halfLifeDays ? +s.halfLifeDays.toFixed(3) : null])
+      ),
+      testimony: d.progress.store.testimony.length,
+      // The debug clock is deliberately NOT persisted: a reload must put the honest clock back.
+      clockOffsetDays: d.clockOffsetDays(),
+    };
+  });
+  results.slatePersistence = { before: beforeReloadSlate, after: afterReloadSlate };
+
+  await sl.ctx.close();
+}
+
 // ---- 12. the STANDALONE player at the docs root is unaffected ---------------------------------
 await page.goto(`http://localhost:${port}/`, { waitUntil: "load" });
 await page.waitForSelector("#start-btn:not([disabled])", { timeout: 20000 });
@@ -1102,6 +1638,165 @@ results.remedialVerdict = {
     results.remedialResume.sealed === true,
 };
 
+// ---- assertions on the Slate / graph / adaptive layer ------------------------------------------
+{
+  const p = results.slatePartial;
+  const a = results.slateAcquired;
+  const r = results.slateRetention;
+  const fl = results.slateFloor;
+  const anyFully = (audit) => audit.rows.reduce((n, row) => n + row.fully, 0);
+  const auditClean = (audit) =>
+    audit.sealedUnverified === 0 && audit.noDirectCodeAsClause === 0 && audit.unverifiedInDenominator === 0;
+
+  results.slateVerdict = {
+    // 15a — the graph drives real ordering, on a REVERSED input so authored order cannot mask it.
+    topoRespectsHardEdges: same(p.topoOfReversed, [
+      "ALG1-VAR-ID",
+      "ALG1-VAR-MEANING",
+      "ALG1-TRANS-SUB",
+      "ALG1-EVAL-MULTIOP",
+      "ALG1-TRANS-MULTISTEP",
+      "ALG1-EVAL-NEGATIVE",
+    ]),
+    // the failed set is re-teachable prerequisite-first, and the blocked pair is named on screen
+    // VAR-MEANING before TRANS-SUB is the load-bearing pair (hard edge); EVAL-NEGATIVE last is the
+    // tier tie-break, not an edge.
+    failedOrderIsTopological:
+      same(p.failedOrder, ["ALG1-VAR-MEANING", "ALG1-TRANS-SUB", "ALG1-EVAL-NEGATIVE"]) &&
+      p.failedOrder.indexOf("ALG1-VAR-MEANING") < p.failedOrder.indexOf("ALG1-TRANS-SUB"),
+    blockedPairNamed: same(p.blocked["ALG1-TRANS-SUB"], ["ALG1-VAR-MEANING"]) && p.prereqNoteInDom === true,
+    // a failed acquisition leaves the KP pre-acquisition, never "awaiting retention"
+    failedKpsNotAcquired: p.sabotagedStatuses.every((s) => s === "IN_PROGRESS_PRE_ACQUISITION"),
+    partialCertifiesNothing:
+      p.gate.gatePassed === false && p.ignitedCount === 0 && anyFully(results.slatePartialLedger) === 0,
+    partialLedgerHonest: auditClean(results.slatePartialLedger),
+
+    // 15b — THE headline claim: 17/17 acquisition gates cleared, and still nothing is Mastered and
+    // not one clause in any of the 13 jurisdictions is Fully Evidenced.
+    acquisitionIsNotMastery:
+      a.gatePassed === true &&
+      a.byStatus.IN_PROGRESS_AWAITING_RETENTION === 17 &&
+      !a.byStatus.MASTERED &&
+      a.rank.ignitedCount === 0 &&
+      a.rank.campaignCoveragePct === 0 &&
+      anyFully(results.slateAcquiredLedger) === 0,
+    // ...and the rank is the acquisition-pass exception, not a coverage percentage
+    riserIsAcquisitionBased:
+      a.rank.rank === "Riser" &&
+      a.rank.basis === "first_acquisition_pass" &&
+      a.rank.campaignCoveragePct === 0 &&
+      a.rank.nextRankThresholdPublished === false,
+    acquiredLedgerHonest: auditClean(results.slateAcquiredLedger),
+    // the knowledge graph's §5 table really fired, including the conditional rows and the honest
+    // "no clock to extend" skips for the out-of-slice PRE-* roots
+    encompassingCreditFired: a.creditEvents > 30 && a.inferredCredits > 0 && a.creditSkipped > 0,
+    compositionInference:
+      same(a.inferTagProbe.additive.sort(), ["uses_add", "uses_mul"]) &&
+      a.inferTagProbe.subtractive.includes("uses_sub") &&
+      !a.inferTagProbe.subtractive.includes("uses_add") &&
+      a.inferTagProbe.quotient.includes("uses_div"),
+
+    // 15c — the calendar floor, and the partial state at day 3 where ≥5-day KPs are still shut
+    nothingDrillableAtAcquisition: a.eligibleNow === 0 && a.nextDrill === false && a.minDaysRemaining > 0,
+    floorHoldsBeforeWindow: fl.at0.eligible.length === 0 && fl.at2.eligible.length === 0,
+    floorIsPerKp:
+      fl.at3.eligible.length > 0 &&
+      same(fl.at3.blocked, ["ALG1-EVAL-MULTIVAR", "ALG1-EVAL-NEGATIVE", "ALG1-TRANS-MULTISTEP"]),
+
+    // 15d — ignition only via the retention check, and the §4.1 half-life re-seed, checked against
+    // the spec's own arithmetic
+    ignitionOnlyViaRetention: r.ignitionCount === 17 && r.byStatus.MASTERED + (r.byStatus.DUE_FOR_REVIEW || 0) === 17,
+    halfLifeReseeded:
+      r.reseed.length === 17 &&
+      r.reseed.every((x) => x.ok && x.atOrAboveSeededFloor && x.multiplier === 4),
+    // §4.1's stated failure mode, reproduced numerically: WITHOUT the re-seed every one of the 17
+    // KPs would cross its own forgetting threshold in under two days of being mastered (the spec
+    // works the example as "for h=3, threshold=0.85, d≈0.70 days"), and WITH it none does. The
+    // re-seed is exactly a 4x stretch of that interval, per KP, with no exceptions.
+    reseedActuallyFixesTheBug:
+      r.reseed.every(
+        (x) =>
+          x.daysToDueWithoutReseed < 2 &&
+          x.daysToDueWithReseed >= 1.8 &&
+          Math.abs(x.daysToDueWithReseed - x.daysToDueWithoutReseed * 4) < 0.01
+      ) && r.reseed.some((x) => x.creditBoostedBeforeIgnition),
+
+    // 15e — decay happens, and Design Tension #2 holds: credit moves the clock, only a direct
+    // correct response clears the amber ring
+    decayProducesDue: r.dueAfterDecay.length > 0,
+    creditMovesClockButNotSeal:
+      r.credit.served === true &&
+      r.credit.statusBefore === "DUE_FOR_REVIEW" &&
+      r.credit.statusAfterCredit === "DUE_FOR_REVIEW" &&
+      r.credit.clockMovedDays > 0,
+    directResponseClearsSeal: r.credit.directServed === true && r.credit.statusAfterDirect === "MASTERED",
+
+    // 15f — a miss on a Mastered KP applies GAMMA_FAIL and flips it immediately
+    missAppliesGammaFail:
+      !!r.miss &&
+      r.miss.statusAfter === "DUE_FOR_REVIEW" &&
+      Math.abs(r.miss.halfLifeAfter - r.miss.halfLifeBefore * r.miss.gammaFail) < 1e-3,
+
+    // 15g — every jurisdiction, including the ones whose honest answer is "nothing counted"
+    masteredLedgerHonest: auditClean(results.slateMasteredLedger),
+    masteryCertifiesSomething: anyFully(results.slateMasteredLedger) > 0,
+    unverifiedOnlyJurisdictionsCountNothing: ["NJ", "MI", "IL", "DC", "MO"].every((j) => {
+      const row = results.slateMasteredLedger.rows.find((x) => x.jurisdiction === j);
+      return row && row.counted === 0 && row.fully === 0 && row.unverified > 0;
+    }),
+    // §3.4: switching Charter re-renders the ledger and NOTHING else. All 13 jurisdictions must
+    // leave the KP layer byte-identical — while the ledger itself provably differs between them,
+    // and provably tracks the mastery state changing underneath it.
+    kpLayerJurisdictionInvariant:
+      results.slatePartialLedger.distinctKpFingerprints === 1 &&
+      results.slateAcquiredLedger.distinctKpFingerprints === 1 &&
+      results.slateMasteredLedger.distinctKpFingerprints === 1 &&
+      results.slatePartialLedger.kpFingerprint !== results.slateAcquiredLedger.kpFingerprint &&
+      results.slateAcquiredLedger.kpFingerprint !== results.slateMasteredLedger.kpFingerprint,
+    ledgerDiffersByJurisdiction:
+      new Set(results.slateMasteredLedger.rows.map((x) => JSON.stringify(x.codes))).size > 1,
+
+    // localization + Guardian Mode + containment
+    localizedChrome:
+      results.slateLocales.en.title === "The Slate" &&
+      results.slateLocales.es.title === "La Pizarra" &&
+      results.slateLocales.pl.title === "Tablica" &&
+      results.slateLocales.es.tabs.includes("Registro del Pacto") &&
+      results.slateLocales.pl.tabs.includes("Rejestr Paktu"),
+    codesNotTranslated:
+      results.slateLocales.en.firstCode === results.slateLocales.es.firstCode &&
+      results.slateLocales.es.firstCode === results.slateLocales.pl.firstCode &&
+      !!results.slateLocales.en.firstCode,
+    statusWordsLocalized:
+      results.slateLocales.en.firstStatus !== results.slateLocales.es.firstStatus &&
+      results.slateLocales.es.firstStatus !== results.slateLocales.pl.firstStatus,
+    slateStaysOutOfApp: ["en", "es", "pl"].every(
+      (l) => results.slateLocales[l].outsideApp && results.slateLocales[l].appStillRendered
+    ),
+    // a jurisdiction with nothing countable withholds the percentage instead of printing 0%
+    withheldNotZero:
+      results.slateWithheld.jurisdiction === "NJ" &&
+      results.slateWithheld.noCountableShown === true &&
+      !/%/.test(results.slateWithheld.headline || "") &&
+      results.slateWithheld.seals.length > 0 &&
+      results.slateWithheld.seals.every((s) => s === "—") &&
+      same(results.slateWithheld.statuses, ["Status withheld"]) &&
+      results.slateWithheld.expandedAny.opened === true &&
+      !!results.slateWithheld.expandedAny.reason,
+    guardianSameData:
+      results.slateGuardian.guardianClass === true &&
+      results.slateGuardian.clausesAfter === results.slateGuardian.clausesBefore &&
+      results.slateGuardian.noteShown === true,
+
+    // 15h — persistence, and the honest clock coming back on reload
+    survivesReload:
+      same(results.slatePersistence.after.statuses, results.slatePersistence.before.statuses) &&
+      same(results.slatePersistence.after.halfLives, results.slatePersistence.before.halfLives) &&
+      results.slatePersistence.after.testimony === results.slatePersistence.before.testimony,
+    debugClockNotPersisted: results.slatePersistence.after.clockOffsetDays === 0,
+  };
+}
+
 const pass =
   results.boot.booted &&
   results.boot.gateSealed === true &&
@@ -1122,6 +1817,7 @@ const pass =
   Object.values(results.missVerdict).every(Boolean) &&
   Object.values(results.remedialVerdict).every(Boolean) &&
   Object.values(results.localeVerdict).every(Boolean) &&
+  Object.values(results.slateVerdict).every(Boolean) &&
   // the standalone player must not have gained embed chrome or a saved run
   results.standalone.bodyEmbedClass === false &&
   results.standalone.hubLinkVisible === true &&

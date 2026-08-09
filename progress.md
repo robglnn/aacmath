@@ -184,7 +184,25 @@ Clearing all 17 mastery gates used to be followed by walking off the edge of the
 
 Deliberately did **not** use `recedeIntoHaze` for the district: that bakes a wash by origin-radius at build time, which would leave the player walking around *inside* a sky-coloured ghost. Depth is carried by the existing camera-relative fog instead (16% at the near lip, 37% at the far lip from the hub, 0% when standing on it).
 
-**Verified so far:** build clean; `verify_build.mjs` → booted, **147 colliders, 0 errors, 0 failed requests**; `district_walk.mjs` → **`fell: []`, pass: true** across 7 legs (spawn → gate → span → deck → outbound → 2 lateral sweeps → return), 0 respawns, max 4 airborne frames (a stride). Head/crown 0.00% near-clipped, sun invariant 1.61, shadow aspect 2.8. Full `verify_wire.mjs` running as the final publish gate.
+### 🐛 CRITIC FAILED THE DISTRICT — the parapet proof was void
+
+The 0.85 parapet height was derived correctly *for a player standing on the deck*. But `buildHubDistrict()` then plants **mantleable props inside its own ring**, which voids the proof entirely:
+
+- The two arrival lamp stelae top out at **y = 3.05**. A player on the deck sits at 1.85, so `findMantleTarget`'s `stepHeight` is **1.20** — under `MANTLE_MAX_HEIGHT = 1.35`. They mantle, snap to **y 4.36** (2.96 *above* the parapet's 1.40 top), and the collision box bottom at 3.64 never touches the rail again. They walk straight out.
+- The four obelisk pylons do the same via their cone flank.
+- These are **the first two props you walk between on arrival.**
+
+Measured, not argued: 216 grounded oblique sprints with no jump, slide or build — **10 mantled a prop, 5 fell to y ≤ −19.5 and respawned.** The critic traced one frame by frame: grounded at f42 → airborne at f48 → outside the ring by f60 → y −17.77 by f132 → respawn at f138.
+
+That is precisely the failure the district was built to eliminate, relocated 45 units outward. And respawn drops you at the *cold-open spawn*, so a fall costs the entire hub plus the 31-unit causeway — where `world.md` §2.1 specifies re-instantiation "at the nearest Proving Ring gate".
+
+Secondary, same root: sprint+jump clears the 0.85 parapet on **10 of 12** headings.
+
+The fix brief asks for the **general property** rather than nudging two objects: no prop inside a parapet ring may present a mantleable ledge, ideally asserted at build time so the next prop added can't silently reintroduce it. Plus the jump tension — raising the parapet above the mantle probe would itself make it climbable, so a collider-only barrier taller than mantle reach is the likely shape — and gate-relative respawn.
+
+**What the critic verified genuinely holds** (not to be redone): 24/24 radial sprints blocked with `minY ≥ 1.76`; 12/12 slides blocked; causeway mouth clean at 9 lateral offsets; **0 ground holes across 5343 samples**; no collider on the Gate approach or spawn; the blueprint prerequisite text doesn't overrun its swatch; Lesson 1 grants nothing; head 0.00% near-clipped; arrival "genuinely reads as a place".
+
+**Verified before that critic ran:** build clean; `verify_build.mjs` → booted, **147 colliders, 0 errors, 0 failed requests**; `district_walk.mjs` → **`fell: []`, pass: true** across 7 legs (spawn → gate → span → deck → outbound → 2 lateral sweeps → return), 0 respawns, max 4 airborne frames (a stride). Head/crown 0.00% near-clipped, sun invariant 1.61, shadow aspect 2.8. Full `verify_wire.mjs` running as the final publish gate.
 
 | # | Piece | Status | Notes |
 |---|-------|--------|-------|

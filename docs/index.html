@@ -10,6 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
   <link rel="stylesheet" href="css/player.css" />
+  <link rel="stylesheet" href="css/slate.css" />
 </head>
 <body>
   <div class="atmosphere" aria-hidden="true"></div>
@@ -23,6 +24,11 @@
       </div>
     </div>
     <div class="topbar-controls">
+      <!-- The Slate (design/progress-visualization.md §0): the Axiom Chart, the Compact Ledger and
+           the retention queue. Lives in the topbar rather than inside #app so it is reachable at
+           any point in a run — including from inside the in-world Axion terminal, which iframes
+           this same page — and so the lesson surface it overlays is left completely untouched. -->
+      <button type="button" class="slate-link" id="slate-btn">The Slate</button>
       <a class="hub-link" href="game/">Enter the Hub World →</a>
       <label class="locale-label" for="locale">Language</label>
       <select id="locale" aria-label="Lesson language">
