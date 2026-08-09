@@ -155,6 +155,16 @@ A fresh critic confirmed the failure-path fix genuinely works (Warden silent on 
 
 **2. The per-KP pills contradict the honest headline.** `masteryPills()` uses hint-blind `kpPassed()` rather than `worldGateState()`, so with one revealed answer the miss screen renders **17 green pills and 0 red** while its own lede says "2 of 17 are still unproven". In a teaching tool, the only per-KP readout telling a student they passed everything is worse than no readout. Related: hint-flagging currently marks *every* `kpId` an item carries, so revealing one TRANS-REVERSE item also un-certifies `ALG1-TRANS-ADD` at 8/9 clean.
 
+### ✅ BOTH FIXED AND PUBLISHED — commit `9a09a4a`, deploy 21s
+
+New `switchLocale()` swaps the lesson JSON *underneath a live run*, preserving mastery, hinted, history, seen/wrong, stepIndex, itemIndex and completeEmitted. `resetRun()` now survives only where it belongs — "Begin Lesson" and "Play again". Items are id-matched across locales, which is what makes the swap safe; the remedial cycle is snapshotted to item ids and rebuilt against the incoming lesson so the player resumes the *same drawn set* rather than a re-roll, a failed fetch rolls the locale back at no cost, and `state.answered` is kept so a switch isn't a second scoring attempt at the same item.
+
+Pills now render from `worldGateState()`, with a localized "hint used" note — because a red pill reading `4/4` explains nothing on its own. And hint-flagging now marks only the item's **assessed** KP: per `adaptive-engine.md` §6.2, `hint_used` is read off one KP's `acquisition_attempt_log`, whereas an item's other tags are *encompassing credit* — evidence flowing upstream, not an acquisition attempt on those KPs. `recordMastery` was deliberately left alone, so a reveal still records an incorrect response against cross-tagged KPs (honest evidence that cannot flip a met quota).
+
+Verified: `VERIFY WIRE: PASS`, 0 console errors. Mid-run switch holds `passedCount 12`, `history 103`, step `8/69` and the current item id; `pillsWouldHaveLied: 17` versus 16 green / 1 red now matching the gate; the critic's own repro reports `16/124/step-10` before *and* after. Confirmed `switchLocale` is present in the live served `player.js`.
+
+**A good catch on process:** this agent's build picked up the *other* agent's in-progress `World.js` and produced a bundle that threw `ReferenceError: scene is not defined` at runtime. Rather than publishing it, it reverted `docs/game/` to the committed bundle and ran its whole harness against that. I then committed only `docs/js/player.js` and the harness — deliberately **not** `docs/game/` — because Pages serves `player.js` directly, so the fix ships without republishing a game bundle built from mid-edit source. Parallel agents on files that share a build output need this care.
+
 **Why the harness missed both** — and this is the second time this pattern has bitten: `verify_wire.mjs` does all its locale hops *before* the run and explicitly resets afterward "so the locale hops above don't count against the tally", and `failingRun()` switches locale pre-`#start-btn`. The tests exercise locale switching in the one arrangement where the bug cannot appear. Fix dispatched, with mandatory mid-run and mid-remedial locale coverage plus a pills-vs-`worldGateState` assertion.
 
 Two real assertion bugs were also caught while building the harness: `innerText` applies `.eyebrow`'s `text-transform: uppercase`, which was silently making the Warden-leak check always report "absent"; and `state.history` is cumulative, so the "no replayed cleared KP" check had to slice from the remedial click. Both would have produced falsely-passing tests.
@@ -162,6 +172,22 @@ Two real assertion bugs were also caught while building the harness: `innerText`
 | # | Piece | Status | Notes |
 |---|-------|--------|-------|
 | 3 | Wire Lesson 1 into the 3D world | ✅ | In flight. The lesson JSON turned out to already carry a `worldIntegration` block written for exactly this: entry beat at the *District Gate (Algebra Ring)*, triggered by approach, with the readout "UNPROVEN PASSAGE — THE LATTICE IS NOT CONVINCED", delivered through an in-world *Axion terminal* rather than a menu screen, and an exit beat where the gate dissolves on mastery. Builder briefed to **reuse `docs/js/player.js`** rather than re-implement the lesson renderer — it already passed its own gauntlet, and reforking it would risk regressing the pedagogy sequence, KaTeX, or the mastery-gate logic. |
+### 🏙️ THE DISTRICT BEYOND THE GATE — built, verification in progress
+
+Clearing all 17 mastery gates used to be followed by walking off the edge of the world. Now the gate opens onto a **Threshold Span** (r=26→57, a continuous 0.83° rise so there is no step and no ramp to climb) leading to a floating **ring-station deck** at r=70, carrying a **Forge** station with the greyed-out Tier-2 Certified Panel blueprint naming its real prerequisite, an **outbound Ring gate** ("ALGEBRA RING · OUTBOUND TRANSIT / CTA CLEARANCE REQUIRED"), house banners and crowd knots. That is `world.md` §4's 9:00 beat implemented literally — and the panel stays **locked**, because `in-world-integration.md` §4 is explicit that Lesson 1 must not grant it.
+
+**Two derivations worth keeping:**
+- The parapets are **0.85** units because that sits deliberately between two `Player.js` constants: `resolveHorizontalCollisions` builds the player box from `groundY+0.58` (so anything under ~0.6 doesn't block at all) and `findMantleTarget`'s low probe starts at `groundY+1.45` (so anything under that is never a mantle ledge). 0.85 stops a sprint dead, cannot be climbed, and stays low enough to keep the deck floor visible from the Gate.
+- They are built as ~2.8-unit **segments**, never long rails, because colliders are world-axis-aligned `Box3`s and this structure sits at 45° to the world axes — a long thin box at 45° becomes a fat square blocker.
+
+**It also found a latent instance of the collider bug** that has now bitten this file three times: `buildBanner` called `updateMatrixWorld(true)` *before* `parent.add()`. Harmless while every banner hung off the scene root — and wrong the moment one hangs off a rotated group, which its own work was about to do.
+
+Deliberately did **not** use `recedeIntoHaze` for the district: that bakes a wash by origin-radius at build time, which would leave the player walking around *inside* a sky-coloured ghost. Depth is carried by the existing camera-relative fog instead (16% at the near lip, 37% at the far lip from the hub, 0% when standing on it).
+
+**Verified so far:** build clean; `verify_build.mjs` → booted, **147 colliders, 0 errors, 0 failed requests**; `district_walk.mjs` → **`fell: []`, pass: true** across 7 legs (spawn → gate → span → deck → outbound → 2 lateral sweeps → return), 0 respawns, max 4 airborne frames (a stride). Head/crown 0.00% near-clipped, sun invariant 1.61, shadow aspect 2.8. Full `verify_wire.mjs` running as the final publish gate.
+
+| # | Piece | Status | Notes |
+|---|-------|--------|-------|
 | 4 | Wire knowledge graph / standards / adaptive spec | ⬜ | `content/knowledge-graph/`, `content/standards/`, `design/adaptive-engine.md` all critic-passed but inert. Mastery gating is part of piece 3; graph-driven sequencing and standards reporting follow. |
 | 5 | Commit + push to publish | ✅ | Done — see above. Republish after each wiring round. |
 

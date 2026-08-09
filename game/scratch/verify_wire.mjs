@@ -65,10 +65,11 @@ const shot = async (n) => shotsDir && page.screenshot({ path: path.join(shotsDir
 // Hold a key for a number of GAME frames rather than wall-clock ms: headless software GL renders
 // this scene at a few FPS and main.js clamps dt to 1/30, so a wall-clock wait moves the character
 // a few centimetres and makes every movement test a false negative.
-// Returns the FURTHEST radius reached during the hold, not the final one. Past the open gate the
-// character keeps running, walks off the 42-unit ground disc and is respawned at the hub — so the
-// end-of-hold position of a successful walk-through is back near spawn, and only the peak radius
-// answers "did he get through".
+// Returns the FURTHEST radius reached during the hold, not the final one. This used to be because
+// the character ran off the 42-unit ground disc past the open gate and was respawned at the hub;
+// he no longer can — the causeway and the first hub district now carry him out to r~85 — but peak
+// radius remains the right measure of "did he get through", since a run that clips a parapet or a
+// portal post can end at a smaller radius than it reached.
 async function holdKey(key, frames) {
   await page.keyboard.down(key);
   const maxR = await page.evaluate(

@@ -3351,14 +3351,23 @@ function makeBannerTexture(colorHex) {
   return texture;
 }
 
-function buildBanner(scene, x, z, colorHex, colliders, scale = 1, faceYaw = 0) {
+// `parent` rather than `scene`: the hub calls this with the scene, and the district beyond the
+// Gate calls it with its own rotated group so a banner can be placed in district-local
+// coordinates on a raised deck. Because addCollider() below snapshots a WORLD-space box, a
+// caller passing a group must have that group's matrixWorld already up to date (see the
+// district builder, which does exactly that before adding anything to it).
+function buildBanner(parent, x, z, colorHex, colliders, scale = 1, faceYaw = 0, baseY = 0) {
   const group = new THREE.Group();
-  group.position.set(x, 0, z);
+  group.position.set(x, baseY, z);
   group.rotation.y = faceYaw;
   group.scale.setScalar(scale);
   // See the matching comment in buildCrystalSpire: addCollider() must see this group's real
   // world matrix (position AND scale here), not the identity default, or the pole's collider
-  // box lands at the origin at the wrong size.
+  // box lands at the origin at the wrong size. Parented FIRST, because updateMatrixWorld composes
+  // with `this.parent.matrixWorld` — with no parent it only copies the local matrix, which was
+  // harmless while every banner hung off the scene root but is not once one hangs off the
+  // district's rotated group.
+  parent.add(group);
   group.updateMatrixWorld(true);
 
   const poleH = 6.4;
@@ -3461,8 +3470,1004 @@ function buildBanner(scene, x, z, colorHex, colliders, scale = 1, faceYaw = 0) {
   cloth.userData.wave = Math.random() * Math.PI * 2;
   group.add(cloth);
 
-  scene.add(group);
   return { group, cloth };
+}
+
+// =============================================================================================
+// THE FIRST HUB DISTRICT — what actually lies beyond the District Gate.
+//
+// THE BUG THIS SECTION EXISTS TO FIX. Lesson 1's payoff is the Proof Lock dissolving; the player
+// then walks through the open Gate at r=25.5 and, sixteen units later, off the rim of the
+// 42-unit ground disc, falls, and is respawned. The reward was immediately followed by what reads
+// as a crash. The Gate now leads somewhere.
+//
+// SPEC. content/lessons/algebra-1/lesson-01/en.json `worldIntegration.exitBeat.unlocksOnMastery`:
+// "District Gate dissolves (VFX flourish); passage to the FIRST HUB DISTRICT opens."
+// design/in-world-integration.md §4 maps that line onto world.md §4's "9:00 — First hub" beat:
+// "The player steps into a small free-roam district: a visibly multi-species crowd ..., a Forge
+// station, and a visible, greyed-out preview of the Tier-2 Certified Panel blueprint with its
+// literal prerequisite named on the tooltip — the next concrete carrot."
+// Everything built below is one of those three nouns plus the architecture needed to stand on:
+//   * a walkable processional CAUSEWAY continuing the theta=225deg walkway off the disc;
+//   * a floating DISTRICT DECK with a stepped inner court (Meridian is a floating spire-city
+//     of walkable ring-stations — world.md §2.1 — so a deck over cloud, not a field);
+//   * a FORGE STATION carrying the greyed-out Certified Panel blueprint board, whose named
+//     prerequisite is multi-step-equation mastery (world.md §3.2, and in-world-integration.md §4
+//     is explicit that Lesson 1 must NOT grant it);
+//   * an OUTBOUND RING GATE at the far lip. world.md §2.1: "Advancing through Algebra I content
+//     is advancing spatially outward along the Algebra Ring toward the transit gate to the next
+//     Ring", and §2.2 has the Gate Wardens checking "CTA Clearance ... at every Ring transit gate
+//     and district checkpoint". That is the thing to walk toward, and the next carrot after the
+//     blueprint board.
+//
+// AERIAL PERSPECTIVE — WHY THIS GEOMETRY IS **NOT** PUT THROUGH recedeIntoHaze().
+// hubHaze()/recedeIntoHaze() bake a wash toward HAZE_COLOR into a material by its radius from the
+// world origin, ONCE, at build time. That is correct for hub props, which the player can only
+// ever see from inside r=42 — but the district sits at r=55..85 and is a place the player now
+// STANDS ON. A static bake at hubHaze(70)=0.93 would leave them walking around inside a
+// sky-coloured ghost. Distance here is therefore carried entirely by the camera-relative terms
+// that already exist and are already tuned: scene.fog (FogExp2 0.008) blends the deck's near lip
+// 16%, its centre 27% and its far lip 37% toward the sky value when viewed from the hub, and 0%
+// when the player is standing on it — which is what aerial perspective actually is. Nothing below
+// sets `fog: false` (the two exceptions in this file, the sky sphere and the contact-shadow
+// decals, opt out for unrelated reasons), and three applies fog last, so the emissive inlays
+// recede with everything else. The palette is additionally authored one notch paler and lower
+// chroma than the hub's own paving, so the district does not arrive at foreground saturation even
+// before fog acts on it.
+//
+// NO NEW LIGHTS. The rig in buildWorld() is measured and invariant-locked. Every glowing thing
+// here is an emissive material, exactly as DistrictGate.js does it.
+// =============================================================================================
+export const HUB_DISTRICT = {
+  // Same processional axis the Gate terminates, continued outward.
+  ux: DISTRICT_GATE.ux,
+  uz: DISTRICT_GATE.uz,
+  // Local frame used throughout the builder: local +z is the outward axis, local +x is lateral.
+  nx: DISTRICT_GATE.uz,
+  nz: -DISTRICT_GATE.ux,
+
+  // Causeway. Starts half a unit past the Gate plane so nothing here touches the Gate's own tuned
+  // footprint, and runs out past the disc rim to meet the deck.
+  causewayR0: 26.0,
+  causewayR1: 57.0,
+  causewayY0: 0.1,
+  causewayY1: 0.55,
+  causewayHalf: 3.8,
+  causewayThick: 0.7,
+  // Where the span leaves the ground disc (r=42) and the parapets/understructure begin. Started a
+  // little inboard of the rim so the transition is signposted before it happens.
+  spanR0: 39.0,
+
+  // District deck.
+  centerR: 70.0,
+  deckR: 15.0,
+  deckY: 0.55,
+  courtR: 7.0,
+  courtY: 1.0,
+  // Below MANTLE_MAX_HEIGHT (1.35) on purpose — see the parapet note in the builder.
+  parapetH: 0.85,
+  parapetR: 14.5,
+};
+// The causeway's top surface is one shallow plane, not a step: y is linear in r. 0.45 of rise over
+// 31 units is 0.83deg, so there is no ramp to climb and no lip to snag on anywhere along it, and
+// the player never leaves the ground for a single frame between the Gate and the deck.
+HUB_DISTRICT.causewayY = (r) => {
+  const D = HUB_DISTRICT;
+  const t = (r - D.causewayR0) / (D.causewayR1 - D.causewayR0);
+  return D.causewayY0 + t * (D.causewayY1 - D.causewayY0);
+};
+// Local (lateral, along) -> world (x, z).
+HUB_DISTRICT.toWorld = (lx, lz) => ({
+  x: HUB_DISTRICT.ux * lz + HUB_DISTRICT.nx * lx,
+  z: HUB_DISTRICT.uz * lz + HUB_DISTRICT.nz * lx,
+});
+
+// Processional deck paving for the causeway, painted as one longitudinal tile that repeats along
+// the span. Same four-channel walk as paintPlazaPaving/paintBulwark — albedo, height (replayed
+// into a normal map), roughness, and an emissive pass that draws only the lit inlay — so the
+// relief in the normal map lands exactly on the joints the albedo draws.
+//
+// u runs ACROSS the width, v along the length: the two kerb bands are therefore constant in u and
+// run unbroken from the Gate to the deck, which is what makes the span read as a single continuous
+// path rather than as tiles, and the centre inlay is a guide line pointing at the district.
+function paintConcourse(ctx, size, channel) {
+  const isH = channel === "height";
+  const isR = channel === "rough";
+  const isE = channel === "emissive";
+  const rng = makeRng(0x51a3c7);
+
+  if (isE) {
+    ctx.fillStyle = "#000000";
+    ctx.fillRect(0, 0, size, size);
+  } else {
+    ctx.fillStyle = isH ? "#8c8c8c" : isR ? "#b6b6b6" : "#a49e8d";
+    ctx.fillRect(0, 0, size, size);
+  }
+
+  const KERB = 0.118;
+  const x0 = size * KERB;
+  const x1 = size * (1 - KERB);
+  const rows = 5;
+  const rh = size / rows;
+
+  if (!isE) {
+    // --- deck slabs, three across, five courses deep, individually toned -----------------
+    for (let r = 0; r < rows; r++) {
+      const y = r * rh;
+      const cols = 3;
+      const cw = (x1 - x0) / cols;
+      for (let c = 0; c < cols; c++) {
+        const x = x0 + c * cw;
+        const inset = 2.6;
+        const j = rng();
+        if (isH) {
+          const v = 150 + Math.round((j - 0.5) * 26);
+          ctx.fillStyle = `rgb(${v},${v},${v})`;
+        } else if (isR) {
+          const v = 150 + Math.round(j * 72);
+          ctx.fillStyle = `rgb(${v},${v},${v})`;
+        } else {
+          const k = 0.88 + j * 0.28;
+          ctx.fillStyle = `rgb(${Math.round(174 * k)},${Math.round(169 * k)},${Math.round(154 * k)})`;
+        }
+        ctx.fillRect(x + inset, y + inset, cw - inset * 2, rh - inset * 2);
+
+        // Bevel: lit top edge, shadowed bottom edge, so the low raking key draws a line of light
+        // along every course instead of leaving one flat sheet.
+        ctx.lineWidth = Math.max(1.5, size / 340);
+        ctx.strokeStyle = isH ? "rgba(255,255,255,0.75)" : isR ? "rgba(228,228,228,0.5)" : "rgba(214,220,226,0.4)";
+        ctx.beginPath();
+        ctx.moveTo(x + inset, y + inset);
+        ctx.lineTo(x + cw - inset, y + inset);
+        ctx.stroke();
+        ctx.strokeStyle = isH ? "rgba(0,0,0,0.75)" : isR ? "rgba(86,86,86,0.55)" : "rgba(46,52,60,0.42)";
+        ctx.beginPath();
+        ctx.moveTo(x + inset, y + rh - inset);
+        ctx.lineTo(x + cw - inset, y + rh - inset);
+        ctx.stroke();
+      }
+    }
+
+    // --- kerbs: a raised dressed band down each edge, with bolt heads -------------------
+    for (const [kx0, kx1] of [
+      [0, x0],
+      [x1, size],
+    ]) {
+      ctx.fillStyle = isH ? "#c8c8c8" : isR ? "#8e8e8e" : "#7e8494";
+      ctx.fillRect(kx0, 0, kx1 - kx0, size);
+      ctx.strokeStyle = isH ? "rgba(255,255,255,0.9)" : isR ? "rgba(210,210,210,0.6)" : "rgba(178,196,220,0.5)";
+      ctx.lineWidth = Math.max(2, size / 260);
+      ctx.beginPath();
+      ctx.moveTo(kx0 + 2, 0);
+      ctx.lineTo(kx0 + 2, size);
+      ctx.moveTo(kx1 - 2, 0);
+      ctx.lineTo(kx1 - 2, size);
+      ctx.stroke();
+      for (let b = 0; b < 10; b++) {
+        const by = ((b + 0.5) / 10) * size;
+        ctx.fillStyle = isH ? "rgba(255,255,255,0.85)" : isR ? "rgba(96,96,96,0.9)" : "rgba(196,212,236,0.42)";
+        ctx.beginPath();
+        ctx.arc((kx0 + kx1) / 2, by, Math.max(1.8, size / 180), 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+  }
+
+  // --- lit inlay: twin cyan guide lines down the centre, amber kerb lining --------------
+  // Drawn into albedo AND emissive so the channel reads as light cut into stone rather than as a
+  // decal printed on it — the same treatment paintDaisPaving gives the dais octagram.
+  const passes = isE
+    ? [
+        { c: "rgba(60,148,190,0.42)", w: size * 0.03, off: 0 },
+        { c: "rgba(126,226,255,1)", w: size * 0.008, off: 0 },
+      ]
+    : isH
+    ? [{ c: "rgba(40,40,40,0.9)", w: size * 0.01, off: 0 }]
+    : isR
+    ? [{ c: "rgba(70,70,70,0.8)", w: size * 0.012, off: 0 }]
+    : [
+        { c: "rgba(108,208,244,0.14)", w: size * 0.03, off: 0 },
+        { c: "rgba(178,232,255,0.62)", w: size * 0.008, off: 0 },
+      ];
+  for (const p of passes) {
+    ctx.strokeStyle = p.c;
+    ctx.lineWidth = p.w;
+    for (const dx of [-size * 0.036, size * 0.036]) {
+      ctx.beginPath();
+      ctx.moveTo(size / 2 + dx, 0);
+      ctx.lineTo(size / 2 + dx, size);
+      ctx.stroke();
+    }
+  }
+  // Amber counterweight along the inner kerb line, matching the plaza's own amber inlay ring.
+  const amber = isE
+    ? [{ c: "rgba(150,98,38,0.5)", w: size * 0.018 }, { c: "rgba(240,182,96,0.95)", w: size * 0.005 }]
+    : isH || isR
+    ? []
+    : [{ c: "rgba(232,172,88,0.16)", w: size * 0.018 }, { c: "rgba(246,206,146,0.7)", w: size * 0.005 }];
+  for (const p of amber) {
+    ctx.strokeStyle = p.c;
+    ctx.lineWidth = p.w;
+    for (const kx of [x0, x1]) {
+      ctx.beginPath();
+      ctx.moveTo(kx, 0);
+      ctx.lineTo(kx, size);
+      ctx.stroke();
+    }
+  }
+
+  // Outbound chevrons on the centre line: one per tile, pointing at the district.
+  const chev = isE
+    ? "rgba(126,226,255,0.85)"
+    : isH
+    ? "rgba(255,255,255,0.7)"
+    : isR
+    ? "rgba(120,120,120,0.7)"
+    : "rgba(186,226,246,0.5)";
+  ctx.strokeStyle = chev;
+  ctx.lineWidth = Math.max(3, size / 120);
+  ctx.lineJoin = "round";
+  for (const cy of [size * 0.26, size * 0.74]) {
+    ctx.beginPath();
+    ctx.moveTo(size * 0.44, cy + size * 0.045);
+    ctx.lineTo(size * 0.5, cy - size * 0.045);
+    ctx.lineTo(size * 0.56, cy + size * 0.045);
+    ctx.stroke();
+  }
+}
+
+let CONCOURSE_TEX = null;
+function concourseMaps() {
+  if (!CONCOURSE_TEX) {
+    const canvasTex = (channel) => {
+      const c = document.createElement("canvas");
+      c.width = c.height = 512;
+      paintConcourse(c.getContext("2d"), 512, channel);
+      const t = new THREE.CanvasTexture(c);
+      t.colorSpace = THREE.SRGBColorSpace;
+      t.wrapS = t.wrapT = THREE.RepeatWrapping;
+      return t;
+    };
+    const normal = normalMapFromHeight((ctx, s) => paintConcourse(ctx, s, "height"), 512, 4.5);
+    normal.wrapS = normal.wrapT = THREE.RepeatWrapping;
+    const rough = makeDataTexture((ctx, s) => paintConcourse(ctx, s, "rough"), 512);
+    rough.wrapS = rough.wrapT = THREE.RepeatWrapping;
+    CONCOURSE_TEX = { map: canvasTex("albedo"), emissive: canvasTex("emissive"), normal, rough };
+  }
+  return CONCOURSE_TEX;
+}
+
+// A lit board: dark plate, hairline frame, and typeset lines. Used for the Forge's blueprint
+// preview and the outbound Ring gate's clearance readout. Same construction as DistrictGate.js's
+// readout — a canvas used as map AND emissiveMap so the type reads in shadow — deliberately at a
+// modest emissive strength because the composer's bloom is tight and dim by design.
+function paintSignBoard(w, h, lines, opts = {}) {
+  const canvas = document.createElement("canvas");
+  canvas.width = w;
+  canvas.height = h;
+  const ctx = canvas.getContext("2d");
+  const g = ctx.createLinearGradient(0, 0, 0, h);
+  g.addColorStop(0, opts.top || "#101a28");
+  g.addColorStop(1, opts.bottom || "#0a1119");
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, w, h);
+  ctx.strokeStyle = opts.frame || "rgba(126,226,255,0.5)";
+  ctx.lineWidth = Math.max(2, h / 46);
+  ctx.strokeRect(ctx.lineWidth, ctx.lineWidth, w - ctx.lineWidth * 2, h - ctx.lineWidth * 2);
+  ctx.strokeStyle = opts.rule || "rgba(126,226,255,0.22)";
+  ctx.lineWidth = Math.max(1, h / 120);
+  for (const ry of opts.rules || []) {
+    ctx.beginPath();
+    ctx.moveTo(w * 0.06, h * ry);
+    ctx.lineTo(w * 0.94, h * ry);
+    ctx.stroke();
+  }
+  for (const ln of lines) {
+    ctx.font = `${ln.weight || 700} ${Math.round(h * ln.size)}px "Segoe UI", system-ui, sans-serif`;
+    ctx.fillStyle = ln.color;
+    ctx.textAlign = ln.align || "center";
+    ctx.textBaseline = "middle";
+    const x = ln.align === "left" ? w * 0.07 : ln.align === "right" ? w * 0.93 : w / 2;
+    ctx.fillText(ln.text, x, h * ln.y);
+  }
+  if (opts.swatch) {
+    // The greyed blueprint thumbnail: a wall panel glyph drawn in locked grey, never in the
+    // district's cyan, so "locked" is legible at a glance and not only in the type.
+    const s = opts.swatch;
+    ctx.strokeStyle = "rgba(150,160,176,0.7)";
+    ctx.fillStyle = "rgba(96,106,124,0.28)";
+    ctx.lineWidth = Math.max(2, h / 70);
+    ctx.fillRect(w * s.x, h * s.y, w * s.w, h * s.h);
+    ctx.strokeRect(w * s.x, h * s.y, w * s.w, h * s.h);
+    ctx.beginPath();
+    for (let i = 1; i < 3; i++) {
+      ctx.moveTo(w * s.x, h * (s.y + (s.h * i) / 3));
+      ctx.lineTo(w * (s.x + s.w), h * (s.y + (s.h * i) / 3));
+    }
+    ctx.moveTo(w * (s.x + s.w / 2), h * s.y);
+    ctx.lineTo(w * (s.x + s.w / 2), h * (s.y + s.h));
+    ctx.stroke();
+  }
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
+function signMaterial(tex, emissiveIntensity = 0.6) {
+  return new THREE.MeshStandardMaterial({
+    color: 0x2a3446,
+    map: tex,
+    emissive: 0xffffff,
+    emissiveMap: tex,
+    emissiveIntensity,
+    roughness: 0.4,
+    metalness: 0.1,
+  });
+}
+
+// `shared` carries the hub's own paving/hull/moulding materials straight through, so the district
+// is by construction the same masonry as the plaza it continues from rather than a lookalike that
+// can drift out of step with it.
+function buildHubDistrict(scene, colliders, shared) {
+  const D = HUB_DISTRICT;
+  const rng = makeRng(0x0a1c33); // private stream: must not perturb the hub's tuned scatter
+  const group = new THREE.Group();
+  scene.add(group);
+  // Local +z along the outward processional axis, local +x lateral.
+  group.rotation.y = Math.atan2(D.ux, D.uz);
+  // THE COLLIDER TRAP THIS FILE HAS FALLEN INTO TWICE. addCollider() snapshots a WORLD-space Box3
+  // through updateMatrixWorld(), which composes with the parent's *current* matrixWorld rather
+  // than recomputing the ancestry. A fresh Group's matrixWorld is identity until something updates
+  // it, so a collider registered before this call lands as though the district stood at the world
+  // origin — a phantom wall in the middle of the plaza. Called here so that anything which
+  // registers its own collider on the way in (buildBanner, buildPylon) already sees the truth...
+  group.updateMatrixWorld(true);
+  // ...and every collider this function registers itself is queued and drained AFTER a second
+  // updateMatrixWorld(true) below, which is what covers the subtrees (the Forge, the outbound
+  // gate) added one and two levels down.
+  const pending = [];
+  const later = (mesh, opts) => pending.push([mesh, opts]);
+
+  const cm = concourseMaps();
+  const concourseMat = new THREE.MeshStandardMaterial({
+    // The map carries the tone; a dark base colour here is how panelled stone ends up a black slab.
+    // Warm pale stone rather than the cool grey a first pass used: the causeway is continuous with
+    // the plaza's paving and the district's deck, both of which are warm dressed stone, and a cool
+    // grey ribbon between two warm decks reads as a different material dropped in the middle.
+    color: 0xcac3b2,
+    map: cm.map,
+    normalMap: cm.normal,
+    normalScale: new THREE.Vector2(0.34, 0.34),
+    roughnessMap: cm.rough,
+    roughness: 0.76,
+    metalness: 0.08,
+    emissive: 0xffffff,
+    emissiveMap: cm.emissive,
+    emissiveIntensity: 0.55,
+  });
+  // Repeat along the span only; u already spans the full width of one deck.
+  for (const t of [cm.map, cm.normal, cm.rough, cm.emissive]) t.repeat.set(1, 4.2);
+
+  const hullMat = shared.hullSideMat;
+  // shared.mouldMat is a FLAT colour with no maps at all. That is correct for the hub, where it
+  // only ever dresses torus mouldings a few centimetres across — but this district's parapets,
+  // canopy and portal beams are broad flat faces, and an untextured broad face is exactly the
+  // "matte slab" read this project has been faulted for before. So the mouldings keep the shared
+  // material (identical profile treatment to the dais and tier) and everything with real surface
+  // area is built from the ceremonial arches' own dressed stone instead.
+  const mouldMat = shared.mouldMat;
+  const archMaps = archStoneMaps();
+  const dressed = (rx, ry) => {
+    const rep = (t) => {
+      const c = t.clone();
+      c.needsUpdate = true;
+      c.wrapS = c.wrapT = THREE.RepeatWrapping;
+      c.repeat.set(rx, ry);
+      return c;
+    };
+    const map = rep(archMaps.map);
+    return new THREE.MeshStandardMaterial({
+      color: 0x9ea3b8,
+      map,
+      normalMap: rep(archMaps.normal),
+      normalScale: new THREE.Vector2(0.8, 0.8),
+      roughnessMap: rep(archMaps.rough),
+      roughness: 0.78,
+      metalness: 0.12,
+      emissive: 0x2b3348,
+      emissiveMap: map,
+      emissiveIntensity: 0.3,
+    });
+  };
+  // Panelled plate cut from the hub's own hull texture, for the outbound gate's shut blast panel.
+  const hullPlate = (rx, ry, c = 0x4c5876, e = 0.34, em = 0x1b2740) => {
+    const m = shared.hullSideMat.map.clone();
+    m.needsUpdate = true;
+    m.wrapS = m.wrapT = THREE.RepeatWrapping;
+    m.repeat.set(rx, ry);
+    return new THREE.MeshStandardMaterial({
+      color: c,
+      map: m,
+      roughness: 0.5,
+      metalness: 0.38,
+      emissive: em,
+      emissiveMap: m,
+      emissiveIntensity: e,
+    });
+  };
+  const portalMat = hullPlate(1, 4); // upright portal posts, seen against sky
+  const stoneMat = dressed(2.4, 0.5); // parapets and stelae
+  const kerbMat = dressed(9, 0.5); // long causeway kerbs
+  const beamMat = dressed(2.4, 0.4); // portal beams, canopy
+  // Reserved for surfaces that only ever face DOWN or away (deck underside caps, the keel drum,
+  // the hanging struts). Anything standing on the deck in daylight uses postMat instead — at
+  // 0x151a26 a post on pale paving renders as a black cone, which is the one read this world's
+  // review history is least forgiving of.
+  const deepMat = new THREE.MeshStandardMaterial({ color: 0x151a26, roughness: 0.62, metalness: 0.22 });
+  const postMat = new THREE.MeshStandardMaterial({ color: 0x5a6580, roughness: 0.52, metalness: 0.32 });
+  const goldMat = new THREE.MeshStandardMaterial({
+    color: 0xcfa155,
+    roughness: 0.35,
+    metalness: 0.8,
+    emissive: 0x2e1f06,
+    emissiveIntensity: 0.6,
+  });
+  const glowMat = new THREE.MeshStandardMaterial({
+    color: 0xbfe8ff,
+    emissive: 0x6ce0ff,
+    emissiveIntensity: 0.85,
+    roughness: 0.3,
+    metalness: 0.4,
+  });
+  const trimMat = new THREE.MeshStandardMaterial({
+    color: 0x9fd8ff,
+    emissive: 0x6ce0ff,
+    emissiveIntensity: 0.7,
+    roughness: 0.28,
+    metalness: 0.45,
+  });
+
+  // ------------------------------------------------------------------------------------------
+  // 1. THE CAUSEWAY
+  //
+  // One tilted slab from just past the Gate to the deck's inner lip. A single piece rather than a
+  // chain of them on purpose: groundHeightAt()'s downward ray can miss BOTH triangles of a shared
+  // seam edge (hence its +/-1e-3 retries), and every extra butt joint is another seam to walk
+  // across. One slab has exactly one interior diagonal, crossed once, near the middle.
+  // ------------------------------------------------------------------------------------------
+  const cLen = D.causewayR1 - D.causewayR0;
+  const cRise = D.causewayY1 - D.causewayY0;
+  const cSlope = Math.atan2(cRise, cLen);
+  const cMidR = (D.causewayR0 + D.causewayR1) / 2;
+  const cMidY = (D.causewayY0 + D.causewayY1) / 2;
+  const deckGeo = new THREE.BoxGeometry(D.causewayHalf * 2, D.causewayThick, cLen / Math.cos(cSlope));
+  const causeway = new THREE.Mesh(deckGeo, [hullMat, hullMat, concourseMat, deepMat, hullMat, hullMat]);
+  causeway.position.set(0, cMidY - D.causewayThick / 2, cMidR);
+  // Rx(a) sends local +z to (0, -sin a, cos a), so a NEGATIVE angle is what makes the far end rise.
+  causeway.rotation.x = -cSlope;
+  causeway.receiveShadow = true;
+  causeway.castShadow = true;
+  group.add(causeway);
+  later(causeway, { isGround: true });
+
+  // Kerb rails flanking the deck. No collider: they stand 0.16 proud of the paving, the player
+  // walks over them, and a collider on a 31-unit-long box rotated 45deg to the world axes would
+  // hand resolveHorizontalCollisions a ~22-unit square AABB straddling the whole span.
+  for (const side of [-1, 1]) {
+    const kerb = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.62, cLen / Math.cos(cSlope)), kerbMat);
+    kerb.position.set(side * (D.causewayHalf - 0.17), cMidY - 0.15, cMidR);
+    kerb.rotation.x = -cSlope;
+    kerb.castShadow = true;
+    kerb.receiveShadow = true;
+    group.add(kerb);
+  }
+
+  // Understructure. Only from spanR0 outward — inboard of that the causeway lies on the ground
+  // disc and has nothing to be suspended over.
+  const spanLen = D.causewayR1 + 0.6 - D.spanR0;
+  const spanMid = (D.spanR0 + D.causewayR1 + 0.6) / 2;
+  for (const side of [-1, 1]) {
+    const girder = new THREE.Mesh(new THREE.BoxGeometry(0.5, 1.25, spanLen), hullMat);
+    girder.position.set(side * 2.45, D.causewayY(spanMid) - D.causewayThick - 0.55, spanMid);
+    girder.rotation.x = -cSlope;
+    girder.castShadow = true;
+    group.add(girder);
+  }
+  for (let z = D.spanR0 + 0.9; z < D.causewayR1; z += 2.1) {
+    const rib = new THREE.Mesh(new THREE.BoxGeometry(6.6, 0.34, 0.36), hullMat);
+    rib.position.set(0, D.causewayY(z) - D.causewayThick - 1.02, z);
+    rib.castShadow = true;
+    group.add(rib);
+    const brace = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.2, 2.1), trimMat);
+    brace.position.set(0, D.causewayY(z) - D.causewayThick - 0.42, z + 1.05);
+    group.add(brace);
+  }
+  // A keel fin under mid-span so the bridge reads as a built object from below and from the
+  // islands' side rather than as a floating plank.
+  const keel = new THREE.Mesh(new THREE.BoxGeometry(1.1, 2.6, spanLen * 0.62), hullMat);
+  keel.position.set(0, D.causewayY(spanMid) - D.causewayThick - 1.9, spanMid);
+  keel.rotation.x = -cSlope;
+  group.add(keel);
+
+  // ------------------------------------------------------------------------------------------
+  // 2. PARAPETS — the actual fix for "walk through the reward, fall off the world".
+  //
+  // Height 0.85 is not a guess, it is bracketed by two numbers in Player.js:
+  //   * resolveHorizontalCollisions builds the player box from position.y +/- CAPSULE_HEIGHT*0.4,
+  //     i.e. from groundY+0.58 upward, so anything SHORTER than ~0.6 does not block at all;
+  //   * findMantleTarget's low probe starts at position.y+0.15 = groundY+1.45, so anything
+  //     shorter than that is never seen as a mantle ledge.
+  // 0.85 sits inside that window: it stops a walking or sprinting player dead and cannot be
+  // climbed. It is also low enough to keep the deck's own floor visible from the Gate, which a
+  // chest-high wall would have hidden.
+  //
+  // Built as SHORT segments, never as one long rail. The colliders are world-axis-aligned Box3s
+  // and this whole structure sits at 45deg to the world axes, so a long thin box becomes a fat
+  // square blocker; ~2.8-unit segments keep each AABB local to the rail it represents.
+  // ------------------------------------------------------------------------------------------
+  const parapetSeg = (lx, lz, len, yaw, deckTop) => {
+    const wall = new THREE.Mesh(new THREE.BoxGeometry(len, D.parapetH, 0.42), stoneMat);
+    wall.position.set(lx, deckTop + D.parapetH / 2, lz);
+    wall.rotation.y = yaw;
+    wall.castShadow = true;
+    wall.receiveShadow = true;
+    group.add(wall);
+    later(wall, {});
+    // Open rail above the wall — visual only, and invisible to findMantleTarget because that
+    // raycasts collider meshes only.
+    const rail = new THREE.Mesh(new THREE.BoxGeometry(len, 0.11, 0.16), goldMat);
+    rail.position.set(lx, deckTop + 1.28, lz);
+    rail.rotation.y = yaw;
+    group.add(rail);
+    for (const t of [-0.32, 0.32]) {
+      const post = new THREE.Mesh(new THREE.BoxGeometry(0.13, 0.45, 0.13), stoneMat);
+      post.position.set(lx + Math.cos(yaw) * len * t, deckTop + D.parapetH + 0.22, lz - Math.sin(yaw) * len * t);
+      group.add(post);
+    }
+  };
+
+  {
+    const from = D.spanR0;
+    const to = D.causewayR1 - 1.4;
+    const n = Math.max(1, Math.round((to - from) / 2.8));
+    const seg = (to - from) / n;
+    for (let i = 0; i < n; i++) {
+      const z = from + seg * (i + 0.5);
+      for (const side of [-1, 1]) {
+        parapetSeg(side * (D.causewayHalf + 0.22), z, seg, Math.PI / 2, D.causewayY(z) - 0.02);
+      }
+    }
+  }
+
+  // Portal frames straddling the span. They give the bridge a vertical rhythm, they frame the
+  // district in the sightline from the Gate, and their lamps are the thing that reads at distance
+  // as "the path continues" the moment the seal dissolves.
+  for (const z of [44.5, 51.0]) {
+    const y = D.causewayY(z);
+    for (const side of [-1, 1]) {
+      const post = new THREE.Mesh(new THREE.BoxGeometry(0.56, 5.1, 0.66), portalMat);
+      post.position.set(side * (D.causewayHalf + 0.72), y + 2.55, z);
+      post.castShadow = true;
+      post.receiveShadow = true;
+      group.add(post);
+      later(post, {});
+      const band = new THREE.Mesh(new THREE.BoxGeometry(0.66, 0.16, 0.76), goldMat);
+      band.position.set(side * (D.causewayHalf + 0.72), y + 4.5, z);
+      group.add(band);
+      const lamp = new THREE.Mesh(new THREE.OctahedronGeometry(0.26, 0), glowMat);
+      lamp.position.set(side * (D.causewayHalf + 0.72), y + 5.5, z);
+      group.add(lamp);
+    }
+    const beam = new THREE.Mesh(new THREE.BoxGeometry((D.causewayHalf + 1.05) * 2, 0.5, 0.7), beamMat);
+    beam.position.set(0, y + 5.35, z);
+    beam.castShadow = true;
+    group.add(beam);
+    const key = new THREE.Mesh(new THREE.OctahedronGeometry(0.34, 0), glowMat);
+    key.position.set(0, y + 5.95, z);
+    group.add(key);
+    // Suspension stays: thin emissive lines from the beam down to the deck edge.
+    for (const side of [-1, 1]) {
+      const stay = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 5.2, 5), trimMat);
+      stay.position.set(side * (D.causewayHalf + 0.36), y + 2.6, z);
+      stay.rotation.z = side * 0.07;
+      group.add(stay);
+    }
+  }
+
+  // ------------------------------------------------------------------------------------------
+  // 3. THE DISTRICT DECK
+  // ------------------------------------------------------------------------------------------
+  const deck = new THREE.Mesh(new THREE.CylinderGeometry(D.deckR, D.deckR + 0.4, 1.1, 32), [
+    hullMat,
+    shared.plazaTopMat,
+    deepMat,
+  ]);
+  deck.position.set(0, D.deckY - 0.55, D.centerR);
+  deck.receiveShadow = true;
+  deck.castShadow = true;
+  group.add(deck);
+  later(deck, { isGround: true });
+
+  // Underside: a tapered hull skirt, ribs and a keel drum, so from the hub (and from the span, and
+  // from the islands) the district reads as a moored ring-station hanging over the cloud deck
+  // rather than as a disc cut out of nothing.
+  const skirt = new THREE.Mesh(new THREE.CylinderGeometry(D.deckR + 0.4, D.deckR * 0.62, 2.7, 32), hullMat);
+  skirt.position.set(0, D.deckY - 2.45, D.centerR);
+  skirt.castShadow = true;
+  group.add(skirt);
+  const drum = new THREE.Mesh(new THREE.CylinderGeometry(D.deckR * 0.62, D.deckR * 0.34, 1.6, 16), deepMat);
+  drum.position.set(0, D.deckY - 4.6, D.centerR);
+  group.add(drum);
+  const anchor = new THREE.Mesh(new THREE.ConeGeometry(D.deckR * 0.34, 2.4, 12), hullMat);
+  anchor.position.set(0, D.deckY - 6.6, D.centerR);
+  anchor.rotation.x = Math.PI;
+  group.add(anchor);
+  for (let i = 0; i < 10; i++) {
+    const a = (i / 10) * Math.PI * 2;
+    const strut = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.34, 2.0, 5), deepMat);
+    strut.position.set(Math.sin(a) * (D.deckR - 1.4), D.deckY - 1.9, D.centerR + Math.cos(a) * (D.deckR - 1.4));
+    strut.rotation.z = Math.sin(a) * 0.16;
+    strut.rotation.x = -Math.cos(a) * 0.16;
+    group.add(strut);
+  }
+
+  // Bullnose moulding + lit inlay on the deck lip: the same two-part edge treatment the hub dais
+  // and tier use, so the drop-off terminates in a dressed profile instead of a hairline seam.
+  const deckMould = new THREE.Mesh(new THREE.TorusGeometry(D.deckR + 0.16, 0.2, 8, 72), mouldMat);
+  deckMould.rotation.x = Math.PI / 2;
+  deckMould.position.set(0, D.deckY - 0.1, D.centerR);
+  deckMould.castShadow = true;
+  deckMould.receiveShadow = true;
+  group.add(deckMould);
+  const deckTrim = new THREE.Mesh(new THREE.TorusGeometry(D.deckR - 0.22, 0.055, 8, 72), trimMat);
+  deckTrim.rotation.x = Math.PI / 2;
+  deckTrim.position.set(0, D.deckY + 0.02, D.centerR);
+  group.add(deckTrim);
+
+  // Parapet ring, with one gap where the causeway lands. The gap is 8.7 units across against a
+  // 7.6-unit causeway, so the mouth is genuinely open and the player cannot be funnelled or
+  // pinched on the way in.
+  {
+    const segs = 30;
+    for (let i = 0; i < segs; i++) {
+      const phi = (i / segs) * Math.PI * 2;
+      let dPhi = Math.abs(phi - Math.PI);
+      if (dPhi > Math.PI) dPhi = Math.PI * 2 - dPhi;
+      if (dPhi < 0.31) continue; // the causeway mouth
+      const lx = Math.sin(phi) * D.parapetR;
+      const lz = D.centerR + Math.cos(phi) * D.parapetR;
+      const len = ((Math.PI * 2 * D.parapetR) / segs) * 1.06;
+      // yaw = phi, not -phi: a box yawed by phi sends its length axis (local +x) to
+      // (cos phi, -sin phi), which is the ring's tangent there, and its thickness axis (local +z)
+      // to (sin phi, cos phi), which is the outward radial. The other sign lays every segment
+      // across the rail instead of along it.
+      parapetSeg(lx, lz, len, phi, D.deckY);
+    }
+  }
+
+  // Stepped inner court, echoing the hub's plaza -> tier -> dais stack.
+  const court = new THREE.Mesh(new THREE.CylinderGeometry(D.courtR, D.courtR + 0.35, 0.9, 8), [
+    hullMat,
+    shared.daisTopMat,
+    deepMat,
+  ]);
+  court.position.set(0, D.courtY - 0.45, D.centerR);
+  court.receiveShadow = true;
+  court.castShadow = true;
+  group.add(court);
+  later(court, { isGround: true });
+  const courtMould = new THREE.Mesh(new THREE.TorusGeometry(D.courtR + 0.28, 0.18, 8, 56), mouldMat);
+  courtMould.rotation.x = Math.PI / 2;
+  courtMould.position.set(0, D.courtY - 0.06, D.centerR);
+  courtMould.castShadow = true;
+  courtMould.receiveShadow = true;
+  group.add(courtMould);
+  const courtTrim = new THREE.Mesh(new THREE.TorusGeometry(D.courtR + 0.02, 0.05, 8, 48), trimMat);
+  courtTrim.rotation.x = Math.PI / 2;
+  courtTrim.position.set(0, D.courtY + 0.03, D.centerR);
+  group.add(courtTrim);
+
+  for (let i = 0; i < 8; i++) {
+    const a = (i / 8) * Math.PI * 2 + Math.PI / 8;
+    const px = Math.sin(a) * (D.courtR - 0.6);
+    const pz = D.centerR + Math.cos(a) * (D.courtR - 0.6);
+    const rune = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.24, 0.9, 6), postMat);
+    rune.position.set(px, D.courtY + 0.45, pz);
+    rune.castShadow = true;
+    group.add(rune);
+    const cap = new THREE.Mesh(new THREE.OctahedronGeometry(0.18, 0), glowMat);
+    cap.position.set(px, D.courtY + 1.08, pz);
+    group.add(cap);
+  }
+
+  // ------------------------------------------------------------------------------------------
+  // 4. THE FORGE STATION  (world.md §4, 9:00 beat: "a Forge station")
+  // Sited off the centre line so it furnishes the concourse without standing between the player
+  // and the outbound gate — the walk from the causeway to the far lip stays a clear run.
+  // ------------------------------------------------------------------------------------------
+  {
+    const forge = new THREE.Group();
+    forge.position.set(-8.4, D.deckY, 65.6);
+    // Turned so its sign and blueprint board face the line a player actually walks: off the
+    // causeway mouth and up toward the court, rather than out at the empty deck edge.
+    forge.rotation.y = 1.98;
+    group.add(forge);
+
+    const base = new THREE.Mesh(new THREE.CylinderGeometry(3.3, 3.5, 0.34, 6), stoneMat);
+    base.position.y = 0.17;
+    base.receiveShadow = true;
+    base.castShadow = true;
+    forge.add(base);
+    forge.add(makeContactShadow(3.6, 0.62, 0.02));
+
+    // Column phase matters: at a +PI/6 offset one column lands exactly on local +z, which is the
+    // direction the blueprint board faces — so the one board the player is meant to read had a
+    // post standing in front of it. With no offset the board looks out between two columns.
+    for (let i = 0; i < 6; i++) {
+      const a = (i / 6) * Math.PI * 2;
+      const col = new THREE.Mesh(new THREE.BoxGeometry(0.3, 3.1, 0.3), portalMat);
+      col.position.set(Math.cos(a) * 2.9, 1.55 + 0.34, Math.sin(a) * 2.9);
+      col.rotation.y = -a;
+      col.castShadow = true;
+      forge.add(col);
+      later(col, {});
+    }
+    const canopy = new THREE.Mesh(new THREE.CylinderGeometry(2.5, 3.55, 0.62, 6), beamMat);
+    canopy.position.y = 4.24;
+    canopy.castShadow = true;
+    forge.add(canopy);
+    const canopyTrim = new THREE.Mesh(new THREE.TorusGeometry(3.4, 0.07, 6, 36), goldMat);
+    canopyTrim.rotation.x = Math.PI / 2;
+    canopyTrim.position.y = 3.95;
+    forge.add(canopyTrim);
+    const finial = new THREE.Mesh(new THREE.OctahedronGeometry(0.42, 0), glowMat);
+    finial.position.y = 5.0;
+    forge.add(finial);
+
+    // The anvil/console the Forge is named for: a lit block with a schematic face.
+    const anvil = new THREE.Mesh(new THREE.BoxGeometry(1.9, 1.0, 1.2), portalMat);
+    anvil.position.y = 0.84;
+    anvil.castShadow = true;
+    anvil.receiveShadow = true;
+    forge.add(anvil);
+    later(anvil, {});
+    const cell = new THREE.Mesh(new THREE.OctahedronGeometry(0.44, 0), glowMat);
+    cell.position.set(0, 1.72, 0);
+    forge.add(cell);
+
+    const forgeSign = paintSignBoard(768, 192, [
+      { text: "FORGE", size: 0.46, y: 0.52, color: "#ffe1a8" },
+    ]);
+    const signMesh = new THREE.Mesh(new THREE.PlaneGeometry(3.0, 0.75), signMaterial(forgeSign, 0.7));
+    signMesh.position.set(0, 3.5, 3.02);
+    forge.add(signMesh);
+    // Backing plate held 0.1 clear of the sign plane. DistrictGate.js lost a whole readout to a
+    // backing box whose front face landed exactly coplanar with the screen and won the depth test
+    // in patches; the same trap applies to every board in this district.
+    const signBack = new THREE.Mesh(new THREE.BoxGeometry(3.2, 0.92, 0.16), stoneMat);
+    signBack.position.set(0, 3.5, 2.84);
+    signBack.castShadow = true;
+    forge.add(signBack);
+
+    // The greyed-out Tier-2 blueprint preview. in-world-integration.md §4 is explicit that
+    // Lesson 1 does NOT unlock this and that the board must name its real, later prerequisite:
+    // world.md §3.2 gives that prerequisite as multi-step-equation mastery — i.e. SOLVING them,
+    // which is the next lesson's skill, not Lesson 1's translation knowledge points.
+    const bpTex = paintSignBoard(
+      1024,
+      512,
+      [
+        { text: "BLUEPRINT LIBRARY", size: 0.095, y: 0.13, color: "#7ee2ff", align: "left" },
+        { text: "CERTIFIED PANEL (TIER 2)", size: 0.095, y: 0.35, color: "#c3ccdb", align: "left" },
+        { text: "LOCKED", size: 0.105, y: 0.35, color: "#ff9f6b", align: "right" },
+        { text: "REQUIRES", size: 0.07, y: 0.61, color: "#8fa2bb", align: "left" },
+        { text: "MULTI-STEP EQUATION MASTERY", size: 0.085, y: 0.76, color: "#e2eaf5", align: "left" },
+      ],
+      // Column budget, not a guess: at 0.085 the prerequisite line is ~650px of the 1024 board and
+      // starts at 0.07, so it terminates well short of the swatch at 0.80.
+      { rules: [0.22, 0.5], swatch: { x: 0.8, y: 0.56, w: 0.15, h: 0.3 } }
+    );
+    const bp = new THREE.Mesh(new THREE.PlaneGeometry(2.5, 1.25), signMaterial(bpTex, 0.62));
+    bp.position.set(0, 2.05, 1.32);
+    bp.rotation.x = -0.2;
+    forge.add(bp);
+    const bpBack = new THREE.Mesh(new THREE.BoxGeometry(2.68, 1.42, 0.14), portalMat);
+    bpBack.position.set(0, 2.05, 1.16);
+    bpBack.rotation.x = -0.2;
+    bpBack.castShadow = true;
+    forge.add(bpBack);
+    const bpStem = new THREE.Mesh(new THREE.BoxGeometry(0.24, 1.5, 0.24), stoneMat);
+    bpStem.position.set(0, 1.05, 1.28);
+    forge.add(bpStem);
+  }
+
+  // ------------------------------------------------------------------------------------------
+  // 5. THE OUTBOUND RING GATE at the far lip — the next thing to walk toward.
+  // world.md §2.1: progress is "advancing spatially outward along the Algebra Ring toward the
+  // transit gate to the next Ring"; §2.2: CTA Clearance is checked "at every Ring transit gate".
+  // It is deliberately shut and deliberately NOT a Proof Lock: nothing here duplicates or
+  // re-arms Lesson 1's seal.
+  // ------------------------------------------------------------------------------------------
+  {
+    const ring = new THREE.Group();
+    ring.position.set(0, D.deckY, 81.0);
+    group.add(ring);
+
+    // Same per-piece repeat discipline as buildGateArch: a 1.2 x 6.0 pier, a 6.2 x 0.5 lintel and
+    // a half-torus need different repeats or the courses stop being square.
+    const pierMat = dressed(1, 2.6);
+    const capMat = dressed(1.4, 0.4);
+    const ringMat = dressed(5, 0.6);
+
+    const pierH = 6.0;
+    const half = 3.1;
+    for (const side of [-1, 1]) {
+      const pier = new THREE.Mesh(new THREE.BoxGeometry(1.2, pierH, 1.5), pierMat);
+      pier.position.set(side * half, pierH / 2, 0);
+      pier.castShadow = true;
+      pier.receiveShadow = true;
+      ring.add(pier);
+      later(pier, {});
+      const plinth = new THREE.Mesh(new THREE.BoxGeometry(1.7, 0.46, 2.0), capMat);
+      plinth.position.set(side * half, 0.23, 0);
+      plinth.castShadow = true;
+      ring.add(plinth);
+      const ao = makeContactShadow(1.8, 0.76, 0.02);
+      ao.position.x = side * half;
+      ring.add(ao);
+      const band = new THREE.Mesh(new THREE.BoxGeometry(1.32, 0.18, 1.62), goldMat);
+      band.position.set(side * half, pierH - 0.7, 0);
+      ring.add(band);
+      const lamp = new THREE.Mesh(new THREE.OctahedronGeometry(0.3, 0), goldMat);
+      lamp.position.set(side * half, pierH + 0.42, 0);
+      ring.add(lamp);
+    }
+    const vault = new THREE.Mesh(new THREE.TorusGeometry(half, 0.46, 8, 22, Math.PI), ringMat);
+    vault.position.y = pierH;
+    vault.castShadow = true;
+    ring.add(vault);
+    const lintel = new THREE.Mesh(new THREE.BoxGeometry(half * 2 + 1.5, 0.5, 1.55), capMat);
+    lintel.position.y = pierH + half + 0.25;
+    lintel.castShadow = true;
+    ring.add(lintel);
+    const crest = new THREE.Mesh(new THREE.TorusGeometry(0.62, 0.08, 6, 22), goldMat);
+    crest.position.y = pierH + half + 0.86;
+    ring.add(crest);
+
+    // Shut blast panel. Panelled hull plate rather than a flat fill — a 5.4 x 5.6 face is the
+    // largest single surface in this structure and a flat colour there reads as a hole. Cool and
+    // only faintly self-lit on purpose: it must not read as another Lattice seal to solve, only as
+    // a door that is not yours yet.
+    // This face spends the whole (fixed) time of day inside the vault's own cast shadow, and the
+    // scene's ambient stack is deliberately tiny, so diffuse colour alone cannot rescue it — at the
+    // stock plate tone it rendered as a near-black rectangle in the middle of the very shot the
+    // district is composed around, which is the "matte slab" read this world's reviews keep
+    // catching. Emissive is the one term a shadow cannot touch and the only lever available here
+    // (the light rig is invariant-locked), so the lift is spent there: a cool steel-blue self-glow
+    // keyed off the same panel map, which raises the shadowed face without brightening any lit
+    // surface enough to move a clipping measurement.
+    const shutter = new THREE.Mesh(
+      new THREE.BoxGeometry(half * 2 - 0.8, pierH - 0.4, 0.4),
+      hullPlate(2.4, 2.4, 0x707d9e, 0.85, 0x44557e)
+    );
+    shutter.position.set(0, (pierH - 0.4) / 2, 0);
+    shutter.castShadow = true;
+    shutter.receiveShadow = true;
+    ring.add(shutter);
+    later(shutter, {});
+    for (let i = 0; i < 4; i++) {
+      const rib = new THREE.Mesh(new THREE.BoxGeometry(half * 2 - 0.6, 0.16, 0.5), goldMat);
+      rib.position.set(0, 0.9 + i * 1.3, 0);
+      ring.add(rib);
+    }
+
+    const readTex = paintSignBoard(
+      1024,
+      256,
+      [
+        { text: "ALGEBRA RING  ·  OUTBOUND TRANSIT", size: 0.2, y: 0.33, color: "#cfe0f2" },
+        { text: "CTA CLEARANCE REQUIRED", size: 0.17, y: 0.72, color: "#ffb457" },
+      ],
+      { rules: [0.5], frame: "rgba(255,180,87,0.45)", rule: "rgba(255,180,87,0.22)" }
+    );
+    // Local -z faces back down the concourse toward the causeway, so the readout is flipped to
+    // face an arriving player. Housing and board carry the SAME rotation and are held 0.16 apart
+    // along the board's own normal — see the coplanar-depth-fight note on the Forge sign.
+    const readout = new THREE.Mesh(new THREE.PlaneGeometry(5.6, 1.4), signMaterial(readTex, 0.6));
+    readout.position.set(0, pierH + half + 0.25, -0.9);
+    readout.rotation.y = Math.PI;
+    readout.rotation.x = 0.14;
+    ring.add(readout);
+    const housing = new THREE.Mesh(new THREE.BoxGeometry(6.0, 1.7, 0.22), capMat);
+    housing.position.set(0, pierH + half + 0.25, -0.74);
+    housing.rotation.y = Math.PI;
+    housing.rotation.x = 0.14;
+    housing.castShadow = true;
+    ring.add(housing);
+  }
+
+  // ------------------------------------------------------------------------------------------
+  // 6. POPULATION — banners, obelisks and crowd knots.
+  // world.md §4's 9:00 beat asks for "a visibly multi-species crowd" and calls this "the first
+  // beat where the 'thousand planets' density of Meridian is meant to visually register". The
+  // crowd here is the same silhouette-figure system the hub concourse uses, at the same hue set,
+  // clustered into knots rather than spread evenly, because people gather.
+  // ------------------------------------------------------------------------------------------
+  const bannerColors = [0x2b6fd1, 0xd13b3b, 0xe0b23a, 0x5a3bd1];
+  const bannerSpots = [
+    [-11.0, 70.5],
+    [11.0, 70.5],
+    [-6.2, 78.4],
+    [6.2, 78.4],
+  ];
+  bannerSpots.forEach(([lx, lz], i) => {
+    buildBanner(group, lx, lz, bannerColors[i % 4], colliders, 1.15, Math.atan2(-lx, -(lz - D.centerR)), D.deckY);
+  });
+
+  for (const [lx, lz] of [
+    [-11.6, 63.0],
+    [11.6, 63.0],
+    [-11.6, 77.5],
+    [11.6, 77.5],
+  ]) {
+    const { group: pg, shaft } = buildPylon(rng);
+    // The hub's obelisks are all at r>=20 and therefore always seen through recedeIntoHaze, which
+    // lifts their near-black shaft toward the sky value. Nothing hazes these — the player walks
+    // right past them — so at the stock colour they read as black cones on a pale deck. Lifted by
+    // hand to the same stone-blue family as the parapets instead.
+    shaft.material.color.set(0x60708f);
+    pg.position.set(lx, D.deckY, lz);
+    group.add(pg);
+    pg.updateMatrixWorld(true);
+    addCollider(colliders, shaft);
+  }
+
+  const crowdHues = [0.58, 0.02, 0.1, 0.75, 0.06, 0.52];
+  const knots = [
+    [5.6, 61.5, 0],
+    [-4.2, 74.5, 0],
+    [9.2, 75.6, 0],
+    [-10.2, 68.5, 0],
+    [2.4, 58.6, 0],
+    [0.0, 70.0, D.courtY - D.deckY],
+  ];
+  for (const [kx, kz, lift] of knots) {
+    const members = 3 + Math.floor(rng() * 3);
+    const facing = Math.atan2(-kx, -(kz - D.centerR)) + (rng() - 0.5) * 1.1;
+    for (let i = 0; i < members; i++) {
+      const spread = 0.7 + rng() * 1.7;
+      const a = rng() * Math.PI * 2;
+      const fig = buildFigure(rng, crowdHues[Math.floor(rng() * crowdHues.length)]);
+      fig.position.set(kx + Math.cos(a) * spread, D.deckY + lift, kz + Math.sin(a) * spread);
+      fig.rotation.y = facing + (rng() - 0.5) * 1.4;
+      fig.scale.setScalar(0.85 + rng() * 0.3);
+      group.add(fig);
+    }
+  }
+
+  // Landing markers where the causeway meets the deck: the arrival threshold gets a pair of
+  // lamp stelae so stepping off the span registers as stepping INTO somewhere.
+  for (const side of [-1, 1]) {
+    const stele = new THREE.Mesh(new THREE.BoxGeometry(0.62, 2.5, 0.62), stoneMat);
+    stele.position.set(side * 4.8, D.deckY + 1.25, 57.2);
+    stele.castShadow = true;
+    stele.receiveShadow = true;
+    group.add(stele);
+    later(stele, {});
+    const cap = new THREE.Mesh(new THREE.OctahedronGeometry(0.32, 0), glowMat);
+    cap.position.set(side * 4.8, D.deckY + 2.9, 57.2);
+    group.add(cap);
+    const collar = new THREE.Mesh(new THREE.BoxGeometry(0.8, 0.16, 0.8), goldMat);
+    collar.position.set(side * 4.8, D.deckY + 2.45, 57.2);
+    group.add(collar);
+  }
+
+  // Second pass, then drain the queue — see the note at the top of this function. This is the
+  // call that makes the Forge's and the outbound gate's colliders (two levels down) correct.
+  group.updateMatrixWorld(true);
+  for (const [mesh, opts] of pending) addCollider(colliders, mesh, opts);
+
+  return { group, trimMat, glowMat };
 }
 
 export function buildWorld(scene) {
@@ -4115,13 +5120,23 @@ export function buildWorld(scene) {
   // `land` (0-3) picks the base landmass silhouette independently of `arch` (top decoration) —
   // see the landStyle comment in buildFloatingIsland — so the two axes of variety combine
   // rather than repeat: no two islands here share both the same base shape and the same topper.
+  //
+  // TWO OF THESE MOVED UP, AND ONLY UP. The hub district built beyond the District Gate occupies
+  // the ground under bearings -36deg and -50deg out to Di~85, and those two islands were the only
+  // scene elements standing in that airspace: measured undersides of y=7.4 (Di 68) and y=5.6
+  // (Di 64), i.e. a ceiling a banner pole (6.65) and a transit arch (9.5) could not clear. Both
+  // are lifted 4 units, which puts their undersides at 11.4 and 9.6. Nothing else about them
+  // changes: x/z (and therefore bearing, distance, and the `aerial` recede ramp, which reads
+  // hypot(x, z) only) are untouched, so their role as edge-of-cone side reveals and their aerial
+  // perspective are both exactly as tuned. The clearance argument in the paragraph above is a
+  // MINIMUM on y, so raising one can only make it safer.
   const islandSpecs = [
-    { x: -40.0, y: 14, z: -55.0, s: 2.4, hue: 0.58, arch: 0, land: 0 }, // -36 deg, Di 68 - cone
+    { x: -40.0, y: 18, z: -55.0, s: 2.4, hue: 0.58, arch: 0, land: 0 }, // -36 deg, Di 68 - cone
     { x: 41.3, y: 16, z: -66.1, s: 2.9, hue: 0.08, arch: 1, land: 1 }, //  32 deg, Di 78 - mesa
     { x: -27.0, y: 11, z: -94.2, s: 1.8, hue: 0.75, arch: 2, land: 2 }, // -16 deg, Di 98 - angular
     { x: 39.0, y: 12.5, z: -96.4, s: 2.1, hue: 0.14, arch: 1, land: 3 }, //  22 deg, Di 104 - elongated
     { x: 7.6, y: 18, z: -144.8, s: 3.4, hue: 0.6, arch: 0, land: 1 }, //   3 deg, Di 145 (far centerpiece) - mesa
-    { x: -49.0, y: 10, z: -41.1, s: 1.5, hue: 0.46, arch: 2, land: 2 }, // -50 deg, Di 64 (side reveal) - angular
+    { x: -49.0, y: 14, z: -41.1, s: 1.5, hue: 0.46, arch: 2, land: 2 }, // -50 deg, Di 64 (side reveal) - angular
     { x: 48.3, y: 11.5, z: -45.0, s: 1.9, hue: 0.02, arch: 0, land: 3 }, //  47 deg, Di 66 (side reveal) - elongated
   ];
   for (const s of islandSpecs) buildFloatingIsland(scene, s.x, s.y, s.z, s.s, s.hue, s.arch, rng, s.land);
@@ -4145,6 +5160,25 @@ export function buildWorld(scene) {
     const across = Math.abs(x * DISTRICT_GATE.uz - z * DISTRICT_GATE.ux);
     return !(across < DISTRICT_GATE.corridorHalfWidth + pad && along > 8 && along < DISTRICT_GATE.radius + 1);
   };
+
+  // The causeway beyond the Gate (see buildHubDistrict) runs from r=26 to the disc rim and past
+  // it, i.e. through the belt clearsGate() stops caring about. Rather than widening clearsGate —
+  // which would change how many rejection retries every scatter loop makes, and therefore how much
+  // rng each one consumes, and therefore the position of every tree, pylon and crowd knot in a
+  // composition that has been screenshot-tuned across six rounds — offending props are simply slid
+  // sideways off the deck afterwards. This consumes no randomness and moves nothing that was not
+  // standing in the road.
+  const pushOffCauseway = (x, z, pad) => {
+    const along = x * DISTRICT_GATE.ux + z * DISTRICT_GATE.uz;
+    if (along < DISTRICT_GATE.radius || along > HUB_DISTRICT.causewayR1) return [x, z];
+    const nx = HUB_DISTRICT.nx;
+    const nz = HUB_DISTRICT.nz;
+    const across = x * nx + z * nz;
+    const need = HUB_DISTRICT.causewayHalf + pad;
+    if (Math.abs(across) >= need) return [x, z];
+    const push = (need - Math.abs(across)) * (across >= 0 ? 1 : -1);
+    return [x + nx * push, z + nz * push];
+  };
   // r=15 keeps the inner ring clear of the 13-unit tier so pole bases aren't buried in it.
   // The per-ring colour rotation stops one bearing from showing the same colour at all
   // three depths, which is what made the first pass look like a wall of gold on one side.
@@ -4163,8 +5197,7 @@ export function buildWorld(scene) {
       for (let t = 0; t < 8 && !clearsGate(Math.cos(angle) * ring.r, Math.sin(angle) * ring.r, 1.0); t++) {
         angle += Math.PI / 10;
       }
-      const bx = Math.cos(angle) * ring.r;
-      const bz = Math.sin(angle) * ring.r;
+      const [bx, bz] = pushOffCauseway(Math.cos(angle) * ring.r, Math.sin(angle) * ring.r, 1.7);
       banners.push(
         buildBanner(
           scene,
@@ -4190,15 +5223,14 @@ export function buildWorld(scene) {
       angle = rng() * Math.PI * 2;
       r = 14 + rng() * 26;
     }
-    const x = Math.cos(angle) * r;
-    const z = Math.sin(angle) * r;
+    const [x, z] = pushOffCauseway(Math.cos(angle) * r, Math.sin(angle) * r, 1.8);
     const { group: treeGroup, trunk } = buildTree(rng, x, z);
     // GAP 3, near/mid separation. The hub tree belt spans r=14..40 — from just outside the plaza
     // all the way to the disc rim — and every tree in it was rendered at identical saturation and
     // value, so the belt read as one flat cutout stacked in front of the islands. Receding each
     // tree by its own radius spreads that single plane into a graded one and, critically, keeps
     // the trees consistent with the ground haze they stand on.
-    recedeIntoHaze(treeGroup, r);
+    recedeIntoHaze(treeGroup, Math.hypot(x, z));
     scene.add(treeGroup);
     treeGroup.updateMatrixWorld(true);
     addCollider(colliders, trunk);
@@ -4226,8 +5258,7 @@ export function buildWorld(scene) {
       cAngle2 = rng() * Math.PI * 2;
       cR = 15 + rng() * 23;
     }
-    const cx = Math.cos(cAngle2) * cR;
-    const cz = Math.sin(cAngle2) * cR;
+    const [cx, cz] = pushOffCauseway(Math.cos(cAngle2) * cR, Math.sin(cAngle2) * cR, 1.6);
     // taller/closer clusters sit on the tier top, so lift them onto whichever deck they land on
     const deckY = cR < 12.4 ? 0.45 : 0;
     const members = 2 + Math.floor(rng() * 4);
@@ -4253,12 +5284,24 @@ export function buildWorld(scene) {
       r = 20 + rng() * 14;
     }
     const { group: pylonGroup, shaft } = buildPylon(rng);
-    pylonGroup.position.set(Math.cos(angle) * r, 0, Math.sin(angle) * r);
-    recedeIntoHaze(pylonGroup, r);
+    const [px, pz] = pushOffCauseway(Math.cos(angle) * r, Math.sin(angle) * r, 1.6);
+    pylonGroup.position.set(px, 0, pz);
+    recedeIntoHaze(pylonGroup, Math.hypot(px, pz));
     scene.add(pylonGroup);
     pylonGroup.updateMatrixWorld(true);
     addCollider(colliders, shaft);
   }
+
+  // --- The first hub district, beyond the Gate ---------------------------------------------
+  // Built last of the ground-level structures so it cannot perturb the hub's tuned scatter, and
+  // handed the hub's own paving/hull/moulding materials so the district is literally the same
+  // masonry as the plaza its causeway leaves from.
+  const district = buildHubDistrict(scene, colliders, {
+    plazaTopMat,
+    daisTopMat: octagonTopMat,
+    hullSideMat: octagonSideMat,
+    mouldMat,
+  });
 
   // --- Cloud sea -------------------------------------------------------------------------
   // The hub floats ABOVE a cloud deck. Rounds 1-2 put cloud geometry *beside* and *above* the
@@ -4418,6 +5461,9 @@ export function buildWorld(scene) {
       b.cloth.rotation.y = Math.sin(b.cloth.userData.wave) * 0.12;
     }
     trimTopMat.emissiveIntensity = 0.9 + Math.sin(t * 1.5) * 0.15;
+    // The district's edge inlay breathes on the same clock as the dais trim, a beat behind, so the
+    // two decks read as one lit system seen at two depths rather than as two unrelated props.
+    district.trimMat.emissiveIntensity = 0.7 + Math.sin(t * 1.5 - 0.9) * 0.12;
     const pos = motes.geometry.attributes.position;
     for (let i = 0; i < particleCount; i++) {
       pos.array[i * 3 + 1] += dt * 0.4;
