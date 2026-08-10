@@ -1,0 +1,3067 @@
+{
+ "boot": {
+  "booted": true,
+  "colliders": 190,
+  "gateSealed": true,
+  "gatePos": [
+   -18.03,
+   0,
+   -18.03
+  ],
+  "terminalPos": [
+   -16.94,
+   0,
+   -13.61
+  ]
+ },
+ "sealedWalk": {
+  "peakR": 24.47,
+  "r": 24.47,
+  "x": -15.71,
+  "z": -18.76
+ },
+ "prompt": {
+  "promptShown": true,
+  "mentorShown": true,
+  "mentorText": "Congratulations. As of this moment you are a Nul",
+  "hudUntouched": true
+ },
+ "frameUrl": "/index.html?embed=1&locale=en",
+ "locales": {
+  "en": {
+   "lessonLocale": "en",
+   "title": "Variables, Expressions, and the Language of Algebra",
+   "katexNodes": 37,
+   "stepTitle": "I Do: What a Variable Is, and How Expressions ",
+   "hostChrome": "Axion Terminal · Lumen House"
+  },
+  "es": {
+   "lessonLocale": "es",
+   "title": "Variables, expresiones y el lenguaje del álgebra",
+   "katexNodes": 37,
+   "stepTitle": "Yo hago: qué es una variable y cómo se constru",
+   "hostChrome": "Axion Terminal · Lumen House"
+  },
+  "pl": {
+   "lessonLocale": "pl",
+   "title": "Zmienne, wyrażenia i język algebry",
+   "katexNodes": 37,
+   "stepTitle": "Ja pokazuję: czym jest zmienna i jak buduje si",
+   "hostChrome": "Terminal Axion · Casa Lumen"
+  }
+ },
+ "run": {
+  "answered": 128,
+  "guard": 131,
+  "problems": [],
+  "problemCount": 0,
+  "kps": [],
+  "passedCount": 17,
+  "total": 17,
+  "gatePassed": true,
+  "locale": "en"
+ },
+ "afterRun": {
+  "sealed": false,
+  "colliders": 189,
+  "saved": "{\"gatePassed\":true,\"passedCount\":17,\"total\":17,\"locale\":\"en\",\"at\":\"2026-08-10T03:55:13.204Z\"}",
+  "readoutOpen": true
+ },
+ "openWalk": {
+  "peakR": 22.91
+ },
+ "afterReload": {
+  "sealed": false,
+  "sealVisible": false,
+  "colliders": 189
+ },
+ "resume": {
+  "stepIndex": 10,
+  "steps": 10,
+  "historyLen": 128
+ },
+ "miss": {
+  "es": {
+   "locale": "es",
+   "gate": {
+    "kps": [
+     {
+      "kp": "ALG1-VAR-ID",
+      "correct": 5,
+      "total": 5,
+      "itemsRequired": 5,
+      "correctRequired": 4,
+      "hinted": false,
+      "passed": true
+     },
+     {
+      "kp": "ALG1-VAR-MEANING",
+      "correct": 0,
+      "total": 5,
+      "itemsRequired": 5,
+      "correctRequired": 4,
+      "hinted": false,
+      "passed": false
+     },
+     {
+      "kp": "ALG1-EXPR-RECOGNIZE",
+      "correct": 6,
+      "total": 6,
+      "itemsRequired": 6,
+      "correctRequired": 5,
+      "hinted": false,
+      "passed": true
+     },
+     {
+      "kp": "ALG1-EXPR-VS-EQN",
+      "correct": 5,
+      "total": 5,
+      "itemsRequired": 5,
+      "correctRequired": 4,
+      "hinted": false,
+      "passed": true
+     },
+     {
+      "kp": "ALG1-TERM-ID",
+      "correct": 5,
+      "total": 5,
+      "itemsRequired": 5,
+      "correctRequired": 4,
+      "hinted": false,
+      "passed": true
+     },
+     {
+      "kp": "ALG1-COEFF-CONST-ID",
+      "correct": 5,
+      "total": 5,
+      "itemsRequired": 5,
+      "correctRequired": 4,
+      "hinted": false,
+      "passed": true
+     },
+     {
+      "kp": "ALG1-TRANS-ADD",
+      "correct": 9,
+      "total": 9,
+      "itemsRequired": 5,
+      "correctRequired": 4,
+      "hinted": false,
+      "passed": true
+     },
+     {
+      "kp": "ALG1-TRANS-SUB",
+      "correct": 4,
+      "total": 10,
+      "itemsRequired": 6,
+      "correctRequired": 5,
+      "hinted": false,
+      "passed": false
+     },
+     {
+      "kp": "ALG1-TRANS-MUL",
+      "correct": 9,
+      "total": 9,
+      "itemsRequired": 5,
+      "correctRequired": 4,
+      "hinted": false,
+      "passed": true
+     },
+     {
+      "kp": "ALG1-TRANS-DIV",
+      "correct": 8,
+      "total": 8,
+      "itemsRequired": 5,
+      "correctRequired": 4,
+      "hinted": false,
+      "passed": true
+     },
+     {
+      "kp": "ALG1-TRANS-MULTISTEP",
+      "correct": 5,
+      "total": 5,
+      "itemsRequired": 5,
+      "correctRequired": 4,
+      "hinted": false,
+      "passed": true
+     },
+     {
+      "kp": "ALG1-TRANS-REVERSE",
+      "correct": 5,
+      "total": 5,
+      "itemsRequired": 5,
+      "correctRequired": 4,
+      "hinted": false,
+      "passed": true
+     },
+     {
+      "kp": "ALG1-EVAL-SUBST",
+      "correct": 5,
+      "total": 5,
+      "itemsRequired": 5,
+      "correctRequired": 5,
+      "hinted": false,
+      "passed": true
+     },
+     {
+      "kp": "ALG1-EVAL-1OP",
+      "correct": 6,
+      "total": 6,
+      "itemsRequired": 6,
+      "correctRequired": 5,
+      "hinted": false,
+      "passed": true
+     },
+     {
+      "kp": "ALG1-EVAL-MULTIOP",
+      "correct": 6,
+      "total": 6,
+      "itemsRequired": 6,
+      "correctRequired": 5,
+      "hinted": false,
+      "passed": true
+     },
+     {
+      "kp": "ALG1-EVAL-NEGATIVE",
+      "correct": 0,
+      "total": 6,
+      "itemsRequired": 6,
+      "correctRequired": 5,
+      "hinted": false,
+      "passed": false
+     },
+     {
+      "kp": "ALG1-EVAL-MULTIVAR",
+      "correct": 5,
+      "total": 5,
+      "itemsRequired": 5,
+      "correctRequired": 4,
+      "hinted": false,
+      "passed": true
+     }
+    ],
+    "passedCount": 14,
+    "total": 17,
+    "gatePassed": false,
+    "locale": "es"
+   },
+   "completeKind": "missed",
+   "eyebrow": "Mentor de Lumen",
+   "big": "PASO NO DEMOSTRADO — LA RETÍCULA NO ESTÁ CONVENCIDA.",
+   "lede": "3 de 17 puntos de conocimiento siguen sin demostrarse, así que la Puerta se queda exactamente como está. Los 14 que certificaste siguen certificados: no se te volverán a pedir. Todavía no se ha desbloqueado nada.",
+   "meta": "Puertas de dominio superadas en esta partida: 14 / 17",
+   "primaryBtn": "Repasar los puntos débiles",
+   "hasUnlockList": false,
+   "hasRemedialBtn": true,
+   "hasRestartBtn": false,
+   "wardenName": "Guardián de la Puerta",
+   "wardenMentioned": false,
+   "closingMentioned": false,
+   "unlocksMentioned": 0,
+   "awServed": 0,
+   "servedCount": 124,
+   "servedIndependent": 90,
+   "chips": {
+    "step-00-objective": {
+     "chip": "Objetivo",
+     "progress": "Paso 1 de 10",
+     "title": "El objetivo de hoy"
+    },
+    "step-01-teach-symbolic-foundations": {
+     "chip": "Yo hago",
+     "progress": "Paso 2 de 10",
+     "title": "Yo hago: qué es una variable y cómo se construyen las expresiones"
+    },
+    "step-02-guided-symbolic-foundations": {
+     "chip": "Nosotros hacemos",
+     "progress": "Paso 3 de 10",
+     "title": "Nosotros hacemos: variables, expresiones, términos"
+    },
+    "step-03-teach-translation": {
+     "chip": "Yo hago",
+     "progress": "Paso 4 de 10",
+     "title": "Yo hago: traduciendo entre el español y el álgebra"
+    },
+    "step-04-guided-translation": {
+     "chip": "Nosotros hacemos",
+     "progress": "Paso 5 de 10",
+     "title": "Nosotros hacemos: traduciendo frases"
+    },
+    "step-05-retrieval": {
+     "chip": "Recuperación",
+     "progress": "Paso 6 de 10",
+     "title": "Recuperación rápida: números con signo y orden de operaciones"
+    },
+    "step-06-teach-evaluation": {
+     "chip": "Yo hago",
+     "progress": "Paso 7 de 10",
+     "title": "Yo hago: sustituir y evaluar"
+    },
+    "step-07-guided-evaluation": {
+     "chip": "Nosotros hacemos",
+     "progress": "Paso 8 de 10",
+     "title": "Nosotros hacemos: sustituir y evaluar"
+    },
+    "step-08-independent-practice": {
+     "chip": "Tú lo haces",
+     "progress": "Paso 9 de 10",
+     "title": "Tú lo haces: práctica independiente (puerta de dominio)"
+    }
+   },
+   "world": {
+    "sealed": true,
+    "saved": "{\"gatePassed\":false,\"passedCount\":14,\"total\":17,\"locale\":\"es\",\"at\":\"2026-08-10T03:58:40.543Z\"}",
+    "barState": "Puerta del Distrito · sellada · 14/17 criterios superados",
+    "toastShown": false
+   }
+  },
+  "pl": {
+   "locale": "pl",
+   "gate": {
+    "kps": [
+     {
+      "kp": "ALG1-VAR-ID",
+      "correct": 5,
+      "total": 5,
+      "itemsRequired": 5,
+      "correctRequired": 4,
+      "hinted": false,
+      "passed": true
+     },
+     {
+      "kp": "ALG1-VAR-MEANING",
+      "correct": 0,
+      "total": 5,
+      "itemsRequired": 5,
+      "correctRequired": 4,
+      "hinted": false,
+      "passed": false
+     },
+     {
+      "kp": "ALG1-EXPR-RECOGNIZE",
+      "correct": 6,
+      "total": 6,
+      "itemsRequired": 6,
+      "correctRequired": 5,
+      "hinted": false,
+      "passed": true
+     },
+     {
+      "kp": "ALG1-EXPR-VS-EQN",
+      "correct": 5,
+      "total": 5,
+      "itemsRequired": 5,
+      "correctRequired": 4,
+      "hinted": false,
+      "passed": true
+     },
+     {
+      "kp": "ALG1-TERM-ID",
+      "correct": 5,
+      "total": 5,
+      "itemsRequired": 5,
+      "correctRequired": 4,
+      "hinted": false,
+      "passed": true
+     },
+     {
+      "kp": "ALG1-COEFF-CONST-ID",
+      "correct": 5,
+      "total": 5,
+      "itemsRequired": 5,
+      "correctRequired": 4,
+      "hinted": false,
+      "passed": true
+     },
+     {
+      "kp": "ALG1-TRANS-ADD",
+      "correct": 9,
+      "total": 9,
+      "itemsRequired": 5,
+      "correctRequired": 4,
+      "hinted": false,
+      "passed": true
+     },
+     {
+      "kp": "ALG1-TRANS-SUB",
+      "correct": 4,
+      "total": 10,
+      "itemsRequired": 6,
+      "correctRequired": 5,
+      "hinted": false,
+      "passed": false
+     },
+     {
+      "kp": "ALG1-TRANS-MUL",
+      "correct": 9,
+      "total": 9,
+      "itemsRequired": 5,
+      "correctRequired": 4,
+      "hinted": false,
+      "passed": true
+     },
+     {
+      "kp": "ALG1-TRANS-DIV",
+      "correct": 8,
+      "total": 8,
+      "itemsRequired": 5,
+      "correctRequired": 4,
+      "hinted": false,
+      "passed": true
+     },
+     {
+      "kp": "ALG1-TRANS-MULTISTEP",
+      "correct": 5,
+      "total": 5,
+      "itemsRequired": 5,
+      "correctRequired": 4,
+      "hinted": false,
+      "passed": true
+     },
+     {
+      "kp": "ALG1-TRANS-REVERSE",
+      "correct": 5,
+      "total": 5,
+      "itemsRequired": 5,
+      "correctRequired": 4,
+      "hinted": false,
+      "passed": true
+     },
+     {
+      "kp": "ALG1-EVAL-SUBST",
+      "correct": 5,
+      "total": 5,
+      "itemsRequired": 5,
+      "correctRequired": 5,
+      "hinted": false,
+      "passed": true
+     },
+     {
+      "kp": "ALG1-EVAL-1OP",
+      "correct": 6,
+      "total": 6,
+      "itemsRequired": 6,
+      "correctRequired": 5,
+      "hinted": false,
+      "passed": true
+     },
+     {
+      "kp": "ALG1-EVAL-MULTIOP",
+      "correct": 6,
+      "total": 6,
+      "itemsRequired": 6,
+      "correctRequired": 5,
+      "hinted": false,
+      "passed": true
+     },
+     {
+      "kp": "ALG1-EVAL-NEGATIVE",
+      "correct": 0,
+      "total": 6,
+      "itemsRequired": 6,
+      "correctRequired": 5,
+      "hinted": false,
+      "passed": false
+     },
+     {
+      "kp": "ALG1-EVAL-MULTIVAR",
+      "correct": 5,
+      "total": 5,
+      "itemsRequired": 5,
+      "correctRequired": 4,
+      "hinted": false,
+      "passed": true
+     }
+    ],
+    "passedCount": 14,
+    "total": 17,
+    "gatePassed": false,
+    "locale": "pl"
+   },
+   "completeKind": "missed",
+   "eyebrow": "Mentor z Lumen",
+   "big": "PRZEJŚCIE NIEUDOWODNIONE — KRATOWNICA NIE JEST PRZEKONANA.",
+   "lede": "3 z 17 punktów wiedzy pozostaje nieudowodnionych, więc Brama pozostaje dokładnie taka, jaka jest. 14 już zaliczonych pozostaje zaliczonych — nikt cię o nie ponownie nie poprosi. Nic jeszcze nie zostało odblokowane.",
+   "meta": "Zaliczone bramy opanowania w tym podejściu: 14 / 17",
+   "primaryBtn": "Powtórz słabe punkty",
+   "hasUnlockList": false,
+   "hasRemedialBtn": true,
+   "hasRestartBtn": false,
+   "wardenName": "Strażnik Bramy",
+   "wardenMentioned": false,
+   "closingMentioned": false,
+   "unlocksMentioned": 0,
+   "awServed": 0,
+   "servedCount": 124,
+   "servedIndependent": 90,
+   "chips": {
+    "step-00-objective": {
+     "chip": "Cel",
+     "progress": "Krok 1 z 10",
+     "title": "Dzisiejszy cel"
+    },
+    "step-01-teach-symbolic-foundations": {
+     "chip": "Ja pokazuję",
+     "progress": "Krok 2 z 10",
+     "title": "Ja pokazuję: czym jest zmienna i jak buduje się wyrażenia"
+    },
+    "step-02-guided-symbolic-foundations": {
+     "chip": "Razem ćwiczymy",
+     "progress": "Krok 3 z 10",
+     "title": "Razem ćwiczymy: zmienne, wyrażenia, wyrazy"
+    },
+    "step-03-teach-translation": {
+     "chip": "Ja pokazuję",
+     "progress": "Krok 4 z 10",
+     "title": "Ja pokazuję: tłumaczenie między językiem polskim a algebrą"
+    },
+    "step-04-guided-translation": {
+     "chip": "Razem ćwiczymy",
+     "progress": "Krok 5 z 10",
+     "title": "Razem ćwiczymy: tłumaczenie zdań"
+    },
+    "step-05-retrieval": {
+     "chip": "Przypomnienie",
+     "progress": "Krok 6 z 10",
+     "title": "Szybkie przypomnienie: liczby ze znakiem i kolejność działań"
+    },
+    "step-06-teach-evaluation": {
+     "chip": "Ja pokazuję",
+     "progress": "Krok 7 z 10",
+     "title": "Ja pokazuję: podstawianie i obliczanie"
+    },
+    "step-07-guided-evaluation": {
+     "chip": "Razem ćwiczymy",
+     "progress": "Krok 8 z 10",
+     "title": "Razem ćwiczymy: podstawianie i obliczanie"
+    },
+    "step-08-independent-practice": {
+     "chip": "Ty ćwiczysz",
+     "progress": "Krok 9 z 10",
+     "title": "Ty ćwiczysz: praca samodzielna (brama opanowania)"
+    }
+   },
+   "world": {
+    "sealed": true,
+    "saved": "{\"gatePassed\":false,\"passedCount\":14,\"total\":17,\"locale\":\"pl\",\"at\":\"2026-08-10T03:59:33.280Z\"}",
+    "barState": "Brama Dystryktu · zamknięta · 14/17 zaliczone progi",
+    "toastShown": false
+   }
+  },
+  "en": {
+   "locale": "en",
+   "gate": {
+    "kps": [
+     {
+      "kp": "ALG1-VAR-ID",
+      "correct": 5,
+      "total": 5,
+      "itemsRequired": 5,
+      "correctRequired": 4,
+      "hinted": false,
+      "passed": true
+     },
+     {
+      "kp": "ALG1-VAR-MEANING",
+      "correct": 0,
+      "total": 5,
+      "itemsRequired": 5,
+      "correctRequired": 4,
+      "hinted": false,
+      "passed": false
+     },
+     {
+      "kp": "ALG1-EXPR-RECOGNIZE",
+      "correct": 6,
+      "total": 6,
+      "itemsRequired": 6,
+      "correctRequired": 5,
+      "hinted": false,
+      "passed": true
+     },
+     {
+      "kp": "ALG1-EXPR-VS-EQN",
+      "correct": 5,
+      "total": 5,
+      "itemsRequired": 5,
+      "correctRequired": 4,
+      "hinted": false,
+      "passed": true
+     },
+     {
+      "kp": "ALG1-TERM-ID",
+      "correct": 5,
+      "total": 5,
+      "itemsRequired": 5,
+      "correctRequired": 4,
+      "hinted": false,
+      "passed": true
+     },
+     {
+      "kp": "ALG1-COEFF-CONST-ID",
+      "correct": 5,
+      "total": 5,
+      "itemsRequired": 5,
+      "correctRequired": 4,
+      "hinted": false,
+      "passed": true
+     },
+     {
+      "kp": "ALG1-TRANS-ADD",
+      "correct": 9,
+      "total": 9,
+      "itemsRequired": 5,
+      "correctRequired": 4,
+      "hinted": false,
+      "passed": true
+     },
+     {
+      "kp": "ALG1-TRANS-SUB",
+      "correct": 4,
+      "total": 10,
+      "itemsRequired": 6,
+      "correctRequired": 5,
+      "hinted": false,
+      "passed": false
+     },
+     {
+      "kp": "ALG1-TRANS-MUL",
+      "correct": 9,
+      "total": 9,
+      "itemsRequired": 5,
+      "correctRequired": 4,
+      "hinted": false,
+      "passed": true
+     },
+     {
+      "kp": "ALG1-TRANS-DIV",
+      "correct": 8,
+      "total": 8,
+      "itemsRequired": 5,
+      "correctRequired": 4,
+      "hinted": false,
+      "passed": true
+     },
+     {
+      "kp": "ALG1-TRANS-MULTISTEP",
+      "correct": 5,
+      "total": 5,
+      "itemsRequired": 5,
+      "correctRequired": 4,
+      "hinted": false,
+      "passed": true
+     },
+     {
+      "kp": "ALG1-TRANS-REVERSE",
+      "correct": 5,
+      "total": 5,
+      "itemsRequired": 5,
+      "correctRequired": 4,
+      "hinted": false,
+      "passed": true
+     },
+     {
+      "kp": "ALG1-EVAL-SUBST",
+      "correct": 5,
+      "total": 5,
+      "itemsRequired": 5,
+      "correctRequired": 5,
+      "hinted": false,
+      "passed": true
+     },
+     {
+      "kp": "ALG1-EVAL-1OP",
+      "correct": 6,
+      "total": 6,
+      "itemsRequired": 6,
+      "correctRequired": 5,
+      "hinted": false,
+      "passed": true
+     },
+     {
+      "kp": "ALG1-EVAL-MULTIOP",
+      "correct": 6,
+      "total": 6,
+      "itemsRequired": 6,
+      "correctRequired": 5,
+      "hinted": false,
+      "passed": true
+     },
+     {
+      "kp": "ALG1-EVAL-NEGATIVE",
+      "correct": 0,
+      "total": 6,
+      "itemsRequired": 6,
+      "correctRequired": 5,
+      "hinted": false,
+      "passed": false
+     },
+     {
+      "kp": "ALG1-EVAL-MULTIVAR",
+      "correct": 5,
+      "total": 5,
+      "itemsRequired": 5,
+      "correctRequired": 4,
+      "hinted": false,
+      "passed": true
+     }
+    ],
+    "passedCount": 14,
+    "total": 17,
+    "gatePassed": false,
+    "locale": "en"
+   },
+   "completeKind": "missed",
+   "eyebrow": "Lumen mentor",
+   "big": "UNPROVEN PASSAGE — THE LATTICE IS NOT CONVINCED.",
+   "lede": "3 of 17 knowledge points are still unproven, so the Gate stays exactly as it is. The 14 you certified stay certified — you will not be asked for them again. Nothing has unlocked yet.",
+   "meta": "Mastery gates cleared in this run: 14 / 17",
+   "primaryBtn": "Re-teach the weak points",
+   "hasUnlockList": false,
+   "hasRemedialBtn": true,
+   "hasRestartBtn": false,
+   "wardenName": "Gate Warden",
+   "wardenMentioned": false,
+   "closingMentioned": false,
+   "unlocksMentioned": 0,
+   "awServed": 0,
+   "servedCount": 124,
+   "servedIndependent": 90,
+   "chips": {
+    "step-00-objective": {
+     "chip": "Objective",
+     "progress": "Step 1 of 10",
+     "title": "Today's Goal"
+    },
+    "step-01-teach-symbolic-foundations": {
+     "chip": "I Do",
+     "progress": "Step 2 of 10",
+     "title": "I Do: What a Variable Is, and How Expressions Are Built"
+    },
+    "step-02-guided-symbolic-foundations": {
+     "chip": "We Do",
+     "progress": "Step 3 of 10",
+     "title": "We Do: Variables, Expressions, Terms"
+    },
+    "step-03-teach-translation": {
+     "chip": "I Do",
+     "progress": "Step 4 of 10",
+     "title": "I Do: Translating Between English and Algebra"
+    },
+    "step-04-guided-translation": {
+     "chip": "We Do",
+     "progress": "Step 5 of 10",
+     "title": "We Do: Translating Phrases"
+    },
+    "step-05-retrieval": {
+     "chip": "Retrieval",
+     "progress": "Step 6 of 10",
+     "title": "Quick Retrieval: Signed Numbers & Order of Operations"
+    },
+    "step-06-teach-evaluation": {
+     "chip": "I Do",
+     "progress": "Step 7 of 10",
+     "title": "I Do: Substituting and Evaluating"
+    },
+    "step-07-guided-evaluation": {
+     "chip": "We Do",
+     "progress": "Step 8 of 10",
+     "title": "We Do: Substitute and Evaluate"
+    },
+    "step-08-independent-practice": {
+     "chip": "You Do",
+     "progress": "Step 9 of 10",
+     "title": "You Do: Independent Practice (Mastery Gate)"
+    }
+   },
+   "world": {
+    "sealed": true,
+    "saved": "{\"gatePassed\":false,\"passedCount\":14,\"total\":17,\"locale\":\"en\",\"at\":\"2026-08-10T04:00:22.117Z\"}",
+    "barState": "District Gate · sealed · 14/17 gates cleared",
+    "toastShown": false
+   }
+  }
+ },
+ "remedialPlan": {
+  "failed": [
+   "ALG1-VAR-MEANING",
+   "ALG1-TRANS-SUB",
+   "ALG1-EVAL-NEGATIVE"
+  ],
+  "historyLen": 124,
+  "cycle": 1,
+  "passedCountBefore": 14,
+  "passedCountAfterReset": 14,
+  "playlist": [
+   {
+    "stepId": "remedial-teach",
+    "type": "explicit_teach",
+    "kpIds": [
+     "ALG1-VAR-MEANING",
+     "ALG1-TRANS-SUB",
+     "ALG1-EVAL-NEGATIVE"
+    ],
+    "items": 0
+   },
+   {
+    "stepId": "remedial-guided",
+    "type": "guided_practice",
+    "kpIds": [
+     "ALG1-VAR-MEANING",
+     "ALG1-TRANS-SUB",
+     "ALG1-EVAL-NEGATIVE"
+    ],
+    "items": 5
+   },
+   {
+    "stepId": "remedial-independent",
+    "type": "independent_practice",
+    "kpIds": [
+     "ALG1-VAR-MEANING",
+     "ALG1-TRANS-SUB",
+     "ALG1-EVAL-NEGATIVE"
+    ],
+    "items": 17
+   },
+   {
+    "stepId": "step-09-in-world-application",
+    "type": "in_world_application",
+    "kpIds": [
+     "ALG1-TRANS-ADD",
+     "ALG1-TRANS-MUL",
+     "ALG1-TRANS-MULTISTEP",
+     "ALG1-EVAL-MULTIOP",
+     "ALG1-EVAL-NEGATIVE",
+     "ALG1-EXPR-VS-EQN"
+    ],
+    "items": 4
+   }
+  ],
+  "teachModelingKps": [
+   "ALG1-VAR-MEANING",
+   "ALG1-TRANS-SUB",
+   "ALG1-EVAL-NEGATIVE"
+  ],
+  "teachOffScope": 0,
+  "guidedIds": [
+   "g-var-meaning-1",
+   "g-trans-sub-1",
+   "g-trans-sub-2",
+   "g-eval-negative-1",
+   "g-eval-negative-2"
+  ],
+  "guidedOffScope": 0,
+  "indepCount": 17,
+  "indepKpIds": [
+   "ALG1-VAR-MEANING",
+   "ALG1-TRANS-SUB",
+   "ALG1-EVAL-NEGATIVE"
+  ],
+  "indepFromClearedKp": 0,
+  "baselineFullReplay": 90,
+  "requiredSum": 17,
+  "draw": [
+   {
+    "kp": "ALG1-VAR-MEANING",
+    "poolSize": 11,
+    "required": 5,
+    "unseenAvailable": 6,
+    "drawnUnseen": 5
+   },
+   {
+    "kp": "ALG1-TRANS-SUB",
+    "poolSize": 13,
+    "required": 6,
+    "unseenAvailable": 7,
+    "drawnUnseen": 6
+   },
+   {
+    "kp": "ALG1-EVAL-NEGATIVE",
+    "poolSize": 13,
+    "required": 6,
+    "unseenAvailable": 7,
+    "drawnUnseen": 6
+   }
+  ],
+  "chip": "I Do · again",
+  "stepTitle": "Again, from the top: the points still unproven"
+ },
+ "remedialResume": {
+  "before": {
+   "stepIds": [
+    "remedial-teach",
+    "remedial-guided",
+    "remedial-independent",
+    "step-09-in-world-application"
+   ],
+   "indepIds": [
+    "i-var-meaning-6",
+    "i-var-meaning-7",
+    "i-var-meaning-8",
+    "i-var-meaning-9",
+    "i-var-meaning-10",
+    "i-trans-sub-7",
+    "i-trans-sub-8",
+    "i-trans-sub-9",
+    "i-trans-sub-10",
+    "i-trans-sub-11",
+    "i-trans-sub-12",
+    "i-eval-negative-7",
+    "i-eval-negative-8",
+    "i-eval-negative-9",
+    "i-eval-negative-10",
+    "i-eval-negative-11",
+    "i-eval-negative-12"
+   ],
+   "guidedIds": [
+    "g-var-meaning-1",
+    "g-trans-sub-1",
+    "g-trans-sub-2",
+    "g-eval-negative-1",
+    "g-eval-negative-2"
+   ],
+   "stepIndex": 1,
+   "kps": [
+    "ALG1-VAR-MEANING",
+    "ALG1-TRANS-SUB",
+    "ALG1-EVAL-NEGATIVE"
+   ]
+  },
+  "after": {
+   "stepIds": [
+    "remedial-teach",
+    "remedial-guided",
+    "remedial-independent",
+    "step-09-in-world-application"
+   ],
+   "indepIds": [
+    "i-var-meaning-6",
+    "i-var-meaning-7",
+    "i-var-meaning-8",
+    "i-var-meaning-9",
+    "i-var-meaning-10",
+    "i-trans-sub-7",
+    "i-trans-sub-8",
+    "i-trans-sub-9",
+    "i-trans-sub-10",
+    "i-trans-sub-11",
+    "i-trans-sub-12",
+    "i-eval-negative-7",
+    "i-eval-negative-8",
+    "i-eval-negative-9",
+    "i-eval-negative-10",
+    "i-eval-negative-11",
+    "i-eval-negative-12"
+   ],
+   "guidedIds": [
+    "g-var-meaning-1",
+    "g-trans-sub-1",
+    "g-trans-sub-2",
+    "g-eval-negative-1",
+    "g-eval-negative-2"
+   ],
+   "stepIndex": 1,
+   "kps": [
+    "ALG1-VAR-MEANING",
+    "ALG1-TRANS-SUB",
+    "ALG1-EVAL-NEGATIVE"
+   ],
+   "passedCount": 14
+  },
+  "sameDraw": true,
+  "stepPreserved": true,
+  "clearedKpsStillCleared": true,
+  "sealed": true
+ },
+ "remedialRun": {
+  "locale": "en",
+  "gate": {
+   "kps": [
+    {
+     "kp": "ALG1-VAR-ID",
+     "correct": 5,
+     "total": 5,
+     "itemsRequired": 5,
+     "correctRequired": 4,
+     "hinted": false,
+     "passed": true
+    },
+    {
+     "kp": "ALG1-VAR-MEANING",
+     "correct": 5,
+     "total": 5,
+     "itemsRequired": 5,
+     "correctRequired": 4,
+     "hinted": false,
+     "passed": true
+    },
+    {
+     "kp": "ALG1-EXPR-RECOGNIZE",
+     "correct": 6,
+     "total": 6,
+     "itemsRequired": 6,
+     "correctRequired": 5,
+     "hinted": false,
+     "passed": true
+    },
+    {
+     "kp": "ALG1-EXPR-VS-EQN",
+     "correct": 5,
+     "total": 5,
+     "itemsRequired": 5,
+     "correctRequired": 4,
+     "hinted": false,
+     "passed": true
+    },
+    {
+     "kp": "ALG1-TERM-ID",
+     "correct": 5,
+     "total": 5,
+     "itemsRequired": 5,
+     "correctRequired": 4,
+     "hinted": false,
+     "passed": true
+    },
+    {
+     "kp": "ALG1-COEFF-CONST-ID",
+     "correct": 5,
+     "total": 5,
+     "itemsRequired": 5,
+     "correctRequired": 4,
+     "hinted": false,
+     "passed": true
+    },
+    {
+     "kp": "ALG1-TRANS-ADD",
+     "correct": 9,
+     "total": 9,
+     "itemsRequired": 5,
+     "correctRequired": 4,
+     "hinted": false,
+     "passed": true
+    },
+    {
+     "kp": "ALG1-TRANS-SUB",
+     "correct": 6,
+     "total": 6,
+     "itemsRequired": 6,
+     "correctRequired": 5,
+     "hinted": false,
+     "passed": true
+    },
+    {
+     "kp": "ALG1-TRANS-MUL",
+     "correct": 9,
+     "total": 9,
+     "itemsRequired": 5,
+     "correctRequired": 4,
+     "hinted": false,
+     "passed": true
+    },
+    {
+     "kp": "ALG1-TRANS-DIV",
+     "correct": 8,
+     "total": 8,
+     "itemsRequired": 5,
+     "correctRequired": 4,
+     "hinted": false,
+     "passed": true
+    },
+    {
+     "kp": "ALG1-TRANS-MULTISTEP",
+     "correct": 5,
+     "total": 5,
+     "itemsRequired": 5,
+     "correctRequired": 4,
+     "hinted": false,
+     "passed": true
+    },
+    {
+     "kp": "ALG1-TRANS-REVERSE",
+     "correct": 5,
+     "total": 5,
+     "itemsRequired": 5,
+     "correctRequired": 4,
+     "hinted": false,
+     "passed": true
+    },
+    {
+     "kp": "ALG1-EVAL-SUBST",
+     "correct": 5,
+     "total": 5,
+     "itemsRequired": 5,
+     "correctRequired": 5,
+     "hinted": false,
+     "passed": true
+    },
+    {
+     "kp": "ALG1-EVAL-1OP",
+     "correct": 6,
+     "total": 6,
+     "itemsRequired": 6,
+     "correctRequired": 5,
+     "hinted": false,
+     "passed": true
+    },
+    {
+     "kp": "ALG1-EVAL-MULTIOP",
+     "correct": 6,
+     "total": 6,
+     "itemsRequired": 6,
+     "correctRequired": 5,
+     "hinted": false,
+     "passed": true
+    },
+    {
+     "kp": "ALG1-EVAL-NEGATIVE",
+     "correct": 6,
+     "total": 6,
+     "itemsRequired": 6,
+     "correctRequired": 5,
+     "hinted": false,
+     "passed": true
+    },
+    {
+     "kp": "ALG1-EVAL-MULTIVAR",
+     "correct": 5,
+     "total": 5,
+     "itemsRequired": 5,
+     "correctRequired": 4,
+     "hinted": false,
+     "passed": true
+    }
+   ],
+   "passedCount": 17,
+   "total": 17,
+   "gatePassed": true,
+   "locale": "en"
+  },
+  "completeKind": "passed",
+  "eyebrow": "Gate Warden",
+  "big": "Certification accepted.",
+  "lede": "Passage granted. Please allow the Lattice a moment to recompute you.",
+  "meta": "Mastery gates cleared in this run: 17 / 17",
+  "primaryBtn": "Play again",
+  "hasUnlockList": true,
+  "hasRemedialBtn": false,
+  "hasRestartBtn": true,
+  "wardenName": "Gate Warden",
+  "wardenMentioned": true,
+  "closingMentioned": true,
+  "unlocksMentioned": 5,
+  "awServed": 4,
+  "servedCount": 26,
+  "servedIndependent": 0,
+  "chips": {
+   "remedial-guided": {
+    "chip": "We Do · again",
+    "progress": "Step 2 of 4",
+    "title": "Guided practice on those points"
+   },
+   "remedial-independent": {
+    "chip": "You Do · weak points only",
+    "progress": "Step 3 of 4",
+    "title": "Independent check — those points only"
+   },
+   "step-09-in-world-application": {
+    "chip": "Certification",
+    "progress": "Step 4 of 4",
+    "title": "Certification: The District Gate"
+   }
+  },
+  "replayedClearedKp": 0
+ },
+ "remedialWorld": {
+  "sealed": false,
+  "saved": "{\"gatePassed\":true,\"passedCount\":17,\"total\":17,\"locale\":\"en\",\"at\":\"2026-08-10T04:00:54.238Z\"}",
+  "toastShown": true,
+  "barState": "District Gate · passage open · 17/17 gates cleared"
+ },
+ "localeMidRun": {
+  "drive": {
+   "hinted": [
+    "i-trans-reverse-1"
+   ],
+   "indepAnswered": 70,
+   "stoppedOn": "i-eval-1op-3"
+  },
+  "before": {
+   "locale": "en",
+   "passedCount": 12,
+   "total": 17,
+   "passedKps": [
+    "ALG1-VAR-ID",
+    "ALG1-VAR-MEANING",
+    "ALG1-EXPR-RECOGNIZE",
+    "ALG1-EXPR-VS-EQN",
+    "ALG1-TERM-ID",
+    "ALG1-COEFF-CONST-ID",
+    "ALG1-TRANS-ADD",
+    "ALG1-TRANS-SUB",
+    "ALG1-TRANS-MUL",
+    "ALG1-TRANS-DIV",
+    "ALG1-TRANS-MULTISTEP",
+    "ALG1-EVAL-SUBST"
+   ],
+   "masteryKeys": 14,
+   "mastery": {
+    "ALG1-VAR-ID": "5/5",
+    "ALG1-VAR-MEANING": "5/5",
+    "ALG1-EXPR-RECOGNIZE": "6/6",
+    "ALG1-EXPR-VS-EQN": "5/5",
+    "ALG1-TERM-ID": "5/5",
+    "ALG1-COEFF-CONST-ID": "5/5",
+    "ALG1-TRANS-ADD": "8/9",
+    "ALG1-TRANS-SUB": "10/10",
+    "ALG1-TRANS-MUL": "9/9",
+    "ALG1-TRANS-DIV": "8/8",
+    "ALG1-TRANS-MULTISTEP": "5/5",
+    "ALG1-TRANS-REVERSE": "4/5",
+    "ALG1-EVAL-SUBST": "5/5",
+    "ALG1-EVAL-1OP": "3/3"
+   },
+   "hinted": [
+    "ALG1-TRANS-REVERSE"
+   ],
+   "historyLen": 103,
+   "seenCount": 104,
+   "wrongCount": 1,
+   "stepIndex": 8,
+   "itemIndex": 69,
+   "answered": true,
+   "currentItemId": "i-eval-1op-3",
+   "playlistIds": [
+    "step-00-objective",
+    "step-01-teach-symbolic-foundations",
+    "step-02-guided-symbolic-foundations",
+    "step-03-teach-translation",
+    "step-04-guided-translation",
+    "step-05-retrieval",
+    "step-06-teach-evaluation",
+    "step-07-guided-evaluation",
+    "step-08-independent-practice",
+    "step-09-in-world-application"
+   ],
+   "remedial": null,
+   "savedLocale": "en",
+   "savedStepIndex": 8,
+   "savedMasteryKeys": 14,
+   "savedHistoryLen": 103,
+   "savedRemedialKps": null,
+   "chip": "You Do",
+   "h2": "You Do: Independent Practice (Mastery Gate)",
+   "prompt": "Evaluate 5x5x5x for x=8x=8x=8.",
+   "lede": null,
+   "feedback": "Correct -- 40."
+  },
+  "after": {
+   "locale": "es",
+   "passedCount": 12,
+   "total": 17,
+   "passedKps": [
+    "ALG1-VAR-ID",
+    "ALG1-VAR-MEANING",
+    "ALG1-EXPR-RECOGNIZE",
+    "ALG1-EXPR-VS-EQN",
+    "ALG1-TERM-ID",
+    "ALG1-COEFF-CONST-ID",
+    "ALG1-TRANS-ADD",
+    "ALG1-TRANS-SUB",
+    "ALG1-TRANS-MUL",
+    "ALG1-TRANS-DIV",
+    "ALG1-TRANS-MULTISTEP",
+    "ALG1-EVAL-SUBST"
+   ],
+   "masteryKeys": 14,
+   "mastery": {
+    "ALG1-VAR-ID": "5/5",
+    "ALG1-VAR-MEANING": "5/5",
+    "ALG1-EXPR-RECOGNIZE": "6/6",
+    "ALG1-EXPR-VS-EQN": "5/5",
+    "ALG1-TERM-ID": "5/5",
+    "ALG1-COEFF-CONST-ID": "5/5",
+    "ALG1-TRANS-ADD": "8/9",
+    "ALG1-TRANS-SUB": "10/10",
+    "ALG1-TRANS-MUL": "9/9",
+    "ALG1-TRANS-DIV": "8/8",
+    "ALG1-TRANS-MULTISTEP": "5/5",
+    "ALG1-TRANS-REVERSE": "4/5",
+    "ALG1-EVAL-SUBST": "5/5",
+    "ALG1-EVAL-1OP": "3/3"
+   },
+   "hinted": [
+    "ALG1-TRANS-REVERSE"
+   ],
+   "historyLen": 103,
+   "seenCount": 104,
+   "wrongCount": 1,
+   "stepIndex": 8,
+   "itemIndex": 69,
+   "answered": true,
+   "currentItemId": "i-eval-1op-3",
+   "playlistIds": [
+    "step-00-objective",
+    "step-01-teach-symbolic-foundations",
+    "step-02-guided-symbolic-foundations",
+    "step-03-teach-translation",
+    "step-04-guided-translation",
+    "step-05-retrieval",
+    "step-06-teach-evaluation",
+    "step-07-guided-evaluation",
+    "step-08-independent-practice",
+    "step-09-in-world-application"
+   ],
+   "remedial": null,
+   "savedLocale": "es",
+   "savedStepIndex": 8,
+   "savedMasteryKeys": 14,
+   "savedHistoryLen": 103,
+   "savedRemedialKps": null,
+   "chip": "Tú lo haces",
+   "h2": "Tú lo haces: práctica independiente (puerta de dominio)",
+   "prompt": "Evalúa 5x5x5x para x=8x=8x=8.",
+   "lede": null,
+   "feedback": "Correcto -- 40."
+  },
+  "finish": {
+   "hinted": [],
+   "indepAnswered": 21,
+   "stoppedOn": null
+  }
+ },
+ "hintedPills": {
+  "marker": "missed",
+  "lede": "1 de 17 puntos de conocimiento siguen sin demostrarse, así que la Puerta se queda exactame",
+  "ledeMissed": 1,
+  "ledeStartsWithMissedCount": true,
+  "passedCount": 16,
+  "total": 17,
+  "pillCount": 17,
+  "failedByGate": [
+   "ALG1-TRANS-REVERSE"
+  ],
+  "failPills": [
+   "ALG1-TRANS-REVERSE"
+  ],
+  "passPills": [
+   "ALG1-COEFF-CONST-ID",
+   "ALG1-EVAL-1OP",
+   "ALG1-EVAL-MULTIOP",
+   "ALG1-EVAL-MULTIVAR",
+   "ALG1-EVAL-NEGATIVE",
+   "ALG1-EVAL-SUBST",
+   "ALG1-EXPR-RECOGNIZE",
+   "ALG1-EXPR-VS-EQN",
+   "ALG1-TERM-ID",
+   "ALG1-TRANS-ADD",
+   "ALG1-TRANS-DIV",
+   "ALG1-TRANS-MUL",
+   "ALG1-TRANS-MULTISTEP",
+   "ALG1-TRANS-SUB",
+   "ALG1-VAR-ID",
+   "ALG1-VAR-MEANING"
+  ],
+  "agrees": true,
+  "hinted": [
+   "ALG1-TRANS-REVERSE"
+  ],
+  "pillsWouldHaveLied": 17,
+  "hintNoted": [
+   "ALG1-TRANS-REVERSE 4/4 · con pista"
+  ],
+  "world": {
+   "sealed": true,
+   "toastShown": false
+  }
+ },
+ "localeMidRemedial": {
+  "before": {
+   "locale": "es",
+   "passedCount": 16,
+   "total": 17,
+   "passedKps": [
+    "ALG1-VAR-ID",
+    "ALG1-VAR-MEANING",
+    "ALG1-EXPR-RECOGNIZE",
+    "ALG1-EXPR-VS-EQN",
+    "ALG1-TERM-ID",
+    "ALG1-COEFF-CONST-ID",
+    "ALG1-TRANS-ADD",
+    "ALG1-TRANS-SUB",
+    "ALG1-TRANS-MUL",
+    "ALG1-TRANS-DIV",
+    "ALG1-TRANS-MULTISTEP",
+    "ALG1-EVAL-SUBST",
+    "ALG1-EVAL-1OP",
+    "ALG1-EVAL-MULTIOP",
+    "ALG1-EVAL-NEGATIVE",
+    "ALG1-EVAL-MULTIVAR"
+   ],
+   "masteryKeys": 16,
+   "mastery": {
+    "ALG1-VAR-ID": "5/5",
+    "ALG1-VAR-MEANING": "5/5",
+    "ALG1-EXPR-RECOGNIZE": "6/6",
+    "ALG1-EXPR-VS-EQN": "5/5",
+    "ALG1-TERM-ID": "5/5",
+    "ALG1-COEFF-CONST-ID": "5/5",
+    "ALG1-TRANS-ADD": "8/9",
+    "ALG1-TRANS-SUB": "10/10",
+    "ALG1-TRANS-MUL": "9/9",
+    "ALG1-TRANS-DIV": "8/8",
+    "ALG1-TRANS-MULTISTEP": "5/5",
+    "ALG1-EVAL-SUBST": "5/5",
+    "ALG1-EVAL-1OP": "6/6",
+    "ALG1-EVAL-MULTIOP": "6/6",
+    "ALG1-EVAL-NEGATIVE": "6/6",
+    "ALG1-EVAL-MULTIVAR": "5/5"
+   },
+   "hinted": [],
+   "historyLen": 123,
+   "seenCount": 124,
+   "wrongCount": 1,
+   "stepIndex": 0,
+   "itemIndex": 0,
+   "answered": false,
+   "currentItemId": null,
+   "playlistIds": [
+    "remedial-teach",
+    "remedial-guided",
+    "remedial-independent",
+    "step-09-in-world-application"
+   ],
+   "remedial": {
+    "cycle": 1,
+    "kps": [
+     "ALG1-TRANS-REVERSE"
+    ],
+    "guidedIds": [
+     "g-trans-reverse-1"
+    ],
+    "indepIds": [
+     "i-trans-reverse-6",
+     "i-trans-reverse-7",
+     "i-trans-reverse-8",
+     "i-trans-reverse-9",
+     "i-trans-reverse-10"
+    ],
+    "draw": [
+     {
+      "kp": "ALG1-TRANS-REVERSE",
+      "poolSize": 11,
+      "required": 5,
+      "unseenAvailable": 6,
+      "drawnUnseen": 5
+     }
+    ]
+   },
+   "savedLocale": "es",
+   "savedStepIndex": 0,
+   "savedMasteryKeys": 16,
+   "savedHistoryLen": 123,
+   "savedRemedialKps": [
+    "ALG1-TRANS-REVERSE"
+   ],
+   "chip": "Yo hago · otra vez",
+   "h2": "Otra vez desde el principio: los puntos aún sin demostrar",
+   "prompt": null,
+   "lede": null,
+   "feedback": null
+  },
+  "after": {
+   "locale": "pl",
+   "passedCount": 16,
+   "total": 17,
+   "passedKps": [
+    "ALG1-VAR-ID",
+    "ALG1-VAR-MEANING",
+    "ALG1-EXPR-RECOGNIZE",
+    "ALG1-EXPR-VS-EQN",
+    "ALG1-TERM-ID",
+    "ALG1-COEFF-CONST-ID",
+    "ALG1-TRANS-ADD",
+    "ALG1-TRANS-SUB",
+    "ALG1-TRANS-MUL",
+    "ALG1-TRANS-DIV",
+    "ALG1-TRANS-MULTISTEP",
+    "ALG1-EVAL-SUBST",
+    "ALG1-EVAL-1OP",
+    "ALG1-EVAL-MULTIOP",
+    "ALG1-EVAL-NEGATIVE",
+    "ALG1-EVAL-MULTIVAR"
+   ],
+   "masteryKeys": 16,
+   "mastery": {
+    "ALG1-VAR-ID": "5/5",
+    "ALG1-VAR-MEANING": "5/5",
+    "ALG1-EXPR-RECOGNIZE": "6/6",
+    "ALG1-EXPR-VS-EQN": "5/5",
+    "ALG1-TERM-ID": "5/5",
+    "ALG1-COEFF-CONST-ID": "5/5",
+    "ALG1-TRANS-ADD": "8/9",
+    "ALG1-TRANS-SUB": "10/10",
+    "ALG1-TRANS-MUL": "9/9",
+    "ALG1-TRANS-DIV": "8/8",
+    "ALG1-TRANS-MULTISTEP": "5/5",
+    "ALG1-EVAL-SUBST": "5/5",
+    "ALG1-EVAL-1OP": "6/6",
+    "ALG1-EVAL-MULTIOP": "6/6",
+    "ALG1-EVAL-NEGATIVE": "6/6",
+    "ALG1-EVAL-MULTIVAR": "5/5"
+   },
+   "hinted": [],
+   "historyLen": 123,
+   "seenCount": 124,
+   "wrongCount": 1,
+   "stepIndex": 0,
+   "itemIndex": 0,
+   "answered": false,
+   "currentItemId": null,
+   "playlistIds": [
+    "remedial-teach",
+    "remedial-guided",
+    "remedial-independent",
+    "step-09-in-world-application"
+   ],
+   "remedial": {
+    "cycle": 1,
+    "kps": [
+     "ALG1-TRANS-REVERSE"
+    ],
+    "guidedIds": [
+     "g-trans-reverse-1"
+    ],
+    "indepIds": [
+     "i-trans-reverse-6",
+     "i-trans-reverse-7",
+     "i-trans-reverse-8",
+     "i-trans-reverse-9",
+     "i-trans-reverse-10"
+    ],
+    "draw": [
+     {
+      "kp": "ALG1-TRANS-REVERSE",
+      "poolSize": 11,
+      "required": 5,
+      "unseenAvailable": 6,
+      "drawnUnseen": 5
+     }
+    ]
+   },
+   "savedLocale": "pl",
+   "savedStepIndex": 0,
+   "savedMasteryKeys": 16,
+   "savedHistoryLen": 123,
+   "savedRemedialKps": [
+    "ALG1-TRANS-REVERSE"
+   ],
+   "chip": "Ja pokazuję · jeszcze raz",
+   "h2": "Jeszcze raz od początku: punkty wciąż nieudowodnione",
+   "prompt": null,
+   "lede": null,
+   "feedback": null
+  },
+  "finish": {
+   "hinted": [],
+   "indepAnswered": 5,
+   "stoppedOn": null
+  },
+  "end": {
+   "passedCount": 17,
+   "total": 17,
+   "gatePassed": true,
+   "locale": "pl",
+   "marker": "passed"
+  },
+  "world": {
+   "sealed": false,
+   "toastShown": true
+  }
+ },
+ "localeVerdict": {
+  "probeIsRealistic": true,
+  "midRunPreserved": true,
+  "answeredItemNotReopened": true,
+  "savedRunIntact": true,
+  "repaintedInPlace": true,
+  "pillsAgreeWithGate": true,
+  "pillsWereTheLyingCase": true,
+  "hintScopedToAssessedKp": true,
+  "midRemedialPreserved": true,
+  "midRemedialRepainted": true,
+  "switchedRemedialStillEarnsTheGate": true
+ },
+ "slatePartial": {
+  "gate": {
+   "passedCount": 14,
+   "total": 17,
+   "gatePassed": false,
+   "locale": "en"
+  },
+  "failedOrder": [
+   "ALG1-VAR-MEANING",
+   "ALG1-TRANS-SUB",
+   "ALG1-EVAL-NEGATIVE"
+  ],
+  "blocked": {
+   "ALG1-TRANS-SUB": [
+    "ALG1-VAR-MEANING"
+   ]
+  },
+  "topoOfReversed": [
+   "ALG1-VAR-ID",
+   "ALG1-VAR-MEANING",
+   "ALG1-TRANS-SUB",
+   "ALG1-EVAL-MULTIOP",
+   "ALG1-TRANS-MULTISTEP",
+   "ALG1-EVAL-NEGATIVE"
+  ],
+  "prereqNoteInDom": true,
+  "sabotagedStatuses": [
+   "IN_PROGRESS_PRE_ACQUISITION",
+   "IN_PROGRESS_PRE_ACQUISITION",
+   "IN_PROGRESS_PRE_ACQUISITION"
+  ],
+  "acquiredCount": 14,
+  "ignitedCount": 0
+ },
+ "slatePartialLedger": {
+  "rows": [
+   {
+    "jurisdiction": "CCSS",
+    "counted": 2,
+    "fully": 0,
+    "partial": 1,
+    "missing": 1,
+    "pct": 0,
+    "excludedUnverified": 0,
+    "prerequisiteRows": 3,
+    "noDirectCodeKps": 4,
+    "codes": [
+     "HSA-CED.A.1:PARTIALLY_EVIDENCED",
+     "HSF-IF.A.2:MISSING"
+    ],
+    "unverified": 0,
+    "noDirectCode": 4
+   },
+   {
+    "jurisdiction": "CA",
+    "counted": 1,
+    "fully": 0,
+    "partial": 1,
+    "missing": 0,
+    "pct": 0,
+    "excludedUnverified": 0,
+    "prerequisiteRows": 3,
+    "noDirectCodeKps": 4,
+    "codes": [
+     "HSA-CED.A.1 (CA):PARTIALLY_EVIDENCED"
+    ],
+    "unverified": 0,
+    "noDirectCode": 4
+   },
+   {
+    "jurisdiction": "NJ",
+    "counted": 0,
+    "fully": 0,
+    "partial": 0,
+    "missing": 0,
+    "pct": 0,
+    "excludedUnverified": 4,
+    "prerequisiteRows": 0,
+    "noDirectCodeKps": 4,
+    "codes": [],
+    "unverified": 4,
+    "noDirectCode": 4
+   },
+   {
+    "jurisdiction": "MI",
+    "counted": 0,
+    "fully": 0,
+    "partial": 0,
+    "missing": 0,
+    "pct": 0,
+    "excludedUnverified": 4,
+    "prerequisiteRows": 0,
+    "noDirectCodeKps": 4,
+    "codes": [],
+    "unverified": 4,
+    "noDirectCode": 4
+   },
+   {
+    "jurisdiction": "TX",
+    "counted": 2,
+    "fully": 0,
+    "partial": 2,
+    "missing": 0,
+    "pct": 0,
+    "excludedUnverified": 0,
+    "prerequisiteRows": 1,
+    "noDirectCodeKps": 10,
+    "codes": [
+     "A.2(C):PARTIALLY_EVIDENCED",
+     "A.12(B):PARTIALLY_EVIDENCED*"
+    ],
+    "unverified": 0,
+    "noDirectCode": 10
+   },
+   {
+    "jurisdiction": "NY",
+    "counted": 1,
+    "fully": 0,
+    "partial": 1,
+    "missing": 0,
+    "pct": 0,
+    "excludedUnverified": 1,
+    "prerequisiteRows": 3,
+    "noDirectCodeKps": 4,
+    "codes": [
+     "AI-A.CED.1:PARTIALLY_EVIDENCED"
+    ],
+    "unverified": 1,
+    "noDirectCode": 4
+   },
+   {
+    "jurisdiction": "IL",
+    "counted": 0,
+    "fully": 0,
+    "partial": 0,
+    "missing": 0,
+    "pct": 0,
+    "excludedUnverified": 4,
+    "prerequisiteRows": 0,
+    "noDirectCodeKps": 4,
+    "codes": [],
+    "unverified": 4,
+    "noDirectCode": 4
+   },
+   {
+    "jurisdiction": "MO",
+    "counted": 0,
+    "fully": 0,
+    "partial": 0,
+    "missing": 0,
+    "pct": 0,
+    "excludedUnverified": 2,
+    "prerequisiteRows": 0,
+    "noDirectCodeKps": 17,
+    "codes": [],
+    "unverified": 2,
+    "noDirectCode": 17
+   },
+   {
+    "jurisdiction": "FL",
+    "counted": 1,
+    "fully": 0,
+    "partial": 1,
+    "missing": 0,
+    "pct": 0,
+    "excludedUnverified": 1,
+    "prerequisiteRows": 2,
+    "noDirectCodeKps": 4,
+    "codes": [
+     "MA.912.AR.1.1:PARTIALLY_EVIDENCED"
+    ],
+    "unverified": 1,
+    "noDirectCode": 4
+   },
+   {
+    "jurisdiction": "WA",
+    "counted": 0,
+    "fully": 0,
+    "partial": 0,
+    "missing": 0,
+    "pct": 0,
+    "excludedUnverified": 4,
+    "prerequisiteRows": 0,
+    "noDirectCodeKps": 4,
+    "codes": [],
+    "unverified": 4,
+    "noDirectCode": 4
+   },
+   {
+    "jurisdiction": "DC",
+    "counted": 0,
+    "fully": 0,
+    "partial": 0,
+    "missing": 0,
+    "pct": 0,
+    "excludedUnverified": 4,
+    "prerequisiteRows": 0,
+    "noDirectCodeKps": 4,
+    "codes": [],
+    "unverified": 4,
+    "noDirectCode": 4
+   },
+   {
+    "jurisdiction": "OH",
+    "counted": 0,
+    "fully": 0,
+    "partial": 0,
+    "missing": 0,
+    "pct": 0,
+    "excludedUnverified": 2,
+    "prerequisiteRows": 2,
+    "noDirectCodeKps": 4,
+    "codes": [],
+    "unverified": 2,
+    "noDirectCode": 4
+   },
+   {
+    "jurisdiction": "MN",
+    "counted": 0,
+    "fully": 0,
+    "partial": 0,
+    "missing": 0,
+    "pct": 0,
+    "excludedUnverified": 2,
+    "prerequisiteRows": 1,
+    "noDirectCodeKps": 6,
+    "codes": [],
+    "unverified": 2,
+    "noDirectCode": 6
+   }
+  ],
+  "sealedUnverified": 0,
+  "noDirectCodeAsClause": 0,
+  "unverifiedInDenominator": 0,
+  "distinctKpFingerprints": 1,
+  "kpFingerprint": "[[\"ALG1-VAR-ID\",\"IN_PROGRESS_AWAITING_RETENTION\",90],[\"ALG1-VAR-MEANING\",\"IN_PROGRESS_PRE_ACQUISITION\",0],[\"ALG1-EXPR-RECOGNIZE\",\"IN_PROGRESS_AWAITING_RETENTION\",90],[\"ALG1-EXPR-VS-EQN\",\"IN_PROGRESS_AWAITING_RETENTION\",90],[\"ALG1-TERM-ID\",\"IN_PROGRESS_AWAITING_RETENTION\",90],[\"ALG1-COEFF-CONST-ID\",\"IN_PROGRESS_AWAITING_RETENTION\",90],[\"ALG1-TRANS-ADD\",\"IN_PROGRESS_AWAITING_RETENTION\",90],[\"ALG1-TRANS-SUB\",\"IN_PROGRESS_PRE_ACQUISITION\",80],[\"ALG1-TRANS-MUL\",\"IN_PROGRESS_AWAITING_RETENTION\",90],[\"ALG1-TRANS-DIV\",\"IN_PROGRESS_AWAITING_RETENTION\",90],[\"ALG1-TRANS-MULTISTEP\",\"IN_PROGRESS_AWAITING_RETENTION\",90],[\"ALG1-TRANS-REVERSE\",\"IN_PROGRESS_AWAITING_RETENTION\",90],[\"ALG1-EVAL-SUBST\",\"IN_PROGRESS_AWAITING_RETENTION\",90],[\"ALG1-EVAL-1OP\",\"IN_PROGRESS_AWAITING_RETENTION\",90],[\"ALG1-EVAL-MULTIOP\",\"IN_PROGRESS_AWAITING_RETENTION\",90],[\"ALG1-EVAL-NEGATIVE\",\"IN_PROGRESS_PRE_ACQUISITION\",0],[\"ALG1-EVAL-MULTIVAR\",\"IN_PROGRESS_AWAITING_RETENTION\",90]]"
+ },
+ "slateAcquired": {
+  "gatePassed": true,
+  "byStatus": {
+   "IN_PROGRESS_AWAITING_RETENTION": 17,
+   "IN_PROGRESS_PRE_ACQUISITION": 3
+  },
+  "rank": {
+   "rank": "Riser",
+   "rankIndex": 2,
+   "basis": "first_acquisition_pass",
+   "firstAcquiredKp": "ALG1-VAR-ID",
+   "acquiredCount": 17,
+   "ignitedCount": 0,
+   "coreStars": 17,
+   "campaignCoveragePct": 0,
+   "nextRank": "Solvent",
+   "nextRankThresholdPublished": false
+  },
+  "eligibleNow": 0,
+  "minDaysRemaining": 2.9997319328703704,
+  "nextDrill": false,
+  "creditEvents": 61,
+  "creditSkipped": 69,
+  "inferredCredits": 11,
+  "inferTagProbe": {
+   "additive": [
+    "uses_add",
+    "uses_mul"
+   ],
+   "subtractive": [
+    "uses_sub"
+   ],
+   "quotient": [
+    "uses_div"
+   ]
+  }
+ },
+ "slateAcquiredLedger": {
+  "rows": [
+   {
+    "jurisdiction": "CCSS",
+    "counted": 2,
+    "fully": 0,
+    "partial": 1,
+    "missing": 1,
+    "pct": 0,
+    "excludedUnverified": 0,
+    "prerequisiteRows": 3,
+    "noDirectCodeKps": 4,
+    "codes": [
+     "HSA-CED.A.1:PARTIALLY_EVIDENCED",
+     "HSF-IF.A.2:MISSING"
+    ],
+    "unverified": 0,
+    "noDirectCode": 4
+   },
+   {
+    "jurisdiction": "CA",
+    "counted": 1,
+    "fully": 0,
+    "partial": 1,
+    "missing": 0,
+    "pct": 0,
+    "excludedUnverified": 0,
+    "prerequisiteRows": 3,
+    "noDirectCodeKps": 4,
+    "codes": [
+     "HSA-CED.A.1 (CA):PARTIALLY_EVIDENCED"
+    ],
+    "unverified": 0,
+    "noDirectCode": 4
+   },
+   {
+    "jurisdiction": "NJ",
+    "counted": 0,
+    "fully": 0,
+    "partial": 0,
+    "missing": 0,
+    "pct": 0,
+    "excludedUnverified": 4,
+    "prerequisiteRows": 0,
+    "noDirectCodeKps": 4,
+    "codes": [],
+    "unverified": 4,
+    "noDirectCode": 4
+   },
+   {
+    "jurisdiction": "MI",
+    "counted": 0,
+    "fully": 0,
+    "partial": 0,
+    "missing": 0,
+    "pct": 0,
+    "excludedUnverified": 4,
+    "prerequisiteRows": 0,
+    "noDirectCodeKps": 4,
+    "codes": [],
+    "unverified": 4,
+    "noDirectCode": 4
+   },
+   {
+    "jurisdiction": "TX",
+    "counted": 2,
+    "fully": 0,
+    "partial": 2,
+    "missing": 0,
+    "pct": 0,
+    "excludedUnverified": 0,
+    "prerequisiteRows": 1,
+    "noDirectCodeKps": 10,
+    "codes": [
+     "A.2(C):PARTIALLY_EVIDENCED",
+     "A.12(B):PARTIALLY_EVIDENCED*"
+    ],
+    "unverified": 0,
+    "noDirectCode": 10
+   },
+   {
+    "jurisdiction": "NY",
+    "counted": 1,
+    "fully": 0,
+    "partial": 1,
+    "missing": 0,
+    "pct": 0,
+    "excludedUnverified": 1,
+    "prerequisiteRows": 3,
+    "noDirectCodeKps": 4,
+    "codes": [
+     "AI-A.CED.1:PARTIALLY_EVIDENCED"
+    ],
+    "unverified": 1,
+    "noDirectCode": 4
+   },
+   {
+    "jurisdiction": "IL",
+    "counted": 0,
+    "fully": 0,
+    "partial": 0,
+    "missing": 0,
+    "pct": 0,
+    "excludedUnverified": 4,
+    "prerequisiteRows": 0,
+    "noDirectCodeKps": 4,
+    "codes": [],
+    "unverified": 4,
+    "noDirectCode": 4
+   },
+   {
+    "jurisdiction": "MO",
+    "counted": 0,
+    "fully": 0,
+    "partial": 0,
+    "missing": 0,
+    "pct": 0,
+    "excludedUnverified": 2,
+    "prerequisiteRows": 0,
+    "noDirectCodeKps": 17,
+    "codes": [],
+    "unverified": 2,
+    "noDirectCode": 17
+   },
+   {
+    "jurisdiction": "FL",
+    "counted": 1,
+    "fully": 0,
+    "partial": 1,
+    "missing": 0,
+    "pct": 0,
+    "excludedUnverified": 1,
+    "prerequisiteRows": 2,
+    "noDirectCodeKps": 4,
+    "codes": [
+     "MA.912.AR.1.1:PARTIALLY_EVIDENCED"
+    ],
+    "unverified": 1,
+    "noDirectCode": 4
+   },
+   {
+    "jurisdiction": "WA",
+    "counted": 0,
+    "fully": 0,
+    "partial": 0,
+    "missing": 0,
+    "pct": 0,
+    "excludedUnverified": 4,
+    "prerequisiteRows": 0,
+    "noDirectCodeKps": 4,
+    "codes": [],
+    "unverified": 4,
+    "noDirectCode": 4
+   },
+   {
+    "jurisdiction": "DC",
+    "counted": 0,
+    "fully": 0,
+    "partial": 0,
+    "missing": 0,
+    "pct": 0,
+    "excludedUnverified": 4,
+    "prerequisiteRows": 0,
+    "noDirectCodeKps": 4,
+    "codes": [],
+    "unverified": 4,
+    "noDirectCode": 4
+   },
+   {
+    "jurisdiction": "OH",
+    "counted": 0,
+    "fully": 0,
+    "partial": 0,
+    "missing": 0,
+    "pct": 0,
+    "excludedUnverified": 2,
+    "prerequisiteRows": 2,
+    "noDirectCodeKps": 4,
+    "codes": [],
+    "unverified": 2,
+    "noDirectCode": 4
+   },
+   {
+    "jurisdiction": "MN",
+    "counted": 0,
+    "fully": 0,
+    "partial": 0,
+    "missing": 0,
+    "pct": 0,
+    "excludedUnverified": 2,
+    "prerequisiteRows": 1,
+    "noDirectCodeKps": 6,
+    "codes": [],
+    "unverified": 2,
+    "noDirectCode": 6
+   }
+  ],
+  "sealedUnverified": 0,
+  "noDirectCodeAsClause": 0,
+  "unverifiedInDenominator": 0,
+  "distinctKpFingerprints": 1,
+  "kpFingerprint": "[[\"ALG1-VAR-ID\",\"IN_PROGRESS_AWAITING_RETENTION\",90],[\"ALG1-VAR-MEANING\",\"IN_PROGRESS_AWAITING_RETENTION\",90],[\"ALG1-EXPR-RECOGNIZE\",\"IN_PROGRESS_AWAITING_RETENTION\",90],[\"ALG1-EXPR-VS-EQN\",\"IN_PROGRESS_AWAITING_RETENTION\",90],[\"ALG1-TERM-ID\",\"IN_PROGRESS_AWAITING_RETENTION\",90],[\"ALG1-COEFF-CONST-ID\",\"IN_PROGRESS_AWAITING_RETENTION\",90],[\"ALG1-TRANS-ADD\",\"IN_PROGRESS_AWAITING_RETENTION\",90],[\"ALG1-TRANS-SUB\",\"IN_PROGRESS_AWAITING_RETENTION\",90],[\"ALG1-TRANS-MUL\",\"IN_PROGRESS_AWAITING_RETENTION\",90],[\"ALG1-TRANS-DIV\",\"IN_PROGRESS_AWAITING_RETENTION\",90],[\"ALG1-TRANS-MULTISTEP\",\"IN_PROGRESS_AWAITING_RETENTION\",90],[\"ALG1-TRANS-REVERSE\",\"IN_PROGRESS_AWAITING_RETENTION\",90],[\"ALG1-EVAL-SUBST\",\"IN_PROGRESS_AWAITING_RETENTION\",90],[\"ALG1-EVAL-1OP\",\"IN_PROGRESS_AWAITING_RETENTION\",90],[\"ALG1-EVAL-MULTIOP\",\"IN_PROGRESS_AWAITING_RETENTION\",90],[\"ALG1-EVAL-NEGATIVE\",\"IN_PROGRESS_AWAITING_RETENTION\",90],[\"ALG1-EVAL-MULTIVAR\",\"IN_PROGRESS_AWAITING_RETENTION\",90]]"
+ },
+ "slateLocales": {
+  "en": {
+   "open": true,
+   "title": "The Slate",
+   "tabs": [
+    "Axiom Chart",
+    "Compact Ledger",
+    "Retention Drills"
+   ],
+   "headline": "◎ 0% of the CCSS Algebra I Charter fully evidenced",
+   "counts": "Fully evidenced: 0   ·   Partially evidenced: 1   ·   Missing: 1",
+   "firstCode": "HSA-CED.A.1",
+   "firstStatus": "PARTIALLY EVIDENCED",
+   "outsideApp": true,
+   "appStillRendered": true
+  },
+  "es": {
+   "open": true,
+   "title": "La Pizarra",
+   "tabs": [
+    "Carta de Axiomas",
+    "Registro del Pacto",
+    "Ejercicios de retención"
+   ],
+   "headline": "◎ 0% de la Carta de Álgebra I de CCSS plenamente evidenciado",
+   "counts": "Plenamente evidenciado: 0   ·   Parcialmente evidenciado: 1   ·   Sin evidencia: 1",
+   "firstCode": "HSA-CED.A.1",
+   "firstStatus": "PARCIALMENTE EVIDENCIADO",
+   "outsideApp": true,
+   "appStillRendered": true
+  },
+  "pl": {
+   "open": true,
+   "title": "Tablica",
+   "tabs": [
+    "Mapa Aksjomatów",
+    "Rejestr Paktu",
+    "Ćwiczenia utrwalające"
+   ],
+   "headline": "◎ 0% Karty Algebry I (CCSS) w pełni udokumentowane",
+   "counts": "W pełni udokumentowane: 0   ·   Częściowo: 1   ·   Brak: 1",
+   "firstCode": "HSA-CED.A.1",
+   "firstStatus": "CZĘŚCIOWO UDOKUMENTOWANE",
+   "outsideApp": true,
+   "appStillRendered": true
+  }
+ },
+ "slateWithheld": {
+  "jurisdiction": "NJ",
+  "noCountableShown": true,
+  "headline": "◎ NJ",
+  "seals": [
+   "—",
+   "—",
+   "—",
+   "—"
+  ],
+  "statuses": [
+   "Status withheld"
+  ],
+  "withheldReasonsShown": 0,
+  "expandedAny": {
+   "opened": true,
+   "reason": "NJ's NJSLS-M is CCSS-based per schema.md"
+  }
+ },
+ "slateGuardian": {
+  "guardianClass": true,
+  "clausesBefore": 5,
+  "clausesAfter": 5,
+  "noteShown": true
+ },
+ "slateFloor": {
+  "at0": {
+   "eligible": [],
+   "blocked": [
+    "ALG1-COEFF-CONST-ID",
+    "ALG1-EVAL-1OP",
+    "ALG1-EVAL-MULTIOP",
+    "ALG1-EVAL-MULTIVAR",
+    "ALG1-EVAL-NEGATIVE",
+    "ALG1-EVAL-SUBST",
+    "ALG1-EXPR-RECOGNIZE",
+    "ALG1-EXPR-VS-EQN",
+    "ALG1-TERM-ID",
+    "ALG1-TRANS-ADD",
+    "ALG1-TRANS-DIV",
+    "ALG1-TRANS-MUL",
+    "ALG1-TRANS-MULTISTEP",
+    "ALG1-TRANS-REVERSE",
+    "ALG1-TRANS-SUB",
+    "ALG1-VAR-ID",
+    "ALG1-VAR-MEANING"
+   ]
+  },
+  "at2": {
+   "eligible": [],
+   "blocked": [
+    "ALG1-COEFF-CONST-ID",
+    "ALG1-EVAL-1OP",
+    "ALG1-EVAL-MULTIOP",
+    "ALG1-EVAL-MULTIVAR",
+    "ALG1-EVAL-NEGATIVE",
+    "ALG1-EVAL-SUBST",
+    "ALG1-EXPR-RECOGNIZE",
+    "ALG1-EXPR-VS-EQN",
+    "ALG1-TERM-ID",
+    "ALG1-TRANS-ADD",
+    "ALG1-TRANS-DIV",
+    "ALG1-TRANS-MUL",
+    "ALG1-TRANS-MULTISTEP",
+    "ALG1-TRANS-REVERSE",
+    "ALG1-TRANS-SUB",
+    "ALG1-VAR-ID",
+    "ALG1-VAR-MEANING"
+   ]
+  },
+  "at3": {
+   "eligible": [
+    "ALG1-COEFF-CONST-ID",
+    "ALG1-EVAL-1OP",
+    "ALG1-EVAL-MULTIOP",
+    "ALG1-EVAL-SUBST",
+    "ALG1-EXPR-RECOGNIZE",
+    "ALG1-EXPR-VS-EQN",
+    "ALG1-TERM-ID",
+    "ALG1-TRANS-ADD",
+    "ALG1-TRANS-DIV",
+    "ALG1-TRANS-MUL",
+    "ALG1-TRANS-REVERSE",
+    "ALG1-TRANS-SUB",
+    "ALG1-VAR-ID",
+    "ALG1-VAR-MEANING"
+   ],
+   "blocked": [
+    "ALG1-EVAL-MULTIVAR",
+    "ALG1-EVAL-NEGATIVE",
+    "ALG1-TRANS-MULTISTEP"
+   ]
+  }
+ },
+ "slateRetention": {
+  "drillsAnswered": 116,
+  "byStatus": {
+   "MASTERED": 17,
+   "IN_PROGRESS_PRE_ACQUISITION": 3
+  },
+  "ignitionCount": 17,
+  "reseed": [
+   {
+    "kp": "ALG1-COEFF-CONST-ID",
+    "halfLifeBefore": 3,
+    "halfLifeDays": 12,
+    "multiplier": 4,
+    "seedWas": 3,
+    "ok": true,
+    "atOrAboveSeededFloor": true,
+    "creditBoostedBeforeIgnition": false,
+    "daysToDueWithReseed": 2.814,
+    "daysToDueWithoutReseed": 0.703
+   },
+   {
+    "kp": "ALG1-EVAL-1OP",
+    "halfLifeBefore": 3,
+    "halfLifeDays": 12,
+    "multiplier": 4,
+    "seedWas": 3,
+    "ok": true,
+    "atOrAboveSeededFloor": true,
+    "creditBoostedBeforeIgnition": false,
+    "daysToDueWithReseed": 2.814,
+    "daysToDueWithoutReseed": 0.703
+   },
+   {
+    "kp": "ALG1-EVAL-MULTIOP",
+    "halfLifeBefore": 3,
+    "halfLifeDays": 12,
+    "multiplier": 4,
+    "seedWas": 3,
+    "ok": true,
+    "atOrAboveSeededFloor": true,
+    "creditBoostedBeforeIgnition": false,
+    "daysToDueWithReseed": 2.814,
+    "daysToDueWithoutReseed": 0.703
+   },
+   {
+    "kp": "ALG1-EVAL-MULTIVAR",
+    "halfLifeBefore": 5,
+    "halfLifeDays": 20,
+    "multiplier": 4,
+    "seedWas": 5,
+    "ok": true,
+    "atOrAboveSeededFloor": true,
+    "creditBoostedBeforeIgnition": false,
+    "daysToDueWithReseed": 6.439,
+    "daysToDueWithoutReseed": 1.61
+   },
+   {
+    "kp": "ALG1-EVAL-NEGATIVE",
+    "halfLifeBefore": 5,
+    "halfLifeDays": 20,
+    "multiplier": 4,
+    "seedWas": 5,
+    "ok": true,
+    "atOrAboveSeededFloor": true,
+    "creditBoostedBeforeIgnition": false,
+    "daysToDueWithReseed": 6.439,
+    "daysToDueWithoutReseed": 1.61
+   },
+   {
+    "kp": "ALG1-EVAL-SUBST",
+    "halfLifeBefore": 3.7526,
+    "halfLifeDays": 15.0106,
+    "multiplier": 4,
+    "seedWas": 3,
+    "ok": true,
+    "atOrAboveSeededFloor": true,
+    "creditBoostedBeforeIgnition": true,
+    "daysToDueWithReseed": 2.282,
+    "daysToDueWithoutReseed": 0.57
+   },
+   {
+    "kp": "ALG1-EXPR-RECOGNIZE",
+    "halfLifeBefore": 3,
+    "halfLifeDays": 12,
+    "multiplier": 4,
+    "seedWas": 3,
+    "ok": true,
+    "atOrAboveSeededFloor": true,
+    "creditBoostedBeforeIgnition": false,
+    "daysToDueWithReseed": 2.814,
+    "daysToDueWithoutReseed": 0.703
+   },
+   {
+    "kp": "ALG1-EXPR-VS-EQN",
+    "halfLifeBefore": 3,
+    "halfLifeDays": 12,
+    "multiplier": 4,
+    "seedWas": 3,
+    "ok": true,
+    "atOrAboveSeededFloor": true,
+    "creditBoostedBeforeIgnition": false,
+    "daysToDueWithReseed": 2.814,
+    "daysToDueWithoutReseed": 0.703
+   },
+   {
+    "kp": "ALG1-TERM-ID",
+    "halfLifeBefore": 3.603,
+    "halfLifeDays": 14.4119,
+    "multiplier": 4,
+    "seedWas": 3,
+    "ok": true,
+    "atOrAboveSeededFloor": true,
+    "creditBoostedBeforeIgnition": true,
+    "daysToDueWithReseed": 3.379,
+    "daysToDueWithoutReseed": 0.845
+   },
+   {
+    "kp": "ALG1-TRANS-ADD",
+    "halfLifeBefore": 3,
+    "halfLifeDays": 12,
+    "multiplier": 4,
+    "seedWas": 3,
+    "ok": true,
+    "atOrAboveSeededFloor": true,
+    "creditBoostedBeforeIgnition": false,
+    "daysToDueWithReseed": 2.814,
+    "daysToDueWithoutReseed": 0.703
+   },
+   {
+    "kp": "ALG1-TRANS-DIV",
+    "halfLifeBefore": 3,
+    "halfLifeDays": 12,
+    "multiplier": 4,
+    "seedWas": 3,
+    "ok": true,
+    "atOrAboveSeededFloor": true,
+    "creditBoostedBeforeIgnition": false,
+    "daysToDueWithReseed": 2.814,
+    "daysToDueWithoutReseed": 0.703
+   },
+   {
+    "kp": "ALG1-TRANS-MUL",
+    "halfLifeBefore": 3,
+    "halfLifeDays": 12,
+    "multiplier": 4,
+    "seedWas": 3,
+    "ok": true,
+    "atOrAboveSeededFloor": true,
+    "creditBoostedBeforeIgnition": false,
+    "daysToDueWithReseed": 2.814,
+    "daysToDueWithoutReseed": 0.703
+   },
+   {
+    "kp": "ALG1-TRANS-MULTISTEP",
+    "halfLifeBefore": 5,
+    "halfLifeDays": 20,
+    "multiplier": 4,
+    "seedWas": 5,
+    "ok": true,
+    "atOrAboveSeededFloor": true,
+    "creditBoostedBeforeIgnition": false,
+    "daysToDueWithReseed": 6.439,
+    "daysToDueWithoutReseed": 1.61
+   },
+   {
+    "kp": "ALG1-TRANS-REVERSE",
+    "halfLifeBefore": 3,
+    "halfLifeDays": 12,
+    "multiplier": 4,
+    "seedWas": 3,
+    "ok": true,
+    "atOrAboveSeededFloor": true,
+    "creditBoostedBeforeIgnition": false,
+    "daysToDueWithReseed": 2.814,
+    "daysToDueWithoutReseed": 0.703
+   },
+   {
+    "kp": "ALG1-TRANS-SUB",
+    "halfLifeBefore": 3.5649,
+    "halfLifeDays": 14.2597,
+    "multiplier": 4,
+    "seedWas": 3,
+    "ok": true,
+    "atOrAboveSeededFloor": true,
+    "creditBoostedBeforeIgnition": true,
+    "daysToDueWithReseed": 3.343,
+    "daysToDueWithoutReseed": 0.836
+   },
+   {
+    "kp": "ALG1-VAR-ID",
+    "halfLifeBefore": 3,
+    "halfLifeDays": 12,
+    "multiplier": 4,
+    "seedWas": 3,
+    "ok": true,
+    "atOrAboveSeededFloor": true,
+    "creditBoostedBeforeIgnition": false,
+    "daysToDueWithReseed": 2.814,
+    "daysToDueWithoutReseed": 0.703
+   },
+   {
+    "kp": "ALG1-VAR-MEANING",
+    "halfLifeBefore": 3,
+    "halfLifeDays": 12,
+    "multiplier": 4,
+    "seedWas": 3,
+    "ok": true,
+    "atOrAboveSeededFloor": true,
+    "creditBoostedBeforeIgnition": false,
+    "daysToDueWithReseed": 2.814,
+    "daysToDueWithoutReseed": 0.703
+   }
+  ],
+  "dueAfterDecay": [
+   "ALG1-COEFF-CONST-ID",
+   "ALG1-EVAL-1OP",
+   "ALG1-EVAL-MULTIOP",
+   "ALG1-EVAL-SUBST",
+   "ALG1-EXPR-RECOGNIZE",
+   "ALG1-EXPR-VS-EQN",
+   "ALG1-TERM-ID",
+   "ALG1-TRANS-ADD",
+   "ALG1-TRANS-DIV",
+   "ALG1-TRANS-MUL",
+   "ALG1-TRANS-REVERSE",
+   "ALG1-TRANS-SUB",
+   "ALG1-VAR-ID",
+   "ALG1-VAR-MEANING"
+  ],
+  "credit": {
+   "upstream": "ALG1-EVAL-1OP",
+   "downstream": "ALG1-EVAL-MULTIOP",
+   "served": true,
+   "statusBefore": "DUE_FOR_REVIEW",
+   "statusAfterCredit": "DUE_FOR_REVIEW",
+   "clockMovedDays": 2,
+   "statusAfterDirect": "MASTERED",
+   "directServed": true
+  },
+  "miss": {
+   "kp": "ALG1-TRANS-MULTISTEP",
+   "halfLifeBefore": 20,
+   "halfLifeAfter": 10,
+   "statusAfter": "DUE_FOR_REVIEW",
+   "gammaFail": 0.5
+  },
+  "rank": {
+   "rank": "Riser",
+   "rankIndex": 2,
+   "basis": "first_acquisition_pass",
+   "firstAcquiredKp": "ALG1-VAR-ID",
+   "acquiredCount": 17,
+   "ignitedCount": 17,
+   "coreStars": 17,
+   "campaignCoveragePct": 100,
+   "nextRank": "Solvent",
+   "nextRankThresholdPublished": false
+  },
+  "bankWarnings": 4
+ },
+ "slateMasteredLedger": {
+  "rows": [
+   {
+    "jurisdiction": "CCSS",
+    "counted": 2,
+    "fully": 1,
+    "partial": 0,
+    "missing": 1,
+    "pct": 50,
+    "excludedUnverified": 0,
+    "prerequisiteRows": 3,
+    "noDirectCodeKps": 4,
+    "codes": [
+     "HSA-CED.A.1:FULLY_EVIDENCED",
+     "HSF-IF.A.2:MISSING"
+    ],
+    "unverified": 0,
+    "noDirectCode": 4
+   },
+   {
+    "jurisdiction": "CA",
+    "counted": 1,
+    "fully": 1,
+    "partial": 0,
+    "missing": 0,
+    "pct": 100,
+    "excludedUnverified": 0,
+    "prerequisiteRows": 3,
+    "noDirectCodeKps": 4,
+    "codes": [
+     "HSA-CED.A.1 (CA):FULLY_EVIDENCED"
+    ],
+    "unverified": 0,
+    "noDirectCode": 4
+   },
+   {
+    "jurisdiction": "NJ",
+    "counted": 0,
+    "fully": 0,
+    "partial": 0,
+    "missing": 0,
+    "pct": 0,
+    "excludedUnverified": 4,
+    "prerequisiteRows": 0,
+    "noDirectCodeKps": 4,
+    "codes": [],
+    "unverified": 4,
+    "noDirectCode": 4
+   },
+   {
+    "jurisdiction": "MI",
+    "counted": 0,
+    "fully": 0,
+    "partial": 0,
+    "missing": 0,
+    "pct": 0,
+    "excludedUnverified": 4,
+    "prerequisiteRows": 0,
+    "noDirectCodeKps": 4,
+    "codes": [],
+    "unverified": 4,
+    "noDirectCode": 4
+   },
+   {
+    "jurisdiction": "TX",
+    "counted": 2,
+    "fully": 2,
+    "partial": 0,
+    "missing": 0,
+    "pct": 100,
+    "excludedUnverified": 0,
+    "prerequisiteRows": 1,
+    "noDirectCodeKps": 10,
+    "codes": [
+     "A.2(C):FULLY_EVIDENCED",
+     "A.12(B):FULLY_EVIDENCED*"
+    ],
+    "unverified": 0,
+    "noDirectCode": 10
+   },
+   {
+    "jurisdiction": "NY",
+    "counted": 1,
+    "fully": 1,
+    "partial": 0,
+    "missing": 0,
+    "pct": 100,
+    "excludedUnverified": 1,
+    "prerequisiteRows": 3,
+    "noDirectCodeKps": 4,
+    "codes": [
+     "AI-A.CED.1:FULLY_EVIDENCED"
+    ],
+    "unverified": 1,
+    "noDirectCode": 4
+   },
+   {
+    "jurisdiction": "IL",
+    "counted": 0,
+    "fully": 0,
+    "partial": 0,
+    "missing": 0,
+    "pct": 0,
+    "excludedUnverified": 4,
+    "prerequisiteRows": 0,
+    "noDirectCodeKps": 4,
+    "codes": [],
+    "unverified": 4,
+    "noDirectCode": 4
+   },
+   {
+    "jurisdiction": "MO",
+    "counted": 0,
+    "fully": 0,
+    "partial": 0,
+    "missing": 0,
+    "pct": 0,
+    "excludedUnverified": 2,
+    "prerequisiteRows": 0,
+    "noDirectCodeKps": 17,
+    "codes": [],
+    "unverified": 2,
+    "noDirectCode": 17
+   },
+   {
+    "jurisdiction": "FL",
+    "counted": 1,
+    "fully": 1,
+    "partial": 0,
+    "missing": 0,
+    "pct": 100,
+    "excludedUnverified": 1,
+    "prerequisiteRows": 2,
+    "noDirectCodeKps": 4,
+    "codes": [
+     "MA.912.AR.1.1:FULLY_EVIDENCED"
+    ],
+    "unverified": 1,
+    "noDirectCode": 4
+   },
+   {
+    "jurisdiction": "WA",
+    "counted": 0,
+    "fully": 0,
+    "partial": 0,
+    "missing": 0,
+    "pct": 0,
+    "excludedUnverified": 4,
+    "prerequisiteRows": 0,
+    "noDirectCodeKps": 4,
+    "codes": [],
+    "unverified": 4,
+    "noDirectCode": 4
+   },
+   {
+    "jurisdiction": "DC",
+    "counted": 0,
+    "fully": 0,
+    "partial": 0,
+    "missing": 0,
+    "pct": 0,
+    "excludedUnverified": 4,
+    "prerequisiteRows": 0,
+    "noDirectCodeKps": 4,
+    "codes": [],
+    "unverified": 4,
+    "noDirectCode": 4
+   },
+   {
+    "jurisdiction": "OH",
+    "counted": 0,
+    "fully": 0,
+    "partial": 0,
+    "missing": 0,
+    "pct": 0,
+    "excludedUnverified": 2,
+    "prerequisiteRows": 2,
+    "noDirectCodeKps": 4,
+    "codes": [],
+    "unverified": 2,
+    "noDirectCode": 4
+   },
+   {
+    "jurisdiction": "MN",
+    "counted": 0,
+    "fully": 0,
+    "partial": 0,
+    "missing": 0,
+    "pct": 0,
+    "excludedUnverified": 2,
+    "prerequisiteRows": 1,
+    "noDirectCodeKps": 6,
+    "codes": [],
+    "unverified": 2,
+    "noDirectCode": 6
+   }
+  ],
+  "sealedUnverified": 0,
+  "noDirectCodeAsClause": 0,
+  "unverifiedInDenominator": 0,
+  "distinctKpFingerprints": 1,
+  "kpFingerprint": "[[\"ALG1-VAR-ID\",\"DUE_FOR_REVIEW\",100],[\"ALG1-VAR-MEANING\",\"DUE_FOR_REVIEW\",100],[\"ALG1-EXPR-RECOGNIZE\",\"DUE_FOR_REVIEW\",100],[\"ALG1-EXPR-VS-EQN\",\"DUE_FOR_REVIEW\",100],[\"ALG1-TERM-ID\",\"DUE_FOR_REVIEW\",100],[\"ALG1-COEFF-CONST-ID\",\"DUE_FOR_REVIEW\",100],[\"ALG1-TRANS-ADD\",\"DUE_FOR_REVIEW\",100],[\"ALG1-TRANS-SUB\",\"DUE_FOR_REVIEW\",100],[\"ALG1-TRANS-MUL\",\"DUE_FOR_REVIEW\",100],[\"ALG1-TRANS-DIV\",\"DUE_FOR_REVIEW\",100],[\"ALG1-TRANS-MULTISTEP\",\"DUE_FOR_REVIEW\",100],[\"ALG1-TRANS-REVERSE\",\"DUE_FOR_REVIEW\",100],[\"ALG1-EVAL-SUBST\",\"DUE_FOR_REVIEW\",100],[\"ALG1-EVAL-1OP\",\"MASTERED\",100],[\"ALG1-EVAL-MULTIOP\",\"MASTERED\",100],[\"ALG1-EVAL-NEGATIVE\",\"MASTERED\",100],[\"ALG1-EVAL-MULTIVAR\",\"MASTERED\",100]]"
+ },
+ "slatePersistence": {
+  "before": {
+   "statuses": {
+    "ALG1-VAR-ID": "DUE_FOR_REVIEW",
+    "ALG1-VAR-MEANING": "DUE_FOR_REVIEW",
+    "ALG1-EXPR-RECOGNIZE": "DUE_FOR_REVIEW",
+    "ALG1-EXPR-VS-EQN": "DUE_FOR_REVIEW",
+    "ALG1-TERM-ID": "DUE_FOR_REVIEW",
+    "ALG1-COEFF-CONST-ID": "DUE_FOR_REVIEW",
+    "ALG1-TRANS-ADD": "DUE_FOR_REVIEW",
+    "ALG1-TRANS-SUB": "DUE_FOR_REVIEW",
+    "ALG1-TRANS-MUL": "DUE_FOR_REVIEW",
+    "ALG1-TRANS-DIV": "DUE_FOR_REVIEW",
+    "ALG1-TRANS-MULTISTEP": "DUE_FOR_REVIEW",
+    "ALG1-TRANS-REVERSE": "DUE_FOR_REVIEW",
+    "PRE-ARITH-OOO": "IN_PROGRESS_PRE_ACQUISITION",
+    "PRE-ARITH-INT-ADDSUB": "IN_PROGRESS_PRE_ACQUISITION",
+    "PRE-ARITH-INT-MULDIV": "IN_PROGRESS_PRE_ACQUISITION",
+    "ALG1-EVAL-SUBST": "DUE_FOR_REVIEW",
+    "ALG1-EVAL-1OP": "MASTERED",
+    "ALG1-EVAL-MULTIOP": "MASTERED",
+    "ALG1-EVAL-NEGATIVE": "MASTERED",
+    "ALG1-EVAL-MULTIVAR": "MASTERED"
+   },
+   "halfLives": {
+    "ALG1-VAR-ID": 12,
+    "ALG1-VAR-MEANING": 12,
+    "ALG1-EXPR-RECOGNIZE": 12,
+    "ALG1-EXPR-VS-EQN": 12,
+    "ALG1-TERM-ID": 14.412,
+    "ALG1-COEFF-CONST-ID": 12,
+    "ALG1-TRANS-ADD": 12,
+    "ALG1-TRANS-SUB": 14.26,
+    "ALG1-TRANS-MUL": 12,
+    "ALG1-TRANS-DIV": 12,
+    "ALG1-TRANS-MULTISTEP": 10,
+    "ALG1-TRANS-REVERSE": 12,
+    "PRE-ARITH-OOO": null,
+    "PRE-ARITH-INT-ADDSUB": null,
+    "PRE-ARITH-INT-MULDIV": null,
+    "ALG1-EVAL-SUBST": 15.011,
+    "ALG1-EVAL-1OP": 12,
+    "ALG1-EVAL-MULTIOP": 12,
+    "ALG1-EVAL-NEGATIVE": 20,
+    "ALG1-EVAL-MULTIVAR": 20
+   },
+   "testimony": 685
+  },
+  "after": {
+   "statuses": {
+    "ALG1-VAR-ID": "DUE_FOR_REVIEW",
+    "ALG1-VAR-MEANING": "DUE_FOR_REVIEW",
+    "ALG1-EXPR-RECOGNIZE": "DUE_FOR_REVIEW",
+    "ALG1-EXPR-VS-EQN": "DUE_FOR_REVIEW",
+    "ALG1-TERM-ID": "DUE_FOR_REVIEW",
+    "ALG1-COEFF-CONST-ID": "DUE_FOR_REVIEW",
+    "ALG1-TRANS-ADD": "DUE_FOR_REVIEW",
+    "ALG1-TRANS-SUB": "DUE_FOR_REVIEW",
+    "ALG1-TRANS-MUL": "DUE_FOR_REVIEW",
+    "ALG1-TRANS-DIV": "DUE_FOR_REVIEW",
+    "ALG1-TRANS-MULTISTEP": "DUE_FOR_REVIEW",
+    "ALG1-TRANS-REVERSE": "DUE_FOR_REVIEW",
+    "PRE-ARITH-OOO": "IN_PROGRESS_PRE_ACQUISITION",
+    "PRE-ARITH-INT-ADDSUB": "IN_PROGRESS_PRE_ACQUISITION",
+    "PRE-ARITH-INT-MULDIV": "IN_PROGRESS_PRE_ACQUISITION",
+    "ALG1-EVAL-SUBST": "DUE_FOR_REVIEW",
+    "ALG1-EVAL-1OP": "MASTERED",
+    "ALG1-EVAL-MULTIOP": "MASTERED",
+    "ALG1-EVAL-NEGATIVE": "MASTERED",
+    "ALG1-EVAL-MULTIVAR": "MASTERED"
+   },
+   "halfLives": {
+    "ALG1-VAR-ID": 12,
+    "ALG1-VAR-MEANING": 12,
+    "ALG1-EXPR-RECOGNIZE": 12,
+    "ALG1-EXPR-VS-EQN": 12,
+    "ALG1-TERM-ID": 14.412,
+    "ALG1-COEFF-CONST-ID": 12,
+    "ALG1-TRANS-ADD": 12,
+    "ALG1-TRANS-SUB": 14.26,
+    "ALG1-TRANS-MUL": 12,
+    "ALG1-TRANS-DIV": 12,
+    "ALG1-TRANS-MULTISTEP": 10,
+    "ALG1-TRANS-REVERSE": 12,
+    "PRE-ARITH-OOO": null,
+    "PRE-ARITH-INT-ADDSUB": null,
+    "PRE-ARITH-INT-MULDIV": null,
+    "ALG1-EVAL-SUBST": 15.011,
+    "ALG1-EVAL-1OP": 12,
+    "ALG1-EVAL-MULTIOP": 12,
+    "ALG1-EVAL-NEGATIVE": 20,
+    "ALG1-EVAL-MULTIVAR": 20
+   },
+   "testimony": 685,
+   "clockOffsetDays": 0
+  }
+ },
+ "standalone": {
+  "bodyEmbedClass": false,
+  "hubLinkVisible": true,
+  "katexNodes": 37,
+  "showedBootScreen": true
+ },
+ "standaloneMiss": {
+  "locale": "en",
+  "gate": {
+   "kps": [
+    {
+     "kp": "ALG1-VAR-ID",
+     "correct": 5,
+     "total": 5,
+     "itemsRequired": 5,
+     "correctRequired": 4,
+     "hinted": false,
+     "passed": true
+    },
+    {
+     "kp": "ALG1-VAR-MEANING",
+     "correct": 0,
+     "total": 5,
+     "itemsRequired": 5,
+     "correctRequired": 4,
+     "hinted": false,
+     "passed": false
+    },
+    {
+     "kp": "ALG1-EXPR-RECOGNIZE",
+     "correct": 6,
+     "total": 6,
+     "itemsRequired": 6,
+     "correctRequired": 5,
+     "hinted": false,
+     "passed": true
+    },
+    {
+     "kp": "ALG1-EXPR-VS-EQN",
+     "correct": 5,
+     "total": 5,
+     "itemsRequired": 5,
+     "correctRequired": 4,
+     "hinted": false,
+     "passed": true
+    },
+    {
+     "kp": "ALG1-TERM-ID",
+     "correct": 5,
+     "total": 5,
+     "itemsRequired": 5,
+     "correctRequired": 4,
+     "hinted": false,
+     "passed": true
+    },
+    {
+     "kp": "ALG1-COEFF-CONST-ID",
+     "correct": 5,
+     "total": 5,
+     "itemsRequired": 5,
+     "correctRequired": 4,
+     "hinted": false,
+     "passed": true
+    },
+    {
+     "kp": "ALG1-TRANS-ADD",
+     "correct": 9,
+     "total": 9,
+     "itemsRequired": 5,
+     "correctRequired": 4,
+     "hinted": false,
+     "passed": true
+    },
+    {
+     "kp": "ALG1-TRANS-SUB",
+     "correct": 4,
+     "total": 10,
+     "itemsRequired": 6,
+     "correctRequired": 5,
+     "hinted": false,
+     "passed": false
+    },
+    {
+     "kp": "ALG1-TRANS-MUL",
+     "correct": 9,
+     "total": 9,
+     "itemsRequired": 5,
+     "correctRequired": 4,
+     "hinted": false,
+     "passed": true
+    },
+    {
+     "kp": "ALG1-TRANS-DIV",
+     "correct": 8,
+     "total": 8,
+     "itemsRequired": 5,
+     "correctRequired": 4,
+     "hinted": false,
+     "passed": true
+    },
+    {
+     "kp": "ALG1-TRANS-MULTISTEP",
+     "correct": 5,
+     "total": 5,
+     "itemsRequired": 5,
+     "correctRequired": 4,
+     "hinted": false,
+     "passed": true
+    },
+    {
+     "kp": "ALG1-TRANS-REVERSE",
+     "correct": 5,
+     "total": 5,
+     "itemsRequired": 5,
+     "correctRequired": 4,
+     "hinted": false,
+     "passed": true
+    },
+    {
+     "kp": "ALG1-EVAL-SUBST",
+     "correct": 5,
+     "total": 5,
+     "itemsRequired": 5,
+     "correctRequired": 5,
+     "hinted": false,
+     "passed": true
+    },
+    {
+     "kp": "ALG1-EVAL-1OP",
+     "correct": 6,
+     "total": 6,
+     "itemsRequired": 6,
+     "correctRequired": 5,
+     "hinted": false,
+     "passed": true
+    },
+    {
+     "kp": "ALG1-EVAL-MULTIOP",
+     "correct": 6,
+     "total": 6,
+     "itemsRequired": 6,
+     "correctRequired": 5,
+     "hinted": false,
+     "passed": true
+    },
+    {
+     "kp": "ALG1-EVAL-NEGATIVE",
+     "correct": 0,
+     "total": 6,
+     "itemsRequired": 6,
+     "correctRequired": 5,
+     "hinted": false,
+     "passed": false
+    },
+    {
+     "kp": "ALG1-EVAL-MULTIVAR",
+     "correct": 5,
+     "total": 5,
+     "itemsRequired": 5,
+     "correctRequired": 4,
+     "hinted": false,
+     "passed": true
+    }
+   ],
+   "passedCount": 14,
+   "total": 17,
+   "gatePassed": false,
+   "locale": "en"
+  },
+  "completeKind": "missed",
+  "eyebrow": "Lumen mentor",
+  "big": "UNPROVEN PASSAGE — THE LATTICE IS NOT CONVINCED.",
+  "lede": "3 of 17 knowledge points are still unproven, so the Gate stays exactly as it is. The 14 you certified stay certified — you will not be asked for them again. Nothing has unlocked yet.",
+  "meta": "Mastery gates cleared in this run: 14 / 17",
+  "primaryBtn": "Re-teach the weak points",
+  "hasUnlockList": false,
+  "hasRemedialBtn": true,
+  "hasRestartBtn": false,
+  "wardenName": "Gate Warden",
+  "wardenMentioned": false,
+  "closingMentioned": false,
+  "unlocksMentioned": 0,
+  "awServed": 0,
+  "servedCount": 124,
+  "servedIndependent": 90,
+  "chips": {
+   "step-00-objective": {
+    "chip": "Objective",
+    "progress": "Step 1 of 10",
+    "title": "Today's Goal"
+   },
+   "step-01-teach-symbolic-foundations": {
+    "chip": "I Do",
+    "progress": "Step 2 of 10",
+    "title": "I Do: What a Variable Is, and How Expressions Are Built"
+   },
+   "step-02-guided-symbolic-foundations": {
+    "chip": "We Do",
+    "progress": "Step 3 of 10",
+    "title": "We Do: Variables, Expressions, Terms"
+   },
+   "step-03-teach-translation": {
+    "chip": "I Do",
+    "progress": "Step 4 of 10",
+    "title": "I Do: Translating Between English and Algebra"
+   },
+   "step-04-guided-translation": {
+    "chip": "We Do",
+    "progress": "Step 5 of 10",
+    "title": "We Do: Translating Phrases"
+   },
+   "step-05-retrieval": {
+    "chip": "Retrieval",
+    "progress": "Step 6 of 10",
+    "title": "Quick Retrieval: Signed Numbers & Order of Operations"
+   },
+   "step-06-teach-evaluation": {
+    "chip": "I Do",
+    "progress": "Step 7 of 10",
+    "title": "I Do: Substituting and Evaluating"
+   },
+   "step-07-guided-evaluation": {
+    "chip": "We Do",
+    "progress": "Step 8 of 10",
+    "title": "We Do: Substitute and Evaluate"
+   },
+   "step-08-independent-practice": {
+    "chip": "You Do",
+    "progress": "Step 9 of 10",
+    "title": "You Do: Independent Practice (Mastery Gate)"
+   }
+  },
+  "hasReturnToGate": false,
+  "runKeyUntouched": true
+ },
+ "standaloneLocale": {
+  "preserved": true,
+  "repainted": true,
+  "runKeyUntouched": true,
+  "passedCount": 14
+ },
+ "errors": [],
+ "failedRequests": [],
+ "missVerdict": {
+  "en": true,
+  "es": true,
+  "pl": true
+ },
+ "remedialVerdict": {
+  "scopedTeach": true,
+  "scopedGuided": true,
+  "scopedIndependent": true,
+  "clearedKpsKept": true,
+  "noReplayOfClearedKps": true,
+  "ceremonyEarned": true,
+  "gateOpened": true,
+  "resumesIdentically": true
+ },
+ "slateVerdict": {
+  "topoRespectsHardEdges": true,
+  "failedOrderIsTopological": true,
+  "blockedPairNamed": true,
+  "failedKpsNotAcquired": true,
+  "partialCertifiesNothing": true,
+  "partialLedgerHonest": true,
+  "acquisitionIsNotMastery": true,
+  "riserIsAcquisitionBased": true,
+  "acquiredLedgerHonest": true,
+  "encompassingCreditFired": true,
+  "compositionInference": true,
+  "nothingDrillableAtAcquisition": true,
+  "floorHoldsBeforeWindow": true,
+  "floorIsPerKp": true,
+  "ignitionOnlyViaRetention": true,
+  "halfLifeReseeded": true,
+  "reseedActuallyFixesTheBug": true,
+  "decayProducesDue": true,
+  "creditMovesClockButNotSeal": true,
+  "directResponseClearsSeal": true,
+  "missAppliesGammaFail": true,
+  "masteredLedgerHonest": true,
+  "masteryCertifiesSomething": true,
+  "unverifiedOnlyJurisdictionsCountNothing": true,
+  "kpLayerJurisdictionInvariant": true,
+  "ledgerDiffersByJurisdiction": true,
+  "localizedChrome": true,
+  "codesNotTranslated": true,
+  "statusWordsLocalized": true,
+  "slateStaysOutOfApp": true,
+  "withheldNotZero": true,
+  "guardianSameData": true,
+  "survivesReload": true,
+  "debugClockNotPersisted": true
+ }
+}
+
+VERIFY WIRE: FAIL

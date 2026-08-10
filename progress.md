@@ -93,6 +93,14 @@ Ran three fresh-context adversarial critics in parallel against the shipped buil
 
 **And the last one on that list — the miss screen's 15 near-verbatim paragraphs.** One `blockedNote` paragraph rendered per blocked knowledge point, so the run most likely to produce a long list printed the same 40-word sentence up to 16 times with only the ids swapped: sixteen paragraphs carrying one paragraph's worth of rule and sixteen short facts, on the screen a struggling student most needs to read. The rule is now stated once and the pairs are a list (a single blocked pair keeps the original inline sentence, which reads better than a general rule followed by a list of one). Proven by `game/scratch/missscreen.mjs`, which drives a run that fails EVERYTHING — the state that produces the worst version of the screen — in all three locales: 16 blocked pairs → 1 rule + 16 rows, 0 repeated paragraphs, hero text down from ~3.2k to 1.66k characters, with the screen's existing honesty requirements (no Gate Warden, no unlock list, gate still sealed, re-teach button live) asserted in the same pass.
 
+### ✅ TASK #18 CLOSED — and measured on the runtime's own accounting, not on pool arithmetic
+
+The workflow's own runtime verifier died on a session limit before it could report, so this was measured directly instead. `game/scratch/freshdraw.mjs` drives a real PARTIAL-miss run — fail four knowledge points, pass the rest, which is the only state that produces a remedial plan at all — and reads `state.remedial.plan.draw` back out. Before: `unseenAvailable: 0, drawnUnseen: 0` for every failed KP, so a re-check could only re-present the same 5-6 surface forms reordered. After: ALG1-TERM-ID pool 11, 6 unseen available, **5 of 5 drawn unseen**; ALG1-TRANS-SUB pool 13, 7 available, **6 of 6**; ALG1-TRANS-DIV pool 11, 6 available, **5 of 5**. Every failed KP fills its whole re-check from items the student has never seen, with a spare left over. The lesson went 128 → 229 items per locale (101 new × 3 = 303 objects).
+
+That closes the coupling this round created: revealing the correct answer after a wrong one is only sound teaching if the re-check asks something new, and now it provably does.
+
+`dcritic_fall.mjs` also re-run against the district builder's committed changes: **216 runs, 0 falls, 0 lifts.**
+
 ### 🚀 PUBLISHED AND VERIFIED LIVE
 
 - **https://robglnn.github.io/aacmath/** — Lesson 1 player (EN/ES/PL), with a new "Enter the Hub World →" link

@@ -1,0 +1,1202 @@
+{
+ "A": {
+  "pass1": {
+   "answered": 124,
+   "served": 90,
+   "notes": [],
+   "gradedWrong": [],
+   "gradedRight": []
+  },
+  "seenAfterPass1": 124,
+  "failed1": [
+   "ALG1-VAR-ID",
+   "ALG1-EXPR-RECOGNIZE",
+   "ALG1-EXPR-VS-EQN",
+   "ALG1-TRANS-MULTISTEP",
+   "ALG1-EVAL-NEGATIVE"
+  ],
+  "missScreen": true,
+  "cycle1": {
+   "cycle": 1,
+   "kps": [
+    "ALG1-VAR-ID",
+    "ALG1-EXPR-RECOGNIZE",
+    "ALG1-EXPR-VS-EQN",
+    "ALG1-TRANS-MULTISTEP",
+    "ALG1-EVAL-NEGATIVE"
+   ],
+   "draw": [
+    {
+     "kp": "ALG1-VAR-ID",
+     "poolSize": 11,
+     "required": 5,
+     "unseenAvailable": 6,
+     "drawnUnseen": 5
+    },
+    {
+     "kp": "ALG1-EXPR-RECOGNIZE",
+     "poolSize": 13,
+     "required": 6,
+     "unseenAvailable": 7,
+     "drawnUnseen": 6
+    },
+    {
+     "kp": "ALG1-EXPR-VS-EQN",
+     "poolSize": 5,
+     "required": 5,
+     "unseenAvailable": 0,
+     "drawnUnseen": 0
+    },
+    {
+     "kp": "ALG1-TRANS-MULTISTEP",
+     "poolSize": 11,
+     "required": 5,
+     "unseenAvailable": 6,
+     "drawnUnseen": 5
+    },
+    {
+     "kp": "ALG1-EVAL-NEGATIVE",
+     "poolSize": 13,
+     "required": 6,
+     "unseenAvailable": 7,
+     "drawnUnseen": 6
+    }
+   ],
+   "drawnIds": {
+    "ALG1-VAR-ID": [
+     "i-var-id-6",
+     "i-var-id-7",
+     "i-var-id-8",
+     "i-var-id-9",
+     "i-var-id-10"
+    ],
+    "ALG1-EXPR-RECOGNIZE": [
+     "i-expr-recognize-7",
+     "i-expr-recognize-8",
+     "i-expr-recognize-9",
+     "i-expr-recognize-10",
+     "i-expr-recognize-11",
+     "i-expr-recognize-12"
+    ],
+    "ALG1-EXPR-VS-EQN": [
+     "i-expr-vs-eqn-1",
+     "i-expr-vs-eqn-2",
+     "i-expr-vs-eqn-3",
+     "i-expr-vs-eqn-4",
+     "i-expr-vs-eqn-5"
+    ],
+    "ALG1-TRANS-MULTISTEP": [
+     "i-trans-multistep-6",
+     "i-trans-multistep-7",
+     "i-trans-multistep-8",
+     "i-trans-multistep-9",
+     "i-trans-multistep-10"
+    ],
+    "ALG1-EVAL-NEGATIVE": [
+     "i-eval-negative-7",
+     "i-eval-negative-8",
+     "i-eval-negative-9",
+     "i-eval-negative-10",
+     "i-eval-negative-11",
+     "i-eval-negative-12"
+    ]
+   }
+  },
+  "pass2": {
+   "answered": 36,
+   "remedialServed": 27,
+   "notes": []
+  },
+  "failed2": [
+   "ALG1-VAR-ID",
+   "ALG1-EXPR-RECOGNIZE",
+   "ALG1-EXPR-VS-EQN",
+   "ALG1-TRANS-MULTISTEP",
+   "ALG1-EVAL-NEGATIVE"
+  ],
+  "missScreen2": true,
+  "cycle2": {
+   "cycle": 2,
+   "kps": [
+    "ALG1-VAR-ID",
+    "ALG1-EXPR-RECOGNIZE",
+    "ALG1-EXPR-VS-EQN",
+    "ALG1-TRANS-MULTISTEP",
+    "ALG1-EVAL-NEGATIVE"
+   ],
+   "draw": [
+    {
+     "kp": "ALG1-VAR-ID",
+     "poolSize": 11,
+     "required": 5,
+     "unseenAvailable": 1,
+     "drawnUnseen": 1
+    },
+    {
+     "kp": "ALG1-EXPR-RECOGNIZE",
+     "poolSize": 13,
+     "required": 6,
+     "unseenAvailable": 1,
+     "drawnUnseen": 1
+    },
+    {
+     "kp": "ALG1-EXPR-VS-EQN",
+     "poolSize": 5,
+     "required": 5,
+     "unseenAvailable": 0,
+     "drawnUnseen": 0
+    },
+    {
+     "kp": "ALG1-TRANS-MULTISTEP",
+     "poolSize": 11,
+     "required": 5,
+     "unseenAvailable": 1,
+     "drawnUnseen": 1
+    },
+    {
+     "kp": "ALG1-EVAL-NEGATIVE",
+     "poolSize": 13,
+     "required": 6,
+     "unseenAvailable": 1,
+     "drawnUnseen": 1
+    }
+   ],
+   "drawnIds": {
+    "ALG1-VAR-ID": [
+     "i-var-id-11",
+     "i-var-id-1",
+     "i-var-id-2",
+     "i-var-id-3",
+     "i-var-id-4"
+    ],
+    "ALG1-EXPR-RECOGNIZE": [
+     "i-expr-recognize-13",
+     "i-expr-recognize-1",
+     "i-expr-recognize-2",
+     "i-expr-recognize-3",
+     "i-expr-recognize-4",
+     "i-expr-recognize-5"
+    ],
+    "ALG1-EXPR-VS-EQN": [
+     "i-expr-vs-eqn-1",
+     "i-expr-vs-eqn-2",
+     "i-expr-vs-eqn-3",
+     "i-expr-vs-eqn-4",
+     "i-expr-vs-eqn-5"
+    ],
+    "ALG1-TRANS-MULTISTEP": [
+     "i-trans-multistep-11",
+     "i-trans-multistep-1",
+     "i-trans-multistep-2",
+     "i-trans-multistep-3",
+     "i-trans-multistep-4"
+    ],
+    "ALG1-EVAL-NEGATIVE": [
+     "i-eval-negative-13",
+     "i-eval-negative-1",
+     "i-eval-negative-2",
+     "i-eval-negative-3",
+     "i-eval-negative-4",
+     "i-eval-negative-5"
+    ]
+   }
+  },
+  "poolSizes": {
+   "ALG1-VAR-ID": 11,
+   "ALG1-VAR-MEANING": 11,
+   "ALG1-EXPR-RECOGNIZE": 13,
+   "ALG1-EXPR-VS-EQN": 5,
+   "ALG1-TERM-ID": 11,
+   "ALG1-COEFF-CONST-ID": 11,
+   "ALG1-TRANS-ADD": 11,
+   "ALG1-TRANS-SUB": 13,
+   "ALG1-TRANS-MUL": 11,
+   "ALG1-TRANS-DIV": 11,
+   "ALG1-TRANS-MULTISTEP": 11,
+   "ALG1-TRANS-REVERSE": 11,
+   "ALG1-EVAL-SUBST": 11,
+   "ALG1-EVAL-1OP": 13,
+   "ALG1-EVAL-MULTIOP": 13,
+   "ALG1-EVAL-NEGATIVE": 13,
+   "ALG1-EVAL-MULTIVAR": 11
+  },
+  "required": {
+   "ALG1-VAR-ID": {
+    "itemsRequired": 5,
+    "correctRequired": 4
+   },
+   "ALG1-VAR-MEANING": {
+    "itemsRequired": 5,
+    "correctRequired": 4
+   },
+   "ALG1-EXPR-RECOGNIZE": {
+    "itemsRequired": 6,
+    "correctRequired": 5
+   },
+   "ALG1-EXPR-VS-EQN": {
+    "itemsRequired": 5,
+    "correctRequired": 4
+   },
+   "ALG1-TERM-ID": {
+    "itemsRequired": 5,
+    "correctRequired": 4
+   },
+   "ALG1-COEFF-CONST-ID": {
+    "itemsRequired": 5,
+    "correctRequired": 4
+   },
+   "ALG1-TRANS-ADD": {
+    "itemsRequired": 5,
+    "correctRequired": 4
+   },
+   "ALG1-TRANS-SUB": {
+    "itemsRequired": 6,
+    "correctRequired": 5
+   },
+   "ALG1-TRANS-MUL": {
+    "itemsRequired": 5,
+    "correctRequired": 4
+   },
+   "ALG1-TRANS-DIV": {
+    "itemsRequired": 5,
+    "correctRequired": 4
+   },
+   "ALG1-TRANS-MULTISTEP": {
+    "itemsRequired": 5,
+    "correctRequired": 4
+   },
+   "ALG1-TRANS-REVERSE": {
+    "itemsRequired": 5,
+    "correctRequired": 4
+   },
+   "ALG1-EVAL-SUBST": {
+    "itemsRequired": 5,
+    "correctRequired": 5
+   },
+   "ALG1-EVAL-1OP": {
+    "itemsRequired": 6,
+    "correctRequired": 5
+   },
+   "ALG1-EVAL-MULTIOP": {
+    "itemsRequired": 6,
+    "correctRequired": 5
+   },
+   "ALG1-EVAL-NEGATIVE": {
+    "itemsRequired": 6,
+    "correctRequired": 5
+   },
+   "ALG1-EVAL-MULTIVAR": {
+    "itemsRequired": 5,
+    "correctRequired": 4
+   }
+  }
+ },
+ "B": {
+  "pass1": {
+   "answered": 124,
+   "served": 90,
+   "notes": [],
+   "gradedWrong": [],
+   "gradedRight": []
+  },
+  "seenAfterPass1": 124,
+  "failed1": [
+   "ALG1-VAR-ID",
+   "ALG1-VAR-MEANING",
+   "ALG1-EVAL-SUBST",
+   "ALG1-EXPR-RECOGNIZE",
+   "ALG1-EXPR-VS-EQN",
+   "ALG1-TERM-ID",
+   "ALG1-TRANS-ADD",
+   "ALG1-TRANS-SUB",
+   "ALG1-TRANS-MUL",
+   "ALG1-EVAL-1OP",
+   "ALG1-COEFF-CONST-ID",
+   "ALG1-TRANS-DIV",
+   "ALG1-TRANS-REVERSE",
+   "ALG1-EVAL-MULTIOP",
+   "ALG1-TRANS-MULTISTEP",
+   "ALG1-EVAL-NEGATIVE",
+   "ALG1-EVAL-MULTIVAR"
+  ],
+  "missScreen": true,
+  "cycle1": {
+   "cycle": 1,
+   "kps": [
+    "ALG1-VAR-ID",
+    "ALG1-VAR-MEANING",
+    "ALG1-EVAL-SUBST",
+    "ALG1-EXPR-RECOGNIZE",
+    "ALG1-EXPR-VS-EQN",
+    "ALG1-TERM-ID",
+    "ALG1-TRANS-ADD",
+    "ALG1-TRANS-SUB",
+    "ALG1-TRANS-MUL",
+    "ALG1-EVAL-1OP",
+    "ALG1-COEFF-CONST-ID",
+    "ALG1-TRANS-DIV",
+    "ALG1-TRANS-REVERSE",
+    "ALG1-EVAL-MULTIOP",
+    "ALG1-TRANS-MULTISTEP",
+    "ALG1-EVAL-NEGATIVE",
+    "ALG1-EVAL-MULTIVAR"
+   ],
+   "draw": [
+    {
+     "kp": "ALG1-VAR-ID",
+     "poolSize": 11,
+     "required": 5,
+     "unseenAvailable": 6,
+     "drawnUnseen": 5
+    },
+    {
+     "kp": "ALG1-VAR-MEANING",
+     "poolSize": 11,
+     "required": 5,
+     "unseenAvailable": 6,
+     "drawnUnseen": 5
+    },
+    {
+     "kp": "ALG1-EVAL-SUBST",
+     "poolSize": 11,
+     "required": 5,
+     "unseenAvailable": 6,
+     "drawnUnseen": 5
+    },
+    {
+     "kp": "ALG1-EXPR-RECOGNIZE",
+     "poolSize": 13,
+     "required": 6,
+     "unseenAvailable": 7,
+     "drawnUnseen": 6
+    },
+    {
+     "kp": "ALG1-EXPR-VS-EQN",
+     "poolSize": 5,
+     "required": 5,
+     "unseenAvailable": 0,
+     "drawnUnseen": 0
+    },
+    {
+     "kp": "ALG1-TERM-ID",
+     "poolSize": 11,
+     "required": 5,
+     "unseenAvailable": 6,
+     "drawnUnseen": 5
+    },
+    {
+     "kp": "ALG1-TRANS-ADD",
+     "poolSize": 11,
+     "required": 5,
+     "unseenAvailable": 6,
+     "drawnUnseen": 5
+    },
+    {
+     "kp": "ALG1-TRANS-SUB",
+     "poolSize": 13,
+     "required": 6,
+     "unseenAvailable": 7,
+     "drawnUnseen": 6
+    },
+    {
+     "kp": "ALG1-TRANS-MUL",
+     "poolSize": 11,
+     "required": 5,
+     "unseenAvailable": 6,
+     "drawnUnseen": 5
+    },
+    {
+     "kp": "ALG1-EVAL-1OP",
+     "poolSize": 13,
+     "required": 6,
+     "unseenAvailable": 7,
+     "drawnUnseen": 6
+    },
+    {
+     "kp": "ALG1-COEFF-CONST-ID",
+     "poolSize": 11,
+     "required": 5,
+     "unseenAvailable": 6,
+     "drawnUnseen": 5
+    },
+    {
+     "kp": "ALG1-TRANS-DIV",
+     "poolSize": 11,
+     "required": 5,
+     "unseenAvailable": 6,
+     "drawnUnseen": 5
+    },
+    {
+     "kp": "ALG1-TRANS-REVERSE",
+     "poolSize": 11,
+     "required": 5,
+     "unseenAvailable": 6,
+     "drawnUnseen": 5
+    },
+    {
+     "kp": "ALG1-EVAL-MULTIOP",
+     "poolSize": 13,
+     "required": 6,
+     "unseenAvailable": 7,
+     "drawnUnseen": 6
+    },
+    {
+     "kp": "ALG1-TRANS-MULTISTEP",
+     "poolSize": 11,
+     "required": 5,
+     "unseenAvailable": 6,
+     "drawnUnseen": 5
+    },
+    {
+     "kp": "ALG1-EVAL-NEGATIVE",
+     "poolSize": 13,
+     "required": 6,
+     "unseenAvailable": 7,
+     "drawnUnseen": 6
+    },
+    {
+     "kp": "ALG1-EVAL-MULTIVAR",
+     "poolSize": 11,
+     "required": 5,
+     "unseenAvailable": 6,
+     "drawnUnseen": 5
+    }
+   ],
+   "drawnIds": {
+    "ALG1-VAR-ID": [
+     "i-var-id-6",
+     "i-var-id-7",
+     "i-var-id-8",
+     "i-var-id-9",
+     "i-var-id-10"
+    ],
+    "ALG1-VAR-MEANING": [
+     "i-var-meaning-6",
+     "i-var-meaning-7",
+     "i-var-meaning-8",
+     "i-var-meaning-9",
+     "i-var-meaning-10"
+    ],
+    "ALG1-EVAL-SUBST": [
+     "i-eval-subst-6",
+     "i-eval-subst-7",
+     "i-eval-subst-8",
+     "i-eval-subst-9",
+     "i-eval-subst-10"
+    ],
+    "ALG1-EXPR-RECOGNIZE": [
+     "i-expr-recognize-7",
+     "i-expr-recognize-8",
+     "i-expr-recognize-9",
+     "i-expr-recognize-10",
+     "i-expr-recognize-11",
+     "i-expr-recognize-12"
+    ],
+    "ALG1-EXPR-VS-EQN": [
+     "i-expr-vs-eqn-1",
+     "i-expr-vs-eqn-2",
+     "i-expr-vs-eqn-3",
+     "i-expr-vs-eqn-4",
+     "i-expr-vs-eqn-5"
+    ],
+    "ALG1-TERM-ID": [
+     "i-term-id-6",
+     "i-term-id-7",
+     "i-term-id-8",
+     "i-term-id-9",
+     "i-term-id-10"
+    ],
+    "ALG1-TRANS-ADD": [
+     "i-trans-add-6",
+     "i-trans-add-7",
+     "i-trans-add-8",
+     "i-trans-add-9",
+     "i-trans-add-10"
+    ],
+    "ALG1-TRANS-SUB": [
+     "i-trans-sub-7",
+     "i-trans-sub-8",
+     "i-trans-sub-9",
+     "i-trans-sub-10",
+     "i-trans-sub-11",
+     "i-trans-sub-12"
+    ],
+    "ALG1-TRANS-MUL": [
+     "i-trans-mul-6",
+     "i-trans-mul-7",
+     "i-trans-mul-8",
+     "i-trans-mul-9",
+     "i-trans-mul-10"
+    ],
+    "ALG1-EVAL-1OP": [
+     "i-eval-1op-7",
+     "i-eval-1op-8",
+     "i-eval-1op-9",
+     "i-eval-1op-10",
+     "i-eval-1op-11",
+     "i-eval-1op-12"
+    ],
+    "ALG1-COEFF-CONST-ID": [
+     "i-coeff-const-id-6",
+     "i-coeff-const-id-7",
+     "i-coeff-const-id-8",
+     "i-coeff-const-id-9",
+     "i-coeff-const-id-10"
+    ],
+    "ALG1-TRANS-DIV": [
+     "i-trans-div-6",
+     "i-trans-div-7",
+     "i-trans-div-8",
+     "i-trans-div-9",
+     "i-trans-div-10"
+    ],
+    "ALG1-TRANS-REVERSE": [
+     "i-trans-reverse-6",
+     "i-trans-reverse-7",
+     "i-trans-reverse-8",
+     "i-trans-reverse-9",
+     "i-trans-reverse-10"
+    ],
+    "ALG1-EVAL-MULTIOP": [
+     "i-eval-multiop-7",
+     "i-eval-multiop-8",
+     "i-eval-multiop-9",
+     "i-eval-multiop-10",
+     "i-eval-multiop-11",
+     "i-eval-multiop-12"
+    ],
+    "ALG1-TRANS-MULTISTEP": [
+     "i-trans-multistep-6",
+     "i-trans-multistep-7",
+     "i-trans-multistep-8",
+     "i-trans-multistep-9",
+     "i-trans-multistep-10"
+    ],
+    "ALG1-EVAL-NEGATIVE": [
+     "i-eval-negative-7",
+     "i-eval-negative-8",
+     "i-eval-negative-9",
+     "i-eval-negative-10",
+     "i-eval-negative-11",
+     "i-eval-negative-12"
+    ],
+    "ALG1-EVAL-MULTIVAR": [
+     "i-eval-multivar-6",
+     "i-eval-multivar-7",
+     "i-eval-multivar-8",
+     "i-eval-multivar-9",
+     "i-eval-multivar-10"
+    ]
+   }
+  },
+  "pass2": {
+   "answered": 118,
+   "remedialServed": 90,
+   "notes": []
+  },
+  "failed2": [
+   "ALG1-VAR-ID",
+   "ALG1-VAR-MEANING",
+   "ALG1-EVAL-SUBST",
+   "ALG1-EXPR-RECOGNIZE",
+   "ALG1-EXPR-VS-EQN",
+   "ALG1-TERM-ID",
+   "ALG1-TRANS-ADD",
+   "ALG1-TRANS-SUB",
+   "ALG1-TRANS-MUL",
+   "ALG1-EVAL-1OP",
+   "ALG1-COEFF-CONST-ID",
+   "ALG1-TRANS-DIV",
+   "ALG1-TRANS-REVERSE",
+   "ALG1-EVAL-MULTIOP",
+   "ALG1-TRANS-MULTISTEP",
+   "ALG1-EVAL-NEGATIVE",
+   "ALG1-EVAL-MULTIVAR"
+  ],
+  "missScreen2": true,
+  "cycle2": {
+   "cycle": 2,
+   "kps": [
+    "ALG1-VAR-ID",
+    "ALG1-VAR-MEANING",
+    "ALG1-EVAL-SUBST",
+    "ALG1-EXPR-RECOGNIZE",
+    "ALG1-EXPR-VS-EQN",
+    "ALG1-TERM-ID",
+    "ALG1-TRANS-ADD",
+    "ALG1-TRANS-SUB",
+    "ALG1-TRANS-MUL",
+    "ALG1-EVAL-1OP",
+    "ALG1-COEFF-CONST-ID",
+    "ALG1-TRANS-DIV",
+    "ALG1-TRANS-REVERSE",
+    "ALG1-EVAL-MULTIOP",
+    "ALG1-TRANS-MULTISTEP",
+    "ALG1-EVAL-NEGATIVE",
+    "ALG1-EVAL-MULTIVAR"
+   ],
+   "draw": [
+    {
+     "kp": "ALG1-VAR-ID",
+     "poolSize": 11,
+     "required": 5,
+     "unseenAvailable": 1,
+     "drawnUnseen": 1
+    },
+    {
+     "kp": "ALG1-VAR-MEANING",
+     "poolSize": 11,
+     "required": 5,
+     "unseenAvailable": 1,
+     "drawnUnseen": 1
+    },
+    {
+     "kp": "ALG1-EVAL-SUBST",
+     "poolSize": 11,
+     "required": 5,
+     "unseenAvailable": 1,
+     "drawnUnseen": 1
+    },
+    {
+     "kp": "ALG1-EXPR-RECOGNIZE",
+     "poolSize": 13,
+     "required": 6,
+     "unseenAvailable": 1,
+     "drawnUnseen": 1
+    },
+    {
+     "kp": "ALG1-EXPR-VS-EQN",
+     "poolSize": 5,
+     "required": 5,
+     "unseenAvailable": 0,
+     "drawnUnseen": 0
+    },
+    {
+     "kp": "ALG1-TERM-ID",
+     "poolSize": 11,
+     "required": 5,
+     "unseenAvailable": 1,
+     "drawnUnseen": 1
+    },
+    {
+     "kp": "ALG1-TRANS-ADD",
+     "poolSize": 11,
+     "required": 5,
+     "unseenAvailable": 1,
+     "drawnUnseen": 1
+    },
+    {
+     "kp": "ALG1-TRANS-SUB",
+     "poolSize": 13,
+     "required": 6,
+     "unseenAvailable": 1,
+     "drawnUnseen": 1
+    },
+    {
+     "kp": "ALG1-TRANS-MUL",
+     "poolSize": 11,
+     "required": 5,
+     "unseenAvailable": 1,
+     "drawnUnseen": 1
+    },
+    {
+     "kp": "ALG1-EVAL-1OP",
+     "poolSize": 13,
+     "required": 6,
+     "unseenAvailable": 1,
+     "drawnUnseen": 1
+    },
+    {
+     "kp": "ALG1-COEFF-CONST-ID",
+     "poolSize": 11,
+     "required": 5,
+     "unseenAvailable": 1,
+     "drawnUnseen": 1
+    },
+    {
+     "kp": "ALG1-TRANS-DIV",
+     "poolSize": 11,
+     "required": 5,
+     "unseenAvailable": 1,
+     "drawnUnseen": 1
+    },
+    {
+     "kp": "ALG1-TRANS-REVERSE",
+     "poolSize": 11,
+     "required": 5,
+     "unseenAvailable": 1,
+     "drawnUnseen": 1
+    },
+    {
+     "kp": "ALG1-EVAL-MULTIOP",
+     "poolSize": 13,
+     "required": 6,
+     "unseenAvailable": 1,
+     "drawnUnseen": 1
+    },
+    {
+     "kp": "ALG1-TRANS-MULTISTEP",
+     "poolSize": 11,
+     "required": 5,
+     "unseenAvailable": 1,
+     "drawnUnseen": 1
+    },
+    {
+     "kp": "ALG1-EVAL-NEGATIVE",
+     "poolSize": 13,
+     "required": 6,
+     "unseenAvailable": 1,
+     "drawnUnseen": 1
+    },
+    {
+     "kp": "ALG1-EVAL-MULTIVAR",
+     "poolSize": 11,
+     "required": 5,
+     "unseenAvailable": 1,
+     "drawnUnseen": 1
+    }
+   ],
+   "drawnIds": {
+    "ALG1-VAR-ID": [
+     "i-var-id-11",
+     "i-var-id-1",
+     "i-var-id-2",
+     "i-var-id-3",
+     "i-var-id-4"
+    ],
+    "ALG1-VAR-MEANING": [
+     "i-var-meaning-11",
+     "i-var-meaning-1",
+     "i-var-meaning-2",
+     "i-var-meaning-3",
+     "i-var-meaning-4"
+    ],
+    "ALG1-EVAL-SUBST": [
+     "i-eval-subst-11",
+     "i-eval-subst-1",
+     "i-eval-subst-2",
+     "i-eval-subst-3",
+     "i-eval-subst-4"
+    ],
+    "ALG1-EXPR-RECOGNIZE": [
+     "i-expr-recognize-13",
+     "i-expr-recognize-1",
+     "i-expr-recognize-2",
+     "i-expr-recognize-3",
+     "i-expr-recognize-4",
+     "i-expr-recognize-5"
+    ],
+    "ALG1-EXPR-VS-EQN": [
+     "i-expr-vs-eqn-1",
+     "i-expr-vs-eqn-2",
+     "i-expr-vs-eqn-3",
+     "i-expr-vs-eqn-4",
+     "i-expr-vs-eqn-5"
+    ],
+    "ALG1-TERM-ID": [
+     "i-term-id-11",
+     "i-term-id-1",
+     "i-term-id-2",
+     "i-term-id-3",
+     "i-term-id-4"
+    ],
+    "ALG1-TRANS-ADD": [
+     "i-trans-add-11",
+     "i-trans-add-1",
+     "i-trans-add-2",
+     "i-trans-add-3",
+     "i-trans-add-4"
+    ],
+    "ALG1-TRANS-SUB": [
+     "i-trans-sub-13",
+     "i-trans-sub-1",
+     "i-trans-sub-2",
+     "i-trans-sub-3",
+     "i-trans-sub-4",
+     "i-trans-sub-5"
+    ],
+    "ALG1-TRANS-MUL": [
+     "i-trans-mul-11",
+     "i-trans-mul-1",
+     "i-trans-mul-2",
+     "i-trans-mul-3",
+     "i-trans-mul-4"
+    ],
+    "ALG1-EVAL-1OP": [
+     "i-eval-1op-13",
+     "i-eval-1op-1",
+     "i-eval-1op-2",
+     "i-eval-1op-3",
+     "i-eval-1op-4",
+     "i-eval-1op-5"
+    ],
+    "ALG1-COEFF-CONST-ID": [
+     "i-coeff-const-id-11",
+     "i-coeff-const-id-1",
+     "i-coeff-const-id-2",
+     "i-coeff-const-id-3",
+     "i-coeff-const-id-4"
+    ],
+    "ALG1-TRANS-DIV": [
+     "i-trans-div-11",
+     "i-trans-div-1",
+     "i-trans-div-2",
+     "i-trans-div-3",
+     "i-trans-div-4"
+    ],
+    "ALG1-TRANS-REVERSE": [
+     "i-trans-reverse-11",
+     "i-trans-reverse-1",
+     "i-trans-reverse-2",
+     "i-trans-reverse-3",
+     "i-trans-reverse-4"
+    ],
+    "ALG1-EVAL-MULTIOP": [
+     "i-eval-multiop-13",
+     "i-eval-multiop-1",
+     "i-eval-multiop-2",
+     "i-eval-multiop-3",
+     "i-eval-multiop-4",
+     "i-eval-multiop-5"
+    ],
+    "ALG1-TRANS-MULTISTEP": [
+     "i-trans-multistep-11",
+     "i-trans-multistep-1",
+     "i-trans-multistep-2",
+     "i-trans-multistep-3",
+     "i-trans-multistep-4"
+    ],
+    "ALG1-EVAL-NEGATIVE": [
+     "i-eval-negative-13",
+     "i-eval-negative-1",
+     "i-eval-negative-2",
+     "i-eval-negative-3",
+     "i-eval-negative-4",
+     "i-eval-negative-5"
+    ],
+    "ALG1-EVAL-MULTIVAR": [
+     "i-eval-multivar-11",
+     "i-eval-multivar-1",
+     "i-eval-multivar-2",
+     "i-eval-multivar-3",
+     "i-eval-multivar-4"
+    ]
+   }
+  },
+  "poolSizes": {
+   "ALG1-VAR-ID": 11,
+   "ALG1-VAR-MEANING": 11,
+   "ALG1-EXPR-RECOGNIZE": 13,
+   "ALG1-EXPR-VS-EQN": 5,
+   "ALG1-TERM-ID": 11,
+   "ALG1-COEFF-CONST-ID": 11,
+   "ALG1-TRANS-ADD": 11,
+   "ALG1-TRANS-SUB": 13,
+   "ALG1-TRANS-MUL": 11,
+   "ALG1-TRANS-DIV": 11,
+   "ALG1-TRANS-MULTISTEP": 11,
+   "ALG1-TRANS-REVERSE": 11,
+   "ALG1-EVAL-SUBST": 11,
+   "ALG1-EVAL-1OP": 13,
+   "ALG1-EVAL-MULTIOP": 13,
+   "ALG1-EVAL-NEGATIVE": 13,
+   "ALG1-EVAL-MULTIVAR": 11
+  },
+  "required": {
+   "ALG1-VAR-ID": {
+    "itemsRequired": 5,
+    "correctRequired": 4
+   },
+   "ALG1-VAR-MEANING": {
+    "itemsRequired": 5,
+    "correctRequired": 4
+   },
+   "ALG1-EXPR-RECOGNIZE": {
+    "itemsRequired": 6,
+    "correctRequired": 5
+   },
+   "ALG1-EXPR-VS-EQN": {
+    "itemsRequired": 5,
+    "correctRequired": 4
+   },
+   "ALG1-TERM-ID": {
+    "itemsRequired": 5,
+    "correctRequired": 4
+   },
+   "ALG1-COEFF-CONST-ID": {
+    "itemsRequired": 5,
+    "correctRequired": 4
+   },
+   "ALG1-TRANS-ADD": {
+    "itemsRequired": 5,
+    "correctRequired": 4
+   },
+   "ALG1-TRANS-SUB": {
+    "itemsRequired": 6,
+    "correctRequired": 5
+   },
+   "ALG1-TRANS-MUL": {
+    "itemsRequired": 5,
+    "correctRequired": 4
+   },
+   "ALG1-TRANS-DIV": {
+    "itemsRequired": 5,
+    "correctRequired": 4
+   },
+   "ALG1-TRANS-MULTISTEP": {
+    "itemsRequired": 5,
+    "correctRequired": 4
+   },
+   "ALG1-TRANS-REVERSE": {
+    "itemsRequired": 5,
+    "correctRequired": 4
+   },
+   "ALG1-EVAL-SUBST": {
+    "itemsRequired": 5,
+    "correctRequired": 5
+   },
+   "ALG1-EVAL-1OP": {
+    "itemsRequired": 6,
+    "correctRequired": 5
+   },
+   "ALG1-EVAL-MULTIOP": {
+    "itemsRequired": 6,
+    "correctRequired": 5
+   },
+   "ALG1-EVAL-NEGATIVE": {
+    "itemsRequired": 6,
+    "correctRequired": 5
+   },
+   "ALG1-EVAL-MULTIVAR": {
+    "itemsRequired": 5,
+    "correctRequired": 4
+   }
+  }
+ },
+ "C": {
+  "pass1": {
+   "answered": 124,
+   "served": 90,
+   "notes": [],
+   "gradedWrong": [],
+   "gradedRight": []
+  },
+  "seenAfterPass1": 124,
+  "failed1": [
+   "ALG1-VAR-ID",
+   "ALG1-EXPR-VS-EQN",
+   "ALG1-EVAL-NEGATIVE"
+  ],
+  "missScreen": true,
+  "cycle1": {
+   "cycle": 1,
+   "kps": [
+    "ALG1-VAR-ID",
+    "ALG1-EXPR-VS-EQN",
+    "ALG1-EVAL-NEGATIVE"
+   ],
+   "draw": [
+    {
+     "kp": "ALG1-VAR-ID",
+     "poolSize": 11,
+     "required": 5,
+     "unseenAvailable": 6,
+     "drawnUnseen": 5
+    },
+    {
+     "kp": "ALG1-EXPR-VS-EQN",
+     "poolSize": 5,
+     "required": 5,
+     "unseenAvailable": 0,
+     "drawnUnseen": 0
+    },
+    {
+     "kp": "ALG1-EVAL-NEGATIVE",
+     "poolSize": 13,
+     "required": 6,
+     "unseenAvailable": 7,
+     "drawnUnseen": 6
+    }
+   ],
+   "drawnIds": {
+    "ALG1-VAR-ID": [
+     "i-var-id-6",
+     "i-var-id-7",
+     "i-var-id-8",
+     "i-var-id-9",
+     "i-var-id-10"
+    ],
+    "ALG1-EXPR-VS-EQN": [
+     "i-expr-vs-eqn-1",
+     "i-expr-vs-eqn-2",
+     "i-expr-vs-eqn-3",
+     "i-expr-vs-eqn-4",
+     "i-expr-vs-eqn-5"
+    ],
+    "ALG1-EVAL-NEGATIVE": [
+     "i-eval-negative-7",
+     "i-eval-negative-8",
+     "i-eval-negative-9",
+     "i-eval-negative-10",
+     "i-eval-negative-11",
+     "i-eval-negative-12"
+    ]
+   }
+  },
+  "pass2": {
+   "answered": 22,
+   "remedialServed": 16,
+   "notes": []
+  },
+  "failed2": [
+   "ALG1-VAR-ID",
+   "ALG1-EXPR-VS-EQN",
+   "ALG1-EVAL-NEGATIVE"
+  ],
+  "missScreen2": true,
+  "cycle2": {
+   "cycle": 2,
+   "kps": [
+    "ALG1-VAR-ID",
+    "ALG1-EXPR-VS-EQN",
+    "ALG1-EVAL-NEGATIVE"
+   ],
+   "draw": [
+    {
+     "kp": "ALG1-VAR-ID",
+     "poolSize": 11,
+     "required": 5,
+     "unseenAvailable": 1,
+     "drawnUnseen": 1
+    },
+    {
+     "kp": "ALG1-EXPR-VS-EQN",
+     "poolSize": 5,
+     "required": 5,
+     "unseenAvailable": 0,
+     "drawnUnseen": 0
+    },
+    {
+     "kp": "ALG1-EVAL-NEGATIVE",
+     "poolSize": 13,
+     "required": 6,
+     "unseenAvailable": 1,
+     "drawnUnseen": 1
+    }
+   ],
+   "drawnIds": {
+    "ALG1-VAR-ID": [
+     "i-var-id-11",
+     "i-var-id-1",
+     "i-var-id-2",
+     "i-var-id-3",
+     "i-var-id-4"
+    ],
+    "ALG1-EXPR-VS-EQN": [
+     "i-expr-vs-eqn-1",
+     "i-expr-vs-eqn-2",
+     "i-expr-vs-eqn-3",
+     "i-expr-vs-eqn-4",
+     "i-expr-vs-eqn-5"
+    ],
+    "ALG1-EVAL-NEGATIVE": [
+     "i-eval-negative-13",
+     "i-eval-negative-1",
+     "i-eval-negative-2",
+     "i-eval-negative-3",
+     "i-eval-negative-4",
+     "i-eval-negative-5"
+    ]
+   }
+  },
+  "poolSizes": {
+   "ALG1-VAR-ID": 11,
+   "ALG1-VAR-MEANING": 11,
+   "ALG1-EXPR-RECOGNIZE": 13,
+   "ALG1-EXPR-VS-EQN": 5,
+   "ALG1-TERM-ID": 11,
+   "ALG1-COEFF-CONST-ID": 11,
+   "ALG1-TRANS-ADD": 11,
+   "ALG1-TRANS-SUB": 13,
+   "ALG1-TRANS-MUL": 11,
+   "ALG1-TRANS-DIV": 11,
+   "ALG1-TRANS-MULTISTEP": 11,
+   "ALG1-TRANS-REVERSE": 11,
+   "ALG1-EVAL-SUBST": 11,
+   "ALG1-EVAL-1OP": 13,
+   "ALG1-EVAL-MULTIOP": 13,
+   "ALG1-EVAL-NEGATIVE": 13,
+   "ALG1-EVAL-MULTIVAR": 11
+  },
+  "required": {
+   "ALG1-VAR-ID": {
+    "itemsRequired": 5,
+    "correctRequired": 4
+   },
+   "ALG1-VAR-MEANING": {
+    "itemsRequired": 5,
+    "correctRequired": 4
+   },
+   "ALG1-EXPR-RECOGNIZE": {
+    "itemsRequired": 6,
+    "correctRequired": 5
+   },
+   "ALG1-EXPR-VS-EQN": {
+    "itemsRequired": 5,
+    "correctRequired": 4
+   },
+   "ALG1-TERM-ID": {
+    "itemsRequired": 5,
+    "correctRequired": 4
+   },
+   "ALG1-COEFF-CONST-ID": {
+    "itemsRequired": 5,
+    "correctRequired": 4
+   },
+   "ALG1-TRANS-ADD": {
+    "itemsRequired": 5,
+    "correctRequired": 4
+   },
+   "ALG1-TRANS-SUB": {
+    "itemsRequired": 6,
+    "correctRequired": 5
+   },
+   "ALG1-TRANS-MUL": {
+    "itemsRequired": 5,
+    "correctRequired": 4
+   },
+   "ALG1-TRANS-DIV": {
+    "itemsRequired": 5,
+    "correctRequired": 4
+   },
+   "ALG1-TRANS-MULTISTEP": {
+    "itemsRequired": 5,
+    "correctRequired": 4
+   },
+   "ALG1-TRANS-REVERSE": {
+    "itemsRequired": 5,
+    "correctRequired": 4
+   },
+   "ALG1-EVAL-SUBST": {
+    "itemsRequired": 5,
+    "correctRequired": 5
+   },
+   "ALG1-EVAL-1OP": {
+    "itemsRequired": 6,
+    "correctRequired": 5
+   },
+   "ALG1-EVAL-MULTIOP": {
+    "itemsRequired": 6,
+    "correctRequired": 5
+   },
+   "ALG1-EVAL-NEGATIVE": {
+    "itemsRequired": 6,
+    "correctRequired": 5
+   },
+   "ALG1-EVAL-MULTIVAR": {
+    "itemsRequired": 5,
+    "correctRequired": 4
+   }
+  }
+ }
+}

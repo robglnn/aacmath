@@ -1,0 +1,51 @@
+
+=========== SCENARIO A: partial miss (5 KPs) [en] ===========
+pass 1: answered 124, step-08 served 90, distinct items seen 124
+miss screen shown: true   failed KPs (5): ALG1-VAR-ID, ALG1-EXPR-RECOGNIZE, ALG1-EXPR-VS-EQN, ALG1-TRANS-MULTISTEP, ALG1-EVAL-NEGATIVE
+  --- REMEDIAL CYCLE 1 draw accounting (runtime's own numbers) ---
+  KP                          pool  req  unseenAvailable  drawnUnseen  fullyUnseen
+  ALG1-VAR-ID                  11    5                6            5   yes
+  ALG1-EXPR-RECOGNIZE          13    6                7            6   yes
+  ALG1-EXPR-VS-EQN              5    5                0            0   NO
+  ALG1-TRANS-MULTISTEP         11    5                6            5   yes
+  ALG1-EVAL-NEGATIVE           13    6                7            6   yes
+  KPs that could NOT draw a fully unseen set: 1/5
+
+pass 2 (remedial answered all-wrong): answered 36, remedial-independent served 27
+failed KPs after remedial (5): ALG1-VAR-ID, ALG1-EXPR-RECOGNIZE, ALG1-EXPR-VS-EQN, ALG1-TRANS-MULTISTEP, ALG1-EVAL-NEGATIVE
+  --- REMEDIAL CYCLE 2 draw accounting (runtime's own numbers) ---
+  KP                          pool  req  unseenAvailable  drawnUnseen  fullyUnseen
+  ALG1-VAR-ID                  11    5                1            1   NO
+  ALG1-EXPR-RECOGNIZE          13    6                1            1   NO
+  ALG1-EXPR-VS-EQN              5    5                0            0   NO
+  ALG1-TRANS-MULTISTEP         11    5                1            1   NO
+  ALG1-EVAL-NEGATIVE           13    6                1            1   NO
+  KPs that could NOT draw a fully unseen set: 5/5
+
+=========== SCENARIO B: total miss (all step-08 wrong) [en] ===========
+pass 1: answered 128, step-08 served 90, distinct items seen 128
+miss screen shown: false   failed KPs (0): 
+  (no remedial cycle)
+  (no remedial cycle)
+
+=========== SCENARIO C: partial miss (es) [es] ===========
+pass 1: answered 124, step-08 served 90, distinct items seen 124
+miss screen shown: true   failed KPs (3): ALG1-VAR-ID, ALG1-EXPR-VS-EQN, ALG1-EVAL-NEGATIVE
+  --- REMEDIAL CYCLE 1 draw accounting (runtime's own numbers) ---
+  KP                          pool  req  unseenAvailable  drawnUnseen  fullyUnseen
+  ALG1-VAR-ID                  11    5                6            5   yes
+  ALG1-EXPR-VS-EQN              5    5                0            0   NO
+  ALG1-EVAL-NEGATIVE           13    6                7            6   yes
+  KPs that could NOT draw a fully unseen set: 1/3
+
+pass 2 (remedial answered all-wrong): answered 22, remedial-independent served 16
+failed KPs after remedial (3): ALG1-VAR-ID, ALG1-EXPR-VS-EQN, ALG1-EVAL-NEGATIVE
+  --- REMEDIAL CYCLE 2 draw accounting (runtime's own numbers) ---
+  KP                          pool  req  unseenAvailable  drawnUnseen  fullyUnseen
+  ALG1-VAR-ID                  11    5                1            1   NO
+  ALG1-EXPR-VS-EQN              5    5                0            0   NO
+  ALG1-EVAL-NEGATIVE           13    6                1            1   NO
+  KPs that could NOT draw a fully unseen set: 3/3
+
+PROBLEMS: 0
+REMEDIAL DRAW: PASS

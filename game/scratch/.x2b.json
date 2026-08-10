@@ -1,0 +1,208 @@
+{
+  "errors": [],
+  "baseline": {
+    "colliders": 189
+  },
+  "A_walls": {
+    "attempts": 12,
+    "placed": 1,
+    "insideRing": 1,
+    "rayHitable": 1,
+    "sample": [
+      {
+        "phi": 0,
+        "from": {
+          "lx": 0,
+          "lz": 80
+        },
+        "yaw": -2.356194490192345,
+        "pitch": -0.75,
+        "standGround": 0.55,
+        "type": "wall",
+        "y": 2.05,
+        "lx": 0,
+        "lz": 80.61,
+        "r": 10.61,
+        "boxTop": 3.13,
+        "meshTop": 3.334,
+        "scale": 0.856,
+        "rayHitable": true
+      }
+    ]
+  },
+  "A_boxVsMesh_after_popin": {
+    "n": 1,
+    "desynced": 0,
+    "sample": [
+      {
+        "type": "wall",
+        "y": 2.05,
+        "lx": 0,
+        "lz": 80.61,
+        "r": 10.61,
+        "boxTop": 3.55,
+        "meshTop": 3.55,
+        "scale": 1,
+        "rayHitable": true
+      }
+    ]
+  },
+  "B_piece_top_is_floor": {
+    "tested": 1,
+    "aboveDeck": 1,
+    "sample": [
+      {
+        "phi": 0,
+        "meshTop": 3.334,
+        "groundProbe": 3.55,
+        "deck": 0.55
+      }
+    ]
+  },
+  "C_direct_mantle_onto_placed_wall": {
+    "hits": 4,
+    "maxLedgeY": 4.65,
+    "sample": [
+      {
+        "phi": 0,
+        "back": 0.7,
+        "y": 3.55,
+        "step": 1.1
+      },
+      {
+        "phi": 0,
+        "back": 0.7,
+        "y": 3.55,
+        "step": 0.6
+      },
+      {
+        "phi": 0,
+        "back": 0.9,
+        "y": 3.55,
+        "step": 1.1
+      },
+      {
+        "phi": 0,
+        "back": 0.9,
+        "y": 3.55,
+        "step": 0.6
+      }
+    ]
+  },
+  "D_physics_into_wall": {
+    "runs": 3,
+    "totalMantles": 0,
+    "runsWithMantle": 0,
+    "escapes": 0,
+    "respawns": 0,
+    "maxY": 3.59,
+    "minY": 1.85,
+    "mantleSamples": [],
+    "sample": [
+      {
+        "phi": 0,
+        "mode": "sprint",
+        "wallR": 10.61,
+        "wallTop": 3.334,
+        "mantles": 0,
+        "respawns": 0,
+        "lastM": null,
+        "minY": 1.85,
+        "maxY": 2.3,
+        "maxR": 10.13,
+        "escaped": null,
+        "end": [
+          -2.3,
+          1.85,
+          79.9
+        ]
+      },
+      {
+        "phi": 0,
+        "mode": "sprint+jump",
+        "wallR": 10.61,
+        "wallTop": 3.334,
+        "mantles": 0,
+        "respawns": 0,
+        "lastM": null,
+        "minY": 1.85,
+        "maxY": 3.59,
+        "maxR": 10.13,
+        "escaped": null,
+        "end": [
+          -2.3,
+          1.95,
+          79.9
+        ]
+      },
+      {
+        "phi": 0,
+        "mode": "slide+jump",
+        "wallR": 10.61,
+        "wallTop": 3.334,
+        "mantles": 0,
+        "respawns": 0,
+        "lastM": null,
+        "minY": 1.85,
+        "maxY": 3.59,
+        "maxR": 10.13,
+        "escaped": null,
+        "end": [
+          -2.3,
+          1.95,
+          79.9
+        ]
+      }
+    ]
+  },
+  "E_from_wall_top": {
+    "runs": 2,
+    "escapes": 0,
+    "respawns": 0,
+    "fell": 0,
+    "maxR": 10.13,
+    "worst": [],
+    "sample": [
+      {
+        "phi": 0,
+        "mode": "sprint",
+        "top": 3.334,
+        "wallR": 10.61,
+        "mantles": 0,
+        "respawns": 0,
+        "lastM": null,
+        "minY": 1.85,
+        "maxY": 4.63,
+        "maxR": 10.13,
+        "escaped": null,
+        "end": [
+          -2.3,
+          1.85,
+          79.9
+        ]
+      },
+      {
+        "phi": 0,
+        "mode": "sprint+jump",
+        "top": 3.334,
+        "wallR": 10.61,
+        "mantles": 0,
+        "respawns": 0,
+        "lastM": null,
+        "minY": 1.85,
+        "maxY": 5.92,
+        "maxR": 10.13,
+        "escaped": null,
+        "end": [
+          -2.3,
+          3.14,
+          79.9
+        ]
+      }
+    ]
+  },
+  "final": {
+    "colliders": 190,
+    "placed": 1
+  }
+}

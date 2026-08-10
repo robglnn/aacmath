@@ -1,0 +1,312 @@
+{
+  "errors": [],
+  "A_clicks": {
+    "total": 3840,
+    "placed": 72,
+    "buried": 0,
+    "buriedPct": 0,
+    "byWhere": {
+      "deck": {
+        "clicks": 1536,
+        "placed": 40,
+        "buried": 0,
+        "vertAim": 80,
+        "vertPlaced": 40,
+        "vertBuried": 0
+      },
+      "court": {
+        "clicks": 768,
+        "placed": 16,
+        "buried": 0,
+        "vertAim": 16,
+        "vertPlaced": 16,
+        "vertBuried": 0
+      },
+      "causeway": {
+        "clicks": 768,
+        "placed": 4,
+        "buried": 0,
+        "vertAim": 60,
+        "vertPlaced": 4,
+        "vertBuried": 0
+      },
+      "plaza": {
+        "clicks": 768,
+        "placed": 12,
+        "buried": 0,
+        "vertAim": 12,
+        "vertPlaced": 12,
+        "vertBuried": 0
+      }
+    },
+    "byType": {
+      "wall": {
+        "placed": 18,
+        "buried": 0
+      },
+      "floor": {
+        "placed": 18,
+        "buried": 0
+      },
+      "ramp": {
+        "placed": 18,
+        "buried": 0
+      },
+      "roof": {
+        "placed": 18,
+        "buried": 0
+      }
+    },
+    "buriedSample": []
+  },
+  "B_slot_consumption": {
+    "stances": 96,
+    "totalClicks": 384,
+    "totalPlaced": 8,
+    "totalRefused": 376,
+    "stancesWhereOnly1of4Placed": 0,
+    "sample": [
+      {
+        "where": "deck",
+        "yaw": 0,
+        "pitch": -0.5,
+        "placed": 0,
+        "refused": 4,
+        "tops": []
+      },
+      {
+        "where": "deck",
+        "yaw": 0,
+        "pitch": -0.9,
+        "placed": 4,
+        "refused": 0,
+        "tops": [
+          0.66,
+          0.77,
+          0.88,
+          0.99
+        ]
+      },
+      {
+        "where": "deck",
+        "yaw": 1.57,
+        "pitch": -0.5,
+        "placed": 0,
+        "refused": 4,
+        "tops": []
+      },
+      {
+        "where": "deck",
+        "yaw": 1.57,
+        "pitch": -0.9,
+        "placed": 4,
+        "refused": 0,
+        "tops": [
+          0.66,
+          0.77,
+          0.88,
+          0.99
+        ]
+      },
+      {
+        "where": "deck",
+        "yaw": 2.4,
+        "pitch": -0.5,
+        "placed": 0,
+        "refused": 4,
+        "tops": []
+      },
+      {
+        "where": "deck",
+        "yaw": 2.4,
+        "pitch": -0.9,
+        "placed": 0,
+        "refused": 4,
+        "tops": []
+      }
+    ]
+  },
+  "C_guard": {
+    "cellsFound": 16,
+    "cellsTested": 10,
+    "aimRowsWithGhost": 24,
+    "refusedAsBuried": 24,
+    "buriedTargetsThatStillPlaced": 0,
+    "cellStillUsableAfterRefusal": 24,
+    "cellLostAfterRefusal": 0,
+    "sample": [
+      {
+        "pitch": -0.4,
+        "stand": 1,
+        "ghost": true,
+        "valid": false,
+        "reason": "buried",
+        "target": [
+          -54,
+          0.55,
+          -54
+        ],
+        "floorTop": 0.66,
+        "columnTop": 1,
+        "placed": false,
+        "cellStillUsable": true,
+        "replacementTop": 3.55
+      },
+      {
+        "pitch": -0.6,
+        "stand": 1,
+        "ghost": true,
+        "valid": false,
+        "reason": "buried",
+        "target": [
+          -54,
+          0.55,
+          -54
+        ],
+        "floorTop": 0.66,
+        "columnTop": 1,
+        "placed": false,
+        "cellStillUsable": true,
+        "replacementTop": 3.55
+      },
+      {
+        "pitch": -0.8,
+        "stand": 1,
+        "ghost": true,
+        "valid": false,
+        "reason": "buried",
+        "target": [
+          -54,
+          0.55,
+          -54
+        ],
+        "floorTop": 0.66,
+        "columnTop": 1,
+        "placed": false,
+        "cellStillUsable": true,
+        "replacementTop": 3.55
+      },
+      {
+        "pitch": -1,
+        "stand": 1,
+        "ghost": true,
+        "valid": false,
+        "reason": "buried",
+        "target": [
+          -54,
+          0.55,
+          -54
+        ],
+        "floorTop": 0.66,
+        "columnTop": 1,
+        "placed": false,
+        "cellStillUsable": true,
+        "replacementTop": 3.55
+      }
+    ],
+    "anySample": [
+      {
+        "pitch": -0.2,
+        "stand": 1,
+        "ghost": false,
+        "valid": false,
+        "reason": "no-target",
+        "target": [
+          -60,
+          0.55,
+          -57
+        ],
+        "floorTop": 0.66,
+        "columnTop": 0.55,
+        "placed": false
+      },
+      {
+        "pitch": -0.4,
+        "stand": 1,
+        "ghost": false,
+        "valid": false,
+        "reason": "no-target",
+        "target": [
+          -60,
+          0.55,
+          -57
+        ],
+        "floorTop": 0.66,
+        "columnTop": 0.55,
+        "placed": false
+      },
+      {
+        "pitch": -0.6,
+        "stand": 1,
+        "ghost": false,
+        "valid": false,
+        "reason": "no-target",
+        "target": [
+          -60,
+          0.55,
+          -57
+        ],
+        "floorTop": 0.66,
+        "columnTop": 0.55,
+        "placed": false
+      },
+      {
+        "pitch": -0.8,
+        "stand": 1,
+        "ghost": false,
+        "valid": false,
+        "reason": "no-target",
+        "target": [
+          -60,
+          0.55,
+          -57
+        ],
+        "floorTop": 0.66,
+        "columnTop": 0.55,
+        "placed": false
+      }
+    ]
+  },
+  "D_guard_cost": {
+    "cellsInRing": 76,
+    "floorRefusedCells": 16,
+    "wallRefusedCells": 0,
+    "tallest": 1,
+    "sampleTall": [
+      {
+        "x": -54,
+        "z": -54,
+        "top": 1
+      },
+      {
+        "x": -54,
+        "z": -51,
+        "top": 1
+      },
+      {
+        "x": -54,
+        "z": -48,
+        "top": 1
+      },
+      {
+        "x": -54,
+        "z": -45,
+        "top": 1
+      },
+      {
+        "x": -51,
+        "z": -54,
+        "top": 1
+      },
+      {
+        "x": -51,
+        "z": -51,
+        "top": 1
+      }
+    ]
+  },
+  "final": {
+    "placed": 0,
+    "colliders": 189
+  }
+}

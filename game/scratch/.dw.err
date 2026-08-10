@@ -1,0 +1,14 @@
+(node:43888) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+page.evaluate: Execution context was destroyed, most likely because of a navigation.
+    at walk [90m(C:\dev\math\aacmath\game\[39mscratch\district_walk.mjs:63:10[90m)[39m
+    at [90mC:\dev\math\aacmath\game\[39mscratch\district_walk.mjs:167:51 {
+  log: [],
+  name: [32m'Error'[39m
+}
+
+Node.js v24.11.0

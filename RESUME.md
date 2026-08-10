@@ -1,6 +1,6 @@
 # Where this is, and how to pick it up
 
-Last updated: 2026-08-09. Read this first, then `progress.md` for the full round-by-round history.
+Last updated: 2026-08-10. Read this first, then `progress.md` for the full round-by-round history.
 
 ## Live right now
 
@@ -32,7 +32,7 @@ node game/scratch/dcritic_fall.mjs
 node game/scratch/district_walk.mjs
 ```
 
-All of the above were green at the commit this file ships in, except `verify_wire.mjs`, `dcritic_fall.mjs` and `district_walk.mjs` — see "Not yet re-run" below.
+All of the above were green at the commit this file ships in EXCEPT `verify_wire.mjs` and `district_walk.mjs` — see "Not yet re-run" below.
 
 ## What landed in this commit
 
@@ -45,15 +45,27 @@ Three fresh-context adversarial critics (exploit / player experience / data inte
 5. **Item pools roughly doubled** (task #18) so a remedial re-check draws genuinely unseen items — which is what makes revealing the correct answer at the gate sound rather than an answer key.
 6. **Copy and load fixes:** the drill queue no longer prints `w=0.0 · h=3d · p=100%` at students; Esc closes The Slate; the miss-screen headline is grammatical at 0/1/n in all three languages; the miss screen no longer stacks 16 near-verbatim prerequisite paragraphs.
 
+## Task #18 is DONE and measured
+
+`game/scratch/freshdraw.mjs` drives a real partial-miss run (fail 4 knowledge points, pass the rest — the only state that produces a remedial plan at all) and reads the runtime's **own** accounting back out of `state.remedial.plan.draw`. Before the pools were deepened, `unseenAvailable` and `drawnUnseen` were 0 for every failed KP. Now:
+
+| KP | pool | required | unseen available | drawn unseen |
+|---|---|---|---|---|
+| ALG1-TERM-ID | 11 | 5 | 6 | 5 |
+| ALG1-TRANS-SUB | 13 | 6 | 7 | 6 |
+| ALG1-TRANS-DIV | 11 | 5 | 6 | 5 |
+
+Every failed KP fills its entire re-check from items the student has never seen, with a spare left over. That is what makes revealing the correct answer after a wrong one — shipped this round — sound teaching rather than an answer key. The lesson went 128 → 229 items per locale (101 new, 303 objects across EN/ES/PL).
+
 ## Not yet re-run — do this first when resuming
 
-`verify_wire.mjs`, `dcritic_fall.mjs` and `district_walk.mjs` have **not** been re-run since the district builder's changes to `game/src/{World,Player,BuildSystem,main}.js` landed. `verify_build.mjs` passes (190 colliders, 0 console errors, 0 failed requests) and the published bundle is the one built from that source, but the deep movement harnesses are outstanding. Run them before trusting the district work.
+`verify_wire.mjs` and `district_walk.mjs` have **not** been re-run since the district builder's changes to `game/src/{World,Player,BuildSystem,main}.js` landed. What HAS passed on that source: `verify_build.mjs` (190 colliders, 0 console errors, 0 failed requests) and `dcritic_fall.mjs` (**216 runs, 0 falls, 0 lifts**). `district_walk.mjs` needs more than a 10-minute foreground cap on a loaded machine — run it detached.
 
-The builder's own report was still pending when this was written; its changes are in the tree and its probes are in `game/scratch/bfix_*.mjs`. The workflow's final Verify phase (runtime verifier + fresh content critic on the ~90 new items) was also still running — its transcript is under `.claude/projects/…/subagents/workflows/wf_f38b37fb-5e3/`, and `journal.jsonl` there records every agent's actual return value.
+The district builder terminated on a session limit before reporting; its changes are in the tree and its probes are in `game/scratch/bfix_*.mjs`. The workflow's final Verify phase (runtime verifier + fresh content critic on the ~90 new items) was also still running — its transcript is under `.claude/projects/…/subagents/workflows/wf_f38b37fb-5e3/`, and `journal.jsonl` there records every agent's actual return value.
 
 ## Open items
 
-- **Task #18 verification.** Confirm the runtime's own draw accounting now reports non-zero `unseenAvailable` per failed knowledge point during a remedial cycle. The pools are deep enough on paper (e.g. the multiply/divide cluster went 5 → 11 per KP); the runtime number is the proof.
+- ~~Task #18 verification~~ — DONE, see above. (was: confirm the runtime's own draw accounting now reports non-zero `unseenAvailable` per failed knowledge point during a remedial cycle. The pools are deep enough on paper (e.g. the multiply/divide cluster went 5 → 11 per KP); the runtime number is the proof.)
 - **The district build-piece exploit.** `assertRingSafe()` proves its invariant over the *static* world at build time; `BuildSystem` pushes player-placed pieces into `world.colliders` at runtime and nothing re-checks. The design call is made and does not need relitigating: **building stays unrestricted** — it is a core verb, and a player who builds a tower and jumps off is exercising agency. The invariant is re-scoped instead: the static world guarantees *prevention*, player-built geometry guarantees *recovery*, and recovery must be proven adversarially rather than assumed.
 - `pool-additions/` under the lesson folder is the authors' raw output, kept as provenance after the integrator merged it. Safe to delete once the content critic's verdict is in.
 

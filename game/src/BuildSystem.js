@@ -275,6 +275,10 @@ export class BuildSystem {
 
     this.raycaster = new THREE.Raycaster();
     this.raycaster.far = PLACE_RANGE + GRID;
+    // Reused straight-down probe for _supportHeightAt / _columnTopAt. Allocating a Raycaster per
+    // probe would mean two throwaway objects every frame for the whole session.
+    this._downRay = new THREE.Raycaster(new THREE.Vector3(), new THREE.Vector3(0, -1, 0), 0, 400);
+    this._meshCache = null;
 
     // Ghost = translucent fill + bright wireframe edge outline, so the player can see both
     // the piece's volume and its exact snapped silhouette before committing.
@@ -350,9 +354,21 @@ export class BuildSystem {
 
   _aimHit(camera) {
     this.raycaster.setFromCamera(new THREE.Vector2(0, 0), camera);
-    const meshes = this.colliders.map((c) => c.mesh);
-    const hits = this.raycaster.intersectObjects(meshes, false);
+    const hits = this.raycaster.intersectObjects(this._meshes(), false);
     return hits[0] || null;
+  }
+
+  // The collider mesh list, rebuilt at most once per update() instead of once per raycast.
+  // update() now casts three rays where it used to cast one (aim, support probe, buried probe),
+  // and each of them wants the same array; building it three times a frame is pure garbage for a
+  // list of ~200 entries that cannot change mid-frame. `_meshCache` is invalidated at the top of
+  // update() and by anything that calls in from outside a frame (probes, tests), which is why the
+  // length check is here as well as the explicit reset.
+  _meshes() {
+    if (!this._meshCache || this._meshCache.length !== this.colliders.length) {
+      this._meshCache = this.colliders.map((c) => c.mesh);
+    }
+    return this._meshCache;
   }
 
   _snap(v) {
@@ -378,10 +394,11 @@ export class BuildSystem {
   // Blockers are skipped for free: a default-layers Raycaster cannot see BLOCKER_LAYER, which is
   // the same reason they are not floors to the Player either.
   _supportHeightAt(x, z, ceiling) {
-    const origin = new THREE.Vector3(x, ceiling, z);
-    const ray = new THREE.Raycaster(origin, new THREE.Vector3(0, -1, 0), 0, ceiling + 250);
-    const meshes = this.colliders.map((c) => c.mesh);
-    const hit = ray.intersectObjects(meshes, false)[0];
+    this._downRay.ray.origin.set(x, ceiling, z);
+    this._downRay.ray.direction.set(0, -1, 0);
+    this._downRay.near = 0;
+    this._downRay.far = ceiling + 250;
+    const hit = this._downRay.intersectObjects(this._meshes(), false)[0];
     return hit ? hit.point.y : null;
   }
 
@@ -507,6 +524,7 @@ export class BuildSystem {
 
   update(camera, player) {
     const { input } = this;
+    this._meshCache = null; // colliders may have changed since the last frame
 
     // Real elapsed time (not a hardcoded frame assumption) drives every animation below, so
     // pulses/pop-ins/fades stay consistent regardless of actual frame rate.

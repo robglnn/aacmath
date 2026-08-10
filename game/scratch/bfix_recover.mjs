@@ -77,8 +77,15 @@ try {
       const ground = p.groundHeightAt(gx, gz);
       const camGround = p.groundHeightAt(cam.position.x, cam.position.z);
       // View-blocked test: can the camera actually see the player's shoulder pivot?
+      // This must be the SAME pivot updateCamera uses — CAM_PIVOT_HEIGHT 0.85 *and* the
+      // CAM_SHOULDER_OFFSET 0.515 lateral shift. An earlier version of this probe used the
+      // vertical offset only, so it tested a segment half a metre to the side of the one the
+      // camera's own pull-in ray clears, and reported occlusion at two arch gates where the real
+      // ray is clear.
       const pivot = p.position.clone();
       pivot.y += 0.85;
+      pivot.x += Math.cos(p.yaw) * 0.515;
+      pivot.z += -Math.sin(p.yaw) * 0.515;
       const toPivot = pivot.clone().sub(cam.position);
       const dist = toPivot.length();
       toPivot.normalize();

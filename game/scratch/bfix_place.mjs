@@ -213,6 +213,38 @@ try {
         return { wallTop, rows };
       },
 
+      // ---- D. BOUND THE GUARD'S FALSE-REJECTION RISK ------------------------------------------
+      // _wouldBeBuried samples ONE column, at the target cell's centre, using the game's own
+      // definition of the ground there. That is exactly right for the deck case it exists to catch,
+      // but it means any cell whose centre already has something taller standing over it refuses a
+      // low piece. This enumerates every grid cell inside the parapet ring and reports how many are
+      // like that, so the cost of the guard is a measured number rather than an assumption.
+      ringCellCensus() {
+        const D2 = window.__axiomDebug;
+        const encl = D2.world.ringEnclosures ? D2.world.ringEnclosures[0] : null;
+        const UX = -Math.SQRT1_2, UZ = -Math.SQRT1_2, NX = UZ, NZ = -UX;
+        const toL = (x, z) => ({ lx: NX * x + NZ * z, lz: UX * x + UZ * z });
+        const cells = [];
+        for (let x = -84; x <= -27; x += 3) {
+          for (let z = -84; z <= -27; z += 3) {
+            const L = toL(x, z);
+            if (!encl || !encl.inside(L.lx, L.lz)) continue;
+            const top = p.groundHeightAt(x, z);
+            if (top === null) continue;
+            cells.push({ x, z, top: +top.toFixed(2) });
+          }
+        }
+        return {
+          cellsInRing: cells.length,
+          // A FLOOR is the worst case: it only rises 0.11 above the surface it rests on.
+          floorRefusedCells: cells.filter((c) => c.top > 0.55 + 0.11 + 0.02).length,
+          // A WALL rises 3.0, so only something 3 metres over the deck refuses one.
+          wallRefusedCells: cells.filter((c) => c.top > 0.55 + 3.0 + 0.02).length,
+          tallest: cells.length ? Math.max(...cells.map((c) => c.top)) : null,
+          sampleTall: cells.filter((c) => c.top > 0.68).slice(0, 6),
+        };
+      },
+
       // Every grid cell (multiples of GRID in world x/z) whose ground is the deck and which has a
       // court cell within reach — found by measurement, not by hand-derived coordinates.
       deckCellsNextToCourt() {
@@ -350,6 +382,8 @@ try {
     sample: allC.filter((r) => r.reason === "buried").slice(0, 4),
     anySample: allC.slice(0, 4),
   };
+
+  out.D_guard_cost = await page.evaluate(() => window.__b.ringCellCensus());
 
   out.final = await page.evaluate(() => ({ placed: window.__b.nPlaced(), colliders: window.__b.nColliders() }));
   await browser.close();
