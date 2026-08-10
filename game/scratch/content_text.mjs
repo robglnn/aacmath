@@ -79,6 +79,31 @@ for (const loc of LOCALES) {
   }
 }
 
+// EVERY knowledge point's gate pool must be deeper than its `itemsRequired`, or a remedial
+// re-check for that KP can only re-present items the student has already seen — and, since a wrong
+// answer now reveals the correct one, re-present items whose answers they have already been given.
+//
+// This is static and covers all 17. `freshdraw.mjs` measures the runtime's real draw, but it can
+// only sabotage a handful of KPs per run, so it structurally cannot see a shortfall in one it did
+// not fail — the same "the harness tests the arrangement in which the bug cannot appear" trap this
+// project keeps hitting. It caught ALG1-EXPR-VS-EQN sitting at pool 5 / required 5 while the other
+// sixteen had been deepened to 11-13: the knowledge point had been missed by the cluster
+// decomposition that fanned the authoring out, so no author owned it and nothing noticed.
+{
+  const served = JSON.parse(fs.readFileSync(path.join(ROOT, "docs", "data", "en.json"), "utf8"));
+  const gate = (served.sequence || []).find((s) => s.type === "independent_practice");
+  for (const group of gate?.itemsByKp || []) {
+    const required = served.masteryGates?.byKp?.[group.kpId]?.itemsRequired ?? 0;
+    const pool = (group.items || []).length;
+    if (pool <= required) {
+      problems.push(
+        `${group.kpId}: gate pool is ${pool} for itemsRequired ${required} — a remedial re-check ` +
+          `has ${Math.max(0, pool - required)} unseen items to draw from and can only repeat.`
+      );
+    }
+  }
+}
+
 console.log(`strings scanned: ${strings}  ·  math spans: ${spans}  ·  locales: ${LOCALES.join("/")}`);
 if (problems.length) {
   console.log(problems.map((p) => " - " + p).join("\n"));

@@ -57,6 +57,14 @@ Three fresh-context adversarial critics (exploit / player experience / data inte
 
 Every failed KP fills its entire re-check from items the student has never seen, with a spare left over. That is what makes revealing the correct answer after a wrong one — shipped this round — sound teaching rather than an answer key. The lesson went 128 → 229 items per locale (101 new, 303 objects across EN/ES/PL).
 
+## KNOWN GAP, found in the last minutes and deliberately left failing
+
+`content_text.mjs` now FAILS on **ALG1-EXPR-VS-EQN**: its gate pool is still 5 for `itemsRequired` 5, so a remedial re-check for that one knowledge point has zero unseen items and can only repeat — which, now that a wrong answer reveals the correct one, means re-showing items whose answers the student was already given. The other sixteen KPs were deepened to 11-13.
+
+The cause is mine, not the authors: the five-cluster decomposition I fanned the authoring out over did not include this KP, so nobody owned it. `freshdraw.mjs` did not catch it because it can only sabotage a handful of KPs per run and structurally cannot see a shortfall in one it did not fail — the same trap this project keeps hitting, which is why the new check is STATIC and covers all 17.
+
+**The check is left red on purpose.** Fix = author ~6 new items for ALG1-EXPR-VS-EQN in EN/ES/PL following the shape of `i-expr-vs-eqn-1..5`, merge into all three lesson files, `cp` to `docs/data/`, then `content_text.mjs` goes green on its own. Nothing else is blocked by it, and the other sixteen KPs are genuinely fixed.
+
 ## Not yet re-run — do this first when resuming
 
 `verify_wire.mjs` and `district_walk.mjs` have **not** been re-run since the district builder's changes to `game/src/{World,Player,BuildSystem,main}.js` landed. What HAS passed on that source: `verify_build.mjs` (190 colliders, 0 console errors, 0 failed requests) and `dcritic_fall.mjs` (**216 runs, 0 falls, 0 lifts**). `district_walk.mjs` needs more than a 10-minute foreground cap on a loaded machine — run it detached.
