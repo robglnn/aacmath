@@ -1,4 +1,7 @@
 import * as THREE from "three";
+// One-way dependency: Player.js -> World.js. World.js imports nothing back (it must not — it is
+// what builds the geometry these constants describe), so there is no cycle.
+import { nearestGateRespawn, PLAYER_REACH } from "./World.js";
 
 const GRAVITY = -26;
 const WALK_SPEED = 4.2;
@@ -12,6 +15,26 @@ const CAPSULE_HEIGHT = 1.8;
 // around it), not the feet — ground/mantle snaps must add this offset or the camera pivot
 // (which reads straight off this.position) collapses to near-ground-level on landing.
 const CAPSULE_CENTER_OFFSET = CAPSULE_HEIGHT / 2 + CAPSULE_RADIUS;
+
+// World.js builds the district's parapet barriers and asserts, at build time, that no prop inside
+// a parapet ring presents a ledge the player can stand on or mantle. Both of those proofs are
+// arithmetic on the five numbers above, which World.js has to know and cannot import (the
+// dependency only runs this way). It mirrors them in PLAYER_REACH; this is the guard that stops
+// the mirror drifting silently, which would turn a checked invariant back into a comment.
+for (const [name, here, there] of [
+  ["MANTLE_MAX_HEIGHT", MANTLE_MAX_HEIGHT, PLAYER_REACH.mantleMax],
+  ["CAPSULE_CENTER_OFFSET", CAPSULE_CENTER_OFFSET, PLAYER_REACH.capsuleCenter],
+  ["collision box half-height", CAPSULE_HEIGHT * 0.4, PLAYER_REACH.boxHalfHeight],
+  ["JUMP_SPEED", JUMP_SPEED, PLAYER_REACH.jumpSpeed],
+  ["GRAVITY", -GRAVITY, PLAYER_REACH.gravity],
+]) {
+  if (Math.abs(here - there) > 1e-9) {
+    throw new Error(
+      `Player.js/World.js reach constants disagree on ${name}: ${here} vs PLAYER_REACH ${there}. ` +
+        "Update World.js's PLAYER_REACH — the district's parapet and prop assertions are derived from it."
+    );
+  }
+}
 // Camera pivot, measured from the capsule CENTER (this.position), not the feet. The character
 // mesh stands ~2.03 units tall with its feet at position.y - CAPSULE_CENTER_OFFSET.
 //
@@ -819,6 +842,28 @@ export class Player {
     this.position.copy(vec3);
   }
 
+  // design/world.md §2.1: re-instantiation puts the player back "at the nearest Proving Ring
+  // gate", not at the launch pad. This used to hard-code the cold-open spawn (0, 1.9, 6), so a
+  // fall anywhere past the District Gate cost the whole hub plus the 31-unit causeway to re-walk —
+  // i.e. the punishment for falling was the exact "the reward is followed by a crash" experience
+  // the district was built to remove. It is also the last-resort safety net under every fall
+  // vector nobody has found yet, which is why it is worth having even once none are reachable.
+  //
+  // The gate is chosen from where the player LEFT the world (their position when this fires is
+  // still their horizontal fall track), and the landing is snapped to the ground under it rather
+  // than to a hard-coded height, so a gate can be re-sited without also re-deriving a y.
+  respawn() {
+    const gate = nearestGateRespawn(this.position.x, this.position.z);
+    const groundY = this.groundHeightAt(gate.x, gate.z);
+    this.position.set(gate.x, (groundY === null ? 0.9 : groundY) + CAPSULE_CENTER_OFFSET, gate.z);
+    this.velocity.set(0, 0, 0);
+    this.grounded = true;
+    this.sliding = false;
+    this.slideTimer = 0;
+    this.lastRespawnGate = gate.name;
+    return gate;
+  }
+
   // Nudged retries exist because a straight-down ray can land exactly on the shared edge between
   // two triangles and miss BOTH of them. That is not hypothetical here: every ground collider is a
   // cylinder whose cap is a triangle fan, so its seam edges run precisely along the world axes.
@@ -978,10 +1023,7 @@ export class Player {
 
     this.updateContactShadow(groundY);
 
-    if (this.position.y < -20) {
-      this.position.set(0, 1.9, 6);
-      this.velocity.set(0, 0, 0);
-    }
+    if (this.position.y < -20) this.respawn();
 
     this.horizontalSpeed = Math.hypot(this.velocity.x, this.velocity.z);
     this.state = !this.grounded

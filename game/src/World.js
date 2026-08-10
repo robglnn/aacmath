@@ -2735,7 +2735,31 @@ function buildFloatingIsland(scene, x, y, z, scale, hue, archetype, rng, landSty
     return col;
   };
   const rockColor = recede(new THREE.Color().setHSL(rockHue, rockSat, rockLight));
-  const rockMat = new THREE.MeshStandardMaterial({ color: rockColor, roughness: 0.88, metalness: 0.08 });
+  // SKY BOUNCE. An island is a landmass hanging in open air over a cloud deck, so its downward
+  // faces are lit by the sky and the cloud sheet below them. This scene has one low directional key
+  // and a deliberately tiny ambient stack (hemisphere/fill/IBL were all cut hard to make the hero's
+  // cast shadow read), which leaves those faces with almost no term at all.
+  //
+  // Emissive is the one term a shadow cannot touch and the only lever available here (the light rig
+  // is invariant-locked — see the identical argument on the outbound gate's shut panel). It is
+  // ADDITIVE, which is exactly the property wanted: a constant this size lifts a face sitting near
+  // zero several times over and moves a sunlit face by a couple of percent, so it raises the
+  // shadowed side without re-grading the island belt's tuned aerial-perspective ramp. Kept in the
+  // rock's own receded hue rather than a fresh colour so it cannot introduce a tint the ramp did
+  // not author.
+  //
+  // MEASURED HONESTLY: this material's own contribution to the "near-black mass over the deck"
+  // note is nil — from underneath, the mass is hidden behind its crag cluster, and toggling this
+  // constant alone moved no pixel in any of the nine composition stations. The lift that answers
+  // that note is on cragMat below. This stays because it is the same surface under the same sky
+  // and the argument is the same wherever the mass IS the silhouette; it is not what fixed the nit.
+  const rockMat = new THREE.MeshStandardMaterial({
+    color: rockColor,
+    roughness: 0.88,
+    metalness: 0.08,
+    emissive: rockColor.clone(),
+    emissiveIntensity: 0.11,
+  });
 
   // landStyle picks the base landmass silhouette:
   //   0 cone      - the original tapered inverted cone (smooth-ish sides)
@@ -2802,7 +2826,18 @@ function buildFloatingIsland(scene, x, y, z, scale, hue, archetype, rng, landSty
   // lifts the multiplier back toward 1 with distance.
   cragColor.setHSL(cragHsl.h, Math.min(1, cragHsl.s * 1.15), cragHsl.l * (0.66 + 0.26 * aerial));
   recede(cragColor);
-  const cragMat = new THREE.MeshStandardMaterial({ color: cragColor, roughness: 0.92, metalness: 0.06 });
+  // Same sky-bounce argument as rockMat above, and this is the material it actually matters for:
+  // the crags are what a viewer standing UNDER an island sees, and they are authored at 0.66x the
+  // mass's lightness on top of being the faces the sun never reaches. Island 0 hangs over the
+  // district deck, so its crag cluster is the near-black mass at the top of every framing shot
+  // taken there. A little higher than the rock's constant because the starting value is lower.
+  const cragMat = new THREE.MeshStandardMaterial({
+    color: cragColor,
+    roughness: 0.92,
+    metalness: 0.06,
+    emissive: cragColor.clone(),
+    emissiveIntensity: 0.16,
+  });
   const chunkCount = 2 + Math.floor(rng() * 2);
   for (let i = 0; i < chunkCount; i++) {
     const a = rng() * Math.PI * 2;
@@ -3383,7 +3418,10 @@ function buildBanner(parent, x, z, colorHex, colliders, scale = 1, faceYaw = 0, 
   pole.position.y = poleH / 2;
   pole.castShadow = true;
   group.add(pole);
-  addCollider(colliders, pole);
+  // `colliders` may be null, which means "the caller owns this pole's collision volume". The hub
+  // district passes null because every collider inside its parapet ring has to be collision-only
+  // (see the PLAYER_REACH note); everywhere else the pole registers itself as it always did.
+  if (colliders) addCollider(colliders, pole);
   // The banner-pole bases are the contact the judges named first, twice. A 6.4-unit pole meeting
   // bare paving with no darkening at all is the single most legible "floating decal" tell in the
   // frame, because the pole is thin enough that its cast shadow lands well away from its own base.
@@ -3561,6 +3599,223 @@ HUB_DISTRICT.toWorld = (lx, lz) => ({
   x: HUB_DISTRICT.ux * lz + HUB_DISTRICT.nx * lx,
   z: HUB_DISTRICT.uz * lz + HUB_DISTRICT.nz * lx,
 });
+// world (x, z) -> local (lateral, along). (ux,uz) and (nx,nz) are an orthonormal pair, so the
+// inverse is the transpose: project onto each axis.
+HUB_DISTRICT.toLocal = (x, z) => ({
+  lx: x * HUB_DISTRICT.nx + z * HUB_DISTRICT.nz,
+  lz: x * HUB_DISTRICT.ux + z * HUB_DISTRICT.uz,
+});
+
+// =============================================================================================
+// THE PLAYER'S REACH ENVELOPE — and the rule every prop inside a parapet ring must obey.
+//
+// WHAT WENT WRONG, AND WHY THE OLD ARGUMENT WAS ONLY HALF A PROOF.
+// The 0.85 parapet height was derived to sit between two Player.js numbers: too tall for the
+// horizontal box to step over, too short for findMantleTarget's low probe to see. That reasoning
+// is correct *for a player standing on the deck* — and it silently assumed the deck is the only
+// place a player can ever stand. It is not. Anything you can climb onto is a new floor, and every
+// number in the derivation is relative to the floor you are on. Two arrival lamp stelae (top
+// y=3.05) and four obelisk pylons sat 1.20 and ~1.0 above a deck-standing player's capsule centre
+// — inside MANTLE_MAX_HEIGHT — so the first two props you walk between on arrival handed you a
+// platform 2.96 above the rail, from which the parapet is not even in the collision box any more.
+// A grounded oblique sprint sweep found 10 mantles and 5 falls to the respawn plane in 216 runs.
+//
+// THE RULE THIS FILE NOW ENFORCES, at build time, in assertRingSafe():
+//
+//   Inside a parapet ring, the ONLY surfaces a player may ever stand on are that ring's own
+//   ground colliders. Every other collider in there must be either
+//     (a) COLLISION-ONLY — a blocker() box, invisible to every raycast the Player makes, so it
+//         can block movement but can never be a mantle ledge and can never be a floor; or
+//     (b) OUT OF REACH — a vertical prism presenting no downward-probe surface anywhere below
+//         standMax + capsuleCenter + mantleMax (+ margin), i.e. nothing to grab and nothing to
+//         land on from any floor inside the ring.
+//
+// Because the rule leaves exactly one set of floors, it is closed under itself: there is no
+// second floor from which to re-derive a new reach envelope. That is the property the original
+// 0.85 derivation was missing, and it is what makes the parapet's own height stop mattering.
+// =============================================================================================
+export const PLAYER_REACH = {
+  // Mirrors of Player.js's movement constants. Player.js imports this object back and throws on
+  // load if any of them drift, so there is one source of truth even though the dependency only
+  // runs one way (Player.js -> World.js; World.js must not import Player.js).
+  mantleMax: 1.35, // MANTLE_MAX_HEIGHT
+  capsuleCenter: 1.3, // CAPSULE_CENTER_OFFSET = CAPSULE_HEIGHT/2 + CAPSULE_RADIUS
+  boxHalfHeight: 0.72, // CAPSULE_HEIGHT * 0.4 — half-height of the horizontal collision box
+  jumpSpeed: 8.4,
+  gravity: 26,
+};
+// Apex rise of the capsule from a standing jump: JUMP_SPEED^2 / (2|GRAVITY|) = 1.357.
+PLAYER_REACH.jumpRise = (PLAYER_REACH.jumpSpeed * PLAYER_REACH.jumpSpeed) / (2 * PLAYER_REACH.gravity);
+// The highest ledge findMantleTarget will accept, measured from the floor the player stands on.
+//
+// jumpRise IS PART OF THIS, and leaving it out is the subtler half of the same bug. Player.update
+// runs the mantle probe in BOTH branches — grounded and airborne — and the probe measures
+// stepHeight against this.position, so at the top of a jump the entire window has travelled up
+// with the player: a grounded player on the 0.55 deck reaches 3.20, the same player at the apex of
+// a standing jump reaches 4.56. A first pass at this rule used the grounded number and passed its
+// own assertion while a sprint+jump sweep mantled the Forge's roof columns 95 times — they topped
+// out at 4.39, comfortably clear of the grounded ceiling and squarely inside the airborne one.
+PLAYER_REACH.mantleCeiling =
+  PLAYER_REACH.capsuleCenter + PLAYER_REACH.jumpRise + PLAYER_REACH.mantleMax; // 4.007
+// The lowest point of the horizontal collision box at the top of a jump, measured from the floor.
+// A barrier whose top is below this is jumped straight over, which is what the 0.85 parapet was.
+PLAYER_REACH.jumpBoxFloor =
+  PLAYER_REACH.capsuleCenter + PLAYER_REACH.jumpRise - PLAYER_REACH.boxHalfHeight; // 1.937
+// Slack added to both build-time assertions so a prop cannot pass by a centimetre.
+const RING_SAFE_MARGIN = 0.25;
+
+// Layer reserved for collision-only geometry.
+//
+// WHY A LAYER AND NOT JUST visible=false. three's Raycaster ignores `visible` entirely but does
+// honour `layers`, and the renderer honours both. A mesh on this layer is therefore skipped by
+// every raycast the Player makes — findMantleTarget (so it can never be a ledge), groundHeightAt
+// (so it can never be a floor), and updateCamera's pull-in ray (so an invisible wall cannot yank
+// the camera). Meanwhile resolveHorizontalCollisions works off the collider's Box3, never a ray,
+// so the blocker still stops the player dead. That asymmetry is the entire mechanism: a barrier
+// that exists to movement and does not exist to reach.
+export const BLOCKER_LAYER = 2;
+const BLOCKER_MAT = new THREE.MeshBasicMaterial({ visible: false });
+function blocker(w, h, d) {
+  const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), BLOCKER_MAT);
+  m.layers.set(BLOCKER_LAYER);
+  m.visible = false;
+  m.castShadow = false;
+  m.receiveShadow = false;
+  return m;
+}
+// True when `mesh` is invisible to a default-layers Raycaster, i.e. to every probe in Player.js.
+function isCollisionOnly(mesh) {
+  return (mesh.layers.mask & 1) === 0;
+}
+
+// design/world.md §2.1: "a defeated player is re-instantiated from their last certified Lattice
+// backup at the **nearest Proving Ring gate**". Falling used to drop the player back on the
+// cold-open launch pad at (0, 1.9, 6), which after the Gate opens costs the whole hub plus the
+// 31-unit causeway to re-walk — and reads as the crash the district was built to stop being.
+//
+// Every entry is a gate THRESHOLD, standing on ground, clear of that gate's own piers: the four
+// ceremonial arches straddle their walkway with piers at +/-2.3 laterally, so their centreline is
+// open; the District Gate's point is held 2.5 units inboard of the seal plane; the outbound Ring
+// gate's is 3 units back from its piers, on the district deck.
+export const RESPAWN_GATES = [];
+for (let i = 0; i < 4; i++) {
+  const t = Math.PI / 4 + (i / 4) * Math.PI * 2;
+  RESPAWN_GATES.push({ name: `arch-${Math.round((t * 180) / Math.PI)}`, x: Math.cos(t) * 17.5, z: Math.sin(t) * 17.5 });
+}
+RESPAWN_GATES.push({
+  name: "district-gate",
+  x: DISTRICT_GATE.ux * (DISTRICT_GATE.radius - 2.5),
+  z: DISTRICT_GATE.uz * (DISTRICT_GATE.radius - 2.5),
+});
+{
+  // 5 units back from the piers, on the stepped court, facing the gate.
+  //
+  // Not 3, and not 3.4: the gate's shut blast panel is 5.4 wide and stands at 45deg to the world
+  // axes, so its WORLD-space AABB — which is what resolveHorizontalCollisions actually tests — is a
+  // ~4.1-unit square, and both of those land inside it (measured: blockedBy=1). Clearing it needs
+  // lz < 77.53, and the court's moulded lip reaches 77.35, so the only gap between "inside the
+  // gate's box" and "on the court" is 0.18 units wide. Standing on the court is the better answer
+  // than threading that: it is the district's ceremonial centre, it looks straight down the
+  // concourse at the outbound gate, and it is measured clear — blockedBy=0, ground 1.0, and a
+  // sprint away from it in all four directions falls nowhere.
+  const o = HUB_DISTRICT.toWorld(0, 76.0);
+  RESPAWN_GATES.push({ name: "outbound-ring-gate", x: o.x, z: o.z });
+}
+
+// Nearest gate to a horizontal position, by plan distance. Returns a fresh object so the caller
+// can't mutate the table.
+export function nearestGateRespawn(x, z) {
+  let best = RESPAWN_GATES[0];
+  let bestD = Infinity;
+  for (const g of RESPAWN_GATES) {
+    const d = (g.x - x) * (g.x - x) + (g.z - z) * (g.z - z);
+    if (d < bestD) {
+      bestD = d;
+      best = g;
+    }
+  }
+  return { name: best.name, x: best.x, z: best.z };
+}
+
+// Build-time proof of the rule stated above. For every collider standing inside one of the given
+// enclosures, drops a grid of probe rays down its own footprint and asserts the first surface each
+// one lands on is either flush with that enclosure's floor or clean out of the player's reach.
+//
+// This deliberately mirrors what findMantleTarget actually measures (the first downward hit near
+// the prop's edge) rather than trusting a prop's declared height, which is why it catches the
+// obelisks: their tapered flank has no "top" at all, it has a continuum of ledges, and the AABB
+// alone says nothing about that. Cost is a few thousand rays, once, at build.
+function assertRingSafe(colliders, enclosures) {
+  const down = new THREE.Vector3(0, -1, 0);
+  const ray = new THREE.Raycaster(new THREE.Vector3(), down, 0, 400);
+  const origin = new THREE.Vector3();
+  const problems = [];
+  const N = 12;
+  for (const c of colliders) {
+    // Ground colliders are the floors themselves, and findMantleTarget filters them out by
+    // construction. Ring walls ARE the enclosure boundary — see the note where they're built.
+    if (c.isGround || c.ringWall) continue;
+    if (isCollisionOnly(c.mesh)) continue; // branch (a): unreachable by construction
+    const b = c.box;
+    let enc = null;
+    for (const e of enclosures) {
+      for (const [x, z] of [
+        [b.min.x, b.min.z],
+        [b.max.x, b.min.z],
+        [b.min.x, b.max.z],
+        [b.max.x, b.max.z],
+        [(b.min.x + b.max.x) / 2, (b.min.z + b.max.z) / 2],
+      ]) {
+        const p = HUB_DISTRICT.toLocal(x, z);
+        if (e.inside(p.lx, p.lz)) {
+          enc = e;
+          break;
+        }
+      }
+      if (enc) break;
+    }
+    if (!enc) continue;
+    // Anything at all above the floor is a step the player can jump onto and re-derive the whole
+    // reach envelope from; anything below the ceiling is a ledge findMantleTarget will take.
+    const floor = enc.standMin + 0.06;
+    const ceiling = enc.standMax + PLAYER_REACH.mantleCeiling + RING_SAFE_MARGIN;
+    let hitY = null;
+    for (let i = 0; i <= N && hitY === null; i++) {
+      for (let j = 0; j <= N; j++) {
+        origin.set(
+          b.min.x + ((b.max.x - b.min.x) * i) / N,
+          b.max.y + 5,
+          b.min.z + ((b.max.z - b.min.z) * j) / N
+        );
+        ray.set(origin, down);
+        const hit = ray.intersectObject(c.mesh, false)[0];
+        if (hit && hit.point.y > floor && hit.point.y <= ceiling) {
+          hitY = hit.point.y;
+          break;
+        }
+      }
+    }
+    if (hitY !== null) {
+      problems.push(
+        `${c.mesh.geometry.type} at (${((b.min.x + b.max.x) / 2).toFixed(1)}, ${(
+          (b.min.z + b.max.z) / 2
+        ).toFixed(1)}) inside ${enc.label}: probe lands at y=${hitY.toFixed(2)}, which is inside the ` +
+          `player's reach window (${floor.toFixed(2)}, ${ceiling.toFixed(2)}]`
+      );
+    }
+  }
+  if (problems.length) {
+    throw new Error(
+      "buildHubDistrict: prop inside a parapet ring presents a standable/mantleable ledge.\n" +
+        problems.map((p) => `  - ${p}`).join("\n") +
+        "\nFix it one of two ways: register its collider through blocker() so it is collision-only " +
+        "(invisible to every Player raycast), or make it a vertical prism whose top clears " +
+        "standMax + " +
+        (PLAYER_REACH.mantleCeiling + RING_SAFE_MARGIN).toFixed(2) +
+        ". See the PLAYER_REACH note above."
+    );
+  }
+}
 
 // Processional deck paving for the causeway, painted as one longitudinal tile that repeats along
 // the span. Same four-channel walk as paintPlazaPaving/paintBulwark — albedo, height (replayed
@@ -3992,19 +4247,35 @@ function buildHubDistrict(scene, colliders, shared) {
   // ------------------------------------------------------------------------------------------
   // 2. PARAPETS — the actual fix for "walk through the reward, fall off the world".
   //
-  // Height 0.85 is not a guess, it is bracketed by two numbers in Player.js:
-  //   * resolveHorizontalCollisions builds the player box from position.y +/- CAPSULE_HEIGHT*0.4,
-  //     i.e. from groundY+0.58 upward, so anything SHORTER than ~0.6 does not block at all;
-  //   * findMantleTarget's low probe starts at position.y+0.15 = groundY+1.45, so anything
-  //     shorter than that is never seen as a mantle ledge.
-  // 0.85 sits inside that window: it stops a walking or sprinting player dead and cannot be
-  // climbed. It is also low enough to keep the deck's own floor visible from the Gate, which a
-  // chest-high wall would have hidden.
+  // THE VISIBLE RAIL IS 0.85 AND STOPS BEING THE ARGUMENT.
+  // The old derivation put the wall's height between two Player.js numbers: tall enough that the
+  // horizontal collision box (built from groundY+0.58 up) hits it, short enough that
+  // findMantleTarget's low probe (starting at groundY+1.45) never sees it. Both halves are true
+  // and both halves are irrelevant to the two ways a player actually got out:
+  //   * a standing jump lifts the collision box's FLOOR to groundY + 1.937, clean over a 1.40
+  //     top — measured as clearing the rail on 10 of 12 headings;
+  //   * anything climbable inside the ring re-bases every one of those numbers on a new floor.
+  // Raising the visible wall cannot fix the first without breaking the second, because a wall
+  // tall enough to stop a jump is a wall tall enough to be a mantle ledge. The two constraints
+  // are only satisfiable at once by something that blocks WITHOUT being reachable.
+  //
+  // Hence: the masonry stays 0.85 (it is sightline furniture — a chest-high wall would hide the
+  // deck's own floor from the Gate), and the actual barrier is a collision-only blocker() box
+  // standing on the same footprint, PARAPET_BLOCK_H tall. resolveHorizontalCollisions tests it
+  // by Box3 and is stopped; findMantleTarget and groundHeightAt raycast and never see it, so it
+  // is not a ledge and not a floor; updateCamera raycasts too, so the camera behaves exactly as
+  // it did before this existed. The visible wall keeps its own collider so the ground surface
+  // and the camera pull-in at the rail are unchanged — it can never be stood on now, because the
+  // blocker stops the player's box from ever getting horizontally over it.
   //
   // Built as SHORT segments, never as one long rail. The colliders are world-axis-aligned Box3s
   // and this whole structure sits at 45deg to the world axes, so a long thin box becomes a fat
   // square blocker; ~2.8-unit segments keep each AABB local to the rail it represents.
   // ------------------------------------------------------------------------------------------
+  // Top of the invisible barrier above the deck it rings. Must clear PLAYER_REACH.jumpBoxFloor
+  // (1.937) measured from the HIGHEST floor inside the ring — the court at +0.45 — with slack.
+  // Asserted below rather than trusted.
+  const PARAPET_BLOCK_H = 3.2;
   const parapetSeg = (lx, lz, len, yaw, deckTop) => {
     const wall = new THREE.Mesh(new THREE.BoxGeometry(len, D.parapetH, 0.42), stoneMat);
     wall.position.set(lx, deckTop + D.parapetH / 2, lz);
@@ -4012,7 +4283,14 @@ function buildHubDistrict(scene, colliders, shared) {
     wall.castShadow = true;
     wall.receiveShadow = true;
     group.add(wall);
-    later(wall, {});
+    later(wall, { ringWall: true });
+    // The barrier proper. Same footprint as the masonry, so nothing about where the player is
+    // stopped changes; only how high that stop reaches.
+    const block = blocker(len, PARAPET_BLOCK_H, 0.42);
+    block.position.set(lx, deckTop + PARAPET_BLOCK_H / 2, lz);
+    block.rotation.y = yaw;
+    group.add(block);
+    later(block, { ringWall: true });
     // Open rail above the wall — visual only, and invisible to findMantleTarget because that
     // raycasts collider meshes only.
     const rail = new THREE.Mesh(new THREE.BoxGeometry(len, 0.11, 0.16), goldMat);
@@ -4028,7 +4306,18 @@ function buildHubDistrict(scene, colliders, shared) {
 
   {
     const from = D.spanR0;
-    const to = D.causewayR1 - 1.4;
+    // Run the rails all the way to the deck, not to causewayR1-1.4.
+    //
+    // They used to stop 1.4 short, and the deck's own parapet ring does not resume until its first
+    // un-skipped segment at (lx 4.39, lz 56.18) — so between lz 55.6 and 56.2 the fence had a
+    // longitudinal hole on both flanks. A player hugging a rail and turning hard lateral the
+    // instant it ended slipped through it onto the 0.5-unit unfenced rim outside the ring, with
+    // nothing between them and the drop; a 24-heading sweep of that join reproduced it 48 times.
+    // The ring's mouth gap cannot be narrowed to cover it (30 discrete segments, and the next one
+    // in would stand at lx 3.01, inside the causeway itself), so the rails come to meet it. At
+    // r=57.2 the causeway's own top (0.553) and the deck's (0.55) agree to 3mm, so the extended
+    // rail sits flush on the deck with no step under it.
+    const to = D.causewayR1 + 0.35;
     const n = Math.max(1, Math.round((to - from) / 2.8));
     const seg = (to - from) / n;
     for (let i = 0; i < n; i++) {
@@ -4203,14 +4492,25 @@ function buildHubDistrict(scene, colliders, shared) {
     // Column phase matters: at a +PI/6 offset one column lands exactly on local +z, which is the
     // direction the blueprint board faces — so the one board the player is meant to read had a
     // post standing in front of it. With no offset the board looks out between two columns.
+    // Roof columns. Their tops sit at y=3.99 — over the ceiling a player standing on the deck can
+    // mantle to (3.20), but under the one they reach at the apex of a jump (4.56), which is how a
+    // sprint+jump sweep got onto the Forge roof and out over the rail. Making them tall enough to
+    // clear the airborne ceiling would mean pushing them through their own canopy, so they collide
+    // through blocker() like the rest of the ring's furniture instead. The cost is that the camera
+    // no longer pulls in on them; they are 0.3 square, so that is not a cost worth the alternative.
+    const COL_H = 3.1;
     for (let i = 0; i < 6; i++) {
       const a = (i / 6) * Math.PI * 2;
-      const col = new THREE.Mesh(new THREE.BoxGeometry(0.3, 3.1, 0.3), portalMat);
-      col.position.set(Math.cos(a) * 2.9, 1.55 + 0.34, Math.sin(a) * 2.9);
+      const col = new THREE.Mesh(new THREE.BoxGeometry(0.3, COL_H, 0.3), portalMat);
+      col.position.set(Math.cos(a) * 2.9, COL_H / 2 + 0.34, Math.sin(a) * 2.9);
       col.rotation.y = -a;
       col.castShadow = true;
       forge.add(col);
-      later(col, {});
+      const colBlock = blocker(0.3, COL_H, 0.3);
+      colBlock.position.copy(col.position);
+      colBlock.rotation.y = -a;
+      forge.add(colBlock);
+      later(colBlock, {});
     }
     const canopy = new THREE.Mesh(new THREE.CylinderGeometry(2.5, 3.55, 0.62, 6), beamMat);
     canopy.position.y = 4.24;
@@ -4230,7 +4530,14 @@ function buildHubDistrict(scene, colliders, shared) {
     anvil.castShadow = true;
     anvil.receiveShadow = true;
     forge.add(anvil);
-    later(anvil, {});
+    // Waist-high console: its top lands at y=1.89, which is 0.01 under the mantle floor and 0.02
+    // under the jump-on-top ceiling. Both of those are rounding error, not clearance — and from a
+    // 1.89 floor the Forge columns come back inside the mantle window. The rule admits no
+    // standable surface inside the ring, so the anvil collides through a blocker() too.
+    const anvilBlock = blocker(1.9, 1.0, 1.2);
+    anvilBlock.position.copy(anvil.position);
+    forge.add(anvilBlock);
+    later(anvilBlock, {});
     const cell = new THREE.Mesh(new THREE.OctahedronGeometry(0.44, 0), glowMat);
     cell.position.set(0, 1.72, 0);
     forge.add(cell);
@@ -4267,17 +4574,30 @@ function buildHubDistrict(scene, colliders, shared) {
       // starts at 0.07, so it terminates well short of the swatch at 0.80.
       { rules: [0.22, 0.5], swatch: { x: 0.8, y: 0.56, w: 0.15, h: 0.3 } }
     );
+    // Board height, and why it is not 2.05 any more. The prerequisite line — the single most
+    // important string on this board, and the whole reason in-world-integration.md §4 asks for it
+    // — sat at world y 2.28. The character's head centres at 2.35 and the third-person camera
+    // looks over its shoulder, so at the natural reading distance (~2.2 units, square to the
+    // board) the head landed exactly on that line and ate "MULTI-STEP EQUAT|ION MA|STERY".
+    // Lateral offset is not available: the board reads out between two roof columns at x=+/-1.45
+    // and a 2.5-wide board can only be centred without one of them cutting across it. So it goes
+    // up. +0.42 puts the line at 2.70 against a ~2.55 crown, which is ~56px of clear frame at
+    // reading distance, while leaving the FORGE sign's housing (bottom 3.59) clear of the board's
+    // first text row (3.47).
+    const BP_Y = 2.47;
     const bp = new THREE.Mesh(new THREE.PlaneGeometry(2.5, 1.25), signMaterial(bpTex, 0.62));
-    bp.position.set(0, 2.05, 1.32);
+    bp.position.set(0, BP_Y, 1.32);
     bp.rotation.x = -0.2;
     forge.add(bp);
     const bpBack = new THREE.Mesh(new THREE.BoxGeometry(2.68, 1.42, 0.14), portalMat);
-    bpBack.position.set(0, 2.05, 1.16);
+    bpBack.position.set(0, BP_Y, 1.16);
     bpBack.rotation.x = -0.2;
     bpBack.castShadow = true;
     forge.add(bpBack);
-    const bpStem = new THREE.Mesh(new THREE.BoxGeometry(0.24, 1.5, 0.24), stoneMat);
-    bpStem.position.set(0, 1.05, 1.28);
+    // Stem lengthened to follow the board up, so it still meets its underside instead of ending
+    // in mid-air below it.
+    const bpStem = new THREE.Mesh(new THREE.BoxGeometry(0.24, 1.92, 0.24), stoneMat);
+    bpStem.position.set(0, 1.26, 1.28);
     forge.add(bpStem);
   }
 
@@ -4400,8 +4720,18 @@ function buildHubDistrict(scene, colliders, shared) {
     [-6.2, 78.4],
     [6.2, 78.4],
   ];
+  const BANNER_SCALE = 1.15;
   bannerSpots.forEach(([lx, lz], i) => {
-    buildBanner(group, lx, lz, bannerColors[i % 4], colliders, 1.15, Math.atan2(-lx, -(lz - D.centerR)), D.deckY);
+    // `null` colliders: the banner does not register its own pole. The pole is a slightly tapered
+    // cylinder (r 0.075 -> 0.1) and so falls under the same taper argument as the obelisks — the
+    // margin by which the mantle probe currently overshoots it is 0.03 units of pole radius, which
+    // is not a margin, it is a coincidence. It gets a prism blocker like every other ring prop.
+    buildBanner(group, lx, lz, bannerColors[i % 4], null, BANNER_SCALE, Math.atan2(-lx, -(lz - D.centerR)), D.deckY);
+    const poleH = 6.4 * BANNER_SCALE;
+    const poleBlock = blocker(0.24, poleH, 0.24);
+    poleBlock.position.set(lx, D.deckY + poleH / 2, lz);
+    group.add(poleBlock);
+    later(poleBlock, {});
   });
 
   for (const [lx, lz] of [
@@ -4418,8 +4748,16 @@ function buildHubDistrict(scene, colliders, shared) {
     shaft.material.color.set(0x60708f);
     pg.position.set(lx, D.deckY, lz);
     group.add(pg);
-    pg.updateMatrixWorld(true);
-    addCollider(colliders, shaft);
+    // The obelisk shaft is a TAPERED cylinder, and a taper is the worst possible shape to hand
+    // findMantleTarget: its flank has no single "top", it has a continuous run of ledges, so a
+    // downward probe dropped 0.3 past the contact point lands somewhere between 2.14 and 2.95
+    // depending only on the angle of approach. No height these can be built at makes that safe.
+    // Collided as a plain prism through blocker(), which has no flank to probe at all.
+    const ph = shaft.geometry.parameters.height;
+    const pylonBlock = blocker(0.64, ph, 0.64);
+    pylonBlock.position.set(lx, D.deckY + ph / 2, lz);
+    group.add(pylonBlock);
+    later(pylonBlock, {});
   }
 
   const crowdHues = [0.58, 0.02, 0.1, 0.75, 0.06, 0.52];
@@ -4447,13 +4785,22 @@ function buildHubDistrict(scene, colliders, shared) {
 
   // Landing markers where the causeway meets the deck: the arrival threshold gets a pair of
   // lamp stelae so stepping off the span registers as stepping INTO somewhere.
+  //
+  // These were the headline case of the bug the PLAYER_REACH note describes: a 2.5-tall box on a
+  // 0.55 deck tops out at 3.05, which is 1.20 above a deck-standing player's capsule centre and
+  // therefore inside MANTLE_MAX_HEIGHT. They are the first two props you walk between on arrival,
+  // and mantling one put the player at y=4.36 — 2.96 clear of the rail. Collided through a
+  // blocker() instead of their own mesh, so the art is untouched and there is nothing to grab.
   for (const side of [-1, 1]) {
     const stele = new THREE.Mesh(new THREE.BoxGeometry(0.62, 2.5, 0.62), stoneMat);
     stele.position.set(side * 4.8, D.deckY + 1.25, 57.2);
     stele.castShadow = true;
     stele.receiveShadow = true;
     group.add(stele);
-    later(stele, {});
+    const steleBlock = blocker(0.62, 2.5, 0.62);
+    steleBlock.position.copy(stele.position);
+    group.add(steleBlock);
+    later(steleBlock, {});
     const cap = new THREE.Mesh(new THREE.OctahedronGeometry(0.32, 0), glowMat);
     cap.position.set(side * 4.8, D.deckY + 2.9, 57.2);
     group.add(cap);
@@ -4466,6 +4813,49 @@ function buildHubDistrict(scene, colliders, shared) {
   // call that makes the Forge's and the outbound gate's colliders (two levels down) correct.
   group.updateMatrixWorld(true);
   for (const [mesh, opts] of pending) addCollider(colliders, mesh, opts);
+
+  // ------------------------------------------------------------------------------------------
+  // 7. THE INVARIANT, CHECKED — see the PLAYER_REACH note above for what it is and why.
+  //
+  // Run over the finished collider list rather than asserted prop-by-prop on the way past, so it
+  // also covers anything a HELPER registered on its own behalf (buildBanner, buildPylon) and
+  // anything a future edit adds without reading this comment. It is the whole point of the fix
+  // that the next prop dropped inside this ring cannot silently reintroduce the defect.
+  // ------------------------------------------------------------------------------------------
+  const enclosures = [
+    {
+      label: "the district deck parapet ring",
+      inside: (lx, lz) => Math.hypot(lx, lz - D.centerR) < D.parapetR,
+      standMin: D.deckY,
+      standMax: D.courtY, // the stepped inner court is the highest floor inside the ring
+      blockTop: D.deckY + PARAPET_BLOCK_H,
+    },
+    {
+      label: "the causeway parapets",
+      // Widened past the rail line to take in the portal posts as well. They stand OUTSIDE the
+      // rail, and the only thing keeping the mantle probe off them is that its 0.75 reach stops
+      // 0.08 short of their inner face — a coincidence, not a clearance, so they get checked on
+      // their height instead (top 5.47 against a 4.81 ceiling) and stay checked if either moves.
+      inside: (lx, lz) => Math.abs(lx) < D.causewayHalf + 1.3 && lz > D.spanR0 && lz < D.causewayR1,
+      standMin: D.causewayY(D.spanR0),
+      standMax: D.causewayY(D.causewayR1),
+      blockTop: D.causewayY(D.spanR0) - 0.02 + PARAPET_BLOCK_H,
+    },
+  ];
+  // (i) no barrier may be jumpable. The collision box's floor at the apex of a standing jump from
+  // the highest floor inside the ring has to stay below the barrier's top, or the player sails
+  // over it exactly the way the bare 0.85 masonry was sailed over.
+  for (const e of enclosures) {
+    const apexFloor = e.standMax + PLAYER_REACH.jumpBoxFloor;
+    if (e.blockTop < apexFloor + RING_SAFE_MARGIN) {
+      throw new Error(
+        `buildHubDistrict: ${e.label} can be jumped. Barrier top ${e.blockTop.toFixed(2)} vs ` +
+          `jump-apex box floor ${apexFloor.toFixed(2)} (+${RING_SAFE_MARGIN} margin). Raise PARAPET_BLOCK_H.`
+      );
+    }
+  }
+  // (ii) no prop inside a ring may present a standable or mantleable ledge.
+  assertRingSafe(colliders, enclosures);
 
   return { group, trimMat, glowMat };
 }
