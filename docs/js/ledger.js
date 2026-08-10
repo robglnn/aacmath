@@ -8,11 +8,12 @@
 //
 // THE FOUR HONESTY RULES ENCODED HERE, each traceable to a clause:
 //
-//  1. `NEEDS_VERIFICATION` codes are excluded from the denominator and never given a status seal
-//     (schema.md §5 step 1: "prevents an unverified code from silently inflating or deflating a
-//     real student's reported progress"). They are not hidden either — they get their own panel,
-//     with their `verificationNotes` shown verbatim, because a dashboard that quietly drops four
-//     of a state's five codes is its own kind of lie.
+//  1. Only codes confirmed against a source — `VERIFIED_PRIMARY` or `VERIFIED_SECONDARY` — are
+//     counted. Everything else (`NEEDS_VERIFICATION`, `STALE_PENDING_REVISION`) is excluded from
+//     the denominator and never given a status seal (schema.md §5 step 1: "prevents an unverified
+//     code from silently inflating or deflating a real student's reported progress"). They are not
+//     hidden either — they get their own panel, with their `verificationNotes` shown verbatim,
+//     because a dashboard that quietly drops four of a state's five codes is its own kind of lie.
 //  2. A clause is Fully Evidenced only when every `requiredForStandardMastery` KP behind it is
 //     genuinely MASTERED — i.e. has passed BOTH halves of adaptive-engine.md's gate. Acquisition
 //     alone leaves the clause Partially Evidenced (progress-viz guardrail #2).
@@ -51,8 +52,21 @@ export function isCourseGrain(tag) {
   return !/^grade\s/i.test(String(tag.courseOrGradeBand || ""));
 }
 
+// A WHITELIST, not a blacklist. The first version of this function read
+// `verificationStatus !== "NEEDS_VERIFICATION"`, which silently counted every status nobody had
+// thought about yet. The dataset has four: VERIFIED_PRIMARY (8), VERIFIED_SECONDARY (14),
+// NEEDS_VERIFICATION (27) and STALE_PENDING_REVISION (1) — and that last one, `std_wa_hsaced1`,
+// is WA's ONLY course-grain row. Under the blacklist it was WA's entire denominator, so a mastered
+// student read "100% of the WA Algebra I Charter fully evidenced" off a code whose own `code`
+// string is "HSA-CED.A.1 (expected)", whose officialText ends "[Expected identical to CCSS text
+// pending confirmation.]", and whose notes say to confirm the authoritative version before
+// shipping. Exactly the inflation rule 1 exists to forbid, arriving through the door the rule left
+// open. Adding a status to the dataset must now be an explicit decision to count it, never a
+// default — a new status is uncounted until someone verifies it and says so here.
+const COUNTABLE_STATUSES = new Set(["VERIFIED_PRIMARY", "VERIFIED_SECONDARY"]);
+
 export function isCountable(tag) {
-  return tag.verificationStatus !== "NEEDS_VERIFICATION";
+  return COUNTABLE_STATUSES.has(tag.verificationStatus);
 }
 
 // masteryScore per schema.md §5 step 4. MASTERED and DUE_FOR_REVIEW both score 1.0: the student

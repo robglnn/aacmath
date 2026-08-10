@@ -1,0 +1,297 @@
+[
+  {
+    "id": "i-trans-add-6",
+    "kpIds": [
+      "ALG1-TRANS-ADD"
+    ],
+    "tier": 1,
+    "responseType": "short_answer",
+    "prompt": "13 plus a number.",
+    "correctAnswer": [
+      "13+n",
+      "n+13"
+    ],
+    "distractors": [
+      {
+        "response": "13n",
+        "misconception": "Drops the required plus sign and writes the number next to the variable, not realizing that in algebra a number written next to a variable already means multiplication.",
+        "feedback": "In algebra $13n$ means 13 TIMES the number, so the plus sign is not optional decoration: '13 plus a number' is $13+n$. Check it with $n=2$: the phrase should give $15$, and $13+2=15$, while $13n=26$."
+      }
+    ],
+    "feedback": {
+      "correct": "Correct -- $13+n$."
+    }
+  },
+  {
+    "id": "i-trans-add-7",
+    "kpIds": [
+      "ALG1-TRANS-ADD"
+    ],
+    "tier": 2,
+    "responseType": "short_answer",
+    "prompt": "11 more than a number.",
+    "correctAnswer": [
+      "n+11",
+      "11+n"
+    ],
+    "distractors": [
+      {
+        "response": "n>11",
+        "misconception": "Reads 'more than' as the comparison 'greater than' and writes an inequality statement instead of an addition expression.",
+        "feedback": "Here 'more than' is addition vocabulary, not a comparison: '11 more than a number' is $n+11$. Writing $n>11$ claims the number is bigger than 11 -- that is a statement that comes out true or false, not a quantity you can evaluate. (Unlike 'less than,' 'more than' does not change the value when the order is swapped, so $11+n$ is fine too.)"
+      }
+    ],
+    "feedback": {
+      "correct": "Correct -- $n+11$."
+    }
+  },
+  {
+    "id": "i-trans-add-8",
+    "kpIds": [
+      "ALG1-TRANS-ADD"
+    ],
+    "tier": 3,
+    "responseType": "short_answer",
+    "prompt": "A locker room holds an unknown number of home jerseys, $h$, and an unknown number of away jerseys, $a$. Write an expression for how many jerseys are in the room in all.",
+    "correctAnswer": [
+      "h+a",
+      "a+h"
+    ],
+    "distractors": [
+      {
+        "response": "2h",
+        "misconception": "Collapses two independent unknowns into a single variable, assuming the two unknown counts must be the same number.",
+        "feedback": "Two separate quantities are unknown here, so you need two letters: $h+a$. Writing $2h$ claims there are exactly as many away jerseys as home jerseys -- but with 9 home and 5 away the total is $14$, while $2h$ would report $18$."
+      }
+    ],
+    "feedback": {
+      "correct": "Correct -- $h+a$."
+    }
+  },
+  {
+    "id": "i-trans-add-9",
+    "kpIds": [
+      "ALG1-TRANS-ADD"
+    ],
+    "tier": 3,
+    "responseType": "short_answer",
+    "prompt": "A red rope is 14 cm longer than a blue rope. Let $b$ be the length of the blue rope in centimetres. Write an expression for the length of the red rope.",
+    "correctAnswer": [
+      "b+14",
+      "14+b"
+    ],
+    "distractors": [
+      {
+        "response": "b-14",
+        "misconception": "Attaches the difference to the wrong side of the comparison, describing the shorter object instead of the longer one.",
+        "feedback": "The red rope is the LONGER one, so its length is the blue length plus 14: $b+14$. $b-14$ would describe a rope 14 cm shorter than the blue one. Check it with $b=50$: the red rope is $64$ cm, and $b+14=64$, while $b-14=36$."
+      }
+    ],
+    "feedback": {
+      "correct": "Correct -- $b+14$."
+    }
+  },
+  {
+    "id": "i-trans-add-10",
+    "kpIds": [
+      "ALG1-TRANS-ADD"
+    ],
+    "tier": 4,
+    "responseType": "short_answer",
+    "prompt": "A print shop charges the total of a 22-dollar setup fee and the paper cost, $p$ dollars, on every order. A student writes the order's cost as $22+n$. Write the correct expression for the order's cost.",
+    "correctAnswer": [
+      "22+p",
+      "p+22"
+    ],
+    "distractors": [
+      {
+        "response": "22+n",
+        "misconception": "Copies a letter that was never defined instead of the variable the problem named, so the expression stops referring to any quantity in the scenario.",
+        "feedback": "The addition is right, but the letter is not: this problem already named the paper cost $p$. $n$ is an unknown the scenario never defines, so $22+n$ describes nothing here -- and any later part of the scenario that uses $p$ would stop connecting. The correct expression is $22+p$."
+      }
+    ],
+    "feedback": {
+      "correct": "Correct -- $22+p$. You added correctly AND used the variable the problem defined."
+    }
+  },
+  {
+    "id": "i-trans-add-11",
+    "kpIds": [
+      "ALG1-TRANS-ADD"
+    ],
+    "tier": 3,
+    "responseType": "short_answer",
+    "prompt": "A bus trip is the sum of a 12-minute first leg, an 18-minute second leg, and an unknown transfer wait of $t$ minutes. Write an expression for the total trip time in minutes.",
+    "correctAnswer": [
+      "30+t",
+      "t+30",
+      "12+18+t"
+    ],
+    "distractors": [
+      {
+        "response": "30",
+        "misconception": "Treats the unknown as contributing nothing because it has no number attached, so it adds only the stated numbers and answers with a plain value.",
+        "feedback": "The transfer wait is part of the trip even though its length is unknown: $12+18+t=30+t$. Answering $30$ quietly assumes $t=0$ -- with a 7-minute wait the trip takes $37$ minutes, not $30$."
+      }
+    ],
+    "feedback": {
+      "correct": "Correct -- $30+t$."
+    }
+  },
+  {
+    "id": "i-trans-sub-7",
+    "kpIds": [
+      "ALG1-TRANS-SUB"
+    ],
+    "tier": 2,
+    "responseType": "short_answer",
+    "prompt": "A number is subtracted from 30.",
+    "correctAnswer": [
+      "30-n"
+    ],
+    "distractors": [
+      {
+        "response": "n-30",
+        "misconception": "Drops which quantity is being subtracted from which and maps 'subtracted from' left to right, so the variable ends up leading even though it is the amount being taken away.",
+        "feedback": "'Subtracted from' names the amount taken away first and the starting amount after 'from': start with 30 and take away the number -> $30-n$, not $n-30$. Check it with $n=12$: taking 12 from 30 leaves $18$, and $30-12=18$, while $12-30=-18$."
+      }
+    ],
+    "feedback": {
+      "correct": "Correct -- $30-n$."
+    }
+  },
+  {
+    "id": "i-trans-sub-8",
+    "kpIds": [
+      "ALG1-TRANS-SUB"
+    ],
+    "tier": 3,
+    "responseType": "short_answer",
+    "prompt": "A bakery sold 15 fewer croissants than baguettes. Let $b$ be the number of baguettes sold. Write an expression for the number of croissants sold.",
+    "correctAnswer": [
+      "b-15"
+    ],
+    "distractors": [
+      {
+        "response": "15-b",
+        "misconception": "The signature error of this KP, in 'fewer than' clothing: translates '15 fewer than b' as 15-b instead of b-15, by mapping words to symbols in left-to-right reading order.",
+        "feedback": "'Fewer than' reverses exactly like 'less than': start with the baguettes and take away 15 -> $b-15$. Check it with $b=40$: the bakery sold $25$ croissants, and $b-15=25$, while $15-b=-25$ -- a bakery cannot sell a negative number of croissants."
+      }
+    ],
+    "feedback": {
+      "correct": "Correct -- $b-15$. 'Fewer than' reverses just like 'less than.'"
+    }
+  },
+  {
+    "id": "i-trans-sub-9",
+    "kpIds": [
+      "ALG1-TRANS-SUB"
+    ],
+    "tier": 2,
+    "responseType": "short_answer",
+    "prompt": "8 minus a number.",
+    "correctAnswer": [
+      "8-n"
+    ],
+    "distractors": [
+      {
+        "response": "n-8",
+        "misconception": "Over-generalizes the reversal drill into a rule that the variable always leads in a subtraction expression, and reorders a phrase that already reads straight through.",
+        "feedback": "'Minus' reads straight through, and here the 8 is the quantity you start from: $8-n$. There is no rule that the variable comes first -- the flip belongs to 'less than' and 'subtracted from' only. Check it with $n=3$: '8 minus 3' is $5$, and $8-3=5$, while $3-8=-5$."
+      }
+    ],
+    "feedback": {
+      "correct": "Correct -- $8-n$. Not every subtraction expression starts with the variable."
+    }
+  },
+  {
+    "id": "i-trans-sub-10",
+    "kpIds": [
+      "ALG1-TRANS-SUB"
+    ],
+    "tier": 3,
+    "responseType": "short_answer",
+    "prompt": "One of these two lines is a phrase to translate, the other is a comparison to symbolize: (a) '17 less than a number'; (b) 'a number is less than 17.' Write the algebraic expression for (a).",
+    "correctAnswer": [
+      "n-17"
+    ],
+    "distractors": [
+      {
+        "response": "n<17",
+        "misconception": "Collapses the two jobs the words 'less than' do -- subtraction vocabulary inside a phrase, and the spoken name of the symbol < in a comparison -- and symbolizes (a) as if it were (b).",
+        "feedback": "Line (b) is the comparison: $n<17$. Line (a) is a quantity: '17 less than a number' means start with the number and take away 17 -> $n-17$. Check it with $n=50$: '17 less than 50' is $33$, and $n-17=33$; $n<17$ is not a quantity at all, and for $n=50$ it is not even true."
+      }
+    ],
+    "feedback": {
+      "correct": "Correct -- (a) is the expression $n-17$, while (b) is the comparison $n<17$."
+    }
+  },
+  {
+    "id": "i-trans-sub-11",
+    "kpIds": [
+      "ALG1-TRANS-SUB"
+    ],
+    "tier": 4,
+    "responseType": "short_answer",
+    "prompt": "The sum of a number and 4, subtracted from 20.",
+    "correctAnswer": [
+      "20-(n+4)",
+      "20-(4+n)",
+      "16-n"
+    ],
+    "distractors": [
+      {
+        "response": "20-n+4",
+        "misconception": "Drops the parentheses around the chunk being subtracted, so only the first piece of the chunk is taken away and the rest gets added back instead.",
+        "feedback": "'The sum of a number and 4' is one chunk: $(n+4)$, and the whole chunk is subtracted from 20 -> $20-(n+4)$. Without the parentheses, $20-n+4$ ADDS the 4 instead of subtracting it. Check it with $n=6$: the chunk is $10$, so the answer is $10$; $20-(6+4)=10$, while $20-6+4=18$."
+      }
+    ],
+    "feedback": {
+      "correct": "Correct -- $20-(n+4)$, which simplifies to $16-n$."
+    }
+  },
+  {
+    "id": "i-trans-sub-12",
+    "kpIds": [
+      "ALG1-TRANS-SUB"
+    ],
+    "tier": 1,
+    "responseType": "short_answer",
+    "prompt": "A number reduced by 3.",
+    "correctAnswer": [
+      "n-3"
+    ],
+    "distractors": [
+      {
+        "response": "3-n",
+        "misconception": "Carries the commutativity of addition over to subtraction and treats n-3 and 3-n as interchangeable, so the two quantities get written in whichever order they come out.",
+        "feedback": "Order changes the value in subtraction, unlike in addition: with $n=10$, $n-3=7$ but $3-n=-7$. 'A number reduced by 3' starts from the number: $n-3$."
+      }
+    ],
+    "feedback": {
+      "correct": "Correct -- $n-3$."
+    }
+  },
+  {
+    "id": "i-trans-sub-13",
+    "kpIds": [
+      "ALG1-TRANS-SUB"
+    ],
+    "tier": 4,
+    "responseType": "short_answer",
+    "prompt": "The number of scooters checked out, $q$, is subtracted from the number of scooters in the depot, $s$. Write an expression for how many scooters are left.",
+    "correctAnswer": [
+      "s-q"
+    ],
+    "distractors": [
+      {
+        "response": "q-s",
+        "misconception": "Falls back on reading order for 'subtracted from' once both quantities are variables, because there is no number in the phrase to sanity-check the result against.",
+        "feedback": "'Subtracted from' still reverses when both quantities are letters: the depot count $s$ is what you start with, so what is left is $s-q$. Check it with $s=40$ and $q=13$: $27$ scooters are left, and $s-q=27$, while $q-s=-27$."
+      }
+    ],
+    "feedback": {
+      "correct": "Correct -- $s-q$."
+    }
+  }
+]

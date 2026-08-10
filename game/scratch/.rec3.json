@@ -1,0 +1,558 @@
+{
+  "errors": [],
+  "ringDiagnostic_beforeBuild": {
+    "staticOffenders": 0,
+    "playerPieces": 0,
+    "piecesClearingBarrier": 0,
+    "highestPlayerStand": null,
+    "pieces": []
+  },
+  "gateTable": [
+    {
+      "name": "arch-45",
+      "x": 12.37,
+      "z": 12.37
+    },
+    {
+      "name": "arch-135",
+      "x": -12.37,
+      "z": 12.37
+    },
+    {
+      "name": "arch-225",
+      "x": -12.37,
+      "z": -12.37
+    },
+    {
+      "name": "arch-315",
+      "x": 12.37,
+      "z": -12.37
+    },
+    {
+      "name": "district-gate",
+      "x": -16.26,
+      "z": -16.26
+    },
+    {
+      "name": "outbound-ring-gate",
+      "x": -53.74,
+      "z": -53.74
+    }
+  ],
+  "gateGround": [
+    {
+      "name": "arch-45",
+      "ground": 0
+    },
+    {
+      "name": "arch-135",
+      "ground": 0
+    },
+    {
+      "name": "arch-225",
+      "ground": 0
+    },
+    {
+      "name": "arch-315",
+      "ground": 0
+    },
+    {
+      "name": "district-gate",
+      "ground": 0
+    },
+    {
+      "name": "outbound-ring-gate",
+      "ground": 1
+    }
+  ],
+  "ringDiagnostic_afterBuild": {
+    "staticOffenders": 0,
+    "playerPieces": 2,
+    "piecesClearingBarrier": 2,
+    "highestPlayerStand": 3.66,
+    "pieces": [
+      {
+        "type": "wall",
+        "enclosure": "the district deck parapet ring",
+        "standY": 3.55,
+        "aboveStaticFloor": 2.55,
+        "jumpApexBoxFloor": 5.49,
+        "clearsBarrier": true
+      },
+      {
+        "type": "floor",
+        "enclosure": "the district deck parapet ring",
+        "standY": 3.66,
+        "aboveStaticFloor": 2.66,
+        "jumpApexBoxFloor": 5.6,
+        "clearsBarrier": true
+      }
+    ]
+  },
+  "walkOutPerGate": [
+    {
+      "gate": "arch-45",
+      "landed": {
+        "gate": "arch-45",
+        "pos": [
+          12.37,
+          1.3,
+          12.37
+        ],
+        "ground": 0,
+        "aboveGround": 1.3,
+        "grounded": true,
+        "sliding": false,
+        "slideTimer": 0,
+        "vel": [
+          0,
+          0,
+          0
+        ],
+        "state": "idle",
+        "camDist": 4.41,
+        "camY": 2.15,
+        "camUnderGround": 2.15,
+        "camBlocked": true,
+        "insideCollider": 0
+      },
+      "walk": {
+        "headings": 8,
+        "stuck": 0,
+        "fellAgain": 0,
+        "minMoved": 1.22
+      }
+    },
+    {
+      "gate": "arch-135",
+      "landed": {
+        "gate": "arch-135",
+        "pos": [
+          -12.37,
+          1.3,
+          12.37
+        ],
+        "ground": 0,
+        "aboveGround": 1.3,
+        "grounded": true,
+        "sliding": false,
+        "slideTimer": 0,
+        "vel": [
+          0,
+          0,
+          0
+        ],
+        "state": "idle",
+        "camDist": 4.41,
+        "camY": 2.15,
+        "camUnderGround": 2.15,
+        "camBlocked": false,
+        "insideCollider": 0
+      },
+      "walk": {
+        "headings": 8,
+        "stuck": 0,
+        "fellAgain": 0,
+        "minMoved": 6.85
+      }
+    },
+    {
+      "gate": "arch-225",
+      "landed": {
+        "gate": "arch-225",
+        "pos": [
+          -12.37,
+          1.3,
+          -12.37
+        ],
+        "ground": 0,
+        "aboveGround": 1.3,
+        "grounded": true,
+        "sliding": false,
+        "slideTimer": 0,
+        "vel": [
+          0,
+          0,
+          0
+        ],
+        "state": "idle",
+        "camDist": 4.41,
+        "camY": 2.15,
+        "camUnderGround": 2.15,
+        "camBlocked": true,
+        "insideCollider": 0
+      },
+      "walk": {
+        "headings": 8,
+        "stuck": 0,
+        "fellAgain": 0,
+        "minMoved": 7.72
+      }
+    },
+    {
+      "gate": "arch-315",
+      "landed": {
+        "gate": "arch-315",
+        "pos": [
+          12.37,
+          1.3,
+          -12.37
+        ],
+        "ground": 0,
+        "aboveGround": 1.3,
+        "grounded": true,
+        "sliding": false,
+        "slideTimer": 0,
+        "vel": [
+          0,
+          0,
+          0
+        ],
+        "state": "idle",
+        "camDist": 4.41,
+        "camY": 2.15,
+        "camUnderGround": 2.15,
+        "camBlocked": false,
+        "insideCollider": 0
+      },
+      "walk": {
+        "headings": 8,
+        "stuck": 0,
+        "fellAgain": 0,
+        "minMoved": 2.42
+      }
+    },
+    {
+      "gate": "district-gate",
+      "landed": {
+        "gate": "district-gate",
+        "pos": [
+          -16.26,
+          1.3,
+          -16.26
+        ],
+        "ground": 0,
+        "aboveGround": 1.3,
+        "grounded": true,
+        "sliding": false,
+        "slideTimer": 0,
+        "vel": [
+          0,
+          0,
+          0
+        ],
+        "state": "idle",
+        "camDist": 4.41,
+        "camY": 2.15,
+        "camUnderGround": 2.15,
+        "camBlocked": false,
+        "insideCollider": 0
+      },
+      "walk": {
+        "headings": 8,
+        "stuck": 0,
+        "fellAgain": 0,
+        "minMoved": 1.35
+      }
+    },
+    {
+      "gate": "outbound-ring-gate",
+      "landed": {
+        "gate": "outbound-ring-gate",
+        "pos": [
+          -53.74,
+          2.3,
+          -53.74
+        ],
+        "ground": 1,
+        "aboveGround": 1.3,
+        "grounded": true,
+        "sliding": false,
+        "slideTimer": 0,
+        "vel": [
+          0,
+          0,
+          0
+        ],
+        "state": "idle",
+        "camDist": 4.41,
+        "camY": 3.15,
+        "camUnderGround": 2.6,
+        "camBlocked": false,
+        "insideCollider": 0
+      },
+      "walk": {
+        "headings": 8,
+        "stuck": 0,
+        "fellAgain": 0,
+        "minMoved": 4.51
+      }
+    }
+  ],
+  "V1_district": {
+    "label": "build platform -> over the parapet",
+    "runs": 24,
+    "respawns": 9,
+    "runsWithRespawn": 9,
+    "minY": -19.91,
+    "gates": [
+      "outbound-ring-gate"
+    ],
+    "neverRecovered": 0,
+    "escapedNoRespawn": [],
+    "maxFallFrames": 81
+  },
+  "V2_hubRim": {
+    "label": "sprint off the r=42 disc",
+    "runs": 8,
+    "respawns": 4,
+    "runsWithRespawn": 4,
+    "minY": -19.83,
+    "gates": [
+      "arch-45",
+      "arch-315",
+      "arch-135"
+    ],
+    "neverRecovered": 0,
+    "escapedNoRespawn": [],
+    "maxFallFrames": 76
+  },
+  "V3_causeway": {
+    "label": "build platform on causeway -> over the rail",
+    "runs": 12,
+    "respawns": 12,
+    "runsWithRespawn": 12,
+    "minY": -19.97,
+    "gates": [
+      "district-gate",
+      "outbound-ring-gate"
+    ],
+    "neverRecovered": 0,
+    "escapedNoRespawn": [],
+    "maxFallFrames": 92
+  },
+  "V4_terminal": {
+    "label": "after terminal open/close, and mid-fall open",
+    "runs": 24,
+    "respawns": 2,
+    "runsWithRespawn": 2,
+    "minY": -19.57,
+    "gates": [
+      "outbound-ring-gate"
+    ],
+    "neverRecovered": 0,
+    "escapedNoRespawn": [],
+    "maxFallFrames": 59
+  },
+  "stateEvidence": {
+    "v4WithRespawn": [
+      {
+        "case": "after open+close",
+        "bearing": 0,
+        "mode": "sprint",
+        "before": {
+          "gateSealed": false,
+          "terminalOpen": false,
+          "iframeLoaded": true,
+          "iframeSrc": "http://localhost:4733/__lesson/index.html?embed=1&locale=en",
+          "progressReadout": "District Gate · passage open · 3/8 gates cleared",
+          "locale": "en",
+          "inputBlocked": false,
+          "spawnGate": "outbound-ring-gate"
+        },
+        "after": {
+          "gateSealed": false,
+          "terminalOpen": false,
+          "iframeLoaded": true,
+          "iframeSrc": "http://localhost:4733/__lesson/index.html?embed=1&locale=en",
+          "progressReadout": "District Gate · passage open · 3/8 gates cleared",
+          "locale": "en",
+          "inputBlocked": false,
+          "spawnGate": "outbound-ring-gate"
+        }
+      },
+      {
+        "case": "terminal opens mid-fall",
+        "bearing": 0,
+        "mode": "sprint",
+        "before": {
+          "gateSealed": false,
+          "terminalOpen": false,
+          "iframeLoaded": true,
+          "iframeSrc": "http://localhost:4733/__lesson/index.html?embed=1&locale=en",
+          "progressReadout": "District Gate · passage open · 3/8 gates cleared",
+          "locale": "en",
+          "inputBlocked": false,
+          "spawnGate": "outbound-ring-gate"
+        },
+        "after": {
+          "gateSealed": false,
+          "terminalOpen": true,
+          "iframeLoaded": true,
+          "iframeSrc": "http://localhost:4733/__lesson/index.html?embed=1&locale=en",
+          "progressReadout": "District Gate · passage open · 3/8 gates cleared",
+          "locale": "en",
+          "inputBlocked": true,
+          "spawnGate": "outbound-ring-gate"
+        }
+      }
+    ],
+    "v1First": [
+      {
+        "before": {
+          "gateSealed": false,
+          "terminalOpen": false,
+          "iframeLoaded": false,
+          "iframeSrc": "",
+          "progressReadout": "District Gate · sealed",
+          "locale": "en",
+          "inputBlocked": false,
+          "spawnGate": null
+        },
+        "after": {
+          "gateSealed": false,
+          "terminalOpen": false,
+          "iframeLoaded": false,
+          "iframeSrc": "",
+          "progressReadout": "District Gate · sealed",
+          "locale": "en",
+          "inputBlocked": false,
+          "spawnGate": "outbound-ring-gate"
+        }
+      }
+    ]
+  },
+  "camera": {
+    "runsWithRespawn": 27,
+    "worstCamUnderGround": 0,
+    "totalCamBlockedFrames": 0,
+    "maxCamDist": 5.55
+  },
+  "FAILURES": {
+    "count": 0,
+    "of": 27,
+    "sample": []
+  },
+  "sampleVerdict": [
+    {
+      "at": 0,
+      "pos": [
+        -53.74,
+        2.3,
+        -53.74
+      ],
+      "ground": 1,
+      "aboveGround": 1.3,
+      "grounded": true,
+      "sliding": false,
+      "slideTimer": 0,
+      "vel": [
+        0,
+        0,
+        0
+      ],
+      "state": "idle",
+      "camDist": 4.41,
+      "camY": 3.15,
+      "camUnderGround": 2.15,
+      "camBlocked": false,
+      "insideCollider": 0
+    },
+    {
+      "at": 1,
+      "pos": [
+        -53.76,
+        2.3,
+        -53.76
+      ],
+      "ground": 1,
+      "aboveGround": 1.3,
+      "grounded": true,
+      "sliding": false,
+      "slideTimer": 0,
+      "vel": [
+        -1.393,
+        0,
+        -1.393
+      ],
+      "state": "run",
+      "camDist": 4.44,
+      "camY": 3.15,
+      "camUnderGround": 2.15,
+      "camBlocked": false,
+      "insideCollider": 0
+    },
+    {
+      "at": 5,
+      "pos": [
+        -53.99,
+        2.3,
+        -53.99
+      ],
+      "ground": 1,
+      "aboveGround": 1.3,
+      "grounded": true,
+      "sliding": false,
+      "slideTimer": 0,
+      "vel": [
+        -4.175,
+        0,
+        -4.175
+      ],
+      "state": "sprint",
+      "camDist": 4.67,
+      "camY": 3.15,
+      "camUnderGround": 2.15,
+      "camBlocked": false,
+      "insideCollider": 0
+    },
+    {
+      "at": 20,
+      "pos": [
+        -54.83,
+        1.903,
+        -55.26
+      ],
+      "ground": 0.55,
+      "aboveGround": 1.353,
+      "grounded": false,
+      "sliding": false,
+      "slideTimer": 0,
+      "vel": [
+        -5.265,
+        -4.333,
+        -5.265
+      ],
+      "state": "fall",
+      "camDist": 5.12,
+      "camY": 3.01,
+      "camUnderGround": 2.013,
+      "camBlocked": false,
+      "insideCollider": 1
+    },
+    {
+      "at": 60,
+      "pos": [
+        -54.83,
+        1.85,
+        -58.11
+      ],
+      "ground": 0.55,
+      "aboveGround": 1.3,
+      "grounded": true,
+      "sliding": false,
+      "slideTimer": 0,
+      "vel": [
+        -5.374,
+        0,
+        -5.374
+      ],
+      "state": "sprint",
+      "camDist": 4.64,
+      "camY": 2.7,
+      "camUnderGround": 1.703,
+      "camBlocked": false,
+      "insideCollider": 2
+    }
+  ]
+}

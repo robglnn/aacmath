@@ -1,0 +1,611 @@
+[
+  {
+    "id": "i-expr-recognize-7",
+    "kpIds": [
+      "ALG1-EXPR-RECOGNIZE"
+    ],
+    "tier": 2,
+    "responseType": "classification",
+    "prompt": "Sort into Expression / Equation / Inequality: $3+4$, $\\quad 3+4=7$, $\\quad 3+4>5$",
+    "options": [
+      "expression",
+      "equation",
+      "inequality"
+    ],
+    "correctAnswer": {
+      "3+4": "expression",
+      "3+4=7": "equation",
+      "3+4>5": "inequality"
+    },
+    "distractors": [
+      {
+        "response": "3+4 -> not an expression",
+        "misconception": "Believes an expression must have at least one variable, incorrectly excluding purely numeric expressions like $3+4$.",
+        "feedback": "$3+4$ is a purely numeric expression -- an expression doesn't need a variable, only the absence of a relational symbol."
+      },
+      {
+        "response": "3+4=7 -> not an equation",
+        "misconception": "Treats the presence of a variable as what makes an equation, so refuses to call a purely numeric statement with '=' an equation.",
+        "feedback": "$3+4=7$ puts an '=' between two expressions, so it is an equation. An equation needs a relational symbol, not a variable -- this one just happens to be true."
+      }
+    ],
+    "feedback": {
+      "correct": "Correct -- $3+4$ has no relational symbol (expression), $3+4=7$ has '=' (equation), $3+4>5$ has '>' (inequality). None of them needs a variable."
+    }
+  },
+  {
+    "id": "i-expr-recognize-8",
+    "kpIds": [
+      "ALG1-EXPR-RECOGNIZE"
+    ],
+    "tier": 1,
+    "responseType": "multiple_choice",
+    "prompt": "Which one of these is an expression?",
+    "options": [
+      {
+        "id": "A",
+        "text": "$2p-7=1$"
+      },
+      {
+        "id": "B",
+        "text": "$2p-7$"
+      },
+      {
+        "id": "C",
+        "text": "$2p-7\\le 1$"
+      }
+    ],
+    "correctAnswer": "B",
+    "distractors": [
+      {
+        "response": "A",
+        "misconception": "Over-generalizes a variable-plus-numbers combination as the defining feature, ignoring that '=' is what makes it an equation.",
+        "feedback": "$2p-7=1$ contains '=', which makes it an equation. The expression is the part standing on its own: $2p-7$."
+      },
+      {
+        "response": "C",
+        "misconception": "Confuses inequality symbols with '=' and lumps inequalities into 'expression.'",
+        "feedback": "$\\le$ is a relational symbol just like '=', so $2p-7\\le 1$ is an inequality. Only $2p-7$ has no relational symbol at all."
+      }
+    ],
+    "feedback": {
+      "correct": "Correct -- $2p-7$ is the only one with no relational symbol."
+    }
+  },
+  {
+    "id": "i-expr-recognize-9",
+    "kpIds": [
+      "ALG1-EXPR-RECOGNIZE"
+    ],
+    "tier": 3,
+    "responseType": "classification",
+    "prompt": "Sort into Expression / Equation / Inequality: $-8$, $\\quad 5t$, $\\quad -8=5t$, $\\quad t+1<t+2$",
+    "options": [
+      "expression",
+      "equation",
+      "inequality"
+    ],
+    "correctAnswer": {
+      "-8": "expression",
+      "5t": "expression",
+      "-8=5t": "equation",
+      "t+1<t+2": "inequality"
+    },
+    "distractors": [
+      {
+        "response": "5t -> not an expression",
+        "misconception": "Thinks an expression must show a visible operation symbol, not recognizing the implied multiplication in $5t$ as an operation.",
+        "feedback": "$5t$ means $5\\times t$ -- the multiplication is simply written without a symbol. With no relational symbol, it is an expression."
+      },
+      {
+        "response": "-8=5t -> expression",
+        "misconception": "Applies the '=' test only when the variable is on the left, treating a statement written number-first as 'not really an equation.'",
+        "feedback": "Which side the variable sits on doesn't matter -- $-8=5t$ has an '=' between two expressions, so it is an equation."
+      },
+      {
+        "response": "-8 -> not an expression",
+        "misconception": "Believes an expression must contain both a variable and an operation, incorrectly excluding a lone signed number.",
+        "feedback": "$-8$ on its own is an expression -- neither a variable nor an operation is required, only the absence of a relational symbol."
+      }
+    ],
+    "feedback": {
+      "correct": "Correct -- $-8$ and $5t$ carry no relational symbol; $-8=5t$ has '='; $t+1<t+2$ has '<'."
+    }
+  },
+  {
+    "id": "i-expr-recognize-10",
+    "kpIds": [
+      "ALG1-EXPR-RECOGNIZE"
+    ],
+    "tier": 2,
+    "responseType": "multiple_choice",
+    "prompt": "Is the phrase 'six less than' an algebraic expression?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Yes -- it names a subtraction, and naming an operation is enough."
+      },
+      {
+        "id": "B",
+        "text": "No -- it is an unfinished phrase; nothing is combined yet. 'Six less than $m$' is what the expression $m-6$ describes."
+      }
+    ],
+    "correctAnswer": "B",
+    "distractors": [
+      {
+        "response": "A",
+        "misconception": "Treats any wording that mentions an operation as an expression, without requiring an actual combination of numbers and variables.",
+        "feedback": "'Six less than' never says what it is less than, so there is nothing to combine. Finish it -- 'six less than $m$' -- and the expression is $m-6$ (not $6-m$)."
+      }
+    ],
+    "feedback": {
+      "correct": "Correct -- an unfinished phrase, not an expression. Complete it ('six less than $m$') and you get $m-6$."
+    }
+  },
+  {
+    "id": "i-expr-recognize-11",
+    "kpIds": [
+      "ALG1-EXPR-RECOGNIZE"
+    ],
+    "tier": 3,
+    "responseType": "short_answer",
+    "prompt": "A student puts $6-h\\le 10$ in the 'Expression' pile, saying: 'there's no equals sign, so it can't be an equation or an inequality -- it must be an expression.' Explain what's wrong with that reasoning and classify $6-h\\le 10$ correctly.",
+    "correctAnswer": [
+      "The $\\le$ symbol is a relational symbol just like $=$, so $6-h\\le 10$ is an inequality and not an expression."
+    ],
+    "distractors": [
+      {
+        "response": "The student is right -- with no equals sign it must be an expression",
+        "misconception": "Confuses inequality symbols with '=' and lumps inequalities into 'expression,' treating '=' as the only relational symbol.",
+        "feedback": "The test isn't 'is there an equals sign', it's 'is there a relational symbol'. $=$, $<$, $>$, $\\le$ and $\\ge$ all count, and $\\le$ makes $6-h\\le 10$ an inequality."
+      }
+    ],
+    "feedback": {
+      "correct": "Correct -- $\\le$ is a relational symbol, so $6-h\\le 10$ is an inequality, not an expression."
+    }
+  },
+  {
+    "id": "i-expr-recognize-12",
+    "kpIds": [
+      "ALG1-EXPR-RECOGNIZE"
+    ],
+    "tier": 1,
+    "responseType": "multiple_choice",
+    "prompt": "Is $\\tfrac{k}{4}$ an expression?",
+    "options": [
+      {
+        "id": "A",
+        "text": "No -- it's just a fraction, not an expression."
+      },
+      {
+        "id": "B",
+        "text": "Yes -- it's a variable divided by a number, and there is no relational symbol."
+      }
+    ],
+    "correctAnswer": "B",
+    "distractors": [
+      {
+        "response": "A",
+        "misconception": "Restricts 'expression' to things joined by $+$ or $-$, not recognizing a quotient (or a product) as a complete expression.",
+        "feedback": "$\\tfrac{k}{4}$ is $k$ divided by $4$ -- division is an operation, and there's no relational symbol, so it is an expression."
+      }
+    ],
+    "feedback": {
+      "correct": "Correct -- $\\tfrac{k}{4}$ is an expression."
+    }
+  },
+  {
+    "id": "i-expr-recognize-13",
+    "kpIds": [
+      "ALG1-EXPR-RECOGNIZE"
+    ],
+    "tier": 2,
+    "responseType": "multiple_choice",
+    "prompt": "Is $4(n-1)+2n$ an expression or an equation?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Expression -- there is no relational symbol, no matter how many operations or parentheses it contains."
+      },
+      {
+        "id": "B",
+        "text": "Equation -- there are several operations to work through, so there must be something to solve."
+      }
+    ],
+    "correctAnswer": "A",
+    "distractors": [
+      {
+        "response": "B",
+        "misconception": "Treats complexity -- more operations, parentheses, 'work to do' -- as the marker of an equation instead of the relational symbol.",
+        "feedback": "Length and parentheses never decide it. $4(n-1)+2n$ contains no $=$, $<$, $>$, $\\le$ or $\\ge$, so it is an expression -- you can simplify or evaluate it, but there is nothing to solve."
+      }
+    ],
+    "feedback": {
+      "correct": "Correct -- expression. The only test is the relational symbol, not how complicated it looks."
+    }
+  },
+  {
+    "id": "i-term-id-6",
+    "kpIds": [
+      "ALG1-TERM-ID"
+    ],
+    "tier": 2,
+    "responseType": "short_answer",
+    "prompt": "A drone starts with $15$ charge units and loses $4$ units each minute, so after $d$ minutes its charge is $15 - 4d$. List the terms of $15 - 4d$.",
+    "correctAnswer": [
+      "15",
+      "-4d"
+    ],
+    "distractors": [
+      {
+        "response": "15, 4d",
+        "misconception": "Drops the sign attached to a term.",
+        "feedback": "The second term is $-4d$ -- the minus sign in front of it is part of the term. Terms: $15$ and $-4d$."
+      },
+      {
+        "response": "15, -4, d",
+        "misconception": "Splits inside a multiplication, treating the coefficient and variable as two separate terms.",
+        "feedback": "$-4d$ is one term -- multiplication doesn't create a term boundary. Terms: $15$ and $-4d$."
+      }
+    ],
+    "feedback": {
+      "correct": "Correct -- $15$ and $-4d$."
+    }
+  },
+  {
+    "id": "i-term-id-7",
+    "kpIds": [
+      "ALG1-TERM-ID"
+    ],
+    "tier": 3,
+    "responseType": "short_answer",
+    "prompt": "List the terms of $2r - 5 + 7s - r$, as it is written.",
+    "correctAnswer": [
+      "2r",
+      "-5",
+      "7s",
+      "-r"
+    ],
+    "distractors": [
+      {
+        "response": "2r, -5, 7s, r",
+        "misconception": "Misses a term with an implicit sign, dropping the minus in front of the trailing single-variable term.",
+        "feedback": "The last term is $-r$, not $r$ -- the minus sign in front of it is part of the term. Terms: $2r$, $-5$, $7s$, $-r$."
+      },
+      {
+        "response": "r, -5, 7s",
+        "misconception": "Combines like terms before listing, reporting the terms of the simplified expression instead of the expression as written.",
+        "feedback": "$2r-r$ really does simplify to $r$, but as written this expression has four terms: $2r$, $-5$, $7s$, $-r$. Combining them is a later move."
+      }
+    ],
+    "feedback": {
+      "correct": "Correct -- $2r$, $-5$, $7s$, and $-r$."
+    }
+  },
+  {
+    "id": "i-term-id-8",
+    "kpIds": [
+      "ALG1-TERM-ID"
+    ],
+    "tier": 4,
+    "responseType": "multiple_choice",
+    "prompt": "Which list gives the terms of $9 - 3(k+1)$?",
+    "options": [
+      {
+        "id": "A",
+        "text": "$9$ and $3(k+1)$"
+      },
+      {
+        "id": "B",
+        "text": "$9$ and $-3(k+1)$"
+      },
+      {
+        "id": "C",
+        "text": "$9$, $-3$, $k$, and $1$"
+      }
+    ],
+    "correctAnswer": "B",
+    "distractors": [
+      {
+        "response": "A",
+        "misconception": "Drops the sign attached to a term -- here the minus sign standing in front of a parenthesized term.",
+        "feedback": "The minus sign belongs to the term it sits in front of, parentheses and all: the second term is $-3(k+1)$, not $3(k+1)$."
+      },
+      {
+        "response": "C",
+        "misconception": "Splits inside parentheses that haven't been expanded yet, miscounting terms before distribution occurs.",
+        "feedback": "$-3(k+1)$ stays a single term until it is distributed -- a skill for the next lesson. Terms: $9$ and $-3(k+1)$."
+      }
+    ],
+    "feedback": {
+      "correct": "Correct -- $9$ and $-3(k+1)$, with the minus sign attached to the second term."
+    }
+  },
+  {
+    "id": "i-term-id-9",
+    "kpIds": [
+      "ALG1-TERM-ID"
+    ],
+    "tier": 2,
+    "responseType": "multiple_choice",
+    "prompt": "How many terms does $8m - 3 - m$ have, as it is written?",
+    "options": [
+      {
+        "id": "A",
+        "text": "$2$ -- $8m$ and $-m$ combine to $7m$, leaving $7m$ and $-3$."
+      },
+      {
+        "id": "B",
+        "text": "$4$ -- $8$, $m$, $3$, and $m$."
+      },
+      {
+        "id": "C",
+        "text": "$3$ -- $8m$, $-3$, and $-m$."
+      }
+    ],
+    "correctAnswer": "C",
+    "distractors": [
+      {
+        "response": "A",
+        "misconception": "Simplifies before counting, reporting the terms of the combined expression instead of the expression as written.",
+        "feedback": "$8m-3-m$ does simplify to $7m-3$, but as written it has three terms: $8m$, $-3$, $-m$. Count the terms first; combining them is a separate move."
+      },
+      {
+        "response": "B",
+        "misconception": "Splits inside a multiplication, treating the coefficient and variable as two separate terms.",
+        "feedback": "$8m$ is one term, not two -- multiplication doesn't create a term boundary. As written there are three terms: $8m$, $-3$, $-m$."
+      }
+    ],
+    "feedback": {
+      "correct": "Correct -- three terms: $8m$, $-3$, and $-m$."
+    }
+  },
+  {
+    "id": "i-term-id-10",
+    "kpIds": [
+      "ALG1-TERM-ID"
+    ],
+    "tier": 3,
+    "responseType": "short_answer",
+    "prompt": "List the terms of $5ab - a + 2$.",
+    "correctAnswer": [
+      "5ab",
+      "-a",
+      "2"
+    ],
+    "distractors": [
+      {
+        "response": "5, a, b, -a, 2",
+        "misconception": "Splits inside a multiplication, treating each factor of a term as its own term.",
+        "feedback": "$5ab$ means $5\\times a\\times b$ -- one term, however many factors it has. Terms: $5ab$, $-a$, $2$."
+      },
+      {
+        "response": "5ab, a, 2",
+        "misconception": "Misses a term with an implicit sign, dropping the minus in front of a bare variable.",
+        "feedback": "The middle term is $-a$, not $a$ -- the minus sign in front of it is part of the term. Terms: $5ab$, $-a$, $2$."
+      }
+    ],
+    "feedback": {
+      "correct": "Correct -- $5ab$, $-a$, and $2$."
+    }
+  },
+  {
+    "id": "i-term-id-11",
+    "kpIds": [
+      "ALG1-TERM-ID"
+    ],
+    "tier": 1,
+    "responseType": "short_answer",
+    "prompt": "List the terms of $-6 + p$.",
+    "correctAnswer": [
+      "-6",
+      "p"
+    ],
+    "distractors": [
+      {
+        "response": "6, p",
+        "misconception": "Drops the sign attached to a term -- here the sign on the leading constant.",
+        "feedback": "The first term is $-6$; the minus sign in front of it is part of the term. Terms: $-6$ and $p$."
+      }
+    ],
+    "feedback": {
+      "correct": "Correct -- $-6$ and $p$."
+    }
+  },
+  {
+    "id": "i-coeff-const-id-6",
+    "kpIds": [
+      "ALG1-COEFF-CONST-ID"
+    ],
+    "tier": 2,
+    "responseType": "short_answer",
+    "prompt": "Name the coefficient of $y$ and the constant term in $8 - 3y$.",
+    "correctAnswer": {
+      "coefficient": "-3",
+      "constant": "8"
+    },
+    "distractors": [
+      {
+        "response": "coefficient: 3",
+        "misconception": "Treats the minus sign as belonging to the operation between the terms rather than to the coefficient of the term that follows it.",
+        "feedback": "The sign in front of a term travels with it: $8-3y$ is $8+(-3)y$, so the coefficient of $y$ is $-3$, not $3$."
+      },
+      {
+        "response": "coefficient: 8",
+        "misconception": "Confuses 'constant' with 'coefficient,' naming the first number written instead of the number multiplying the variable.",
+        "feedback": "$8$ isn't multiplying anything, so it's the constant term. The coefficient of $y$ is the number attached to $y$: $-3$."
+      }
+    ],
+    "feedback": {
+      "correct": "Correct -- coefficient $-3$, constant $8$."
+    }
+  },
+  {
+    "id": "i-coeff-const-id-7",
+    "kpIds": [
+      "ALG1-COEFF-CONST-ID"
+    ],
+    "tier": 3,
+    "responseType": "multiple_choice",
+    "prompt": "What is the constant term of $5w - 2v$?",
+    "options": [
+      {
+        "id": "A",
+        "text": "$5$ -- it's the first number written."
+      },
+      {
+        "id": "B",
+        "text": "$-2$ -- it's the number that isn't attached to $w$."
+      },
+      {
+        "id": "C",
+        "text": "There is no constant term (equivalently, it is $0$) -- every term here has a variable in it."
+      }
+    ],
+    "correctAnswer": "C",
+    "distractors": [
+      {
+        "response": "A",
+        "misconception": "Confuses 'constant' with 'coefficient,' naming a number that is multiplying a variable.",
+        "feedback": "$5$ is multiplying $w$, so it is the coefficient of $w$, not a constant. A constant term has no variable at all -- and $5w-2v$ has no such term."
+      },
+      {
+        "response": "B",
+        "misconception": "Confuses 'constant' with 'coefficient,' treating $-2$ as standing alone because it isn't attached to the first variable.",
+        "feedback": "$-2$ is multiplying $v$, so it is the coefficient of $v$. Neither term here is variable-free, so there is no constant term (equivalently, the constant term is $0$)."
+      }
+    ],
+    "feedback": {
+      "correct": "Correct -- both terms contain a variable, so there is no constant term; you can also say the constant term is $0$."
+    }
+  },
+  {
+    "id": "i-coeff-const-id-8",
+    "kpIds": [
+      "ALG1-COEFF-CONST-ID"
+    ],
+    "tier": 4,
+    "responseType": "short_answer",
+    "prompt": "A student says the coefficient of $x$ in $9 - x$ is $9$, 'because that's the number in the expression.' Identify the error and name the correct coefficient of $x$ and the constant term.",
+    "correctAnswer": [
+      "The 9 is the constant and not a coefficient -- it is not multiplying x. The coefficient of x is -1."
+    ],
+    "distractors": [
+      {
+        "response": "The student is right -- 9 is the coefficient",
+        "misconception": "Confuses 'constant' with 'coefficient,' calling any number that appears the coefficient even when it isn't multiplying a variable.",
+        "feedback": "A coefficient is the number multiplying a variable. In $9-x$ the $9$ stands alone, so it is the constant term; the number multiplying $x$ is the invisible $-1$."
+      },
+      {
+        "response": "coefficient: 1",
+        "misconception": "States the coefficient of $-x$ is '1' instead of '-1,' dropping the sign.",
+        "feedback": "$-x$ means $-1x$ -- its coefficient is $-1$, not $1$. The minus sign belongs to the coefficient."
+      }
+    ],
+    "feedback": {
+      "correct": "Correct -- $9$ is the constant term, and the coefficient of $x$ is $-1$."
+    }
+  },
+  {
+    "id": "i-coeff-const-id-9",
+    "kpIds": [
+      "ALG1-COEFF-CONST-ID"
+    ],
+    "tier": 3,
+    "responseType": "short_answer",
+    "prompt": "Name every coefficient and the constant term in $6xy - x + 4$.",
+    "correctAnswer": {
+      "coefficient_xy": "6",
+      "coefficient_x": "-1",
+      "constant": "4"
+    },
+    "distractors": [
+      {
+        "response": "coefficient of xy: 6x",
+        "misconception": "Pulls part of the variable factor into the coefficient instead of naming the numeric factor only.",
+        "feedback": "A coefficient is the numeric factor of a term. In $6xy$ the variable part is $xy$ and the coefficient is just $6$."
+      },
+      {
+        "response": "coefficient of x: 1",
+        "misconception": "States the coefficient of a term like $-x$ is '1' instead of '-1,' dropping the sign.",
+        "feedback": "$-x$ means $-1x$ -- its coefficient is $-1$. The sign in front of a term belongs to its coefficient."
+      }
+    ],
+    "feedback": {
+      "correct": "Correct -- coefficient of $xy$ is $6$, coefficient of $x$ is $-1$, constant is $4$."
+    }
+  },
+  {
+    "id": "i-coeff-const-id-10",
+    "kpIds": [
+      "ALG1-COEFF-CONST-ID"
+    ],
+    "tier": 4,
+    "responseType": "short_answer",
+    "prompt": "Name every coefficient and the constant term in $-5g - h - 2$.",
+    "correctAnswer": {
+      "coefficient_g": "-5",
+      "coefficient_h": "-1",
+      "constant": "-2"
+    },
+    "distractors": [
+      {
+        "response": "coefficient of h: -5",
+        "misconception": "When two different variable terms are present, attaches the wrong coefficient to the wrong variable.",
+        "feedback": "Each variable's coefficient is read directly in front of it: $g$'s is $-5$, and $h$'s is the invisible $-1$ -- it isn't borrowed from $g$."
+      },
+      {
+        "response": "coefficient of h: 1",
+        "misconception": "States the coefficient of a term like $-h$ is '1' instead of '-1,' dropping the sign.",
+        "feedback": "$-h$ means $-1h$, so its coefficient is $-1$. In $-5g-h-2$ every sign belongs to the term it stands in front of."
+      },
+      {
+        "response": "constant: 2",
+        "misconception": "Drops the sign attached to a term -- here the constant term.",
+        "feedback": "The constant is $-2$, not $2$ -- the minus sign in front of it is part of the term."
+      }
+    ],
+    "feedback": {
+      "correct": "Correct -- coefficient of $g$ is $-5$, coefficient of $h$ is $-1$, constant is $-2$."
+    }
+  },
+  {
+    "id": "i-coeff-const-id-11",
+    "kpIds": [
+      "ALG1-COEFF-CONST-ID"
+    ],
+    "tier": 1,
+    "responseType": "multiple_choice",
+    "prompt": "In $12 + 6y$, which number is the coefficient of $y$?",
+    "options": [
+      {
+        "id": "A",
+        "text": "$12$ -- the coefficient is the number written first."
+      },
+      {
+        "id": "B",
+        "text": "$6$ -- it is the number multiplying $y$."
+      },
+      {
+        "id": "C",
+        "text": "$6y$ -- the whole term is the coefficient."
+      }
+    ],
+    "correctAnswer": "B",
+    "distractors": [
+      {
+        "response": "A",
+        "misconception": "Reads the coefficient by position (the first number written) instead of by what it multiplies; here that number is the constant term.",
+        "feedback": "$12$ isn't multiplying anything -- it is the constant term. The coefficient of $y$ is the number attached to $y$: $6$."
+      },
+      {
+        "response": "C",
+        "misconception": "Names the whole term instead of its numeric factor, confusing 'term' with 'coefficient.'",
+        "feedback": "$6y$ is the term; its coefficient is the numeric part of it, $6$."
+      }
+    ],
+    "feedback": {
+      "correct": "Correct -- the coefficient of $y$ is $6$ (and $12$ is the constant term)."
+    }
+  }
+]

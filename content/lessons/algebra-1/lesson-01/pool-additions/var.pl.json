@@ -1,0 +1,322 @@
+[
+  {
+    "id": "i-var-id-6",
+    "kpIds": ["ALG1-VAR-ID", "ALG1-VAR-MEANING"],
+    "tier": 2,
+    "responseType": "classification",
+    "prompt": "Rozklasyfikuj każdy symbol wyrażenia $5k + 8$ na Zmienna / Stała / Znak działania: $5$, $\\quad k$, $\\quad +$, $\\quad 8$",
+    "options": ["zmienna", "stała", "znak działania"],
+    "correctAnswer": {
+      "5": "stała",
+      "k": "zmienna",
+      "+": "znak działania",
+      "8": "stała"
+    },
+    "distractors": [
+      {
+        "response": "5 -> zmienna",
+        "misconception": "Traktuje stały numeral tak, jakby mógł być zmienną.",
+        "feedback": "$5$ nigdy się nie zmienia -- to współczynnik stojący przed $k$, czyli stała. Tylko $k$ reprezentuje wartość, która może się zmieniać."
+      },
+      {
+        "response": "+ -> zmienna",
+        "misconception": "Traktuje znak działania tak, jakby był symbolem reprezentującym liczbę.",
+        "feedback": "$+$ mówi, co zrobić z liczbami; sam nie reprezentuje żadnej liczby, więc nigdy nie może być zmienną."
+      }
+    ],
+    "feedback": {
+      "correct": "Poprawnie -- $k$ to jedyny symbol reprezentujący wartość, która może się zmieniać; $5$ i $8$ to liczby stałe, a $+$ to polecenie."
+    }
+  },
+  {
+    "id": "i-var-id-7",
+    "kpIds": ["ALG1-VAR-ID"],
+    "tier": 2,
+    "responseType": "short_answer",
+    "prompt": "Nazwij wszystkie zmienne w $15 + 6 \\times 2$.",
+    "correctAnswer": ["brak", "nie ma zmiennych", "nie ma żadnych zmiennych", "zero", "0"],
+    "distractors": [
+      {
+        "response": "15, 6, 2",
+        "misconception": "Traktuje liczby jako zmienne, gdy nie ma żadnej litery, zakładając, że każde wyrażenie musi zawierać zmienną.",
+        "feedback": "$15$, $6$ i $2$ to liczby stałe -- żadna z nich nie może zmienić wartości. To wyrażenie nie ma żadnej zmiennej; nie każde wyrażenie jej potrzebuje."
+      }
+    ],
+    "feedback": {
+      "correct": "Poprawnie -- nie ma tu żadnej zmiennej; każdy symbol w $15 + 6 \\times 2$ to albo liczba stała, albo działanie."
+    }
+  },
+  {
+    "id": "i-var-id-8",
+    "kpIds": ["ALG1-VAR-ID"],
+    "tier": 3,
+    "responseType": "short_answer",
+    "prompt": "Nazwij wszystkie zmienne w $3x_1 + 7$.",
+    "answerMode": "any",
+    "correctAnswer": ["x_1", "x1"],
+    "distractors": [
+      {
+        "response": "x, 1",
+        "misconception": "Traktuje numeral w pozycji indeksu dolnego tak, jakby był drugą zmienną.",
+        "feedback": "Mała $1$ w $x_1$ to indeks dolny -- należy do nazwy zmiennej (czytamy 'iks jeden'), a nie jest osobną zmienną. Jest tu dokładnie jedna zmienna: $x_1$."
+      },
+      {
+        "response": "3x_1",
+        "misconception": "W 5x uważa, że '5x' jako całość to 'zmienna', zamiast zidentyfikować x jako zmienną, a 5 jako jej współczynnik.",
+        "feedback": "$3x_1$ to cały wyraz. Zmienną jest samo $x_1$; $3$ to jej współczynnik."
+      },
+      {
+        "response": "x",
+        "misconception": "Pomija indeks dolny i traci oznaczenie odróżniające tę zmienną od innych, takich jak $x_2$.",
+        "feedback": "Blisko -- ale indeks dolny należy do nazwy. Napisz $x_1$, a nie samo $x$: w zadaniu, w którym występują $x_1$ i $x_2$, samo '$x$' nie mówiłoby, o którą chodzi."
+      }
+    ],
+    "feedback": {
+      "correct": "Poprawnie -- $x_1$ to jedna zmienna, której nazwa zawiera indeks dolny; $3$ to jej współczynnik, a $7$ to stała."
+    }
+  },
+  {
+    "id": "i-var-id-9",
+    "kpIds": ["ALG1-VAR-ID"],
+    "tier": 3,
+    "responseType": "multiple_choice",
+    "prompt": "Która lista wymienia wszystkie zmienne w $\\frac{a+12}{b}$?",
+    "options": [
+      { "id": "A", "text": "Tylko $a$ -- $b$ to dzielnik, a nie zmienna." },
+      { "id": "B", "text": "$a$ i $b$." },
+      { "id": "C", "text": "$a$, $12$ i $b$." }
+    ],
+    "correctAnswer": "B",
+    "distractors": [
+      {
+        "response": "A",
+        "misconception": "Pomija zmienną w mianowniku, traktując dzielnik jako element budowy ułamka, a nie jako symbol, którego wartość może się zmieniać.",
+        "feedback": "$b$ stoi pod kreską ułamkową, ale nadal jest symbolem, którego wartość może się zmieniać -- a właśnie to czyni coś zmienną. Zmiennymi są $a$ i $b$."
+      },
+      {
+        "response": "C",
+        "misconception": "Traktuje stały numeral tak, jakby mógł być zmienną.",
+        "feedback": "$12$ to ustalona liczba, więc jest stałą, a nie zmienną. Zmiennymi są $a$ i $b$."
+      }
+    ],
+    "feedback": {
+      "correct": "Poprawnie -- $a$ i $b$. Zmienna liczy się tak samo, czy stoi nad kreską ułamkową, czy pod nią."
+    }
+  },
+  {
+    "id": "i-var-id-10",
+    "kpIds": ["ALG1-VAR-ID"],
+    "tier": 2,
+    "responseType": "multiple_choice",
+    "prompt": "Które z tych wyrażeń zawiera dokładnie dwie zmienne?",
+    "options": [
+      { "id": "A", "text": "$4\\pi r$" },
+      { "id": "B", "text": "$3h - k + 1$" },
+      { "id": "C", "text": "$5y + 2y$" }
+    ],
+    "correctAnswer": "B",
+    "distractors": [
+      {
+        "response": "A",
+        "misconception": "Nazywa zmienną znany symbol matematycznej stałej ($\\pi$).",
+        "feedback": "$4\\pi r$ ma tylko jedną zmienną. $\\pi$ to stała wartość ($\\approx3.14159$), więc jedynym symbolem, który może się zmieniać, jest $r$."
+      },
+      {
+        "response": "C",
+        "misconception": "Pomija fakt, że zmienna pojawiająca się więcej niż raz w tym samym wyrażeniu wciąż jest jedną zmienną, i liczy każde wystąpienie osobno.",
+        "feedback": "$5y + 2y$ ma tylko jedną zmienną: $y$, która pojawia się dwa razy. Każdą odrębną literę liczymy raz, a nie raz na każde wystąpienie."
+      }
+    ],
+    "feedback": {
+      "correct": "Poprawnie -- $3h - k + 1$ ma dwie różne litery jako zmienne, $h$ i $k$. $4\\pi r$ ma tylko $r$ ($\\pi$ to stała), a $5y + 2y$ ma tylko $y$, dwa razy."
+    }
+  },
+  {
+    "id": "i-var-id-11",
+    "kpIds": ["ALG1-VAR-ID"],
+    "tier": 4,
+    "responseType": "short_answer",
+    "prompt": "Uczeń twierdzi, że zmiennymi w $5y^2 - y + \\pi$ są '$5y$, $2$, $y$ i $\\pi$'. Nazwij zmienną lub zmienne, które naprawdę tam są.",
+    "correctAnswer": ["y", "tylko y", "jedynie y"],
+    "distractors": [
+      {
+        "response": "5y, 2, y, \\pi",
+        "misconception": "Nawarstwia cztery osobne błędy identyfikacji zmiennych naraz: cały wyraz jako zmienna, numeral wykładnika jako zmienna, policzenie dwa razy tej samej powtórzonej zmiennej i policzenie nazwanej stałej jako zmiennej.",
+        "feedback": "Cztery błędy na jednej liście: $5y$ to cały wyraz (zmienną jest $y$, a $5$ to współczynnik); $2$ to wykładnik, a nie zmienna; $y$ pojawiające się dwa razy to wciąż jedna zmienna; a $\\pi$ to stała wartość. Jedyną zmienną jest $y$."
+      },
+      {
+        "response": "y, \\pi",
+        "misconception": "Nazywa zmienną znany symbol matematycznej stałej ($\\pi$).",
+        "feedback": "Współczynnik i wykładnik odrzucone słusznie, ale $\\pi$ to stała wartość ($\\approx3.14159$), a nie zmienna. Jedyną zmienną jest $y$."
+      },
+      {
+        "response": "y, y",
+        "misconception": "Pomija fakt, że zmienna pojawiająca się więcej niż raz w tym samym wyrażeniu wciąż jest jedną zmienną, myśląc, że każde wystąpienie trzeba nazwać osobno jako 'inną' zmienną.",
+        "feedback": "$y$ pojawia się dwa razy -- w $5y^2$ i w $-y$ -- ale to wciąż jedna zmienna. Każdą odrębną literę nazywamy raz: $y$."
+      }
+    ],
+    "feedback": {
+      "correct": "Poprawnie -- jedyną zmienną jest $y$; $5$ to współczynnik, $2$ to wykładnik, a $\\pi$ to stała."
+    }
+  },
+  {
+    "id": "i-var-meaning-6",
+    "kpIds": ["ALG1-VAR-MEANING"],
+    "tier": 2,
+    "responseType": "multiple_choice",
+    "prompt": "Otwierasz zaplombowaną sakiewkę z monetami z lekcji i naliczasz dokładnie $14$ monet. Czy $c$ przestaje teraz być zmienną?",
+    "options": [
+      { "id": "A", "text": "Tak -- gdy poznasz jej wartość, $c$ zostaje na stałe $14$ i nie jest już zmienną." },
+      { "id": "B", "text": "Nie -- $c$ oznacza liczbę monet w sakiewce; ta akurat ma $14$, a następna może mieć inną liczbę." }
+    ],
+    "correctAnswer": "B",
+    "distractors": [
+      {
+        "response": "A",
+        "misconception": "Uważa, że zmienna może przyjąć tylko jedną ustaloną wartość, gdy raz pojawi się w zadaniu.",
+        "feedback": "Policzenie jednej sakiewki nie zamraża symbolu. $c$ nadal oznacza 'liczbę monet w sakiewce' -- dla tej sakiewki wynosi $14$, a dla następnej może wynosić $9$ albo $30$. Znaleźć wartość to nie to samo co ustalić ją na stałe."
+      }
+    ],
+    "feedback": {
+      "correct": "Poprawnie -- znalezienie wartości w jednym przypadku nie zamienia zmiennej w stałą; $c$ wciąż może przyjąć inną wartość dla innej sakiewki."
+    }
+  },
+  {
+    "id": "i-var-meaning-7",
+    "kpIds": ["ALG1-VAR-MEANING", "ALG1-VAR-ID"],
+    "tier": 2,
+    "responseType": "classification",
+    "prompt": "Automat z przekąskami pobiera $p$ dolarów za przekąskę. Kupno $n$ przekąsek plus stała prowizja automatu za kartę w wysokości $0.50$ dolara kosztuje $pn + 0.50$. Rozklasyfikuj każdy symbol na Zmienna / Stała: $p$, $\\quad n$, $\\quad 0.50$",
+    "options": ["zmienna", "stała"],
+    "correctAnswer": {
+      "p": "zmienna",
+      "n": "zmienna",
+      "0.50": "stała"
+    },
+    "distractors": [
+      {
+        "response": "p -> stała",
+        "misconception": "Zakłada, że cena musi być ustaloną stałą, bo 'ceny są z góry ustalone', pomijając fakt, że zapisano ją literą właśnie dlatego, że różni się w zależności od automatu.",
+        "feedback": "Cenę zapisano literą $p$ właśnie dlatego, że nie jest ustalona -- jeden automat bierze 1.25 dolara, inny 2.00 dolara. $p$ jest zmienną; stałą jest tu prowizja za kartę wynosząca $0.50$."
+      },
+      {
+        "response": "0.50 -> zmienna",
+        "misconception": "Traktuje jako zmienną każdą wielkość, która w prawdziwym świecie mogłaby się zmienić, pomijając fakt, że to wyrażenie zapisuje prowizję jako jedną ustaloną liczbę.",
+        "feedback": "W tym wyrażeniu prowizja za kartę zapisana jest jako liczba $0.50$ -- nie zmienia się, gdy kupujesz więcej przekąsek, więc jest stałą. Zmiennymi są tu tylko symbole zapisane literami oznaczającymi zmieniające się wartości ($p$ i $n$)."
+      }
+    ],
+    "feedback": {
+      "correct": "Poprawnie -- $p$ i $n$ to zmienne (cena zależna od automatu i liczba kupionych przekąsek); $0.50$ to stała, która nigdy się nie zmienia."
+    }
+  },
+  {
+    "id": "i-var-meaning-8",
+    "kpIds": ["ALG1-VAR-MEANING"],
+    "tier": 3,
+    "responseType": "multiple_choice",
+    "prompt": "Formularz zamówienia w sklepie mówi: '$k$ = opłata manipulacyjna sklepu, stale $3$ dolary przy każdym bez wyjątku zamówieniu.' Koszt $n$ sztuk to $2n + k$. Który symbol lub które symbole w $2n + k$ są zmiennymi?",
+    "options": [
+      { "id": "A", "text": "Zarówno $n$, jak i $k$ -- obie są literami, a litery są zmiennymi." },
+      { "id": "B", "text": "Tylko $n$ -- $k$ jest literą, ale formularz ustala jej wartość na $3$ przy każdym zamówieniu, więc $k$ jest stałą." },
+      { "id": "C", "text": "Żaden -- formularz już mówi nam, ile wszystko kosztuje." }
+    ],
+    "correctAnswer": "B",
+    "distractors": [
+      {
+        "response": "A",
+        "misconception": "Uważa, że wszystkie litery w wyrażeniu matematycznym są automatycznie zmiennymi, bez sprawdzania kontekstu (np. litera użyta jako nazwana stała).",
+        "feedback": "Bycie literą to nie jest sprawdzian; sprawdzianem jest to, czy wartość może się zmieniać. Formularz przybija $k$ do $3$ dolarów przy każdym zamówieniu, więc $k$ jest nazwaną stałą, dokładnie tak jak $\\pi$. Zmienia się tylko $n$, czyli liczba sztuk."
+      },
+      {
+        "response": "C",
+        "misconception": "Wnioskuje, że w pełni opisany kontekst nie pozostawia niczego zmiennego, pomijając wielkość, którą klient wciąż wybiera.",
+        "feedback": "Formularz ustala $k$, ale nigdzie nie mówi, ile sztuk zamawiasz -- $n$ wciąż może się zmieniać z zamówienia na zamówienie, więc $n$ jest zmienną."
+      }
+    ],
+    "feedback": {
+      "correct": "Poprawnie -- zmienia się tylko $n$. Litera jest zmienną dlatego, że jej wartość może się zmieniać, a nie dlatego, że jest literą."
+    }
+  },
+  {
+    "id": "i-var-meaning-9",
+    "kpIds": ["ALG1-VAR-MEANING"],
+    "tier": 3,
+    "responseType": "short_answer",
+    "prompt": "Uczeń patrzy na $y + 6$ i mówi: '$y + 6$ jest zmienną, bo całość zmienia się za każdym razem, gdy zmienia się $y$.' Wyjaśnij, co jest tu błędne.",
+    "correctAnswer": [
+      "zmienną jest y a y+6 to całe wyrażenie którego wartość się zmienia",
+      "zmienną jest tylko litera y a nie całe wyrażenie y+6",
+      "y+6 to wyrażenie a nie zmienna zmienną jest jedynie litera y"
+    ],
+    "distractors": [
+      {
+        "response": "y+6 jest zmienną",
+        "misconception": "Myli 'zmienną' z całym wyrazem lub całym wyrażeniem, np. nazywa 3x 'zmienną' zamiast x.",
+        "feedback": "Wartość wyrażenia rzeczywiście zmienia się wraz z $y$ -- to prawda -- ale to nie czyni $y+6$ 'zmienną'. Zmienna to pojedynczy symbol reprezentujący liczbę; $y+6$ to całe wyrażenie zbudowane ze zmiennej, stałej i działania. Zmienną jest $y$."
+      },
+      {
+        "response": "uczeń ma rację",
+        "misconception": "Myli 'zmienną' z całym wyrazem lub całym wyrażeniem, np. nazywa 3x 'zmienną' zamiast x.",
+        "feedback": "Uczeń myli 'to, co zmienia wartość' ze 'zmienną'. Wyrażenie $y+6$ rzeczywiście zmienia wartość, ale zmienną jest jedyny symbol reprezentujący zmieniającą się liczbę: $y$."
+      }
+    ],
+    "feedback": {
+      "correct": "Poprawnie -- zmienną jest $y$; $y+6$ to całe wyrażenie, którego wartość się zmienia, bo zawiera zmienną."
+    }
+  },
+  {
+    "id": "i-var-meaning-10",
+    "kpIds": ["ALG1-VAR-MEANING"],
+    "tier": 2,
+    "responseType": "multiple_choice",
+    "prompt": "Obwód dowolnego kwadratu wynosi $4s$. Co reprezentuje $s$?",
+    "options": [
+      { "id": "A", "text": "Długość boku jednego konkretnego kwadratu, którego jeszcze nie zmierzyliśmy." },
+      { "id": "B", "text": "Długość boku dowolnego kwadratu -- jeden symbol zastępujący każdą możliwą długość boku." },
+      { "id": "C", "text": "Liczbę boków, i dlatego mnoży się przez $4$." }
+    ],
+    "correctAnswer": "B",
+    "distractors": [
+      {
+        "response": "A",
+        "misconception": "Uważa, że zmienna zawsze musi reprezentować wartość nieznaną, zamiast móc reprezentować także wartość zmieniającą się lub uogólnioną.",
+        "feedback": "Wzór nie dotyczy jednego tajemniczego kwadratu. $4s$ jest prawdziwe dla wszystkich kwadratów naraz -- $s$ uogólnia je wszystkie, i właśnie dlatego jeden krótki wzór zastępuje niezliczenie wiele osobnych obliczeń."
+      },
+      {
+        "response": "C",
+        "misconception": "Przypisuje zmienną do pierwszej dostępnej liczby na rysunku (czterech boków) zamiast odczytać, co ten symbol miał z definicji reprezentować.",
+        "feedback": "$4$ już odpowiada za cztery boki. $s$ to długość jednego boku, więc $4s$ znaczy 'cztery długości boku dodane do siebie'. Gdyby $s$ było liczbą boków, $4s$ wynosiłoby $16$ dla każdego kwadratu, a to nie jest obwód."
+      }
+    ],
+    "feedback": {
+      "correct": "Poprawnie -- $s$ oznacza długość boku dowolnego kwadratu. Zmienna może uogólniać całą rodzinę przypadków, a nie tylko ukrywać jedną niewiadomą."
+    }
+  },
+  {
+    "id": "i-var-meaning-11",
+    "kpIds": ["ALG1-VAR-MEANING"],
+    "tier": 4,
+    "responseType": "short_answer",
+    "prompt": "Automat z przekąskami sprzedaje przekąski po $p$ dolarów za sztukę i dolicza tę samą prowizję za kartę, $f$ dolarów, do każdego zakupu w każdym automacie, bez wyjątku. Uczeń mówi: '$p$ i $f$ są obie zmiennymi, bo nie znamy żadnej z tych liczb.' Wyjaśnij, co jest tu błędne.",
+    "correctAnswer": [
+      "f nigdy się nie zmienia więc jest stałą choć nie znamy jej wartości a p zmienia się od automatu do automatu więc p jest zmienną",
+      "nieznajomość liczby to nie to samo co możliwość jej zmiany f jest takie samo w każdym automacie więc jest stałą a zmienną jest tylko p",
+      "f jest nieznaną stałą bo zawsze wynosi tyle samo natomiast p jest zmienną bo zmienia się w zależności od automatu"
+    ],
+    "distractors": [
+      {
+        "response": "uczeń ma rację",
+        "misconception": "Myli 'nieznane' ze 'zmiennym', zakładając, że każda wielkość, której liczby nam nie podano, musi móc się zmieniać.",
+        "feedback": "Nieznajomość liczby i możliwość zmiany liczby to dwie różne rzeczy. Prowizja $f$ jest taka sama w każdym automacie i przy każdym zakupie -- nigdy się nie zmienia, więc jest stałą, której po prostu nam nie podano. Naprawdę zmienia się tylko $p$, w zależności od automatu, więc tylko $p$ jest zmienną."
+      },
+      {
+        "response": "f jest zmienną",
+        "misconception": "Myli 'nieznane' ze 'zmiennym', zakładając, że każda wielkość, której liczby nam nie podano, musi móc się zmieniać.",
+        "feedback": "$f$ jest dla ciebie nieznane, ale zadanie mówi, że jest takie samo w każdym automacie i przy każdym zakupie -- wielkość, która nigdy się nie zmienia, jest stałą, nawet jeśli nikt nie poda ci jej wartości. Zmienną jest $p$."
+      }
+    ],
+    "feedback": {
+      "correct": "Poprawnie -- $f$ jest nieznane, ale stałe; to $p$ naprawdę się zmienia. Nieznane i zmienne to nie to samo."
+    }
+  }
+]

@@ -41,7 +41,7 @@ const COPY = {
     counts: (f, p, m) => `Fully evidenced: ${f}   ·   Partially evidenced: ${p}   ·   Missing: ${m}`,
     denominator: (n) => `Counted clauses: ${n}`,
     noCountable: (j) =>
-      `No countable Algebra I clause exists for ${j}: every code in the dataset for this jurisdiction is unverified. The percentage is withheld rather than reported as 0%, because 0% would say "you have earned none of them" when the truth is "none of them can honestly be counted yet".`,
+      `No countable Algebra I clause exists for ${j}: no code in the dataset for this jurisdiction has been confirmed against a citable source. The percentage is withheld rather than reported as 0%, because 0% would say "you have earned none of them" when the truth is "none of them can honestly be counted yet".`,
     invariance:
       "Content never changes with jurisdiction — only this ledger does. The knowledge points, items and mastery state below are identical whichever Charter is selected.",
     statusWords: { FULLY_EVIDENCED: "FULLY EVIDENCED", PARTIALLY_EVIDENCED: "PARTIALLY EVIDENCED", MISSING: "MISSING" },
@@ -60,7 +60,7 @@ const COPY = {
       `${j} places these below the Algebra I course boundary, so they are shown but never counted in the percentage above.`,
     unverifiedTitle: "Unverified codes — not counted, not claimed",
     unverifiedLede:
-      "These codes exist in the dataset but were not confirmed against a primary source. They are excluded from the denominator and carry no status, deliberately: an unverified code must not inflate or deflate a real student's reported progress.",
+      "These codes exist in the dataset but are not confirmed current: either they were never checked against a source, or they were read from a framework revision that may since have been superseded. They are excluded from the denominator and carry no status, deliberately — a code we cannot vouch for must not inflate or deflate a real student's reported progress. Each row below carries its own verification status and the dataset's own note about it, verbatim.",
     noMappedKp: "No knowledge point in this lesson maps to this clause — it is part of this Charter but nothing here evidences it.",
     noCodeTitle: "No published code found",
     noCodeLede:
@@ -89,6 +89,9 @@ const COPY = {
     compositionUncheckable:
       "The composition half of this criterion is shown for human review: the item bank carries no composition tags, so it is not machine-checked.",
     halfLife: "Half-life",
+    // The scheduler's own symbols (w=, h=, p=) used to be printed raw next to each drill.
+    // They are real numbers, but "w=0.0" tells a student nothing and reads as a bug; the words do.
+    recallChance: "recall chance",
     recall: "Predicted recall",
     days: "d",
     launchDrill: "Launch retrieval drill",
@@ -123,7 +126,7 @@ const COPY = {
     counts: (f, p, m) => `Plenamente evidenciado: ${f}   ·   Parcialmente evidenciado: ${p}   ·   Sin evidencia: ${m}`,
     denominator: (n) => `Cláusulas contadas: ${n}`,
     noCountable: (j) =>
-      `No existe ninguna cláusula contable de Álgebra I para ${j}: todos los códigos de esta jurisdicción están sin verificar. El porcentaje se retiene en vez de mostrarse como 0%, porque 0% diría "no has conseguido ninguna" cuando la verdad es "ninguna se puede contar honestamente todavía".`,
+      `No existe ninguna cláusula contable de Álgebra I para ${j}: ningún código de esta jurisdicción se ha confirmado contra una fuente citable. El porcentaje se retiene en vez de mostrarse como 0%, porque 0% diría "no has conseguido ninguna" cuando la verdad es "ninguna se puede contar honestamente todavía".`,
     invariance:
       "El contenido nunca cambia con la jurisdicción: solo cambia este registro. Los puntos de conocimiento, los ejercicios y el estado de dominio son idénticos con cualquier Carta.",
     statusWords: {
@@ -146,7 +149,7 @@ const COPY = {
       `${j} sitúa estos contenidos por debajo del curso de Álgebra I, así que se muestran pero nunca cuentan en el porcentaje de arriba.`,
     unverifiedTitle: "Códigos sin verificar — no se cuentan ni se afirman",
     unverifiedLede:
-      "Estos códigos existen en los datos pero no se confirmaron contra una fuente primaria. Se excluyen del denominador y no llevan ningún estado, a propósito: un código sin verificar no debe inflar ni desinflar el progreso real de un estudiante.",
+      "Estos códigos existen en los datos pero no están confirmados como vigentes: o nunca se contrastaron con una fuente, o se tomaron de una revisión del marco que puede haber quedado sustituida. Se excluyen del denominador y no llevan ningún estado, a propósito: un código del que no podemos responder no debe inflar ni desinflar el progreso real de un estudiante. Cada fila muestra su propio estado de verificación y la nota que los datos traen al respecto, textual.",
     noMappedKp: "Ningún punto de conocimiento de esta lección se corresponde con esta cláusula: forma parte de esta Carta pero nada de aquí la evidencia.",
     noCodeTitle: "No se encontró ningún código publicado",
     noCodeLede:
@@ -180,6 +183,7 @@ const COPY = {
     compositionUncheckable:
       "La parte de composición de este criterio se muestra para revisión humana: el banco de ejercicios no lleva etiquetas de composición, así que no se comprueba automáticamente.",
     halfLife: "Vida media",
+    recallChance: "probabilidad de recuerdo",
     recall: "Recuerdo previsto",
     days: "d",
     launchDrill: "Empezar ejercicio de recuperación",
@@ -214,7 +218,7 @@ const COPY = {
     counts: (f, p, m) => `W pełni udokumentowane: ${f}   ·   Częściowo: ${p}   ·   Brak: ${m}`,
     denominator: (n) => `Liczone klauzule: ${n}`,
     noCountable: (j) =>
-      `Dla ${j} nie istnieje żadna liczalna klauzula Algebry I: wszystkie kody tej jurysdykcji są niezweryfikowane. Procent jest wstrzymany zamiast pokazany jako 0%, bo 0% mówiłoby „nie zaliczyłeś żadnej", podczas gdy prawda brzmi „żadnej nie da się jeszcze uczciwie policzyć".`,
+      `Dla ${j} nie istnieje żadna liczalna klauzula Algebry I: żadnego kodu tej jurysdykcji nie potwierdzono w źródle, na które moglibyśmy się powołać. Procent jest wstrzymany zamiast pokazany jako 0%, bo 0% mówiłoby „nie zaliczyłeś żadnej", podczas gdy prawda brzmi „żadnej nie da się jeszcze uczciwie policzyć".`,
     invariance:
       "Treść nigdy nie zmienia się wraz z jurysdykcją — zmienia się tylko ten rejestr. Punkty wiedzy, zadania i stan opanowania są identyczne przy każdej Karcie.",
     statusWords: {
@@ -237,7 +241,7 @@ const COPY = {
       `${j} umieszcza te treści poniżej kursu Algebry I, więc są pokazane, ale nigdy nie liczą się do procentu powyżej.`,
     unverifiedTitle: "Kody niezweryfikowane — nieliczone i nieprzypisane",
     unverifiedLede:
-      "Te kody istnieją w danych, ale nie potwierdzono ich w źródle pierwotnym. Są celowo wyłączone z mianownika i nie mają żadnego statusu: niezweryfikowany kod nie może zawyżać ani zaniżać rzeczywistych postępów ucznia.",
+      "Te kody istnieją w danych, ale nie są potwierdzone jako aktualne: albo nigdy ich nie skonfrontowano ze źródłem, albo pochodzą z wersji podstawy, która mogła już zostać zastąpiona. Są celowo wyłączone z mianownika i nie mają żadnego statusu: kod, za który nie możemy ręczyć, nie może zawyżać ani zaniżać rzeczywistych postępów ucznia. Każdy wiersz podaje własny status weryfikacji oraz dosłowną notatkę, jaką niosą dane.",
     noMappedKp: "Żaden punkt wiedzy z tej lekcji nie odpowiada tej klauzuli — należy ona do tej Karty, ale nic tutaj jej nie dokumentuje.",
     noCodeTitle: "Nie znaleziono opublikowanego kodu",
     noCodeLede:
@@ -271,6 +275,7 @@ const COPY = {
     compositionUncheckable:
       "Część kompozycyjna tego kryterium jest pokazana do oceny człowieka: bank zadań nie ma znaczników kompozycji, więc nie jest sprawdzana automatycznie.",
     halfLife: "Czas połowicznego zaniku",
+    recallChance: "szansa przypomnienia",
     recall: "Przewidywane przypomnienie",
     days: "d",
     launchDrill: "Rozpocznij ćwiczenie przypominające",
@@ -633,10 +638,14 @@ export function createSlate(ctx) {
         return `
         <div class="slate-drill-row ${ready ? "ready" : "waiting"}" data-drill-kp="${esc(r.kpId)}">
           <span class="slate-kp-id">${esc(r.kpId)}</span>
-          <span class="slate-meta">${esc(t.queueWhy[r.source] || r.source)} · w=${r.weight.toFixed(1)}</span>
+          <span class="slate-meta">${esc(t.queueWhy[r.source] || r.source)}</span>
           <span class="slate-meta">${esc(t.retentionProgress(r.answered, r.target, r.correct))}</span>
           <span class="slate-meta">≥${Math.round(r.accuracyBar * 100)}% · ≥${r.windowDays}${esc(t.days)}${
-            r.halfLifeDays ? ` · h=${r.halfLifeDays}${esc(t.days)} · p=${Math.round(r.pRecall * 100)}%` : ""
+            r.halfLifeDays
+              ? ` · ${esc(t.halfLife)} ${r.halfLifeDays}${esc(t.days)} · ${esc(t.recallChance)} ${Math.round(
+                  r.pRecall * 100
+                )}%`
+              : ""
           }</span>
           ${
             ready
@@ -718,6 +727,22 @@ export function createSlate(ctx) {
       <div class="slate-body">${body}</div>`;
     ctx.renderMath(panel);
   }
+
+  // Esc closes the Slate. It is a modal overlay with a Close button, and every other overlay the
+  // player meets — the in-world terminal included — already answers to Esc, so an overlay that
+  // ignores it reads as stuck. Bound in the CAPTURE phase and stopped here so that inside the
+  // in-world terminal one Esc closes the Slate and leaves the lesson open, rather than dismissing
+  // the whole terminal out from under a player who only wanted to put the dashboard away.
+  document.addEventListener(
+    "keydown",
+    (e) => {
+      if (e.key !== "Escape" || !view.open) return;
+      e.stopPropagation();
+      e.preventDefault();
+      api.close();
+    },
+    true
+  );
 
   panel.addEventListener("click", (e) => {
     const el = e.target.closest("[data-slate-action]");

@@ -73,7 +73,11 @@ const COPY = {
     noItems: "No items in this step.",
     enterAnswer: "Enter an answer before checking.",
     correct: "Correct.",
-    notQuite: "Not quite — try again, or continue and revisit this idea in the next items.",
+    // Never promises a retry. The Check button becomes Next the moment an answer is graded, so the
+    // old copy ("try again, or continue and revisit this idea") described an affordance the player
+    // does not have and sent them looking for a button that is no longer on screen.
+    notQuite: "Not quite. Read the correct answer below and check it against what you wrote.",
+    theAnswerWas: "Correct answer",
     placeholderShort: "Type your answer…",
     placeholderLong: "Write your explanation…",
     choose: "Choose…",
@@ -83,9 +87,20 @@ const COPY = {
     returnToGate: "Return to the Gate",
     // Miss path. The voice is the Lumen mentor's terminal, never the Gate Warden.
     mentorWho: "Lumen mentor",
+    // Grammatical at every count, including the two the template form got wrong: "The 1 you
+    // certified stay certified", and "The 0 you certified stay certified" on a run that certified
+    // nothing at all — the exact screen a struggling student is most likely to see.
     missLede: (missed, total, passed) =>
-      `${missed} of ${total} knowledge points are still unproven, so the Gate stays exactly as it is. The ${passed} you certified stay certified — you will not be asked for them again. Nothing has unlocked yet.`,
+      `${missed} of ${total} knowledge points are still unproven, so the Gate stays exactly as it is. ` +
+      (passed === 0
+        ? "Nothing is certified yet — and nothing is lost either. Every knowledge point is still ahead of you."
+        : passed === 1
+          ? "The one you certified stays certified — you will not be asked for it again."
+          : `The ${passed} you certified stay certified — you will not be asked for them again.`) +
+      " Nothing has unlocked yet.",
     remedialBtn: "Re-teach the weak points",
+    blockedLede:
+      "Some of these build on others that are also unproven. The re-teach starts with the prerequisite in each pair below — a slip there makes the harder items wrong even when the harder step itself was handled correctly.",
     // The knowledge graph's hard edges, said out loud on the one screen where they change what the
     // player should do next.
     blockedNote: (kp, blockers) =>
@@ -130,7 +145,8 @@ const COPY = {
     noItems: "Este paso no tiene ejercicios.",
     enterAnswer: "Escribe una respuesta antes de comprobar.",
     correct: "Correcto.",
-    notQuite: "No exactamente: inténtalo de nuevo, o sigue y retoma esta idea en los próximos ejercicios.",
+    notQuite: "No exactamente. Lee abajo la respuesta correcta y compárala con lo que escribiste.",
+    theAnswerWas: "Respuesta correcta",
     placeholderShort: "Escribe tu respuesta…",
     placeholderLong: "Escribe tu explicación…",
     choose: "Elige…",
@@ -140,8 +156,16 @@ const COPY = {
     returnToGate: "Volver a la Puerta",
     mentorWho: "Mentor de Lumen",
     missLede: (missed, total, passed) =>
-      `${missed} de ${total} puntos de conocimiento siguen sin demostrarse, así que la Puerta se queda exactamente como está. Los ${passed} que certificaste siguen certificados: no se te volverán a pedir. Todavía no se ha desbloqueado nada.`,
+      `${missed} de ${total} puntos de conocimiento siguen sin demostrarse, así que la Puerta se queda exactamente como está. ` +
+      (passed === 0
+        ? "Todavía no has certificado nada, y tampoco has perdido nada: todos los puntos siguen por delante."
+        : passed === 1
+          ? "El que certificaste sigue certificado: no se te volverá a pedir."
+          : `Los ${passed} que certificaste siguen certificados: no se te volverán a pedir.`) +
+      " Todavía no se ha desbloqueado nada.",
     remedialBtn: "Repasar los puntos débiles",
+    blockedLede:
+      "Algunos de estos se apoyan en otros que tampoco están demostrados. El repaso empieza por el requisito previo de cada par de abajo: un fallo ahí hace que los ejercicios más difíciles salgan mal aunque el paso difícil se haya hecho bien.",
     blockedNote: (kp, blockers) =>
       `${kp} se apoya en ${blockers}, que tampoco está demostrado. El repaso empieza por el requisito previo: un fallo ahí deja mal los ejercicios más difíciles aunque el paso difícil se haya hecho bien.`,
     hintUsed: "con pista",
@@ -183,7 +207,8 @@ const COPY = {
     noItems: "Ten krok nie ma zadań.",
     enterAnswer: "Wpisz odpowiedź przed sprawdzeniem.",
     correct: "Poprawnie.",
-    notQuite: "Niezupełnie — spróbuj ponownie albo idź dalej i wróć do tej myśli w kolejnych zadaniach.",
+    notQuite: "Niezupełnie. Poniżej jest poprawna odpowiedź — porównaj ją ze swoją.",
+    theAnswerWas: "Poprawna odpowiedź",
     placeholderShort: "Wpisz odpowiedź…",
     placeholderLong: "Napisz wyjaśnienie…",
     choose: "Wybierz…",
@@ -193,8 +218,21 @@ const COPY = {
     returnToGate: "Wróć do Bramy",
     mentorWho: "Mentor z Lumen",
     missLede: (missed, total, passed) =>
-      `${missed} z ${total} punktów wiedzy pozostaje nieudowodnionych, więc Brama pozostaje dokładnie taka, jaka jest. ${passed} już zaliczonych pozostaje zaliczonych — nikt cię o nie ponownie nie poprosi. Nic jeszcze nie zostało odblokowane.`,
+      // Polish agrees the noun AND the verb with the numeral: 1 takes the singular, 2-4 (except the
+      // teens) take the nominative plural, and everything else the genitive plural. A single
+      // template cannot be right for more than one of those.
+      `${missed} z ${total} punktów wiedzy pozostaje nieudowodnionych, więc Brama pozostaje dokładnie taka, jaka jest. ` +
+      (passed === 0
+        ? "Nic nie zostało jeszcze zaliczone — i nic nie przepadło. Wszystkie punkty wciąż są przed tobą."
+        : passed === 1
+          ? "Ten jeden już zaliczony pozostaje zaliczony — nikt cię o niego ponownie nie poprosi."
+          : passed % 10 >= 2 && passed % 10 <= 4 && !(passed % 100 >= 12 && passed % 100 <= 14)
+            ? `${passed} już zaliczone pozostają zaliczone — nikt cię o nie ponownie nie poprosi.`
+            : `${passed} już zaliczonych pozostaje zaliczonych — nikt cię o nie ponownie nie poprosi.`) +
+      " Nic jeszcze nie zostało odblokowane.",
     remedialBtn: "Powtórz słabe punkty",
+    blockedLede:
+      "Niektóre z nich opierają się na innych, które też pozostają nieudowodnione. Powtórka zaczyna się od wymagania wstępnego w każdej parze poniżej — potknięcie tam psuje trudniejsze zadania nawet wtedy, gdy sam trudniejszy krok został wykonany dobrze.",
     blockedNote: (kp, blockers) =>
       `${kp} opiera się na ${blockers}, który też pozostaje nieudowodniony. Powtórka zaczyna się od wymagania wstępnego — potknięcie tam psuje trudniejsze zadania nawet wtedy, gdy sam trudniejszy krok został wykonany dobrze.`,
     hintUsed: "z podpowiedzią",
@@ -331,9 +369,24 @@ function escapeHtml(str) {
     .replaceAll('"', "&quot;");
 }
 
+// Characters a student's keyboard, phone or word processor emits, folded onto the ASCII the answer
+// keys are written in. Applied by BOTH normalizers, and that is not a detail: normalizeLoose drops
+// any character outside its allow-list, so an unfolded U+2212 in "−5" was deleted rather than
+// folded, leaving "5" — which then collided with the sign-error distractor authored for exactly
+// that mistake, and graded a correct answer wrong. Folding in one normalizer and not the other is
+// worse than folding in neither.
+function foldTypography(s) {
+  return String(s)
+    .replace(/[−‒–—]/g, "-")
+    .replace(/×/g, "*")
+    .replace(/÷/g, "/")
+    .replace(/π/g, "pi");
+}
+
 function normalizeExpr(raw) {
   let s = String(raw ?? "").trim().toLowerCase();
   s = s.replaceAll("$", "");
+  s = foldTypography(s);
   s = s.replace(/\\tfrac\{([^{}]+)\}\{([^{}]+)\}/g, "($1)/($2)");
   s = s.replace(/\\frac\{([^{}]+)\}\{([^{}]+)\}/g, "($1)/($2)");
   s = s.replace(/\\pi/g, "pi");
@@ -361,7 +414,7 @@ function balanced(s) {
 }
 
 function normalizeLoose(raw) {
-  return String(raw ?? "")
+  return foldTypography(String(raw ?? ""))
     .toLowerCase()
     .replace(/[“”"']/g, "")
     .replace(/[^a-z0-9+\-*/=<>πpi\s.,]/gi, " ")
@@ -369,6 +422,8 @@ function normalizeLoose(raw) {
     .trim();
 }
 
+// EVERY item a step banks. This is the pool: the retrieval drill picks from it, and the remedial
+// draw needs to see the reserve in order to hand out something unseen.
 function flattenItems(step) {
   if (!step) return [];
   if (Array.isArray(step.items)) return step.items;
@@ -380,6 +435,32 @@ function flattenItems(step) {
   return [];
 }
 
+// The items a step actually SERVES, which for step-08 is not the same thing.
+//
+// step-08's `itemsByKp` is a bank, not a playlist. in-world-integration.md §5 requires a failed KP's
+// remedial re-check to draw items the player has not seen, which needs the pool deeper than the
+// gate — the authored pools are now roughly 2x `itemsRequired`. But a KP's acquisition gate is
+// `correctRequired` of `itemsRequired` and BOTH are absolute counts, so serving a whole 11-item pool
+// would silently restate ALG1-VAR-ID's gate as "4 correct out of 11": a bar cleared at 36% accuracy
+// instead of the 80% the knowledge graph specifies. Deepening the pool must not move the bar.
+//
+// So the first pass serves exactly `itemsRequired` per KP, taken in authored order. Authored order,
+// not a shuffle or a freshness rank: it is deterministic, so a reload mid-gate resumes the same set
+// with no extra persisted state, and it makes the served set exactly the 90 originally-shipped items
+// while the additions sit in reserve for drawFresh() to reach on a remedial cycle.
+//
+// Remedial independent steps are already drawn to size by buildRemedialPlan(), and guided/retrieval
+// steps have no gate to distort, so both pass straight through.
+function servedItems(step) {
+  if (!step || step._remedial || step.type !== "independent_practice") return flattenItems(step);
+  if (!Array.isArray(step.itemsByKp)) return flattenItems(step);
+  return step.itemsByKp.flatMap((group) => {
+    const items = group.items || [];
+    const need = state.lesson?.masteryGates?.byKp?.[group.kpId]?.itemsRequired ?? items.length;
+    return items.slice(0, need).map((item) => ({ ...item, _kpGroup: group.kpId }));
+  });
+}
+
 function acceptList(correctAnswer) {
   if (correctAnswer == null) return [];
   if (Array.isArray(correctAnswer)) return correctAnswer;
@@ -387,6 +468,70 @@ function acceptList(correctAnswer) {
     return Object.values(correctAnswer).map(String);
   }
   return [correctAnswer];
+}
+
+// ---------------------------------------------------------------------------------------------
+// THREE WAYS THIS MATCHER USED TO GRADE AN AUTHORED MISCONCEPTION AS CORRECT.
+//
+// `game/scratch/answer_matcher.mjs` runs every authored distractor in all three locales back
+// through this function and asserts none of them is accepted. It found 3 items x 3 locales:
+//
+//  1. `g-var-id-1` "Name every variable in 3a - b + 7", correctAnswer ["a","b"]. The candidate loop
+//     accepts ANY single entry, so typing just "a" was graded correct — while the item carries a
+//     distractor whose whole purpose is to catch "misses a second distinct variable". The
+//     diagnosis could never fire, and the mastery gate counted the miss as a pass.
+//  2. `i-var-meaning-2`, correctAnswer {"variable":"r","constant":"\pi"}. The object branch asked
+//     whether each expected VALUE appeared as a SUBSTRING of the user's text. Typing
+//     "variable: \pi" contains "pi" — and contains "r", inside the word "variable". The label the
+//     student typed supplied the letter the answer was graded on.
+//  3. `i-coeff-const-id-1`, {"coefficient":"4","constant":"9"}: "constant: 4x+9" contains "4" and
+//     "9" as substrings, so naming the wrong thing entirely passed.
+//
+// The rules below, in order: an authored misconception is never correct; object answers match on
+// whole tokens, per value; and an array is read as a LIST of required parts or as ALTERNATE
+// spellings of one answer, never as "any one of these will do" when it is a list.
+// ---------------------------------------------------------------------------------------------
+
+// A response the author wrote down as WRONG, matched STRICTLY. Strictness is the point: the loose
+// substring test in findDistractorFeedback is right for *explaining* an answer already graded
+// wrong, but as a veto it would reject the correct answer "a, b" for containing the distractor "a".
+function authoredDistractorFor(item, userRaw) {
+  const userExpr = normalizeExpr(userRaw);
+  const userLoose = normalizeLoose(userRaw);
+  for (const d of item.distractors || []) {
+    const resp = d.response;
+    if (typeof resp !== "string" && typeof resp !== "number") continue;
+    if (normalizeExpr(resp) === userExpr || normalizeLoose(resp) === userLoose) return d;
+  }
+  return null;
+}
+
+// Whole-token view of a free-typed answer: "coefficient of y: -1, constant: 2" -> the tokens the
+// student actually asserted, each normalized. Splitting on labels' punctuation is what stops a
+// label's own letters from being read as the answer.
+function answerTokens(raw) {
+  return String(raw ?? "")
+    .split(/[\s,;:()]+/)
+    .map((s) => normalizeExpr(s))
+    .filter(Boolean);
+}
+
+// Is this entry a single indivisible part of a list, or one whole spelling of a compound answer?
+// Whitespace or an INFIX operator (a leading sign does not count) makes it compound. Measured
+// against all 27 array-valued items in the shipped lesson, this classifies every one correctly:
+// ["a","b"], ["7","-2x","y"], ["3x","5"] are lists; ["n+12","12+n"], ["\tfrac{20}{n}","20/n"],
+// ["5 less than a number", ...] are alternates. `answerMode` overrides it where content wants to
+// be explicit rather than inferred.
+function isAtomicPart(entry) {
+  if (/\s/.test(String(entry ?? ""))) return false;
+  const n = normalizeExpr(entry).replace(/^[+-]/, "");
+  return !/[+\-*/=]/.test(n);
+}
+
+function arrayIsPartList(item, arr) {
+  if (item?.answerMode === "all") return true;
+  if (item?.answerMode === "any") return false;
+  return Array.isArray(arr) && arr.length > 1 && arr.every(isAtomicPart);
 }
 
 function answersMatch(item, userRaw) {
@@ -405,15 +550,26 @@ function answersMatch(item, userRaw) {
     );
   }
 
-  if (typeof correct === "object" && !Array.isArray(correct)) {
+  // An answer the item itself diagnoses as a misconception is wrong, whatever the fuzzy matching
+  // downstream would have made of it. If a distractor ever collides with a genuinely correct
+  // response that is an AUTHORING error, and answer_matcher.mjs fails the build rather than
+  // letting this veto silently mark a right answer wrong.
+  if (authoredDistractorFor(item, userRaw)) return false;
+
+  if (correct && typeof correct === "object" && !Array.isArray(correct)) {
+    // Every expected value must appear as a WHOLE token. Returned, never fallen through: the
+    // candidate loop below would otherwise accept a single value ("r") as the whole answer.
     const values = Object.values(correct).map((v) => normalizeExpr(v));
-    const userNorm = normalizeExpr(userRaw);
-    const userLoose = normalizeLoose(userRaw);
-    // All object values should appear in the user answer (order flexible)
-    const allPresent = values.every(
-      (v) => userNorm.includes(v) || userLoose.includes(normalizeLoose(v))
-    );
-    if (allPresent) return true;
+    const tokens = answerTokens(userRaw);
+    return values.every((v) => tokens.includes(v));
+  }
+
+  if (arrayIsPartList(item, correct)) {
+    // A list answer is graded on the SET the student named — no more, no less. Naming one of two
+    // variables is not "a"; it is an incomplete answer, which is the whole point of the item.
+    const parts = answerTokens(userRaw).sort();
+    const expected = correct.map((p) => normalizeExpr(p)).sort();
+    return parts.length === expected.length && parts.every((p, i) => p === expected[i]);
   }
 
   const candidates = acceptList(correct);
@@ -472,6 +628,56 @@ function findDistractorFeedback(item, userRaw) {
     }
   }
   return null;
+}
+
+// ---------------------------------------------------------------------------------------------
+// CORRECTIVE FEEDBACK — handoff.md §4.6: show the correct reasoning path on EVERY incorrect
+// response.
+//
+// What shipped instead: `findDistractorFeedback(item, user) || t().notQuite`. Every item carries
+// about one authored distractor (128 items, avg 1.05) and 113 of the 128 are free-typed, so any
+// wrong answer that was not the one anticipated fell through to a generic banner — which told the
+// player to "try again", something checkCurrent() explicitly forbids (`if (state.answered) return`)
+// and the UI removes (Check is swapped for Next). "Show model answer" is gated on `!state.answered`
+// and so was never reachable after a mistake either. Net effect: a student could miss five
+// knowledge points across the 90-item gate and never once be shown a correct answer.
+//
+// This is worst exactly where explicit teaching cares most. Groshell's We Do is DEFINED by
+// immediate corrective feedback; a guided-practice item that says only "not quite" is guided
+// practice with the guidance removed.
+//
+// So an incorrect answer now always carries the correct answer, plus the authored diagnosis when
+// the student's mistake was anticipated, plus the item's reasoning when it has one. `feedback
+// .reasoning` is optional and authored per locale; where it is absent the student still gets the
+// answer, which is strictly more than the nothing they got before.
+function incorrectFeedback(item, userRaw) {
+  return {
+    kind: "bad",
+    text: findDistractorFeedback(item, userRaw) || t().notQuite,
+    answerLine: `${t().theAnswerWas}: ${correctAnswerText(item)}`,
+    reasoning: item.feedback?.reasoning || null,
+  };
+}
+
+// The answer as a student should read it back — not as the answer key stores it.
+//
+// Each response type stores its key differently, and printing the raw field would show an option
+// id ("B") for multiple choice, or one arbitrary spelling out of an alternates list. A list answer
+// prints every part, because naming a subset is the mistake the item is testing for.
+function correctAnswerText(item) {
+  const c = item.correctAnswer;
+  if (c == null) return "";
+  if (item.responseType === "multiple_choice") {
+    const opt = (item.options || []).find((o) => String(o.id ?? o.value) === String(c));
+    return opt ? String(opt.text ?? opt.label ?? c) : String(c);
+  }
+  if (c && typeof c === "object" && !Array.isArray(c)) {
+    return Object.entries(c)
+      .map(([k, v]) => `${k.replace(/_/g, " ")}: ${v}`)
+      .join(" · ");
+  }
+  if (Array.isArray(c)) return arrayIsPartList(item, c) ? c.join(", ") : String(c[0] ?? "");
+  return String(c);
 }
 
 // Item exposure, used only by the remedial draw. Counted on the player's answer rather than on the
@@ -670,7 +876,7 @@ function currentStep() {
 function progressPct() {
   const totalSteps = activeSequence().length;
   const step = currentStep();
-  const items = flattenItems(step);
+  const items = servedItems(step);
   if (!items.length) return ((state.stepIndex) / totalSteps) * 100;
   const within = state.itemIndex / Math.max(items.length, 1);
   return ((state.stepIndex + within) / totalSteps) * 100;
@@ -771,9 +977,11 @@ function buildRemedialPlan(kps) {
   }
 
   // 3. Independent: a freshly-drawn set from each failed KP's own pool, sized to that KP's
-  //    itemsRequired. `draw` records how much genuine freshness the authored pool could supply —
-  //    see the honesty note in the report; en.json sizes each pool to itemsRequired EXACTLY, so a
-  //    player who worked through all of step-08 has no unseen items left to draw.
+  //    itemsRequired. `draw` records how much genuine freshness the authored pool could supply.
+  //    Every pool except ALG1-EXPR-VS-EQN's is now roughly 2x itemsRequired and servedItems() hands
+  //    the first pass only the first itemsRequired of each, so a player who worked through all of
+  //    step-08 leaves a full unseen reserve behind and this draw is 100% fresh. ALG1-EXPR-VS-EQN is
+  //    still authored at exactly itemsRequired (5), and its re-check therefore still repeats.
   const s8 = stepsOfType("independent_practice")[0];
   const indep = [];
   const draw = [];
@@ -976,7 +1184,7 @@ function renderItemUI(item, group = "answer") {
 }
 
 function renderPractice(step) {
-  const items = flattenItems(step);
+  const items = servedItems(step);
   state.items = items;
   const item = items[state.itemIndex];
   if (!item) {
@@ -987,8 +1195,11 @@ function renderPractice(step) {
     `);
   }
 
-  const feedback = state.lastFeedback
-    ? `<div class="feedback ${state.lastFeedback.kind}">${escapeHtml(state.lastFeedback.text)}</div>`
+  const fb = state.lastFeedback;
+  const feedback = fb
+    ? `<div class="feedback ${fb.kind}">${escapeHtml(fb.text)}${
+        fb.answerLine ? `<p class="feedback-answer">${escapeHtml(fb.answerLine)}</p>` : ""
+      }${fb.reasoning ? `<p class="feedback-why">${escapeHtml(fb.reasoning)}</p>` : ""}</div>`
     : "";
 
   // Live per-KP pills during the independent check. Same verdict as the completion screen's
@@ -1118,6 +1329,37 @@ function renderCertified(gate) {
   `;
 }
 
+// The prerequisite notes on the miss screen: the rule stated ONCE, then the pairs.
+//
+// One `blockedNote` paragraph per blocked knowledge point meant a bad run — the run most likely to
+// produce a long list — printed the same 40-word sentence up to 15 times with only the ids swapped.
+// That is extraneous cognitive load in its purest form: fifteen paragraphs carrying one paragraph's
+// worth of rule and fifteen short facts, on the screen where a struggling student most needs to
+// find what to do next. Groshell's low-extraneous-load bar is not a style preference here, it is
+// the thing this screen exists to serve.
+//
+// A single blocked KP keeps the original sentence — naming it inline reads better than a general
+// rule followed by a list of one.
+function renderPrereqNotes(c) {
+  const entries = Object.entries(blockedByPrereq());
+  if (!entries.length) return "";
+  if (entries.length === 1) {
+    const [kp, blockers] = entries[0];
+    return `<p class="meta" data-prereq-note style="text-align:left">${escapeHtml(
+      c.blockedNote(kp, blockers.join(", "))
+    )}</p>`;
+  }
+  const rows = entries
+    .map(
+      ([kp, blockers]) =>
+        `<li data-prereq-note><b>${escapeHtml(kp)}</b> ← ${escapeHtml(blockers.join(", "))}</li>`
+    )
+    .join("");
+  return `
+    <p class="meta" data-prereq-lede style="text-align:left">${escapeHtml(c.blockedLede)}</p>
+    <ul class="prereq-pairs">${rows}</ul>`;
+}
+
 function renderStillSealed(gate) {
   const c = t();
   const gates = Object.entries(state.lesson.masteryGates?.byKp || {});
@@ -1133,14 +1375,7 @@ function renderStillSealed(gate) {
       <p class="big">${escapeHtml(sealedReadoutLine())}</p>
       <p class="lede">${escapeHtml(c.missLede(missed, gate.total, gate.passedCount))}</p>
       <p class="meta">${escapeHtml(c.gatesCleared(gate.passedCount, gates.length))}</p>
-      ${Object.entries(blockedByPrereq())
-        .map(
-          ([kp, blockers]) =>
-            `<p class="meta" data-prereq-note style="text-align:left">${escapeHtml(
-              c.blockedNote(kp, blockers.join(", "))
-            )}</p>`
-        )
-        .join("")}
+      ${renderPrereqNotes(c)}
       <div class="mastery" style="text-align:left;margin-top:1.25rem">${masteryPills(gate)}</div>
       <div class="actions" style="justify-content:center">
         <button class="btn primary" data-action="remedial">${escapeHtml(c.remedialBtn)}</button>
@@ -1212,7 +1447,7 @@ function readUserAnswer(item, root = app, group = "answer") {
 
 function checkCurrent() {
   const step = currentStep();
-  const items = flattenItems(step);
+  const items = servedItems(step);
   const item = items[state.itemIndex];
   if (!item || state.answered) return;
 
@@ -1234,15 +1469,10 @@ function checkCurrent() {
   if (step.type === "independent_practice") recordMastery(item, ok);
   recordAdaptive(item, ok, step, false);
 
-  let text;
-  if (ok) {
-    text = item.feedback?.correct || t().correct;
-  } else {
-    text = findDistractorFeedback(item, user) || t().notQuite;
-  }
-
   state.answered = true;
-  state.lastFeedback = { kind: ok ? "ok" : "bad", text };
+  state.lastFeedback = ok
+    ? { kind: "ok", text: item.feedback?.correct || t().correct }
+    : incorrectFeedback(item, user);
   state.history.push({ id: item.id, ok, user });
   paint();
 }
@@ -1272,7 +1502,7 @@ function advanceStep() {
 
 function nextItemOrStep() {
   const step = currentStep();
-  const items = flattenItems(step);
+  const items = servedItems(step);
   if (state.itemIndex + 1 < items.length) {
     state.itemIndex += 1;
     state.answered = false;
@@ -1301,7 +1531,7 @@ app.addEventListener("click", (e) => {
   if (action === "remedial") startRemedial();
   if (action === "return-to-gate") postToHost("axiom-lesson-close", {});
   if (action === "reveal") {
-    const item = flattenItems(currentStep())[state.itemIndex];
+    const item = servedItems(currentStep())[state.itemIndex];
     const model = acceptList(item.correctAnswer).join(" · ");
     state.lastFeedback = {
       kind: "info",
@@ -1423,7 +1653,7 @@ startBtn.addEventListener("click", () => {
 // score it twice.
 function relocalizeFeedback() {
   if (!state.lastFeedback) return;
-  const item = flattenItems(currentStep())[state.itemIndex];
+  const item = servedItems(currentStep())[state.itemIndex];
   if (!item) {
     state.lastFeedback = null;
     return;
@@ -1440,10 +1670,10 @@ function relocalizeFeedback() {
     return;
   }
   const last = [...state.history].reverse().find((h) => h.id === item.id);
-  state.lastFeedback = {
-    kind: "bad",
-    text: (last ? findDistractorFeedback(item, last.user) : null) || t().notQuite,
-  };
+  // Rebuilt through the same function the original banner came from, so the corrective block —
+  // correct answer and reasoning — survives a language switch instead of silently degrading to the
+  // bare "not quite" line the previous version left behind.
+  state.lastFeedback = incorrectFeedback(item, last ? last.user : "");
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -1551,7 +1781,14 @@ if (EMBED) {
 // player never consults it.
 window.__axiomPlayerDebug = {
   state,
-  flattenItems,
+  // Deliberately servedItems, not the function of the same name. Every harness uses this to answer
+  // `items[state.itemIndex]` in a loop, so it has to be the list the UI is actually walking. Once
+  // step-08's pools grew past their gates the two stopped being the same list, and binding this to
+  // the raw bank would have handed the harness item 6 of ALG1-VAR-ID's pool while the screen showed
+  // the first ALG1-VAR-MEANING item — a silent desync that fails as a wrong-answer mystery. The
+  // whole bank is still reachable, under a name that says so.
+  flattenItems: servedItems,
+  poolItems: flattenItems,
   worldGateState,
   kpPassed,
   // The live playlist, which is the base sequence outside a remedial cycle and the re-teach

@@ -257,6 +257,49 @@ for (const [id, g] of Object.entries(lesson.masteryGates.byKp)) {
 }
 
 // ---------------------------------------------------------------------------------------------
+// 5b. THE ITEM-POOL INVARIANT: pool >= itemsRequired, for every KP, in every locale.
+//
+// Deliberately an inequality, and worth saying why, because the obvious assertion is the wrong one.
+// v1.0.0 authored every pool at exactly itemsRequired and designNotes.itemPoolTradeoff wrote that
+// down as a feature ("sized to meet that KP's own itemsRequired count exactly"). It was a defect:
+// in-world-integration.md §5 promises a failed KP's remedial re-check draws items the player has not
+// seen, and a pool with no surplus has nothing unseen left after a full step-08 pass. So equality is
+// the failure mode, not the contract. What must never happen is the other direction — a pool too
+// shallow to administer its own gate — and that is what this checks.
+//
+// The complementary half of the invariant lives in docs/js/player.js servedItems(): the first pass
+// serves exactly itemsRequired per KP, so a deeper pool adds reserve without ever restating the gate
+// as "4 correct out of 11". Depth and the bar are independent; this file guards depth.
+//
+// All three locales, not just the one the graph build reads: a pool that lost an item in translation
+// would be a gate that cannot be administered in that language, and nothing else checks it.
+for (const loc of ["en", "es", "pl"]) {
+  const src = path.join(ROOT, "docs/data", `${loc}.json`);
+  const doc = loc === "en" ? lesson : JSON.parse(fs.readFileSync(src, "utf8"));
+  const step = (doc.sequence || []).find((s) => s.type === "independent_practice");
+  if (!step) {
+    fail(`${loc}: no independent_practice step to check item pools against`);
+    continue;
+  }
+  const seen = new Set();
+  for (const group of step.itemsByKp || []) {
+    seen.add(group.kpId);
+    const gate = doc.masteryGates?.byKp?.[group.kpId];
+    if (!gate) {
+      fail(`${loc}: ${group.kpId} has an item pool but no masteryGates.byKp entry`);
+      continue;
+    }
+    const pool = (group.items || []).length;
+    if (pool < gate.itemsRequired) {
+      fail(`${loc}: ${group.kpId} pool has ${pool} items, below its gate's itemsRequired ${gate.itemsRequired}`);
+    }
+  }
+  for (const id of Object.keys(doc.masteryGates?.byKp || {})) {
+    if (!seen.has(id)) fail(`${loc}: ${id} is gated but has no item pool in ${step.stepId}`);
+  }
+}
+
+// ---------------------------------------------------------------------------------------------
 // 6. Emit
 // ---------------------------------------------------------------------------------------------
 const graph = {

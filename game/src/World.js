@@ -3620,19 +3620,50 @@ HUB_DISTRICT.toLocal = (x, z) => ({
 // platform 2.96 above the rail, from which the parapet is not even in the collision box any more.
 // A grounded oblique sprint sweep found 10 mantles and 5 falls to the respawn plane in 216 runs.
 //
-// THE RULE THIS FILE NOW ENFORCES, at build time, in assertRingSafe():
+// THE RULE THIS FILE ENFORCES, at build time, in assertRingSafe():
 //
-//   Inside a parapet ring, the ONLY surfaces a player may ever stand on are that ring's own
-//   ground colliders. Every other collider in there must be either
+//   Inside a parapet ring, the only surfaces the STATIC WORLD offers a player to stand on are that
+//   ring's own ground colliders. Every other collider THIS FILE BUILDS in there must be either
 //     (a) COLLISION-ONLY — a blocker() box, invisible to every raycast the Player makes, so it
 //         can block movement but can never be a mantle ledge and can never be a floor; or
 //     (b) OUT OF REACH — a vertical prism presenting no downward-probe surface anywhere below
 //         standMax + capsuleCenter + mantleMax (+ margin), i.e. nothing to grab and nothing to
 //         land on from any floor inside the ring.
 //
-// Because the rule leaves exactly one set of floors, it is closed under itself: there is no
-// second floor from which to re-derive a new reach envelope. That is the property the original
-// 0.85 derivation was missing, and it is what makes the parapet's own height stop mattering.
+// Over the static collider set the rule leaves exactly one set of floors, so over that set it is
+// closed under itself: there is no second floor from which to re-derive a new reach envelope. That
+// is the property the original 0.85 derivation was missing.
+//
+// WHAT THIS RULE DOES **NOT** PROVE, AND MUST STOP BEING READ AS PROVING.
+// An earlier version of this comment claimed the closure as a property of the running game. It is
+// not one, and the shipped game contradicts it: BuildSystem._place() pushes a player-placed piece
+// straight into the same `colliders` array as a default-layer, ray-visible collider, and nothing
+// re-checks anything. Measured through the real left-click path: a wall lands inside the ring with
+// its top 2.45 above the 0.55 deck; groundHeightAt reports 3.0 standing on it; a floor on that
+// wall's top face makes a platform 2.56-3.11 above the deck; and from there jump-apex box floor
+// (platform + 1.937) clears the 3.75 blocker top, so the parapet is not in the collision box at
+// all. 72 runs from such a platform produced 12 escapes past the parapet and 12 falls to the
+// respawn plane. PARAPET_BLOCK_H is derived from standMax = the court at 1.0; a placed piece
+// raises the real standMax and voids the derivation — the exact "a new floor re-derives the
+// envelope" failure this note describes, arriving through the build verb instead of through a prop.
+//
+// THAT IS DELIBERATELY NOT BANNED. Building is a core verb of this game and the district is where
+// the player spends their time; a player who builds a tower and jumps off the edge is exercising
+// agency, exactly as in the genre. Banning it to satisfy a build-time assertion would be the
+// assertion wagging the game. So the invariant is split into two halves that are true separately:
+//
+//   HALF 1 (this file, build time, assertRingSafe): the STATIC world never leads a player off the
+//     disc on its own. Nothing the world builds inside a ring is standable or mantleable.
+//   HALF 2 (Player.respawn + RESPAWN_GATES, runtime, tested by scratch/bfix_recover.mjs): whatever
+//     the player builds, going over an edge always ends in a clean, immediate, non-punishing
+//     recovery — respawn at a real gate, standing on real ground at exactly CAPSULE_CENTER_OFFSET,
+//     with velocity/airborne/slide state cleared, the camera snapped (not flown) to its new pose,
+//     and District Gate + lesson-run state untouched. Never stuck, never silently lost.
+//
+// ringDiagnostic() below runs assertRingSafe's own probe over the LIVE collider list, including
+// player-placed pieces, and REPORTS what it finds (world.ringDiagnostic(), surfaced on
+// window.__axiomDebug). It never throws: its output is the honest statement of how far the player
+// has moved the standing envelope, not a verdict that they did something illegal.
 // =============================================================================================
 export const PLAYER_REACH = {
   // Mirrors of Player.js's movement constants. Player.js imports this object back and throws on
@@ -3663,6 +3694,12 @@ PLAYER_REACH.jumpBoxFloor =
   PLAYER_REACH.capsuleCenter + PLAYER_REACH.jumpRise - PLAYER_REACH.boxHalfHeight; // 1.937
 // Slack added to both build-time assertions so a prop cannot pass by a centimetre.
 const RING_SAFE_MARGIN = 0.25;
+
+// Top of the invisible collision-only barrier standing on each parapet's footprint. Must clear
+// PLAYER_REACH.jumpBoxFloor (1.937) measured from the highest STATIC floor inside the ring — the
+// court at +0.45 — with slack; asserted in buildHubDistrict rather than trusted. Declared here,
+// not in the builder, because RING_ENCLOSURES needs it and the runtime diagnostic needs those.
+const PARAPET_BLOCK_H = 3.2;
 
 // Layer reserved for collision-only geometry.
 //
@@ -3737,6 +3774,117 @@ export function nearestGateRespawn(x, z) {
   return { name: best.name, x: best.x, z: best.z };
 }
 
+// The parapet rings, as data. Shared by the build-time assertion, the runtime diagnostic and the
+// headless probes, so all three are talking about the same volumes rather than three hand-copied
+// definitions that can drift apart.
+export const RING_ENCLOSURES = [
+  {
+    label: "the district deck parapet ring",
+    inside: (lx, lz) => Math.hypot(lx, lz - HUB_DISTRICT.centerR) < HUB_DISTRICT.parapetR,
+    standMin: HUB_DISTRICT.deckY,
+    standMax: HUB_DISTRICT.courtY, // the highest STATIC floor inside the ring
+    blockTop: HUB_DISTRICT.deckY + PARAPET_BLOCK_H,
+  },
+  {
+    label: "the causeway parapets",
+    // Widened past the rail line to take in the portal posts as well. They stand OUTSIDE the
+    // rail, and the only thing keeping the mantle probe off them is that its 0.75 reach stops
+    // 0.08 short of their inner face — a coincidence, not a clearance, so they get checked on
+    // their height instead (top 5.47 against a 4.81 ceiling) and stay checked if either moves.
+    inside: (lx, lz) =>
+      Math.abs(lx) < HUB_DISTRICT.causewayHalf + 1.3 && lz > HUB_DISTRICT.spanR0 && lz < HUB_DISTRICT.causewayR1,
+    standMin: HUB_DISTRICT.causewayY(HUB_DISTRICT.spanR0),
+    standMax: HUB_DISTRICT.causewayY(HUB_DISTRICT.causewayR1),
+    blockTop: HUB_DISTRICT.causewayY(HUB_DISTRICT.spanR0) - 0.02 + PARAPET_BLOCK_H,
+  },
+];
+
+// Which enclosure (if any) a collider's footprint stands in. Shared by the assertion and the
+// diagnostic so "inside the ring" means one thing.
+function enclosureOf(box, enclosures) {
+  for (const e of enclosures) {
+    for (const [x, z] of [
+      [box.min.x, box.min.z],
+      [box.max.x, box.min.z],
+      [box.min.x, box.max.z],
+      [box.max.x, box.max.z],
+      [(box.min.x + box.max.x) / 2, (box.min.z + box.max.z) / 2],
+    ]) {
+      const p = HUB_DISTRICT.toLocal(x, z);
+      if (e.inside(p.lx, p.lz)) return e;
+    }
+  }
+  return null;
+}
+
+// The same probe assertRingSafe runs, over the LIVE collider list, as a REPORT.
+//
+// This is the honest half of the closure claim. assertRingSafe can only ever speak for the
+// colliders that existed at build time; BuildSystem adds ray-visible colliders at runtime and the
+// player is allowed to. Rather than let the file keep implying a property the running game does
+// not have, this reports it: for every collider inside a ring that presents a standable surface
+// above the ring's own floor, it returns the surface height and how far above the highest static
+// floor it sits — which is exactly the amount by which the player has re-based the reach envelope
+// the parapet's height was derived against.
+//
+// Never throws. `world.ringDiagnostic()` is exposed on window.__axiomDebug for probes and for the
+// live readout; a non-empty `pieces` list is information about what the player built, not a defect.
+export function ringDiagnostic(colliders, enclosures = RING_ENCLOSURES) {
+  const down = new THREE.Vector3(0, -1, 0);
+  const ray = new THREE.Raycaster(new THREE.Vector3(), down, 0, 400);
+  const origin = new THREE.Vector3();
+  const N = 6; // coarser than the build-time grid: this runs while the game is playing
+  const pieces = [];
+  let staticOffenders = 0;
+  let maxStand = -Infinity;
+  for (const c of colliders) {
+    if (c.isGround || c.ringWall) continue;
+    if (isCollisionOnly(c.mesh)) continue;
+    const b = c.box;
+    const enc = enclosureOf(b, enclosures);
+    if (!enc) continue;
+    const floor = enc.standMin + 0.06;
+    const ceiling = enc.standMax + PLAYER_REACH.mantleCeiling + RING_SAFE_MARGIN;
+    let hitY = null;
+    for (let i = 0; i <= N && hitY === null; i++) {
+      for (let j = 0; j <= N; j++) {
+        origin.set(b.min.x + ((b.max.x - b.min.x) * i) / N, b.max.y + 5, b.min.z + ((b.max.z - b.min.z) * j) / N);
+        ray.set(origin, down);
+        const hit = ray.intersectObject(c.mesh, false)[0];
+        if (hit && hit.point.y > floor && hit.point.y <= ceiling) {
+          hitY = hit.point.y;
+          break;
+        }
+      }
+    }
+    if (hitY === null) continue;
+    maxStand = Math.max(maxStand, hitY);
+    if (c.isBuild) {
+      pieces.push({
+        type: c.type || "?",
+        enclosure: enc.label,
+        standY: +hitY.toFixed(2),
+        aboveStaticFloor: +(hitY - enc.standMax).toFixed(2),
+        // What the parapet was sized against, versus what it is now up against.
+        jumpApexBoxFloor: +(hitY + PLAYER_REACH.jumpBoxFloor).toFixed(2),
+        clearsBarrier: hitY + PLAYER_REACH.jumpBoxFloor > enc.blockTop,
+      });
+    } else {
+      staticOffenders++;
+    }
+  }
+  return {
+    // Non-zero here would mean the BUILD-TIME assertion has been broken by a later edit that
+    // mutated a static collider after buildHubDistrict returned. It is the one number in this
+    // report that is a defect rather than a record of player agency.
+    staticOffenders,
+    playerPieces: pieces.length,
+    piecesClearingBarrier: pieces.filter((p) => p.clearsBarrier).length,
+    highestPlayerStand: maxStand === -Infinity ? null : +maxStand.toFixed(2),
+    pieces: pieces.slice(0, 12),
+  };
+}
+
 // Build-time proof of the rule stated above. For every collider standing inside one of the given
 // enclosures, drops a grid of probe rays down its own footprint and asserts the first surface each
 // one lands on is either flush with that enclosure's floor or clean out of the player's reach.
@@ -3757,23 +3905,7 @@ function assertRingSafe(colliders, enclosures) {
     if (c.isGround || c.ringWall) continue;
     if (isCollisionOnly(c.mesh)) continue; // branch (a): unreachable by construction
     const b = c.box;
-    let enc = null;
-    for (const e of enclosures) {
-      for (const [x, z] of [
-        [b.min.x, b.min.z],
-        [b.max.x, b.min.z],
-        [b.min.x, b.max.z],
-        [b.max.x, b.max.z],
-        [(b.min.x + b.max.x) / 2, (b.min.z + b.max.z) / 2],
-      ]) {
-        const p = HUB_DISTRICT.toLocal(x, z);
-        if (e.inside(p.lx, p.lz)) {
-          enc = e;
-          break;
-        }
-      }
-      if (enc) break;
-    }
+    const enc = enclosureOf(b, enclosures);
     if (!enc) continue;
     // Anything at all above the floor is a step the player can jump onto and re-derive the whole
     // reach envelope from; anything below the ceiling is a ledge findMantleTarget will take.
@@ -4272,10 +4404,11 @@ function buildHubDistrict(scene, colliders, shared) {
   // and this whole structure sits at 45deg to the world axes, so a long thin box becomes a fat
   // square blocker; ~2.8-unit segments keep each AABB local to the rail it represents.
   // ------------------------------------------------------------------------------------------
-  // Top of the invisible barrier above the deck it rings. Must clear PLAYER_REACH.jumpBoxFloor
-  // (1.937) measured from the HIGHEST floor inside the ring — the court at +0.45 — with slack.
-  // Asserted below rather than trusted.
-  const PARAPET_BLOCK_H = 3.2;
+  // PARAPET_BLOCK_H — top of the invisible barrier above the deck it rings — is declared at module
+  // scope next to PLAYER_REACH, because RING_ENCLOSURES (which the runtime diagnostic also uses)
+  // needs it and must exist before this builder runs. Must clear PLAYER_REACH.jumpBoxFloor (1.937)
+  // measured from the HIGHEST floor inside the ring — the court at +0.45 — with slack. Asserted
+  // below rather than trusted.
   const parapetSeg = (lx, lz, len, yaw, deckTop) => {
     const wall = new THREE.Mesh(new THREE.BoxGeometry(len, D.parapetH, 0.42), stoneMat);
     wall.position.set(lx, deckTop + D.parapetH / 2, lz);
@@ -4822,26 +4955,7 @@ function buildHubDistrict(scene, colliders, shared) {
   // anything a future edit adds without reading this comment. It is the whole point of the fix
   // that the next prop dropped inside this ring cannot silently reintroduce the defect.
   // ------------------------------------------------------------------------------------------
-  const enclosures = [
-    {
-      label: "the district deck parapet ring",
-      inside: (lx, lz) => Math.hypot(lx, lz - D.centerR) < D.parapetR,
-      standMin: D.deckY,
-      standMax: D.courtY, // the stepped inner court is the highest floor inside the ring
-      blockTop: D.deckY + PARAPET_BLOCK_H,
-    },
-    {
-      label: "the causeway parapets",
-      // Widened past the rail line to take in the portal posts as well. They stand OUTSIDE the
-      // rail, and the only thing keeping the mantle probe off them is that its 0.75 reach stops
-      // 0.08 short of their inner face — a coincidence, not a clearance, so they get checked on
-      // their height instead (top 5.47 against a 4.81 ceiling) and stay checked if either moves.
-      inside: (lx, lz) => Math.abs(lx) < D.causewayHalf + 1.3 && lz > D.spanR0 && lz < D.causewayR1,
-      standMin: D.causewayY(D.spanR0),
-      standMax: D.causewayY(D.causewayR1),
-      blockTop: D.causewayY(D.spanR0) - 0.02 + PARAPET_BLOCK_H,
-    },
-  ];
+  const enclosures = RING_ENCLOSURES;
   // (i) no barrier may be jumpable. The collision box's floor at the apex of a standing jump from
   // the highest floor inside the ring has to stay below the barrier's top, or the player sails
   // over it exactly the way the bare 0.85 masonry was sailed over.
@@ -5862,5 +5976,20 @@ export function buildWorld(scene) {
     pos.needsUpdate = true;
   }
 
-  return { scene, colliders, spawnPoint, update, ground };
+  // RESPAWN_GATES and the ring diagnostic ride along on the world handle. The build-time assertion
+  // can only speak for the static world (see the PLAYER_REACH note); the complementary half of the
+  // guarantee — recovery — lives at runtime, and both the recovery table and the runtime probe have
+  // to be reachable from a running game to be testable at all. `ringDiagnostic` is a REPORT, never
+  // a throw: player-placed geometry breaking the static rule is agency, not a defect.
+  return {
+    scene,
+    colliders,
+    spawnPoint,
+    update,
+    ground,
+    RESPAWN_GATES,
+    nearestGateRespawn,
+    ringEnclosures: RING_ENCLOSURES,
+    ringDiagnostic: () => ringDiagnostic(colliders, RING_ENCLOSURES),
+  };
 }

@@ -1,0 +1,753 @@
+[
+  {
+    "id": "i-eval-subst-6",
+    "kpIds": [
+      "ALG1-EVAL-SUBST"
+    ],
+    "tier": 3,
+    "responseType": "short_answer",
+    "prompt": "Substitute $n=6$ into $n+4n$ (do not simplify).",
+    "correctAnswer": [
+      "6+4(6)",
+      "6+4*6"
+    ],
+    "distractors": [
+      {
+        "response": "6+4n",
+        "misconception": "Substitutes into only the first occurrence of a repeated variable and leaves the rest of the expression symbolic.",
+        "feedback": "Every $n$ in the expression takes the same value: $6+4(6)$. Leaving the second $n$ as a letter means the expression is only half substituted."
+      }
+    ],
+    "feedback": {
+      "correct": "Correct -- $6+4(6)$; both copies of $n$ get the value."
+    }
+  },
+  {
+    "id": "i-eval-subst-7",
+    "kpIds": [
+      "ALG1-EVAL-SUBST"
+    ],
+    "tier": 2,
+    "responseType": "short_answer",
+    "prompt": "Substitute $x=12$ into $\\tfrac{x}{4}+1$ (do not simplify).",
+    "correctAnswer": [
+      "12/4+1"
+    ],
+    "distractors": [
+      {
+        "response": "4/12+1",
+        "misconception": "Puts the substituted value in the denominator, swapping the dividend and the divisor.",
+        "feedback": "The value replaces $x$, and $x$ sits above the fraction bar: $\\tfrac{12}{4}+1$. Writing $\\tfrac{4}{12}+1$ divides in the wrong direction."
+      }
+    ],
+    "feedback": {
+      "correct": "Correct -- $\\tfrac{12}{4}+1$."
+    }
+  },
+  {
+    "id": "i-eval-subst-8",
+    "kpIds": [
+      "ALG1-EVAL-SUBST"
+    ],
+    "tier": 3,
+    "responseType": "short_answer",
+    "prompt": "In $7k+m$ you are told $k=2$, but no value is given for $m$. Substitute what you can (do not simplify).",
+    "correctAnswer": [
+      "7(2)+m",
+      "7*2+m"
+    ],
+    "distractors": [
+      {
+        "response": "7(2)+2",
+        "misconception": "Reuses the one value that was given for every letter in the expression instead of only for the variable it was assigned to.",
+        "feedback": "The 2 belongs to $k$ alone: $7(2)+m$. A different letter is a different quantity, so $m$ keeps its letter until it is given a value of its own."
+      }
+    ],
+    "feedback": {
+      "correct": "Correct -- $7(2)+m$; $m$ has no value to substitute yet."
+    }
+  },
+  {
+    "id": "i-eval-subst-9",
+    "kpIds": [
+      "ALG1-EVAL-SUBST"
+    ],
+    "tier": 2,
+    "responseType": "short_answer",
+    "prompt": "Substitute $x=6$ into $10-x$ (do not simplify).",
+    "correctAnswer": [
+      "10-6"
+    ],
+    "distractors": [
+      {
+        "response": "6-10",
+        "misconception": "Writes the substituted value first out of habit, reversing a subtraction in which the variable was the second number.",
+        "feedback": "The value goes exactly where the letter stood, and $x$ stood second: $10-6$. Writing $6-10$ moves it to the front and reverses the subtraction."
+      }
+    ],
+    "feedback": {
+      "correct": "Correct -- $10-6$."
+    }
+  },
+  {
+    "id": "i-eval-subst-10",
+    "kpIds": [
+      "ALG1-EVAL-SUBST"
+    ],
+    "tier": 4,
+    "responseType": "multiple_choice",
+    "prompt": "Which line correctly substitutes $x=-4$ into $9-x$?",
+    "options": [
+      {
+        "id": "A",
+        "text": "$9-(-4)$"
+      },
+      {
+        "id": "B",
+        "text": "$9-4$"
+      },
+      {
+        "id": "C",
+        "text": "$-4-9$"
+      }
+    ],
+    "correctAnswer": "A",
+    "distractors": [
+      {
+        "response": "B",
+        "misconception": "Drops the parentheses and absorbs the value's minus sign into the subtraction sign already in the expression.",
+        "feedback": "The expression subtracts $x$, and $x$ is $-4$, so both signs have to survive: $9-(-4)$. Writing $9-4$ quietly throws the value's minus sign away."
+      },
+      {
+        "response": "C",
+        "misconception": "Writes the substituted value first, reversing a subtraction in which the variable was the second number.",
+        "feedback": "The value replaces $x$ where $x$ stood -- second: $9-(-4)$. Starting the line with $-4$ reverses the subtraction and changes the expression."
+      }
+    ],
+    "feedback": {
+      "correct": "Correct -- $9-(-4)$; the parentheses keep the value's sign separate from the subtraction sign."
+    }
+  },
+  {
+    "id": "i-eval-subst-11",
+    "kpIds": [
+      "ALG1-EVAL-SUBST"
+    ],
+    "tier": 4,
+    "responseType": "short_answer",
+    "prompt": "A cab ride costs $3+2m$ dollars, where $m$ is the number of minutes the ride lasts. Substitute the value for a ride that lasts 8 minutes (do not simplify).",
+    "correctAnswer": [
+      "3+2(8)",
+      "3+2*8"
+    ],
+    "distractors": [
+      {
+        "response": "8+2(3)",
+        "misconception": "Matches the number to the expression by the order the numbers appear rather than by what each symbol stands for.",
+        "feedback": "$m$ counts minutes, so the 8 replaces $m$: $3+2(8)$. The 3 is the fixed part of the fare and has no variable to replace -- writing $8+2(3)$ prices a 3-minute ride with an 8-dollar base fare instead."
+      }
+    ],
+    "feedback": {
+      "correct": "Correct -- $3+2(8)$."
+    }
+  },
+  {
+    "id": "i-eval-1op-7",
+    "kpIds": [
+      "ALG1-EVAL-1OP"
+    ],
+    "tier": 3,
+    "responseType": "short_answer",
+    "prompt": "Evaluate $\\tfrac{36}{x}$ for $x=9$.",
+    "correctAnswer": [
+      "4"
+    ],
+    "distractors": [
+      {
+        "response": "0.25",
+        "misconception": "Divides in the wrong direction, dividing the given value by the constant instead of the constant by the value.",
+        "feedback": "The variable sits in the denominator, so this is 36 divided by 9: $\\tfrac{36}{9}=4$. Turned around it would be $9\\div36=0.25$ -- division does not work in either order."
+      }
+    ],
+    "feedback": {
+      "correct": "Correct -- 4."
+    }
+  },
+  {
+    "id": "i-eval-1op-8",
+    "kpIds": [
+      "ALG1-EVAL-1OP"
+    ],
+    "tier": 2,
+    "responseType": "short_answer",
+    "prompt": "Evaluate $b-15$ for $b=15$.",
+    "correctAnswer": [
+      "0"
+    ],
+    "distractors": [
+      {
+        "response": "nothing",
+        "misconception": "Treats a result of zero as 'no answer' rather than as the number 0.",
+        "feedback": "Subtracting a number from itself leaves the number $0$ -- that is a real value, not an empty answer. $15-15=0$."
+      },
+      {
+        "response": "15",
+        "misconception": "Reports the starting value when the subtraction empties it, avoiding 0 as a legitimate answer.",
+        "feedback": "$15$ is where you start, not where you finish: taking 15 away from 15 does not leave 15, it leaves $0$."
+      }
+    ],
+    "feedback": {
+      "correct": "Correct -- 0."
+    }
+  },
+  {
+    "id": "i-eval-1op-9",
+    "kpIds": [
+      "ALG1-EVAL-1OP"
+    ],
+    "tier": 3,
+    "responseType": "short_answer",
+    "prompt": "Evaluate $12x$ for $x=0$.",
+    "correctAnswer": [
+      "0"
+    ],
+    "distractors": [
+      {
+        "response": "12",
+        "misconception": "Treats multiplying by zero as leaving the coefficient unchanged, confusing zero's behaviour under multiplication with its behaviour under addition.",
+        "feedback": "Adding 0 changes nothing, but multiplying by 0 wipes everything out: $12\\times0=0$."
+      }
+    ],
+    "feedback": {
+      "correct": "Correct -- 0."
+    }
+  },
+  {
+    "id": "i-eval-1op-10",
+    "kpIds": [
+      "ALG1-EVAL-1OP"
+    ],
+    "tier": 3,
+    "responseType": "short_answer",
+    "prompt": "Evaluate $7-w$ for $w=11$.",
+    "correctAnswer": [
+      "-4"
+    ],
+    "distractors": [
+      {
+        "response": "4",
+        "misconception": "Subtracts the smaller number from the larger regardless of the written order, refusing to let the answer cross below zero.",
+        "feedback": "Keep the order the expression gives: $7-11$. Starting at 7 and moving 11 units down passes zero and lands at $-4$, not $4$."
+      }
+    ],
+    "feedback": {
+      "correct": "Correct -- $-4$."
+    }
+  },
+  {
+    "id": "i-eval-1op-11",
+    "kpIds": [
+      "ALG1-EVAL-1OP"
+    ],
+    "tier": 3,
+    "responseType": "short_answer",
+    "prompt": "A student evaluates $\\tfrac{x}{3}$ for $x=27$ and answers $81$. What did they do wrong, and what is the correct value?",
+    "correctAnswer": [
+      "They multiplied by 3 instead of dividing by 3; the correct value is 9."
+    ],
+    "distractors": [
+      {
+        "response": "Nothing -- 81 is correct",
+        "misconception": "Performs the inverse operation, reading the fraction bar as a multiplication.",
+        "feedback": "The fraction bar means divide: $\\tfrac{27}{3}=9$. Multiplying instead gives $27\\times3=81$ -- the same two numbers run through the opposite operation."
+      }
+    ],
+    "feedback": {
+      "correct": "Correct -- they multiplied instead of dividing; the value is $9$."
+    }
+  },
+  {
+    "id": "i-eval-1op-12",
+    "kpIds": [
+      "ALG1-EVAL-1OP"
+    ],
+    "tier": 4,
+    "responseType": "short_answer",
+    "prompt": "Evaluate $-x$ for $x=7$.",
+    "correctAnswer": [
+      "-7"
+    ],
+    "distractors": [
+      {
+        "response": "7",
+        "misconception": "Reads $-x$ as if the minus sign were part of the letter's name rather than an instruction to take the opposite of whatever value $x$ holds.",
+        "feedback": "$-x$ means the opposite of $x$. With $x=7$ the opposite is $-7$. The minus sign stays and acts on the substituted value."
+      }
+    ],
+    "feedback": {
+      "correct": "Correct -- $-7$."
+    }
+  },
+  {
+    "id": "i-eval-1op-13",
+    "kpIds": [
+      "ALG1-EVAL-1OP"
+    ],
+    "tier": 2,
+    "responseType": "short_answer",
+    "prompt": "Evaluate $\\tfrac{x}{8}$ for $x=8$.",
+    "correctAnswer": [
+      "1"
+    ],
+    "distractors": [
+      {
+        "response": "0",
+        "misconception": "Confuses dividing a number by itself (which gives 1) with subtracting a number from itself (which gives 0).",
+        "feedback": "Dividing asks how many 8s fit into 8 -- exactly one, so $\\tfrac{8}{8}=1$. It is subtraction, not division, that empties a number to $0$."
+      }
+    ],
+    "feedback": {
+      "correct": "Correct -- 1."
+    }
+  },
+  {
+    "id": "i-eval-multiop-7",
+    "kpIds": [
+      "ALG1-EVAL-MULTIOP"
+    ],
+    "tier": 3,
+    "responseType": "short_answer",
+    "prompt": "Evaluate $20-3x$ for $x=4$.",
+    "correctAnswer": [
+      "8"
+    ],
+    "distractors": [
+      {
+        "response": "68",
+        "misconception": "Works strictly left to right, subtracting before the multiplication that outranks it.",
+        "feedback": "The product $3x$ is built first: $3\\times4=12$, then $20-12=8$. Going left to right gives $(20-3)\\times4=68$, which is not what the expression says."
+      }
+    ],
+    "feedback": {
+      "correct": "Correct -- 8."
+    }
+  },
+  {
+    "id": "i-eval-multiop-8",
+    "kpIds": [
+      "ALG1-EVAL-MULTIOP"
+    ],
+    "tier": 4,
+    "responseType": "short_answer",
+    "prompt": "Evaluate $\\tfrac{x}{2}+3$ for $x=12$.",
+    "correctAnswer": [
+      "9"
+    ],
+    "distractors": [
+      {
+        "response": "2.4",
+        "misconception": "Invents a grouping the notation does not have, pulling the $+3$ under the fraction bar as if the expression were $\\tfrac{x}{2+3}$.",
+        "feedback": "Only the 2 is under the bar: $\\tfrac{12}{2}=6$, then $6+3=9$. Treating it as $\\tfrac{12}{2+3}$ gives $2.4$ -- the fraction bar groups only what is actually written beneath it."
+      }
+    ],
+    "feedback": {
+      "correct": "Correct -- 9."
+    }
+  },
+  {
+    "id": "i-eval-multiop-9",
+    "kpIds": [
+      "ALG1-EVAL-MULTIOP"
+    ],
+    "tier": 4,
+    "responseType": "short_answer",
+    "prompt": "Evaluate $2(x+3)-4$ for $x=5$.",
+    "correctAnswer": [
+      "12"
+    ],
+    "distractors": [
+      {
+        "response": "8",
+        "misconception": "Pulls a term that sits outside the parentheses inside them, resolving $x+3-4$ before multiplying.",
+        "feedback": "The $-4$ is outside the grouping and waits its turn: $5+3=8$, then $2(8)=16$, then $16-4=12$. Folding the $-4$ inside gives $2(5+3-4)=8$."
+      }
+    ],
+    "feedback": {
+      "correct": "Correct -- 12."
+    }
+  },
+  {
+    "id": "i-eval-multiop-10",
+    "kpIds": [
+      "ALG1-EVAL-MULTIOP"
+    ],
+    "tier": 3,
+    "responseType": "short_answer",
+    "prompt": "A phone plan costs 20 dollars a month plus 3 dollars for each gigabyte of data: $20+3g$. Evaluate it for $g=6$.",
+    "correctAnswer": [
+      "38"
+    ],
+    "distractors": [
+      {
+        "response": "138",
+        "misconception": "Adds before multiplying, treating the fixed monthly fee as part of the per-gigabyte rate.",
+        "feedback": "The 3 is charged per gigabyte, so build that piece first: $3\\times6=18$, then add the fixed 20: $38$. Adding first gives $(20+3)\\times6=138$ -- a plan that would charge the monthly fee six times over."
+      }
+    ],
+    "feedback": {
+      "correct": "Correct -- 38 dollars."
+    }
+  },
+  {
+    "id": "i-eval-multiop-11",
+    "kpIds": [
+      "ALG1-EVAL-MULTIOP"
+    ],
+    "tier": 4,
+    "responseType": "short_answer",
+    "prompt": "Evaluate $4x-x$ for $x=6$.",
+    "correctAnswer": [
+      "18"
+    ],
+    "distractors": [
+      {
+        "response": "24",
+        "misconception": "Drops the lone $x$ because its coefficient of 1 is invisible, evaluating only the term that shows a number.",
+        "feedback": "A lone $x$ carries an invisible coefficient of 1, so it is worth 6 here too: $4(6)-6=24-6=18$. Ignoring the second term leaves $24$."
+      }
+    ],
+    "feedback": {
+      "correct": "Correct -- 18."
+    }
+  },
+  {
+    "id": "i-eval-multiop-12",
+    "kpIds": [
+      "ALG1-EVAL-MULTIOP"
+    ],
+    "tier": 4,
+    "responseType": "short_answer",
+    "prompt": "A student evaluates $\\tfrac{x-1}{4}$ for $x=13$ and answers $12.75$. What did they do wrong, and what is the correct value?",
+    "correctAnswer": [
+      "They divided only the 1 by 4; the fraction bar groups the whole numerator, so it is (13-1)/4 = 3."
+    ],
+    "distractors": [
+      {
+        "response": "Nothing -- 12.75 is correct",
+        "misconception": "Applies the division to a single term instead of to the whole numerator the fraction bar groups.",
+        "feedback": "The bar groups everything above it, so subtract first: $13-1=12$, then $12\\div4=3$. Dividing only the 1 gives $13-0.25=12.75$, which quietly rewrites the expression as $x-\\tfrac{1}{4}$."
+      }
+    ],
+    "feedback": {
+      "correct": "Correct -- the whole numerator is grouped; the value is $3$."
+    }
+  },
+  {
+    "id": "i-eval-multiop-13",
+    "kpIds": [
+      "ALG1-EVAL-MULTIOP"
+    ],
+    "tier": 3,
+    "responseType": "short_answer",
+    "prompt": "Evaluate $10-\\tfrac{x}{2}$ for $x=8$.",
+    "correctAnswer": [
+      "6"
+    ],
+    "distractors": [
+      {
+        "response": "1",
+        "misconception": "Subtracts before dividing, running the expression left to right instead of resolving the division first.",
+        "feedback": "Division outranks subtraction: $\\tfrac{8}{2}=4$ first, then $10-4=6$. Going left to right gives $(10-8)\\div2=1$."
+      }
+    ],
+    "feedback": {
+      "correct": "Correct -- 6."
+    }
+  },
+  {
+    "id": "i-eval-negative-7",
+    "kpIds": [
+      "ALG1-EVAL-NEGATIVE"
+    ],
+    "tier": 3,
+    "responseType": "short_answer",
+    "prompt": "Evaluate $-5x$ for $x=-3$.",
+    "correctAnswer": [
+      "15"
+    ],
+    "distractors": [
+      {
+        "response": "-15",
+        "misconception": "Assumes the answer must stay negative whenever a negative was involved, missing that a negative times a negative is positive.",
+        "feedback": "Two negatives multiplied give a positive: $(-5)(-3)=15$. Count the negative factors -- an even number of them leaves the result positive."
+      }
+    ],
+    "feedback": {
+      "correct": "Correct -- 15."
+    }
+  },
+  {
+    "id": "i-eval-negative-8",
+    "kpIds": [
+      "ALG1-EVAL-NEGATIVE"
+    ],
+    "tier": 3,
+    "responseType": "short_answer",
+    "prompt": "Evaluate $\\tfrac{24}{x}$ for $x=-6$.",
+    "correctAnswer": [
+      "-4"
+    ],
+    "distractors": [
+      {
+        "response": "4",
+        "misconception": "Divides the sizes of the numbers and drops the sign, as if a division could not produce a negative result.",
+        "feedback": "A positive divided by a negative is negative: $24\\div(-6)=-4$. Division follows the same sign rule as multiplication -- one negative factor makes the result negative."
+      }
+    ],
+    "feedback": {
+      "correct": "Correct -- $-4$."
+    }
+  },
+  {
+    "id": "i-eval-negative-9",
+    "kpIds": [
+      "ALG1-EVAL-NEGATIVE"
+    ],
+    "tier": 4,
+    "responseType": "short_answer",
+    "prompt": "Evaluate $8-x$ for $x=-2$.",
+    "correctAnswer": [
+      "10"
+    ],
+    "distractors": [
+      {
+        "response": "6",
+        "misconception": "Substitutes without parentheses, so the value's minus sign merges into the subtraction sign already there and the double negative never flips.",
+        "feedback": "Substitute with parentheses first: $8-(-2)$. Subtracting a negative adds, so the value is $8+2=10$. Reading it as $8-2$ loses one of the two minus signs."
+      }
+    ],
+    "feedback": {
+      "correct": "Correct -- 10."
+    }
+  },
+  {
+    "id": "i-eval-negative-10",
+    "kpIds": [
+      "ALG1-EVAL-NEGATIVE"
+    ],
+    "tier": 4,
+    "responseType": "short_answer",
+    "prompt": "Evaluate $5-2x$ for $x=-3$.",
+    "correctAnswer": [
+      "11"
+    ],
+    "distractors": [
+      {
+        "response": "-1",
+        "misconception": "Computes the product correctly as $-6$ but then subtracts its size instead of subtracting a negative, missing that $5-(-6)$ adds.",
+        "feedback": "Build the product first: $2(-3)=-6$. Now subtract that negative: $5-(-6)=5+6=11$. Writing $5-6=-1$ subtracts the size of the product and throws its sign away."
+      }
+    ],
+    "feedback": {
+      "correct": "Correct -- 11."
+    }
+  },
+  {
+    "id": "i-eval-negative-11",
+    "kpIds": [
+      "ALG1-EVAL-NEGATIVE"
+    ],
+    "tier": 4,
+    "responseType": "short_answer",
+    "prompt": "Evaluate $-2(x+5)$ for $x=-9$.",
+    "correctAnswer": [
+      "8"
+    ],
+    "distractors": [
+      {
+        "response": "-8",
+        "misconception": "Resolves the grouping correctly but then copies the coefficient's minus sign onto the answer, missing that the inside also came out negative.",
+        "feedback": "Inside first: $-9+5=-4$. Then multiply: $-2\\times(-4)=8$. Both factors are negative, so the product is positive -- the leading minus does not survive on its own."
+      }
+    ],
+    "feedback": {
+      "correct": "Correct -- 8."
+    }
+  },
+  {
+    "id": "i-eval-negative-12",
+    "kpIds": [
+      "ALG1-EVAL-NEGATIVE"
+    ],
+    "tier": 4,
+    "responseType": "short_answer",
+    "prompt": "A student evaluates $\\tfrac{x+9}{3}$ for $x=-3$ and answers $-2$. What did they do wrong, and what is the correct value?",
+    "correctAnswer": [
+      "They kept the minus sign when adding -3+9; the numerator is 6, not -6, so the correct value is 2."
+    ],
+    "distractors": [
+      {
+        "response": "Nothing -- -2 is correct",
+        "misconception": "Takes the difference of the two sizes but keeps the sign of the negative number, so $-3+9$ comes out as $-6$.",
+        "feedback": "When the signs differ, take the difference of the sizes and keep the sign of the LARGER one: $9$ is bigger than $3$, so $-3+9=6$, and $6\\div3=2$. Keeping the minus gives $-6\\div3=-2$."
+      }
+    ],
+    "feedback": {
+      "correct": "Correct -- $-3+9=6$, so the value is $2$."
+    }
+  },
+  {
+    "id": "i-eval-negative-13",
+    "kpIds": [
+      "ALG1-EVAL-NEGATIVE"
+    ],
+    "tier": 2,
+    "responseType": "short_answer",
+    "prompt": "A submarine's position is $d$ metres relative to sea level, with $d=-40$. After rising 15 metres its position is $d+15$. Evaluate it.",
+    "correctAnswer": [
+      "-25"
+    ],
+    "distractors": [
+      {
+        "response": "-55",
+        "misconception": "Adds the two sizes and keeps the minus sign because the starting value was negative, moving further from zero when the situation moves the position toward it.",
+        "feedback": "Rising means moving toward zero: $-40+15=-25$. Getting $-55$ adds the two sizes together, which would be sinking another 15 metres instead."
+      }
+    ],
+    "feedback": {
+      "correct": "Correct -- $-25$ metres."
+    }
+  },
+  {
+    "id": "i-eval-multivar-6",
+    "kpIds": [
+      "ALG1-EVAL-MULTIVAR"
+    ],
+    "tier": 2,
+    "responseType": "short_answer",
+    "prompt": "Evaluate $xy$ for $x=7, y=4$.",
+    "correctAnswer": [
+      "28"
+    ],
+    "distractors": [
+      {
+        "response": "11",
+        "misconception": "Reads two letters written side by side as an addition instead of the multiplication the notation means.",
+        "feedback": "$xy$ means $x$ times $y$: $7\\times4=28$. Nothing written between two symbols means multiply, not add."
+      }
+    ],
+    "feedback": {
+      "correct": "Correct -- 28."
+    }
+  },
+  {
+    "id": "i-eval-multivar-7",
+    "kpIds": [
+      "ALG1-EVAL-MULTIVAR"
+    ],
+    "tier": 4,
+    "responseType": "short_answer",
+    "prompt": "Evaluate $x-y$ for $x=-3, y=-8$.",
+    "correctAnswer": [
+      "5"
+    ],
+    "distractors": [
+      {
+        "response": "-11",
+        "misconception": "Leaves the double negative unresolved, reading $-3-(-8)$ as $-3-8$ and adding the two sizes.",
+        "feedback": "Substitute with parentheses: $-3-(-8)$. Subtracting a negative adds, so it is $-3+8=5$. Reading it as $-3-8$ gives $-11$ and loses the flip."
+      }
+    ],
+    "feedback": {
+      "correct": "Correct -- 5."
+    }
+  },
+  {
+    "id": "i-eval-multivar-8",
+    "kpIds": [
+      "ALG1-EVAL-MULTIVAR"
+    ],
+    "tier": 3,
+    "responseType": "short_answer",
+    "prompt": "Evaluate $3(x+y)$ for $x=2, y=5$.",
+    "correctAnswer": [
+      "21"
+    ],
+    "distractors": [
+      {
+        "response": "11",
+        "misconception": "Multiplies only the first variable by the coefficient, treating $3(x+y)$ as if it were $3x+y$.",
+        "feedback": "The parentheses group both letters, so add first: $2+5=7$, then $3(7)=21$. Multiplying only the $x$ gives $3(2)+5=11$ and leaves $y$ outside a grouping it is inside of."
+      }
+    ],
+    "feedback": {
+      "correct": "Correct -- 21."
+    }
+  },
+  {
+    "id": "i-eval-multivar-9",
+    "kpIds": [
+      "ALG1-EVAL-MULTIVAR"
+    ],
+    "tier": 3,
+    "responseType": "short_answer",
+    "prompt": "Evaluate $\\tfrac{x+y}{4}$ for $x=9, y=7$.",
+    "correctAnswer": [
+      "4"
+    ],
+    "distractors": [
+      {
+        "response": "10.75",
+        "misconception": "Divides only the second term by 4 instead of the whole numerator the fraction bar groups.",
+        "feedback": "The bar groups the entire numerator: $9+7=16$, then $16\\div4=4$. Dividing only the $y$ gives $9+\\tfrac{7}{4}=10.75$, which is a different expression."
+      }
+    ],
+    "feedback": {
+      "correct": "Correct -- 4."
+    }
+  },
+  {
+    "id": "i-eval-multivar-10",
+    "kpIds": [
+      "ALG1-EVAL-MULTIVAR"
+    ],
+    "tier": 4,
+    "responseType": "short_answer",
+    "prompt": "A shop charges 5 dollars per scarf and 8 dollars per cap, so $s$ scarves and $c$ caps cost $5s+8c$ dollars. Evaluate it for $s=4, c=2$.",
+    "correctAnswer": [
+      "36"
+    ],
+    "distractors": [
+      {
+        "response": "42",
+        "misconception": "Feeds the values into the expression in the order they were named rather than matching each value to the letter it belongs to.",
+        "feedback": "$s$ counts scarves and $c$ counts caps: $5(4)+8(2)=20+16=36$. Swapping them gives $5(2)+8(4)=42$, which prices 2 scarves and 4 caps instead."
+      }
+    ],
+    "feedback": {
+      "correct": "Correct -- 36 dollars."
+    }
+  },
+  {
+    "id": "i-eval-multivar-11",
+    "kpIds": [
+      "ALG1-EVAL-MULTIVAR"
+    ],
+    "tier": 4,
+    "responseType": "short_answer",
+    "prompt": "Evaluate $3x-2y$ for $x=5, y=5$.",
+    "correctAnswer": [
+      "5"
+    ],
+    "distractors": [
+      {
+        "response": "0",
+        "misconception": "Sees the two variables holding the same value and concludes the terms cancel, ignoring that their coefficients differ.",
+        "feedback": "Equal values do not make equal terms: $3(5)=15$ and $2(5)=10$, so $15-10=5$. The terms would cancel only if the coefficients matched as well."
+      }
+    ],
+    "feedback": {
+      "correct": "Correct -- 5."
+    }
+  }
+]

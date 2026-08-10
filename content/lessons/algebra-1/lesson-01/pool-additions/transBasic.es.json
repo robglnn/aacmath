@@ -1,0 +1,297 @@
+[
+  {
+    "id": "i-trans-add-6",
+    "kpIds": [
+      "ALG1-TRANS-ADD"
+    ],
+    "tier": 1,
+    "responseType": "short_answer",
+    "prompt": "13 más un número.",
+    "correctAnswer": [
+      "13+n",
+      "n+13"
+    ],
+    "distractors": [
+      {
+        "response": "13n",
+        "misconception": "Omite el signo de suma y escribe el número junto a la variable, sin darse cuenta de que en álgebra un número escrito junto a una variable ya significa multiplicación.",
+        "feedback": "En álgebra $13n$ significa 13 POR el número, así que el signo de más no es un adorno opcional: '13 más un número' es $13+n$. Compruébalo con $n=2$: la frase debe dar $15$, y $13+2=15$, mientras que $13n=26$."
+      }
+    ],
+    "feedback": {
+      "correct": "Correcto -- $13+n$."
+    }
+  },
+  {
+    "id": "i-trans-add-7",
+    "kpIds": [
+      "ALG1-TRANS-ADD"
+    ],
+    "tier": 2,
+    "responseType": "short_answer",
+    "prompt": "11 más que un número.",
+    "correctAnswer": [
+      "n+11",
+      "11+n"
+    ],
+    "distractors": [
+      {
+        "response": "n>11",
+        "misconception": "Lee 'más que' como la comparación 'mayor que' y escribe una desigualdad en lugar de una expresión de suma.",
+        "feedback": "Aquí 'más que' es vocabulario de suma, no una comparación: '11 más que un número' es $n+11$. Escribir $n>11$ afirma que el número es mayor que 11 -- eso es un enunciado que resulta verdadero o falso, no una cantidad que puedas evaluar. (A diferencia de 'menos que,' con 'más que' invertir el orden no cambia el valor, así que $11+n$ también sirve.)"
+      }
+    ],
+    "feedback": {
+      "correct": "Correcto -- $n+11$."
+    }
+  },
+  {
+    "id": "i-trans-add-8",
+    "kpIds": [
+      "ALG1-TRANS-ADD"
+    ],
+    "tier": 3,
+    "responseType": "short_answer",
+    "prompt": "Un vestuario guarda un número desconocido de camisetas de local, $h$, y un número desconocido de camisetas de visitante, $a$. Escribe una expresión para cuántas camisetas hay en el vestuario en total.",
+    "correctAnswer": [
+      "h+a",
+      "a+h"
+    ],
+    "distractors": [
+      {
+        "response": "2h",
+        "misconception": "Reduce dos incógnitas independientes a una sola variable, suponiendo que las dos cantidades desconocidas tienen que ser el mismo número.",
+        "feedback": "Aquí hay dos cantidades desconocidas distintas, así que necesitas dos letras: $h+a$. Escribir $2h$ afirma que hay exactamente tantas camisetas de visitante como de local -- pero con 9 de local y 5 de visitante el total es $14$, mientras que $2h$ daría $18$."
+      }
+    ],
+    "feedback": {
+      "correct": "Correcto -- $h+a$."
+    }
+  },
+  {
+    "id": "i-trans-add-9",
+    "kpIds": [
+      "ALG1-TRANS-ADD"
+    ],
+    "tier": 3,
+    "responseType": "short_answer",
+    "prompt": "Una cuerda roja es 14 cm más larga que una cuerda azul. Sea $b$ la longitud de la cuerda azul en centímetros. Escribe una expresión para la longitud de la cuerda roja.",
+    "correctAnswer": [
+      "b+14",
+      "14+b"
+    ],
+    "distractors": [
+      {
+        "response": "b-14",
+        "misconception": "Asigna la diferencia al lado equivocado de la comparación y describe el objeto más corto en lugar del más largo.",
+        "feedback": "La cuerda roja es la MÁS LARGA, así que su longitud es la longitud azul más 14: $b+14$. $b-14$ describiría una cuerda 14 cm más corta que la azul. Compruébalo con $b=50$: la cuerda roja mide $64$ cm, y $b+14=64$, mientras que $b-14=36$."
+      }
+    ],
+    "feedback": {
+      "correct": "Correcto -- $b+14$."
+    }
+  },
+  {
+    "id": "i-trans-add-10",
+    "kpIds": [
+      "ALG1-TRANS-ADD"
+    ],
+    "tier": 4,
+    "responseType": "short_answer",
+    "prompt": "Una imprenta cobra en cada pedido el total de una cuota de preparación de 22 pesos y el costo del papel, $p$ pesos. Un estudiante escribe el costo del pedido como $22+n$. Escribe la expresión correcta para el costo del pedido.",
+    "correctAnswer": [
+      "22+p",
+      "p+22"
+    ],
+    "distractors": [
+      {
+        "response": "22+n",
+        "misconception": "Copia una letra que nunca fue definida en lugar de la variable que el problema nombró, de modo que la expresión deja de referirse a alguna cantidad del escenario.",
+        "feedback": "La suma está bien, pero la letra no: este problema ya llamó $p$ al costo del papel. $n$ es una incógnita que el escenario nunca define, así que $22+n$ no describe nada aquí -- y cualquier parte posterior del escenario que use $p$ dejaría de conectar. La expresión correcta es $22+p$."
+      }
+    ],
+    "feedback": {
+      "correct": "Correcto -- $22+p$. Sumaste bien Y usaste la variable que el problema definió."
+    }
+  },
+  {
+    "id": "i-trans-add-11",
+    "kpIds": [
+      "ALG1-TRANS-ADD"
+    ],
+    "tier": 3,
+    "responseType": "short_answer",
+    "prompt": "Un viaje en autobús es la suma de un primer tramo de 12 minutos, un segundo tramo de 18 minutos y una espera de transbordo desconocida de $t$ minutos. Escribe una expresión para el tiempo total del viaje en minutos.",
+    "correctAnswer": [
+      "30+t",
+      "t+30",
+      "12+18+t"
+    ],
+    "distractors": [
+      {
+        "response": "30",
+        "misconception": "Trata la incógnita como si no aportara nada porque no tiene un número asociado, así que suma solo los números dados y responde con un valor sin variable.",
+        "feedback": "La espera de transbordo forma parte del viaje aunque su duración sea desconocida: $12+18+t=30+t$. Responder $30$ supone en silencio que $t=0$ -- con una espera de 7 minutos el viaje dura $37$ minutos, no $30$."
+      }
+    ],
+    "feedback": {
+      "correct": "Correcto -- $30+t$."
+    }
+  },
+  {
+    "id": "i-trans-sub-7",
+    "kpIds": [
+      "ALG1-TRANS-SUB"
+    ],
+    "tier": 2,
+    "responseType": "short_answer",
+    "prompt": "Un número restado de 30.",
+    "correctAnswer": [
+      "30-n"
+    ],
+    "distractors": [
+      {
+        "response": "n-30",
+        "misconception": "Pierde de vista qué cantidad se resta de cuál y mapea 'restado de' de izquierda a derecha, así que la variable queda al frente aunque sea la cantidad que se quita.",
+        "feedback": "'Restado de' nombra primero la cantidad que se quita y, después del 'de,' la cantidad de la que se parte: empieza con 30 y quítale el número -> $30-n$, no $n-30$. Compruébalo con $n=12$: quitarle 12 a 30 deja $18$, y $30-12=18$, mientras que $12-30=-18$."
+      }
+    ],
+    "feedback": {
+      "correct": "Correcto -- $30-n$."
+    }
+  },
+  {
+    "id": "i-trans-sub-8",
+    "kpIds": [
+      "ALG1-TRANS-SUB"
+    ],
+    "tier": 3,
+    "responseType": "short_answer",
+    "prompt": "Una panadería vendió 15 croissants menos que baguettes. Sea $b$ el número de baguettes vendidas. Escribe una expresión para el número de croissants vendidos.",
+    "correctAnswer": [
+      "b-15"
+    ],
+    "distractors": [
+      {
+        "response": "15-b",
+        "misconception": "El error característico de este KP, disfrazado de 'menos que' en un contexto real: traduce '15 menos que b' como 15-b en lugar de b-15, mapeando las palabras a símbolos en el orden de lectura de izquierda a derecha.",
+        "feedback": "'Menos que' invierte el orden de lectura: empieza con las baguettes y quítales 15 -> $b-15$. Compruébalo con $b=40$: la panadería vendió $25$ croissants, y $b-15=25$, mientras que $15-b=-25$ -- una panadería no puede vender un número negativo de croissants."
+      }
+    ],
+    "feedback": {
+      "correct": "Correcto -- $b-15$. En un contexto real 'menos que' se invierte igual que siempre."
+    }
+  },
+  {
+    "id": "i-trans-sub-9",
+    "kpIds": [
+      "ALG1-TRANS-SUB"
+    ],
+    "tier": 2,
+    "responseType": "short_answer",
+    "prompt": "8 menos un número.",
+    "correctAnswer": [
+      "8-n"
+    ],
+    "distractors": [
+      {
+        "response": "n-8",
+        "misconception": "Generaliza en exceso el ejercicio de inversión hasta convertirlo en la regla de que la variable siempre va primero, y reordena una frase que ya se lee de corrido.",
+        "feedback": "'Menos' se lee de corrido, y aquí el 8 es la cantidad de la que partes: $8-n$. No existe una regla de que la variable vaya primero -- la inversión pertenece solo a 'menos que' y 'restado de.' Compruébalo con $n=3$: '8 menos 3' es $5$, y $8-3=5$, mientras que $3-8=-5$."
+      }
+    ],
+    "feedback": {
+      "correct": "Correcto -- $8-n$. No toda expresión de resta empieza con la variable."
+    }
+  },
+  {
+    "id": "i-trans-sub-10",
+    "kpIds": [
+      "ALG1-TRANS-SUB"
+    ],
+    "tier": 3,
+    "responseType": "short_answer",
+    "prompt": "Una de estas dos líneas es una frase para traducir y la otra es una comparación para simbolizar: (a) '17 menos que un número'; (b) 'un número es menor que 17.' Escribe la expresión algebraica de (a).",
+    "correctAnswer": [
+      "n-17"
+    ],
+    "distractors": [
+      {
+        "response": "n<17",
+        "misconception": "Confunde los dos usos de estas palabras -- 'menos que' como vocabulario de resta dentro de una frase y 'menor que' como nombre hablado del símbolo < en una comparación -- y simboliza (a) como si fuera (b).",
+        "feedback": "La línea (b) es la comparación: $n<17$ ('menor que'). La línea (a) es una cantidad: '17 menos que un número' significa empezar con el número y quitarle 17 -> $n-17$. Compruébalo con $n=50$: '17 menos que 50' es $33$, y $n-17=33$; $n<17$ no es una cantidad, y para $n=50$ ni siquiera es verdadero."
+      }
+    ],
+    "feedback": {
+      "correct": "Correcto -- (a) es la expresión $n-17$, mientras que (b) es la comparación $n<17$."
+    }
+  },
+  {
+    "id": "i-trans-sub-11",
+    "kpIds": [
+      "ALG1-TRANS-SUB"
+    ],
+    "tier": 4,
+    "responseType": "short_answer",
+    "prompt": "La suma de un número y 4, restada de 20.",
+    "correctAnswer": [
+      "20-(n+4)",
+      "20-(4+n)",
+      "16-n"
+    ],
+    "distractors": [
+      {
+        "response": "20-n+4",
+        "misconception": "Omite los paréntesis alrededor del bloque que se resta, así que solo se quita la primera parte del bloque y el resto termina sumándose.",
+        "feedback": "'La suma de un número y 4' es un solo bloque: $(n+4)$, y el bloque completo se resta de 20 -> $20-(n+4)$. Sin los paréntesis, $20-n+4$ SUMA el 4 en lugar de restarlo. Compruébalo con $n=6$: el bloque vale $10$, así que la respuesta es $10$; $20-(6+4)=10$, mientras que $20-6+4=18$."
+      }
+    ],
+    "feedback": {
+      "correct": "Correcto -- $20-(n+4)$, que se simplifica a $16-n$."
+    }
+  },
+  {
+    "id": "i-trans-sub-12",
+    "kpIds": [
+      "ALG1-TRANS-SUB"
+    ],
+    "tier": 1,
+    "responseType": "short_answer",
+    "prompt": "Un número reducido en 3.",
+    "correctAnswer": [
+      "n-3"
+    ],
+    "distractors": [
+      {
+        "response": "3-n",
+        "misconception": "Traslada la conmutatividad de la suma a la resta y trata n-3 y 3-n como intercambiables, así que escribe las dos cantidades en el orden que salga.",
+        "feedback": "En la resta el orden cambia el valor, a diferencia de la suma: con $n=10$, $n-3=7$ pero $3-n=-7$. 'Un número reducido en 3' parte del número: $n-3$."
+      }
+    ],
+    "feedback": {
+      "correct": "Correcto -- $n-3$."
+    }
+  },
+  {
+    "id": "i-trans-sub-13",
+    "kpIds": [
+      "ALG1-TRANS-SUB"
+    ],
+    "tier": 4,
+    "responseType": "short_answer",
+    "prompt": "El número de patinetes retirados, $q$, se resta del número de patinetes que hay en el depósito, $s$. Escribe una expresión para cuántos patinetes quedan.",
+    "correctAnswer": [
+      "s-q"
+    ],
+    "distractors": [
+      {
+        "response": "q-s",
+        "misconception": "Vuelve al orden de lectura en 'se resta de' cuando las dos cantidades son variables, porque no hay ningún número en la frase con el que comprobar el resultado.",
+        "feedback": "'Se resta de' también invierte el orden cuando las dos cantidades son letras: el conteo del depósito $s$ es la cantidad de la que partes, así que lo que queda es $s-q$. Compruébalo con $s=40$ y $q=13$: quedan $27$ patinetes, y $s-q=27$, mientras que $q-s=-27$."
+      }
+    ],
+    "feedback": {
+      "correct": "Correcto -- $s-q$."
+    }
+  }
+]

@@ -363,6 +363,24 @@ h2 { font-size: clamp(1.35rem, 3vw, 1.75rem); }
 .feedback.bad { background: var(--bad-bg); color: var(--bad); }
 .feedback.info { background: #fff4df; color: var(--warn); }
 
+/* The corrective block under a wrong answer. Separated from the diagnosis above it by a rule
+   rather than by colour: it is the same message continuing, not a second alert, and a student
+   reading a red panel needs the correct answer to be the thing their eye lands on. */
+.feedback-answer,
+.feedback-why {
+  margin: 0.55rem 0 0;
+  padding-top: 0.55rem;
+  border-top: 1px solid currentColor;
+  line-height: 1.5;
+}
+.feedback-answer { font-weight: 600; }
+.feedback-why {
+  border-top: 0;
+  padding-top: 0.2rem;
+  font-weight: 400;
+  opacity: 0.92;
+}
+
 .mastery {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr));
@@ -439,3 +457,16 @@ body.embed main {
    floating on top of it. */
 body.embed .boot-screen,
 body.embed .panel { box-shadow: 0 8px 24px rgba(26, 35, 50, 0.08); }
+
+/* The miss screen's prerequisite pairs. A list, not a stack of paragraphs: the rule that governs
+   them is stated once above, so each row only has to carry two ids. */
+.prereq-pairs {
+  list-style: none;
+  margin: 0.35rem 0 0;
+  padding: 0;
+  text-align: left;
+  font-size: 0.92rem;
+  line-height: 1.75;
+  opacity: 0.85;
+}
+.prereq-pairs li { font-variant-numeric: tabular-nums; }

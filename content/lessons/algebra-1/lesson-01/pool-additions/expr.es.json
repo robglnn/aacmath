@@ -1,0 +1,611 @@
+[
+  {
+    "id": "i-expr-recognize-7",
+    "kpIds": [
+      "ALG1-EXPR-RECOGNIZE"
+    ],
+    "tier": 2,
+    "responseType": "classification",
+    "prompt": "Clasifica en Expresión / Ecuación / Desigualdad: $3+4$, $\\quad 3+4=7$, $\\quad 3+4>5$",
+    "options": [
+      "expresión",
+      "ecuación",
+      "desigualdad"
+    ],
+    "correctAnswer": {
+      "3+4": "expresión",
+      "3+4=7": "ecuación",
+      "3+4>5": "desigualdad"
+    },
+    "distractors": [
+      {
+        "response": "3+4 -> no es una expresión",
+        "misconception": "Cree que una expresión debe tener al menos una variable, excluyendo incorrectamente las expresiones puramente numéricas como $3+4$.",
+        "feedback": "$3+4$ es una expresión puramente numérica -- una expresión no necesita una variable, solo la ausencia de un símbolo relacional."
+      },
+      {
+        "response": "3+4=7 -> no es una ecuación",
+        "misconception": "Toma la presencia de una variable como lo que convierte algo en ecuación, así que se niega a llamar ecuación a un enunciado puramente numérico con '='.",
+        "feedback": "$3+4=7$ pone un '=' entre dos expresiones, así que es una ecuación. Una ecuación necesita un símbolo relacional, no una variable -- esta además resulta ser verdadera."
+      }
+    ],
+    "feedback": {
+      "correct": "Correcto -- $3+4$ no tiene símbolo relacional (expresión), $3+4=7$ tiene '=' (ecuación), $3+4>5$ tiene '>' (desigualdad). Ninguna de ellas necesita una variable."
+    }
+  },
+  {
+    "id": "i-expr-recognize-8",
+    "kpIds": [
+      "ALG1-EXPR-RECOGNIZE"
+    ],
+    "tier": 1,
+    "responseType": "multiple_choice",
+    "prompt": "¿Cuál de estos es una expresión?",
+    "options": [
+      {
+        "id": "A",
+        "text": "$2p-7=1$"
+      },
+      {
+        "id": "B",
+        "text": "$2p-7$"
+      },
+      {
+        "id": "C",
+        "text": "$2p-7\\le 1$"
+      }
+    ],
+    "correctAnswer": "B",
+    "distractors": [
+      {
+        "response": "A",
+        "misconception": "Sobregeneraliza la combinación de variable y números como el rasgo definitorio, ignorando que el '=' es lo que la convierte en ecuación.",
+        "feedback": "$2p-7=1$ contiene '=', lo que la convierte en una ecuación. La expresión es la parte que está por sí sola: $2p-7$."
+      },
+      {
+        "response": "C",
+        "misconception": "Confunde los símbolos de desigualdad con '=' y agrupa las desigualdades dentro de 'expresión.'",
+        "feedback": "$\\le$ es un símbolo relacional igual que '=', así que $2p-7\\le 1$ es una desigualdad. Solo $2p-7$ no tiene ningún símbolo relacional."
+      }
+    ],
+    "feedback": {
+      "correct": "Correcto -- $2p-7$ es la única sin ningún símbolo relacional."
+    }
+  },
+  {
+    "id": "i-expr-recognize-9",
+    "kpIds": [
+      "ALG1-EXPR-RECOGNIZE"
+    ],
+    "tier": 3,
+    "responseType": "classification",
+    "prompt": "Clasifica en Expresión / Ecuación / Desigualdad: $-8$, $\\quad 5t$, $\\quad -8=5t$, $\\quad t+1<t+2$",
+    "options": [
+      "expresión",
+      "ecuación",
+      "desigualdad"
+    ],
+    "correctAnswer": {
+      "-8": "expresión",
+      "5t": "expresión",
+      "-8=5t": "ecuación",
+      "t+1<t+2": "desigualdad"
+    },
+    "distractors": [
+      {
+        "response": "5t -> no es una expresión",
+        "misconception": "Cree que una expresión debe mostrar un símbolo de operación visible, sin reconocer la multiplicación implícita en $5t$ como una operación.",
+        "feedback": "$5t$ significa $5\\times t$ -- la multiplicación simplemente se escribe sin símbolo. Al no haber símbolo relacional, es una expresión."
+      },
+      {
+        "response": "-8=5t -> expresión",
+        "misconception": "Aplica la prueba del '=' solo cuando la variable está a la izquierda, tratando un enunciado escrito con el número primero como 'no realmente una ecuación.'",
+        "feedback": "No importa de qué lado esté la variable -- $-8=5t$ tiene un '=' entre dos expresiones, así que es una ecuación."
+      },
+      {
+        "response": "-8 -> no es una expresión",
+        "misconception": "Cree que una expresión debe contener tanto una variable como una operación, excluyendo incorrectamente un número con signo por sí solo.",
+        "feedback": "$-8$ por sí solo es una expresión -- no se requiere ni una variable ni una operación, solo la ausencia de un símbolo relacional."
+      }
+    ],
+    "feedback": {
+      "correct": "Correcto -- $-8$ y $5t$ no llevan ningún símbolo relacional; $-8=5t$ tiene '='; $t+1<t+2$ tiene '<'."
+    }
+  },
+  {
+    "id": "i-expr-recognize-10",
+    "kpIds": [
+      "ALG1-EXPR-RECOGNIZE"
+    ],
+    "tier": 2,
+    "responseType": "multiple_choice",
+    "prompt": "¿La frase 'seis menos que' es una expresión algebraica?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Sí -- nombra una resta, y nombrar una operación es suficiente."
+      },
+      {
+        "id": "B",
+        "text": "No -- es una frase incompleta; todavía no se combina nada. 'Seis menos que $m$' es lo que describe la expresión $m-6$."
+      }
+    ],
+    "correctAnswer": "B",
+    "distractors": [
+      {
+        "response": "A",
+        "misconception": "Toma cualquier redacción que mencione una operación como una expresión, sin exigir una combinación real de números y variables.",
+        "feedback": "'Seis menos que' nunca dice menos que qué, así que no hay nada que combinar. Complétala -- 'seis menos que $m$' -- y la expresión es $m-6$ (no $6-m$)."
+      }
+    ],
+    "feedback": {
+      "correct": "Correcto -- es una frase incompleta, no una expresión. Complétala ('seis menos que $m$') y obtienes $m-6$."
+    }
+  },
+  {
+    "id": "i-expr-recognize-11",
+    "kpIds": [
+      "ALG1-EXPR-RECOGNIZE"
+    ],
+    "tier": 3,
+    "responseType": "short_answer",
+    "prompt": "Un estudiante coloca $6-h\\le 10$ en el montón de 'Expresión', diciendo: 'no hay signo igual, así que no puede ser una ecuación ni una desigualdad -- debe ser una expresión.' Explica qué está mal en ese razonamiento y clasifica correctamente $6-h\\le 10$.",
+    "correctAnswer": [
+      "El símbolo $\\le$ es un símbolo relacional igual que $=$, así que $6-h\\le 10$ es una desigualdad y no una expresión."
+    ],
+    "distractors": [
+      {
+        "response": "El estudiante tiene razón -- sin signo igual debe ser una expresión",
+        "misconception": "Confunde los símbolos de desigualdad con '=' y agrupa las desigualdades dentro de 'expresión', tratando el '=' como el único símbolo relacional.",
+        "feedback": "La prueba no es '¿hay un signo igual?', sino '¿hay un símbolo relacional?'. $=$, $<$, $>$, $\\le$ y $\\ge$ cuentan todos, y el $\\le$ hace que $6-h\\le 10$ sea una desigualdad."
+      }
+    ],
+    "feedback": {
+      "correct": "Correcto -- $\\le$ es un símbolo relacional, así que $6-h\\le 10$ es una desigualdad, no una expresión."
+    }
+  },
+  {
+    "id": "i-expr-recognize-12",
+    "kpIds": [
+      "ALG1-EXPR-RECOGNIZE"
+    ],
+    "tier": 1,
+    "responseType": "multiple_choice",
+    "prompt": "¿$\\tfrac{k}{4}$ es una expresión?",
+    "options": [
+      {
+        "id": "A",
+        "text": "No -- es solo una fracción, no una expresión."
+      },
+      {
+        "id": "B",
+        "text": "Sí -- es una variable dividida entre un número, y no hay ningún símbolo relacional."
+      }
+    ],
+    "correctAnswer": "B",
+    "distractors": [
+      {
+        "response": "A",
+        "misconception": "Restringe 'expresión' a lo que está unido por $+$ o $-$, sin reconocer un cociente (o un producto) como una expresión completa.",
+        "feedback": "$\\tfrac{k}{4}$ es $k$ dividido entre $4$ -- la división es una operación, y no hay símbolo relacional, así que es una expresión."
+      }
+    ],
+    "feedback": {
+      "correct": "Correcto -- $\\tfrac{k}{4}$ es una expresión."
+    }
+  },
+  {
+    "id": "i-expr-recognize-13",
+    "kpIds": [
+      "ALG1-EXPR-RECOGNIZE"
+    ],
+    "tier": 2,
+    "responseType": "multiple_choice",
+    "prompt": "¿$4(n-1)+2n$ es una expresión o una ecuación?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Expresión -- no hay ningún símbolo relacional, sin importar cuántas operaciones o paréntesis contenga."
+      },
+      {
+        "id": "B",
+        "text": "Ecuación -- hay varias operaciones que hacer, así que debe haber algo que resolver."
+      }
+    ],
+    "correctAnswer": "A",
+    "distractors": [
+      {
+        "response": "B",
+        "misconception": "Toma la complejidad -- más operaciones, paréntesis, 'trabajo por hacer' -- como la marca de una ecuación en lugar del símbolo relacional.",
+        "feedback": "La longitud y los paréntesis nunca lo deciden. $4(n-1)+2n$ no contiene $=$, $<$, $>$, $\\le$ ni $\\ge$, así que es una expresión -- puedes simplificarla o evaluarla, pero no hay nada que resolver."
+      }
+    ],
+    "feedback": {
+      "correct": "Correcto -- expresión. La única prueba es el símbolo relacional, no lo complicada que parezca."
+    }
+  },
+  {
+    "id": "i-term-id-6",
+    "kpIds": [
+      "ALG1-TERM-ID"
+    ],
+    "tier": 2,
+    "responseType": "short_answer",
+    "prompt": "Un dron empieza con $15$ unidades de carga y pierde $4$ unidades cada minuto, así que después de $d$ minutos su carga es $15 - 4d$. Enumera los términos de $15 - 4d$.",
+    "correctAnswer": [
+      "15",
+      "-4d"
+    ],
+    "distractors": [
+      {
+        "response": "15, 4d",
+        "misconception": "Omite el signo que acompaña a un término.",
+        "feedback": "El segundo término es $-4d$ -- el signo menos que tiene justo delante forma parte del término. Términos: $15$ y $-4d$."
+      },
+      {
+        "response": "15, -4, d",
+        "misconception": "Separa dentro de una multiplicación, tratando el coeficiente y la variable como dos términos distintos.",
+        "feedback": "$-4d$ es un solo término -- la multiplicación no crea un límite entre términos. Términos: $15$ y $-4d$."
+      }
+    ],
+    "feedback": {
+      "correct": "Correcto -- $15$ y $-4d$."
+    }
+  },
+  {
+    "id": "i-term-id-7",
+    "kpIds": [
+      "ALG1-TERM-ID"
+    ],
+    "tier": 3,
+    "responseType": "short_answer",
+    "prompt": "Enumera los términos de $2r - 5 + 7s - r$, tal como está escrita.",
+    "correctAnswer": [
+      "2r",
+      "-5",
+      "7s",
+      "-r"
+    ],
+    "distractors": [
+      {
+        "response": "2r, -5, 7s, r",
+        "misconception": "Pasa por alto un término con signo implícito, perdiendo el signo menos delante del último término formado solo por una variable.",
+        "feedback": "El último término es $-r$, no $r$ -- el signo menos que tiene delante forma parte del término. Términos: $2r$, $-5$, $7s$, $-r$."
+      },
+      {
+        "response": "r, -5, 7s",
+        "misconception": "Combina los términos semejantes antes de enumerar, informando de los términos de la expresión simplificada en lugar de la expresión tal como está escrita.",
+        "feedback": "$2r-r$ sí se simplifica a $r$, pero tal como está escrita esta expresión tiene cuatro términos: $2r$, $-5$, $7s$, $-r$. Combinarlos es un paso posterior."
+      }
+    ],
+    "feedback": {
+      "correct": "Correcto -- $2r$, $-5$, $7s$ y $-r$."
+    }
+  },
+  {
+    "id": "i-term-id-8",
+    "kpIds": [
+      "ALG1-TERM-ID"
+    ],
+    "tier": 4,
+    "responseType": "multiple_choice",
+    "prompt": "¿Qué lista da los términos de $9 - 3(k+1)$?",
+    "options": [
+      {
+        "id": "A",
+        "text": "$9$ y $3(k+1)$"
+      },
+      {
+        "id": "B",
+        "text": "$9$ y $-3(k+1)$"
+      },
+      {
+        "id": "C",
+        "text": "$9$, $-3$, $k$ y $1$"
+      }
+    ],
+    "correctAnswer": "B",
+    "distractors": [
+      {
+        "response": "A",
+        "misconception": "Omite el signo que acompaña a un término -- aquí el signo menos que está delante de un término con paréntesis.",
+        "feedback": "El signo menos pertenece al término que tiene delante, paréntesis incluidos: el segundo término es $-3(k+1)$, no $3(k+1)$."
+      },
+      {
+        "response": "C",
+        "misconception": "Separa dentro de un paréntesis que aún no se ha distribuido, contando mal los términos antes de la distribución.",
+        "feedback": "$-3(k+1)$ sigue siendo un solo término hasta que se distribuya -- una destreza de la próxima lección. Términos: $9$ y $-3(k+1)$."
+      }
+    ],
+    "feedback": {
+      "correct": "Correcto -- $9$ y $-3(k+1)$, con el signo menos pegado al segundo término."
+    }
+  },
+  {
+    "id": "i-term-id-9",
+    "kpIds": [
+      "ALG1-TERM-ID"
+    ],
+    "tier": 2,
+    "responseType": "multiple_choice",
+    "prompt": "¿Cuántos términos tiene $8m - 3 - m$, tal como está escrita?",
+    "options": [
+      {
+        "id": "A",
+        "text": "$2$ -- $8m$ y $-m$ se combinan en $7m$, dejando $7m$ y $-3$."
+      },
+      {
+        "id": "B",
+        "text": "$4$ -- $8$, $m$, $3$ y $m$."
+      },
+      {
+        "id": "C",
+        "text": "$3$ -- $8m$, $-3$ y $-m$."
+      }
+    ],
+    "correctAnswer": "C",
+    "distractors": [
+      {
+        "response": "A",
+        "misconception": "Simplifica antes de contar, informando de los términos de la expresión ya combinada en lugar de la expresión tal como está escrita.",
+        "feedback": "$8m-3-m$ sí se simplifica a $7m-3$, pero tal como está escrita tiene tres términos: $8m$, $-3$, $-m$. Primero cuenta los términos; combinarlos es un paso aparte."
+      },
+      {
+        "response": "B",
+        "misconception": "Separa dentro de una multiplicación, tratando el coeficiente y la variable como dos términos distintos.",
+        "feedback": "$8m$ es un solo término, no dos -- la multiplicación no crea un límite entre términos. Tal como está escrita hay tres términos: $8m$, $-3$, $-m$."
+      }
+    ],
+    "feedback": {
+      "correct": "Correcto -- tres términos: $8m$, $-3$ y $-m$."
+    }
+  },
+  {
+    "id": "i-term-id-10",
+    "kpIds": [
+      "ALG1-TERM-ID"
+    ],
+    "tier": 3,
+    "responseType": "short_answer",
+    "prompt": "Enumera los términos de $5ab - a + 2$.",
+    "correctAnswer": [
+      "5ab",
+      "-a",
+      "2"
+    ],
+    "distractors": [
+      {
+        "response": "5, a, b, -a, 2",
+        "misconception": "Separa dentro de una multiplicación, tratando cada factor de un término como un término aparte.",
+        "feedback": "$5ab$ significa $5\\times a\\times b$ -- un solo término, por muchos factores que tenga. Términos: $5ab$, $-a$, $2$."
+      },
+      {
+        "response": "5ab, a, 2",
+        "misconception": "Pasa por alto un término con signo implícito, perdiendo el signo menos delante de una variable sola.",
+        "feedback": "El término del medio es $-a$, no $a$ -- el signo menos que tiene delante forma parte del término. Términos: $5ab$, $-a$, $2$."
+      }
+    ],
+    "feedback": {
+      "correct": "Correcto -- $5ab$, $-a$ y $2$."
+    }
+  },
+  {
+    "id": "i-term-id-11",
+    "kpIds": [
+      "ALG1-TERM-ID"
+    ],
+    "tier": 1,
+    "responseType": "short_answer",
+    "prompt": "Enumera los términos de $-6 + p$.",
+    "correctAnswer": [
+      "-6",
+      "p"
+    ],
+    "distractors": [
+      {
+        "response": "6, p",
+        "misconception": "Omite el signo que acompaña a un término -- aquí el signo del término independiente inicial.",
+        "feedback": "El primer término es $-6$; el signo menos que tiene delante forma parte del término. Términos: $-6$ y $p$."
+      }
+    ],
+    "feedback": {
+      "correct": "Correcto -- $-6$ y $p$."
+    }
+  },
+  {
+    "id": "i-coeff-const-id-6",
+    "kpIds": [
+      "ALG1-COEFF-CONST-ID"
+    ],
+    "tier": 2,
+    "responseType": "short_answer",
+    "prompt": "Nombra el coeficiente de $y$ y el término independiente en $8 - 3y$.",
+    "correctAnswer": {
+      "coefficient": "-3",
+      "constant": "8"
+    },
+    "distractors": [
+      {
+        "response": "coeficiente: 3",
+        "misconception": "Trata el signo menos como parte de la operación entre los términos en lugar de como parte del coeficiente del término que le sigue.",
+        "feedback": "El signo delante de un término viaja con él: $8-3y$ es $8+(-3)y$, así que el coeficiente de $y$ es $-3$, no $3$."
+      },
+      {
+        "response": "coeficiente: 8",
+        "misconception": "Confunde 'término independiente' con 'coeficiente', nombrando el primer número escrito en lugar del número que multiplica a la variable.",
+        "feedback": "$8$ no multiplica a nada, así que es el término independiente. El coeficiente de $y$ es el número pegado a $y$: $-3$."
+      }
+    ],
+    "feedback": {
+      "correct": "Correcto -- coeficiente $-3$, término independiente $8$."
+    }
+  },
+  {
+    "id": "i-coeff-const-id-7",
+    "kpIds": [
+      "ALG1-COEFF-CONST-ID"
+    ],
+    "tier": 3,
+    "responseType": "multiple_choice",
+    "prompt": "¿Cuál es el término independiente de $5w - 2v$?",
+    "options": [
+      {
+        "id": "A",
+        "text": "$5$ -- es el primer número escrito."
+      },
+      {
+        "id": "B",
+        "text": "$-2$ -- es el número que no está pegado a $w$."
+      },
+      {
+        "id": "C",
+        "text": "No hay término independiente (equivalentemente, es $0$) -- todos los términos de aquí llevan una variable."
+      }
+    ],
+    "correctAnswer": "C",
+    "distractors": [
+      {
+        "response": "A",
+        "misconception": "Confunde 'término independiente' con 'coeficiente', nombrando un número que está multiplicando a una variable.",
+        "feedback": "$5$ multiplica a $w$, así que es el coeficiente de $w$, no un término independiente. Un término independiente no lleva ninguna variable -- y $5w-2v$ no tiene ninguno así."
+      },
+      {
+        "response": "B",
+        "misconception": "Confunde 'término independiente' con 'coeficiente', tratando el $-2$ como si estuviera solo porque no está pegado a la primera variable.",
+        "feedback": "$-2$ multiplica a $v$, así que es el coeficiente de $v$. Ninguno de los términos de aquí está libre de variable, así que no hay término independiente (equivalentemente, es $0$)."
+      }
+    ],
+    "feedback": {
+      "correct": "Correcto -- ambos términos llevan una variable, así que no hay término independiente; también puedes decir que el término independiente es $0$."
+    }
+  },
+  {
+    "id": "i-coeff-const-id-8",
+    "kpIds": [
+      "ALG1-COEFF-CONST-ID"
+    ],
+    "tier": 4,
+    "responseType": "short_answer",
+    "prompt": "Un estudiante dice que el coeficiente de $x$ en $9 - x$ es $9$, 'porque ese es el número que hay en la expresión.' Identifica el error y nombra el coeficiente correcto de $x$ y el término independiente.",
+    "correctAnswer": [
+      "El 9 es el término independiente y no un coeficiente -- no está multiplicando a x. El coeficiente de x es -1."
+    ],
+    "distractors": [
+      {
+        "response": "El estudiante tiene razón -- 9 es el coeficiente",
+        "misconception": "Confunde 'término independiente' con 'coeficiente', llamando coeficiente a cualquier número que aparezca aunque no esté multiplicando a una variable.",
+        "feedback": "Un coeficiente es el número que multiplica a una variable. En $9-x$ el $9$ está solo, así que es el término independiente; el número que multiplica a $x$ es el $-1$ invisible."
+      },
+      {
+        "response": "coeficiente: 1",
+        "misconception": "Afirma que el coeficiente de $-x$ es '1' en lugar de '-1,' perdiendo el signo.",
+        "feedback": "$-x$ significa $-1x$ -- su coeficiente es $-1$, no $1$. El signo menos pertenece al coeficiente."
+      }
+    ],
+    "feedback": {
+      "correct": "Correcto -- $9$ es el término independiente, y el coeficiente de $x$ es $-1$."
+    }
+  },
+  {
+    "id": "i-coeff-const-id-9",
+    "kpIds": [
+      "ALG1-COEFF-CONST-ID"
+    ],
+    "tier": 3,
+    "responseType": "short_answer",
+    "prompt": "Nombra todos los coeficientes y el término independiente en $6xy - x + 4$.",
+    "correctAnswer": {
+      "coefficient_xy": "6",
+      "coefficient_x": "-1",
+      "constant": "4"
+    },
+    "distractors": [
+      {
+        "response": "coeficiente de xy: 6x",
+        "misconception": "Se lleva parte del factor con variables al coeficiente en lugar de nombrar solo el factor numérico.",
+        "feedback": "Un coeficiente es el factor numérico de un término. En $6xy$ la parte con variables es $xy$ y el coeficiente es solo $6$."
+      },
+      {
+        "response": "coeficiente de x: 1",
+        "misconception": "Afirma que el coeficiente de un término como $-x$ es $1$ en lugar de $-1$, perdiendo el signo.",
+        "feedback": "$-x$ significa $-1x$ -- su coeficiente es $-1$. El signo delante de un término pertenece a su coeficiente."
+      }
+    ],
+    "feedback": {
+      "correct": "Correcto -- el coeficiente de $xy$ es $6$, el coeficiente de $x$ es $-1$, el término independiente es $4$."
+    }
+  },
+  {
+    "id": "i-coeff-const-id-10",
+    "kpIds": [
+      "ALG1-COEFF-CONST-ID"
+    ],
+    "tier": 4,
+    "responseType": "short_answer",
+    "prompt": "Nombra todos los coeficientes y el término independiente en $-5g - h - 2$.",
+    "correctAnswer": {
+      "coefficient_g": "-5",
+      "coefficient_h": "-1",
+      "constant": "-2"
+    },
+    "distractors": [
+      {
+        "response": "coeficiente de h: -5",
+        "misconception": "Cuando hay dos términos con variables distintas, asigna el coeficiente equivocado a la variable equivocada.",
+        "feedback": "El coeficiente de cada variable se lee justo delante de ella: el de $g$ es $-5$, y el de $h$ es el $-1$ invisible -- no se toma prestado de $g$."
+      },
+      {
+        "response": "coeficiente de h: 1",
+        "misconception": "Afirma que el coeficiente de un término como $-h$ es '1' en lugar de '-1,' perdiendo el signo.",
+        "feedback": "$-h$ significa $-1h$, así que su coeficiente es $-1$. En $-5g-h-2$ cada signo pertenece al término que tiene delante."
+      },
+      {
+        "response": "término independiente: 2",
+        "misconception": "Omite el signo que acompaña a un término -- aquí el término independiente.",
+        "feedback": "El término independiente es $-2$, no $2$ -- el signo menos que tiene delante forma parte del término."
+      }
+    ],
+    "feedback": {
+      "correct": "Correcto -- el coeficiente de $g$ es $-5$, el coeficiente de $h$ es $-1$, el término independiente es $-2$."
+    }
+  },
+  {
+    "id": "i-coeff-const-id-11",
+    "kpIds": [
+      "ALG1-COEFF-CONST-ID"
+    ],
+    "tier": 1,
+    "responseType": "multiple_choice",
+    "prompt": "En $12 + 6y$, ¿qué número es el coeficiente de $y$?",
+    "options": [
+      {
+        "id": "A",
+        "text": "$12$ -- el coeficiente es el número escrito primero."
+      },
+      {
+        "id": "B",
+        "text": "$6$ -- es el número que multiplica a $y$."
+      },
+      {
+        "id": "C",
+        "text": "$6y$ -- el término entero es el coeficiente."
+      }
+    ],
+    "correctAnswer": "B",
+    "distractors": [
+      {
+        "response": "A",
+        "misconception": "Lee el coeficiente por su posición (el primer número escrito) en lugar de por lo que multiplica; aquí ese número es el término independiente.",
+        "feedback": "$12$ no multiplica a nada -- es el término independiente. El coeficiente de $y$ es el número pegado a $y$: $6$."
+      },
+      {
+        "response": "C",
+        "misconception": "Nombra el término entero en lugar de su factor numérico, confundiendo 'término' con 'coeficiente.'",
+        "feedback": "$6y$ es el término; su coeficiente es su parte numérica, $6$."
+      }
+    ],
+    "feedback": {
+      "correct": "Correcto -- el coeficiente de $y$ es $6$ (y $12$ es el término independiente)."
+    }
+  }
+]

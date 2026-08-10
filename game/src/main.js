@@ -120,6 +120,8 @@ const clock = new THREE.Clock();
 let frameCount = 0;
 let fpsAccum = 0;
 let fpsDisplay = 60;
+let lastPlacedCount = -1;
+let ringSafety = null;
 
 function animate() {
   requestAnimationFrame(animate);
@@ -151,6 +153,18 @@ function animate() {
   });
   buildBar.classList.toggle("edit-mode", buildSystem.editMode);
 
+  // Runtime half of the ring invariant, as a DIAGNOSTIC rather than an assertion. World.js can
+  // only prove things about the colliders it built; BuildSystem adds ray-visible ones while the
+  // game runs and the player is meant to be able to. Recomputed only when the placed-piece count
+  // actually changes (it is a raycast sweep, not something to run every frame), and published on
+  // window.__axiomDebug next to everything else headless probes read. Deliberately not thrown and
+  // deliberately not shown in the HUD: a player standing on their own tower is not an error.
+  if (buildSystem.placed.length !== lastPlacedCount) {
+    lastPlacedCount = buildSystem.placed.length;
+    ringSafety = world.ringDiagnostic();
+    window.__axiomDebug.ringSafety = ringSafety;
+  }
+
   const heading = ((THREE.MathUtils.radToDeg(player.yaw) % 360) + 360) % 360;
   const dirs = ["N", "NE", "E", "SE", "S", "SW", "W", "NW"];
   const dirLabel = dirs[Math.round(heading / 45) % 8];
@@ -159,9 +173,26 @@ function animate() {
   composer.render();
 }
 
-animate();
-
 // `renderer` and `composer` are exposed alongside the scene graph so headless probes can inspect
 // render state (shadow-map contents, compiled program defines, capabilities) instead of inferring
 // it from pixels — see scratch/shadowdiag.mjs.
-window.__axiomDebug = { scene, camera, player, world, buildSystem, renderer, composer, districtGate, lessonTerminal };
+//
+// Published BEFORE the first animate() call, not after: animate()'s body runs synchronously on
+// that first call and writes the ring-safety report into this object.
+window.__axiomDebug = {
+  scene,
+  camera,
+  player,
+  world,
+  buildSystem,
+  renderer,
+  composer,
+  districtGate,
+  lessonTerminal,
+  // Live report of what player-placed geometry has done to the standing envelope inside a parapet
+  // ring — see World.js's ringDiagnostic(). Refreshed in animate() whenever a piece is placed or
+  // demolished; null until the first build.
+  ringSafety,
+};
+
+animate();

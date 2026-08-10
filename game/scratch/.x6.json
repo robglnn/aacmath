@@ -1,0 +1,404 @@
+{
+  "errors": [],
+  "chain": {
+    "sites": 8,
+    "platformTops": [
+      3.11,
+      3.11,
+      3.11,
+      3.11,
+      3.11,
+      3.11,
+      3.11,
+      3.11
+    ],
+    "insideRing": 8,
+    "sample": [
+      {
+        "phi": 0,
+        "lx": 0,
+        "lz": 80.61,
+        "r": 10.61,
+        "wall": {
+          "type": "wall",
+          "r": 10.61,
+          "top": 3,
+          "scale": 1,
+          "groundOnTop": 3
+        },
+        "floor": {
+          "type": "floor",
+          "r": 10.61,
+          "top": 3.11,
+          "scale": 1,
+          "groundOnTop": 3.11
+        },
+        "yaw": -2.356194490192345
+      },
+      {
+        "phi": 45,
+        "lx": 8.49,
+        "lz": 76.37,
+        "r": 10.61,
+        "wall": {
+          "type": "wall",
+          "r": 10.61,
+          "top": 3,
+          "scale": 1,
+          "groundOnTop": 3
+        },
+        "floor": {
+          "type": "floor",
+          "r": 10.61,
+          "top": 3.11,
+          "scale": 1,
+          "groundOnTop": 3.11
+        },
+        "yaw": -1.5707963267948966
+      }
+    ]
+  },
+  "approach": {
+    "runs": 120,
+    "runsWithMantle": 26,
+    "mantles": 127,
+    "escapes": 5,
+    "respawns": 5,
+    "maxStandHeight": 3.11,
+    "maxR": 21.03,
+    "worst": [
+      {
+        "phi": 135,
+        "mode": "sprint+jump",
+        "off": 0,
+        "mantles": 4,
+        "respawns": 1,
+        "maxR": 18.05,
+        "minY": -19.85,
+        "maxY": 5.7,
+        "standMax": 3.11,
+        "escaped": {
+          "n": 99,
+          "r": 14.64,
+          "y": 5.6
+        },
+        "gates": [
+          "district-gate"
+        ]
+      },
+      {
+        "phi": 135,
+        "mode": "slide+jump",
+        "off": 0,
+        "mantles": 10,
+        "respawns": 1,
+        "maxR": 18.05,
+        "minY": -19.85,
+        "maxY": 5.7,
+        "standMax": 3.11,
+        "escaped": {
+          "n": 120,
+          "r": 14.65,
+          "y": 5.56
+        },
+        "gates": [
+          "district-gate",
+          "outbound-ring-gate"
+        ]
+      },
+      {
+        "phi": 135,
+        "mode": "slide+jump",
+        "off": -15,
+        "mantles": 5,
+        "respawns": 1,
+        "maxR": 21.03,
+        "minY": -19.85,
+        "maxY": 5.7,
+        "standMax": 3.11,
+        "escaped": {
+          "n": 121,
+          "r": 14.64,
+          "y": 5.51
+        },
+        "gates": [
+          "outbound-ring-gate",
+          "outbound-ring-gate"
+        ]
+      },
+      {
+        "phi": 225,
+        "mode": "sprint+jump",
+        "off": 0,
+        "mantles": 4,
+        "respawns": 1,
+        "maxR": 17.94,
+        "minY": -19.85,
+        "maxY": 5.7,
+        "standMax": 3.11,
+        "escaped": {
+          "n": 99,
+          "r": 14.65,
+          "y": 5.6
+        },
+        "gates": [
+          "outbound-ring-gate",
+          "district-gate"
+        ]
+      },
+      {
+        "phi": 225,
+        "mode": "slide+jump",
+        "off": 0,
+        "mantles": 2,
+        "respawns": 1,
+        "maxR": 17.95,
+        "minY": -19.85,
+        "maxY": 5.7,
+        "standMax": 3.11,
+        "escaped": {
+          "n": 119,
+          "r": 14.56,
+          "y": 5.6
+        },
+        "gates": [
+          "district-gate",
+          "outbound-ring-gate"
+        ]
+      }
+    ],
+    "mantleSample": [
+      {
+        "phi": 45,
+        "mode": "sprint+jump",
+        "off": 15,
+        "mantles": 2,
+        "respawns": 0,
+        "maxR": 13.73,
+        "minY": 1.85,
+        "maxY": 3.59,
+        "standMax": 0.55,
+        "escaped": null,
+        "gates": []
+      },
+      {
+        "phi": 45,
+        "mode": "slide+jump",
+        "off": 0,
+        "mantles": 5,
+        "respawns": 0,
+        "maxR": 13.8,
+        "minY": 1.85,
+        "maxY": 5.7,
+        "standMax": 3.11,
+        "escaped": null,
+        "gates": []
+      },
+      {
+        "phi": 45,
+        "mode": "slide+jump",
+        "off": 15,
+        "mantles": 3,
+        "respawns": 0,
+        "maxR": 13.73,
+        "minY": 1.85,
+        "maxY": 3.59,
+        "standMax": 0.55,
+        "escaped": null,
+        "gates": []
+      }
+    ]
+  },
+  "fromPlatform": {
+    "runs": 72,
+    "escapes": 12,
+    "respawns": 12,
+    "fellBelowDeck": 12,
+    "maxR": 24.04,
+    "gates": [
+      "district-gate",
+      "outbound-ring-gate"
+    ],
+    "worst": [
+      {
+        "phi": 135,
+        "mode": "sprint+jump",
+        "off": 0,
+        "platform": 3.11,
+        "mantles": 0,
+        "respawns": 1,
+        "maxR": 20.55,
+        "minY": -19.85,
+        "maxY": 5.7,
+        "standMax": 1,
+        "escaped": {
+          "n": 15,
+          "r": 14.56,
+          "y": 5.67
+        },
+        "gates": [
+          "outbound-ring-gate",
+          "outbound-ring-gate"
+        ]
+      },
+      {
+        "phi": 135,
+        "mode": "sprint+jump",
+        "off": 20,
+        "platform": 3.11,
+        "mantles": 0,
+        "respawns": 1,
+        "maxR": 18.67,
+        "minY": -19.85,
+        "maxY": 5.7,
+        "standMax": 1,
+        "escaped": {
+          "n": 15,
+          "r": 14.58,
+          "y": 5.67
+        },
+        "gates": [
+          "outbound-ring-gate",
+          "outbound-ring-gate"
+        ]
+      },
+      {
+        "phi": 135,
+        "mode": "sprint+jump",
+        "off": -20,
+        "platform": 3.11,
+        "mantles": 0,
+        "respawns": 1,
+        "maxR": 24.04,
+        "minY": -19.85,
+        "maxY": 5.7,
+        "standMax": 1,
+        "escaped": {
+          "n": 17,
+          "r": 14.58,
+          "y": 5.69
+        },
+        "gates": [
+          "outbound-ring-gate",
+          "outbound-ring-gate"
+        ]
+      },
+      {
+        "phi": 135,
+        "mode": "slide+jump",
+        "off": 0,
+        "platform": 3.11,
+        "mantles": 0,
+        "respawns": 1,
+        "maxR": 20.55,
+        "minY": -19.85,
+        "maxY": 5.7,
+        "standMax": 1,
+        "escaped": {
+          "n": 17,
+          "r": 14.58,
+          "y": 5.69
+        },
+        "gates": [
+          "outbound-ring-gate",
+          "outbound-ring-gate"
+        ]
+      },
+      {
+        "phi": 135,
+        "mode": "slide+jump",
+        "off": 20,
+        "platform": 3.11,
+        "mantles": 0,
+        "respawns": 1,
+        "maxR": 18.71,
+        "minY": -19.85,
+        "maxY": 5.7,
+        "standMax": 1,
+        "escaped": {
+          "n": 17,
+          "r": 14.6,
+          "y": 5.69
+        },
+        "gates": [
+          "outbound-ring-gate",
+          "outbound-ring-gate"
+        ]
+      },
+      {
+        "phi": 135,
+        "mode": "slide+jump",
+        "off": -20,
+        "platform": 3.11,
+        "mantles": 0,
+        "respawns": 1,
+        "maxR": 23.18,
+        "minY": -19.85,
+        "maxY": 5.7,
+        "standMax": 1,
+        "escaped": {
+          "n": 19,
+          "r": 14.59,
+          "y": 5.69
+        },
+        "gates": [
+          "outbound-ring-gate",
+          "outbound-ring-gate"
+        ]
+      }
+    ],
+    "sample": [
+      {
+        "phi": 0,
+        "mode": "sprint",
+        "off": 0,
+        "platform": 3.11,
+        "mantles": 0,
+        "respawns": 0,
+        "maxR": 10.13,
+        "minY": 1.85,
+        "maxY": 4.4,
+        "standMax": 0.55,
+        "escaped": null,
+        "gates": [
+          "district-gate",
+          "outbound-ring-gate"
+        ]
+      },
+      {
+        "phi": 0,
+        "mode": "sprint",
+        "off": 20,
+        "platform": 3.11,
+        "mantles": 0,
+        "respawns": 0,
+        "maxR": 10.13,
+        "minY": 1.85,
+        "maxY": 4.4,
+        "standMax": 0.55,
+        "escaped": null,
+        "gates": [
+          "district-gate",
+          "outbound-ring-gate"
+        ]
+      },
+      {
+        "phi": 0,
+        "mode": "sprint",
+        "off": -20,
+        "platform": 3.11,
+        "mantles": 0,
+        "respawns": 0,
+        "maxR": 10.13,
+        "minY": 1.85,
+        "maxY": 4.4,
+        "standMax": 0.55,
+        "escaped": null,
+        "gates": [
+          "district-gate",
+          "outbound-ring-gate"
+        ]
+      }
+    ]
+  }
+}

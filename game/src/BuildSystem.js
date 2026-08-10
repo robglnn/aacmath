@@ -32,6 +32,12 @@ const SAME_SLOT_EPSILON = 0.05;
 //   - roof: a cone shorter than a full GRID cell, also centered on local y=0 (apex up, base
 //     down), so position = surface + its own half-height (base sits flush on it).
 const PIECE_Y_OFFSET = { floor: 0, wall: GRID / 2, ramp: GRID / 2, roof: ROOF_HEIGHT / 2 };
+// Distance from a piece's mesh.position up to the TOP of its own geometry. Not the same list as
+// PIECE_Y_OFFSET (a floor's position is its centre and its slab is 0.22 thick, so it sticks up
+// 0.11 while its attachment offset is 0), and needed separately by the buried-placement check:
+// "would this piece's highest point still be underneath the surface it is supposedly resting on?"
+// Rotation is Y-only for every piece type, so none of these change when a piece is rotated.
+const PIECE_TOP_OFFSET = { floor: 0.11, wall: GRID / 2, ramp: GRID / 2, roof: ROOF_HEIGHT / 2 };
 const PIECE_TYPES = ["wall", "floor", "ramp", "roof"];
 const PIECE_LABELS = { wall: "WALL", floor: "FLOOR", ramp: "RAMP", roof: "ROOF" };
 
@@ -353,6 +359,40 @@ export class BuildSystem {
     return Math.round(v / GRID) * GRID;
   }
 
+  // Height of the surface a piece dropped into the cell at (x, z) would rest ON, searching
+  // DOWNWARD from `ceiling`.
+  //
+  // This is the one piece of information the vertical-face branch of _ghostTargetFromHit was
+  // missing. A raycast hit on a vertical face carries no surface height — hit.point.y is just
+  // wherever on that face the player's crosshair happened to land — so the old code fell back to
+  // grid-rounding it from the world origin. That is the same world-origin snapping the horizontal
+  // branch was already fixed to stop doing, and it fails the same way for the same reason: it
+  // assumes floors live on multiples of GRID. On the 0.55 district deck, aiming at the parapet's
+  // inner face put hit.point.y at ~1.9, `_snap(1.9 - 1.5)` rounded to 0, and a FLOOR then landed
+  // at y=0 with its top at 0.11 — 0.44 units UNDERNEATH the deck it was placed on, invisible and
+  // unhittable by any later ray, with its grid slot permanently consumed.
+  //
+  // `ceiling` is set one grid cell above the aim point rather than at the sky, so a canopy or an
+  // upper storey far overhead can never be mistaken for the local floor, while a surface slightly
+  // ABOVE the crosshair (aiming at the low part of a step riser and meaning the step) still counts.
+  // Blockers are skipped for free: a default-layers Raycaster cannot see BLOCKER_LAYER, which is
+  // the same reason they are not floors to the Player either.
+  _supportHeightAt(x, z, ceiling) {
+    const origin = new THREE.Vector3(x, ceiling, z);
+    const ray = new THREE.Raycaster(origin, new THREE.Vector3(0, -1, 0), 0, ceiling + 250);
+    const meshes = this.colliders.map((c) => c.mesh);
+    const hit = ray.intersectObjects(meshes, false)[0];
+    return hit ? hit.point.y : null;
+  }
+
+  // Highest surface in the column at (x, z), by exactly the definition Player.groundHeightAt uses
+  // (first downward hit from high above). Used only by the buried-placement guard, so the guard is
+  // an independent measurement against the game's own notion of "the ground here" rather than a
+  // restatement of whatever _ghostTargetFromHit just computed.
+  _columnTopAt(x, z) {
+    return this._supportHeightAt(x, z, 60);
+  }
+
   // World-space face normal of a raycast hit, as an exact unit vector (no rounding).
   _hitFaceNormal(hit) {
     return hit.face.normal.clone().transformDirection(hit.object.matrixWorld);
@@ -380,6 +420,10 @@ export class BuildSystem {
     const normal = this._dominantAxisNormal(this._hitFaceNormal(hit));
     const point = hit.point.clone().addScaledVector(normal, GRID / 2);
     const offset = PIECE_Y_OFFSET[type];
+    // The target CELL is fixed by x/z alone, so snap it once, up front: the vertical branch below
+    // needs to know which cell it is deriving a height for before it can probe that cell's floor.
+    const targetX = this._snap(point.x);
+    const targetZ = this._snap(point.z);
 
     // Y is derived from the REAL height of the surface the ray hit, never from grid-rounding
     // relative to world origin. Rounding-from-origin only ever happened to work because the
@@ -403,25 +447,62 @@ export class BuildSystem {
       // height happens to be, with no dependence on GRID-from-origin alignment at any level.
       posY = hit.point.y + Math.sign(normal.y) * offset;
     } else {
-      // Hit a roughly vertical face — placing a piece laterally next to whatever was hit, at
-      // the SAME vertical slot as that neighbor (e.g. aiming at the flat side of a placed wall
-      // to extend a row of walls). hit.point.y here is just wherever on that face the player
-      // happened to aim, not a discrete surface height, so it can't be used directly. If the
-      // neighbor is a piece we placed, recover ITS exact cell-base height from its own stored
-      // position (position.y minus that piece type's own offset) rather than re-deriving
-      // anything from world-origin grid lines — this keeps lateral placement correct even when
-      // the neighbor itself sits on the dais or any other non-grid-aligned surface. If the
-      // neighbor is world terrain (e.g. the dais's own vertical rim) there's no placed-piece
-      // record to consult; fall back to the previous grid-rounded estimate, which is unchanged
-      // behavior for this narrow case and was never implicated in the reported bug.
+      // Hit a roughly vertical face — placing a piece laterally next to whatever was hit (e.g.
+      // aiming at the flat side of a placed wall to extend a row of walls). hit.point.y here is
+      // just wherever on that face the player happened to aim, not a discrete surface height, so
+      // it cannot be used directly.
+      //
+      // Three sources of a cell base, in order:
+      //   1. The neighbour is a piece we placed: recover ITS exact cell base from its own stored
+      //      position (position.y minus that piece type's offset). Extending a row of walls keeps
+      //      the row level no matter what the row is standing on.
+      //   2. The neighbour is world terrain (a parapet's inner face, a step riser, the dais rim, a
+      //      portal post): there is no cell to copy, so take the height of the SURFACE THE TARGET
+      //      CELL RESTS ON, probed downward from one grid cell above the aim point. This is the
+      //      surface-relative rule the horizontal branch above already follows, finally applied to
+      //      the one branch that was still consulting world-origin grid lines. The old fallback
+      //      here — `_snap(hit.point.y - GRID/2)` — is exactly the world-origin rounding the
+      //      horizontal branch was fixed to stop doing, and it failed the same way for the same
+      //      reason: it assumes floors live on multiples of GRID. Measured on the 0.55 district
+      //      deck: aiming at the parapet's inner face put hit.point.y at ~1.98, `_snap(0.48)`
+      //      rounded to 0, and a FLOOR landed at y=0 with its top at 0.11 — 0.44 under the deck it
+      //      was placed on, invisible, unhittable by any later ray, slot consumed forever.
+      //      6 of 72 real-click placements across deck/court/causeway/plaza came out buried.
+      //   3. Nothing under the target cell at all (aiming out over the void from the district's
+      //      outer rim): there is no surface to be relative to, so the honest local answer is the
+      //      height the crosshair is actually on. That builds outward from where the player is
+      //      pointing, and it cannot be underground because there is no ground there.
       const hitEntry = this.placed.find((p) => p.mesh === hit.object);
-      const cellBaseY = hitEntry
-        ? hitEntry.position.y - PIECE_Y_OFFSET[hitEntry.type]
-        : this._snap(hit.point.y - GRID / 2);
-      posY = cellBaseY + offset;
+      if (hitEntry) {
+        posY = hitEntry.position.y - PIECE_Y_OFFSET[hitEntry.type] + offset;
+      } else {
+        const support = this._supportHeightAt(targetX, targetZ, hit.point.y + GRID);
+        posY = (support === null ? hit.point.y : support) + offset;
+      }
     }
 
-    return new THREE.Vector3(this._snap(point.x), posY, this._snap(point.z));
+    return new THREE.Vector3(targetX, posY, targetZ);
+  }
+
+  // Would a piece of `type` placed at `pos` end up entirely underneath the ground at its own cell?
+  //
+  // Kept as a separate, independently-measured guard rather than trusted to fall out of
+  // _ghostTargetFromHit's arithmetic. That derivation has three branches, and two of them (copy a
+  // neighbour's cell base; fall back to the aim height) can legitimately produce a Y that has
+  // nothing to do with the terrain under the TARGET cell — a row of walls running into rising
+  // ground, for instance. The measurement here is the game's own definition of "the ground at this
+  // spot" (Player.groundHeightAt = first downward hit from above), so a piece counts as buried
+  // exactly when a player standing on that cell would be standing on top of it without ever having
+  // seen it.
+  //
+  // A buried piece is REFUSED, not silently placed: the ghost turns red and the click does
+  // nothing, so the cell stays available. Before this existed, a buried floor still went into
+  // `placed`, and every later click at that cell was rejected as "same slot" — 24 of 26 follow-up
+  // clicks in the reported repro — permanently consuming a cell with an invisible piece.
+  _wouldBeBuried(pos, type) {
+    const columnTop = this._columnTopAt(pos.x, pos.z);
+    if (columnTop === null) return false; // over the void: nothing to be buried in
+    return pos.y + PIECE_TOP_OFFSET[type] <= columnTop + 0.02;
   }
 
   update(camera, player) {
@@ -466,16 +547,22 @@ export class BuildSystem {
       // DIFFERENT ray that hit something else (e.g. open ground) — is still caught below,
       // which is what keeps genuine two-piece overlaps correctly rejected.
       const overlaps = this.placed.some((p) => p.mesh !== hit.object && p.position.distanceTo(pos) < SAME_SLOT_EPSILON);
-      this._validPlacement = !overlaps;
-      this._pendingPos = pos;
-
       const type = PIECE_TYPES[this.pieceIndex];
-      const color = overlaps ? GHOST_INVALID_COLOR : PIECE_ACCENTS[type];
+      // A piece whose top would still be under the local ground is refused for the same reason an
+      // overlapping one is: it cannot be seen, cannot be aimed at again, and cannot be demolished,
+      // so allowing the click would silently destroy the cell. Refusing keeps the cell available.
+      const buried = this._wouldBeBuried(pos, type);
+      const invalid = overlaps || buried;
+      this._validPlacement = !invalid;
+      this._pendingPos = pos;
+      this._rejectReason = overlaps ? "overlap" : buried ? "buried" : null;
+
+      const color = invalid ? GHOST_INVALID_COLOR : PIECE_ACCENTS[type];
       this.ghostFillMat.color.setHex(color);
       this.ghostEdgeMat.color.setHex(color);
       const pulse = 0.72 + Math.sin(this._time * 6) * 0.22;
       this.ghostEdgeMat.opacity = pulse;
-      this.ghostFillMat.opacity = overlaps ? 0.3 : 0.22;
+      this.ghostFillMat.opacity = invalid ? 0.3 : 0.22;
 
       // Use the true (unrounded) face normal here, not the axis-snapped one — this is only
       // orienting a decal against the actual surface the player is looking at, so it should
@@ -493,6 +580,7 @@ export class BuildSystem {
       this.ghost.visible = false;
       this.snapPad.visible = false;
       this._validPlacement = false;
+      this._rejectReason = "no-target";
     }
 
     if (input.wasMousePressed(0) && this._validPlacement) {

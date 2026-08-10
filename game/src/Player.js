@@ -818,6 +818,9 @@ export class Player {
     this.slideTimer = 0;
     this.animTime = 0;
     this.crouching = false;
+    // Set by any code that MOVES the player without moving them — setSpawn and respawn. Consumed
+    // by updateCamera, which snaps instead of smoothing on that one frame. See respawn().
+    this.teleported = true;
 
     this.character = buildCharacter();
     this.character.position.copy(this.position);
@@ -840,6 +843,7 @@ export class Player {
 
   setSpawn(vec3) {
     this.position.copy(vec3);
+    this.teleported = true;
   }
 
   // design/world.md §2.1: re-instantiation puts the player back "at the nearest Proving Ring
@@ -852,6 +856,10 @@ export class Player {
   // The gate is chosen from where the player LEFT the world (their position when this fires is
   // still their horizontal fall track), and the landing is snapped to the ground under it rather
   // than to a hard-coded height, so a gate can be re-sited without also re-deriving a y.
+  // THE RECOVERY HALF OF THE RING INVARIANT — see the long note above PLAYER_REACH in World.js.
+  // Player-placed geometry can and is meant to be able to carry the player over a parapet; the
+  // guarantee is not that it can't happen but that when it does, this lands cleanly. Everything
+  // that survives a 20-unit fall has to be explicitly cleared here, because nothing else will.
   respawn() {
     const gate = nearestGateRespawn(this.position.x, this.position.z);
     const groundY = this.groundHeightAt(gate.x, gate.z);
@@ -860,7 +868,21 @@ export class Player {
     this.grounded = true;
     this.sliding = false;
     this.slideTimer = 0;
+    this.state = "idle";
+    this.horizontalSpeed = 0;
     this.lastRespawnGate = gate.name;
+    // A respawn is a TELEPORT, and updateCamera SMOOTHS toward its target — so without this the
+    // camera keeps its position from 20 units under the world and flies up through the geometry
+    // for about half a second. Measured before this line existed: over 25 forced respawns the
+    // camera sat up to 11.96 units below the ground it was over, spent up to 15 consecutive frames
+    // with its view of the player blocked by solid geometry, and reached 28.97 units from the
+    // player. This is the same class of defect as the camera-collapse-on-landing bug this project
+    // has shipped once before: a position written somewhere the camera code is not told about.
+    // Cleared by updateCamera on the frame it is consumed.
+    this.teleported = true;
+    // The grounding decal was last positioned against the fall's own (usually null) ground, so it
+    // is either hidden or sitting under the void. Re-seat it against the surface actually landed on.
+    this.updateContactShadow(groundY);
     return gate;
   }
 
@@ -1220,7 +1242,17 @@ export class Player {
     if (hits.length > 0) finalDist = Math.max(hits[0].distance - 0.3, 0.6);
 
     const camPos = pivot.clone().add(dirToCam.multiplyScalar(finalDist));
-    this.camera.position.lerp(camPos, 1 - Math.pow(0.001, dt));
+    // Smoothing is for MOVEMENT. After a teleport (respawn, or the initial spawn placement) the
+    // old camera position is not a lagging view of the same shot, it is a view of somewhere else
+    // entirely — lerping from it drags the camera through the world. Snap once, then resume
+    // smoothing. `finalDist` is still the pull-in-corrected distance, so a snapped camera obeys
+    // the same wall clearance as a smoothed one.
+    if (this.teleported) {
+      this.camera.position.copy(camPos);
+      this.teleported = false;
+    } else {
+      this.camera.position.lerp(camPos, 1 - Math.pow(0.001, dt));
+    }
 
     this.camera.lookAt(
       pivot

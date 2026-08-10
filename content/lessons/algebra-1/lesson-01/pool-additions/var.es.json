@@ -1,0 +1,322 @@
+[
+  {
+    "id": "i-var-id-6",
+    "kpIds": ["ALG1-VAR-ID", "ALG1-VAR-MEANING"],
+    "tier": 2,
+    "responseType": "classification",
+    "prompt": "Clasifica cada símbolo de $5k + 8$ en Variable / Constante / Signo de operación: $5$, $\\quad k$, $\\quad +$, $\\quad 8$",
+    "options": ["variable", "constante", "signo de operación"],
+    "correctAnswer": {
+      "5": "constante",
+      "k": "variable",
+      "+": "signo de operación",
+      "8": "constante"
+    },
+    "distractors": [
+      {
+        "response": "5 -> variable",
+        "misconception": "Trata un numeral fijo como si pudiera ser la variable.",
+        "feedback": "$5$ nunca cambia -- es el coeficiente que va delante de $k$, así que es una constante. Solo $k$ representa un valor que puede variar."
+      },
+      {
+        "response": "+ -> variable",
+        "misconception": "Trata un signo de operación como si fuera un símbolo que representa un número.",
+        "feedback": "$+$ te dice qué hacer con los números; no representa ningún número, así que nunca puede ser la variable."
+      }
+    ],
+    "feedback": {
+      "correct": "Correcto -- $k$ es el único símbolo que representa un valor que puede cambiar; $5$ y $8$ son números fijos y $+$ es una instrucción."
+    }
+  },
+  {
+    "id": "i-var-id-7",
+    "kpIds": ["ALG1-VAR-ID"],
+    "tier": 2,
+    "responseType": "short_answer",
+    "prompt": "Nombra todas las variables en $15 + 6 \\times 2$.",
+    "correctAnswer": ["ninguna", "no hay variables", "no hay ninguna variable", "cero", "0"],
+    "distractors": [
+      {
+        "response": "15, 6, 2",
+        "misconception": "Trata los numerales como variables cuando no hay ninguna letra, suponiendo que toda expresión debe contener una variable.",
+        "feedback": "$15$, $6$ y $2$ son números fijos -- ninguno de ellos puede cambiar de valor. Esta expresión no tiene ninguna variable; no toda expresión necesita una."
+      }
+    ],
+    "feedback": {
+      "correct": "Correcto -- aquí no hay ninguna variable; cada símbolo de $15 + 6 \\times 2$ es un número fijo o una operación."
+    }
+  },
+  {
+    "id": "i-var-id-8",
+    "kpIds": ["ALG1-VAR-ID"],
+    "tier": 3,
+    "responseType": "short_answer",
+    "prompt": "Nombra todas las variables en $3x_1 + 7$.",
+    "answerMode": "any",
+    "correctAnswer": ["x_1", "x1"],
+    "distractors": [
+      {
+        "response": "x, 1",
+        "misconception": "Trata un numeral en posición de subíndice como si fuera una segunda variable.",
+        "feedback": "El $1$ pequeño de $x_1$ es un subíndice -- forma parte del nombre de la variable (se lee 'x sub uno'), no es una variable aparte. Aquí hay exactamente una variable: $x_1$."
+      },
+      {
+        "response": "3x_1",
+        "misconception": "En 5x, piensa que '5x' en su totalidad es 'la variable' en lugar de identificar x como la variable y 5 como su coeficiente.",
+        "feedback": "$3x_1$ es todo el término. La variable es $x_1$ por sí sola; $3$ es su coeficiente."
+      },
+      {
+        "response": "x",
+        "misconception": "Elimina el subíndice y pierde la etiqueta que distingue esta variable de otras como $x_2$.",
+        "feedback": "Casi -- pero el subíndice forma parte del nombre. Escribe $x_1$, no solo $x$: en un problema que tiene $x_1$ y $x_2$, escribir '$x$' a secas no diría a cuál te refieres."
+      }
+    ],
+    "feedback": {
+      "correct": "Correcto -- $x_1$ es una sola variable cuyo nombre incluye un subíndice; $3$ es su coeficiente y $7$ es una constante."
+    }
+  },
+  {
+    "id": "i-var-id-9",
+    "kpIds": ["ALG1-VAR-ID"],
+    "tier": 3,
+    "responseType": "multiple_choice",
+    "prompt": "¿Qué lista nombra todas las variables de $\\frac{a+12}{b}$?",
+    "options": [
+      { "id": "A", "text": "Solo $a$ -- $b$ es el divisor, no una variable." },
+      { "id": "B", "text": "$a$ y $b$." },
+      { "id": "C", "text": "$a$, $12$ y $b$." }
+    ],
+    "correctAnswer": "B",
+    "distractors": [
+      {
+        "response": "A",
+        "misconception": "Pasa por alto una variable en el denominador, tratando el divisor como parte de la estructura de la fracción y no como un símbolo cuyo valor puede cambiar.",
+        "feedback": "$b$ está debajo de la barra, pero sigue siendo un símbolo cuyo valor puede cambiar -- y eso es justamente lo que hace que algo sea una variable. Las variables son $a$ y $b$."
+      },
+      {
+        "response": "C",
+        "misconception": "Trata un numeral fijo como si pudiera ser la variable.",
+        "feedback": "$12$ es un número fijo, así que es una constante, no una variable. Las variables son $a$ y $b$."
+      }
+    ],
+    "feedback": {
+      "correct": "Correcto -- $a$ y $b$. Una variable cuenta igual esté encima o debajo de la barra de fracción."
+    }
+  },
+  {
+    "id": "i-var-id-10",
+    "kpIds": ["ALG1-VAR-ID"],
+    "tier": 2,
+    "responseType": "multiple_choice",
+    "prompt": "¿Cuál de estas expresiones contiene exactamente dos variables?",
+    "options": [
+      { "id": "A", "text": "$4\\pi r$" },
+      { "id": "B", "text": "$3h - k + 1$" },
+      { "id": "C", "text": "$5y + 2y$" }
+    ],
+    "correctAnswer": "B",
+    "distractors": [
+      {
+        "response": "A",
+        "misconception": "Llama variable a un símbolo matemático que en realidad es una constante conocida ($\\pi$).",
+        "feedback": "$4\\pi r$ tiene una sola variable. $\\pi$ es una constante fija ($\\approx3.14159$), así que el único símbolo que puede cambiar es $r$."
+      },
+      {
+        "response": "C",
+        "misconception": "Pasa por alto que una variable que aparece más de una vez en la misma expresión sigue siendo una sola, y cuenta cada aparición por separado.",
+        "feedback": "$5y + 2y$ tiene una sola variable: $y$, que aparece dos veces. Cada letra distinta se cuenta una vez, no una vez por cada aparición."
+      }
+    ],
+    "feedback": {
+      "correct": "Correcto -- $3h - k + 1$ tiene dos letras distintas como variables, $h$ y $k$. $4\\pi r$ solo tiene $r$ ($\\pi$ es una constante) y $5y + 2y$ solo tiene $y$, dos veces."
+    }
+  },
+  {
+    "id": "i-var-id-11",
+    "kpIds": ["ALG1-VAR-ID"],
+    "tier": 4,
+    "responseType": "short_answer",
+    "prompt": "Un estudiante dice que las variables de $5y^2 - y + \\pi$ son '$5y$, $2$, $y$ y $\\pi$'. Nombra la variable o las variables que realmente hay.",
+    "correctAnswer": ["y", "solo y", "sólo y", "únicamente y"],
+    "distractors": [
+      {
+        "response": "5y, 2, y, \\pi",
+        "misconception": "Acumula cuatro errores distintos de identificación de variables a la vez: el término completo como variable, el numeral del exponente como variable, contar dos veces una misma variable repetida y contar una constante con nombre como variable.",
+        "feedback": "Cuatro errores en una sola lista: $5y$ es todo el término (la variable es $y$, con coeficiente $5$); el $2$ es un exponente, no una variable; que $y$ aparezca dos veces sigue siendo una sola variable; y $\\pi$ es una constante fija. La única variable es $y$."
+      },
+      {
+        "response": "y, \\pi",
+        "misconception": "Llama variable a un símbolo matemático que en realidad es una constante conocida ($\\pi$).",
+        "feedback": "Descartaste bien el coeficiente y el exponente, pero $\\pi$ es una constante fija ($\\approx3.14159$), no una variable. La única variable es $y$."
+      },
+      {
+        "response": "y, y",
+        "misconception": "Pasa por alto que una variable que aparece más de una vez en la misma expresión sigue siendo una sola, pensando que cada aparición debe nombrarse por separado como una variable 'distinta.'",
+        "feedback": "$y$ aparece dos veces -- en $5y^2$ y en $-y$ -- pero sigue siendo una sola variable. Nombra cada letra distinta una sola vez: $y$."
+      }
+    ],
+    "feedback": {
+      "correct": "Correcto -- la única variable es $y$; $5$ es un coeficiente, $2$ es un exponente y $\\pi$ es una constante."
+    }
+  },
+  {
+    "id": "i-var-meaning-6",
+    "kpIds": ["ALG1-VAR-MEANING"],
+    "tier": 2,
+    "responseType": "multiple_choice",
+    "prompt": "Abres la bolsa sellada de monedas de la lección y cuentas exactamente $14$ monedas. ¿Deja $c$ de ser una variable?",
+    "options": [
+      { "id": "A", "text": "Sí -- una vez que encuentras su valor, $c$ queda fijada en $14$ y ya no es una variable." },
+      { "id": "B", "text": "No -- $c$ representa el número de monedas de una bolsa; esta bolsa resulta tener $14$, y la siguiente puede tener otro número." }
+    ],
+    "correctAnswer": "B",
+    "distractors": [
+      {
+        "response": "A",
+        "misconception": "Cree que una variable solo puede tomar un único valor fijo una vez que aparece en un problema.",
+        "feedback": "Contar una bolsa no congela el símbolo. $c$ sigue representando 'el número de monedas de una bolsa' -- vale $14$ para esta bolsa y podría valer $9$ o $30$ para la siguiente. Encontrar un valor no es fijar un valor."
+      }
+    ],
+    "feedback": {
+      "correct": "Correcto -- encontrar el valor en un caso no convierte una variable en constante; $c$ todavía puede tomar otro valor para otra bolsa."
+    }
+  },
+  {
+    "id": "i-var-meaning-7",
+    "kpIds": ["ALG1-VAR-MEANING", "ALG1-VAR-ID"],
+    "tier": 2,
+    "responseType": "classification",
+    "prompt": "Una máquina expendedora cobra $p$ dólares por cada snack. Comprar $n$ snacks más la comisión fija de tarjeta de la máquina, de $0.50$ dólares, cuesta $pn + 0.50$. Clasifica cada símbolo en Variable / Constante: $p$, $\\quad n$, $\\quad 0.50$",
+    "options": ["variable", "constante"],
+    "correctAnswer": {
+      "p": "variable",
+      "n": "variable",
+      "0.50": "constante"
+    },
+    "distractors": [
+      {
+        "response": "p -> constante",
+        "misconception": "Supone que un precio debe ser una constante fija porque 'los precios ya están puestos', ignorando que se escribe con una letra precisamente porque cambia de una máquina a otra.",
+        "feedback": "El precio se escribe con la letra $p$ justamente porque no es fijo -- una máquina cobra 1.25 dólares y otra 2.00 dólares. $p$ es una variable; aquí la constante es la comisión de tarjeta de $0.50$."
+      },
+      {
+        "response": "0.50 -> variable",
+        "misconception": "Trata como variable cualquier cantidad que en el mundo real podría cambiar, ignorando que esta expresión escribe la comisión como un único número fijo.",
+        "feedback": "En esta expresión la comisión de tarjeta está escrita como el número $0.50$ -- no cambia por comprar más snacks, así que es una constante. Aquí solo son variables los símbolos escritos como letras que representan valores cambiantes ($p$ y $n$)."
+      }
+    ],
+    "feedback": {
+      "correct": "Correcto -- $p$ y $n$ son variables (el precio según la máquina y la cantidad de snacks comprados); $0.50$ es una constante que nunca cambia."
+    }
+  },
+  {
+    "id": "i-var-meaning-8",
+    "kpIds": ["ALG1-VAR-MEANING"],
+    "tier": 3,
+    "responseType": "multiple_choice",
+    "prompt": "El formulario de pedido de una tienda dice: '$k$ = el cargo por gestión, fijo en $3$ dólares en absolutamente todos los pedidos.' El costo de $n$ artículos es $2n + k$. ¿Qué símbolo o símbolos de $2n + k$ son variables?",
+    "options": [
+      { "id": "A", "text": "Tanto $n$ como $k$ -- las dos son letras, y las letras son variables." },
+      { "id": "B", "text": "Solo $n$ -- $k$ es una letra, pero el formulario fija su valor en $3$ para todos los pedidos, así que $k$ es una constante." },
+      { "id": "C", "text": "Ninguno -- el formulario ya nos dice cuánto cuesta todo." }
+    ],
+    "correctAnswer": "B",
+    "distractors": [
+      {
+        "response": "A",
+        "misconception": "Cree que todas las letras en una expresión matemática son automáticamente variables sin comprobar el contexto (por ejemplo, una letra usada como constante con nombre).",
+        "feedback": "Ser una letra no es la prueba; poder cambiar sí lo es. El formulario deja $k$ clavado en $3$ dólares para todos los pedidos, así que $k$ es una constante con nombre, igual que $\\pi$. Solo $n$, la cantidad de artículos, varía."
+      },
+      {
+        "response": "C",
+        "misconception": "Concluye que un contexto totalmente especificado no deja nada variando, pasando por alto la cantidad que el cliente todavía elige.",
+        "feedback": "El formulario fija $k$, pero nunca dice cuántos artículos pides -- $n$ sigue siendo libre de cambiar de un pedido a otro, así que $n$ es una variable."
+      }
+    ],
+    "feedback": {
+      "correct": "Correcto -- solo $n$ varía. Una letra es una variable porque su valor puede cambiar, no por ser una letra."
+    }
+  },
+  {
+    "id": "i-var-meaning-9",
+    "kpIds": ["ALG1-VAR-MEANING"],
+    "tier": 3,
+    "responseType": "short_answer",
+    "prompt": "Un estudiante mira $y + 6$ y dice: '$y + 6$ es la variable, porque todo cambia cada vez que cambia $y$.' Explica qué está mal.",
+    "correctAnswer": [
+      "y es la variable y y+6 es toda la expresión cuyo valor cambia",
+      "la variable es solo la letra y no toda la expresión y+6",
+      "y+6 es una expresión no una variable la variable es únicamente la letra y"
+    ],
+    "distractors": [
+      {
+        "response": "y+6 es la variable",
+        "misconception": "Confunde 'variable' con todo el término o toda la expresión, por ejemplo llama a 3x 'la variable' en lugar de x.",
+        "feedback": "El valor de la expresión sí cambia con $y$ -- eso es cierto -- pero eso no convierte a $y+6$ en 'la variable'. Una variable es un solo símbolo que representa un número; $y+6$ es toda una expresión construida con una variable, una constante y una operación. La variable es $y$."
+      },
+      {
+        "response": "el estudiante tiene razón",
+        "misconception": "Confunde 'variable' con todo el término o toda la expresión, por ejemplo llama a 3x 'la variable' en lugar de x.",
+        "feedback": "El estudiante confunde 'lo que cambia de valor' con 'la variable'. La expresión $y+6$ sí cambia de valor, pero la variable es el único símbolo que representa el número cambiante: $y$."
+      }
+    ],
+    "feedback": {
+      "correct": "Correcto -- la variable es $y$; $y+6$ es toda la expresión, y su valor cambia porque contiene una variable."
+    }
+  },
+  {
+    "id": "i-var-meaning-10",
+    "kpIds": ["ALG1-VAR-MEANING"],
+    "tier": 2,
+    "responseType": "multiple_choice",
+    "prompt": "El perímetro de cualquier cuadrado es $4s$. ¿Qué representa $s$?",
+    "options": [
+      { "id": "A", "text": "La longitud del lado de un cuadrado concreto que todavía no hemos medido." },
+      { "id": "B", "text": "La longitud del lado de cualquier cuadrado -- un solo símbolo que sustituye a todas las longitudes de lado posibles." },
+      { "id": "C", "text": "El número de lados, que es por lo que se multiplica por $4$." }
+    ],
+    "correctAnswer": "B",
+    "distractors": [
+      {
+        "response": "A",
+        "misconception": "Cree que una variable siempre debe representar un valor desconocido en lugar de también poder representar un valor cambiante o generalizado.",
+        "feedback": "La fórmula no habla de un único cuadrado misterioso. $4s$ vale para todos los cuadrados a la vez -- $s$ generaliza a todos ellos, y por eso una fórmula corta reemplaza incontables cálculos distintos."
+      },
+      {
+        "response": "C",
+        "misconception": "Asocia la variable al primer recuento disponible en la figura (los cuatro lados) en lugar de leer lo que el símbolo fue definido para representar.",
+        "feedback": "El $4$ ya se encarga de los cuatro lados. $s$ es la longitud de un lado, así que $4s$ significa 'cuatro longitudes de lado sumadas'. Si $s$ fuera el número de lados, $4s$ sería $16$ para todo cuadrado, y eso no es un perímetro."
+      }
+    ],
+    "feedback": {
+      "correct": "Correcto -- $s$ representa la longitud del lado de cualquier cuadrado. Una variable puede generalizar toda una familia de casos, no solo esconder una incógnita."
+    }
+  },
+  {
+    "id": "i-var-meaning-11",
+    "kpIds": ["ALG1-VAR-MEANING"],
+    "tier": 4,
+    "responseType": "short_answer",
+    "prompt": "Una máquina expendedora vende snacks a $p$ dólares cada uno y añade la misma comisión de tarjeta, $f$ dólares, a cada compra en cada máquina, pase lo que pase. Un estudiante dice: '$p$ y $f$ son ambas variables, porque no conocemos ninguno de los dos números.' Explica qué está mal.",
+    "correctAnswer": [
+      "f nunca cambia así que es una constante aunque no conozcamos su valor pero p cambia de una máquina a otra así que p es una variable",
+      "no conocer un número no es lo mismo que ese número pueda cambiar f es igual en todas las máquinas así que es una constante y solo p es una variable",
+      "f es una constante desconocida porque siempre vale lo mismo mientras que p es una variable porque cambia según la máquina"
+    ],
+    "distractors": [
+      {
+        "response": "el estudiante tiene razón",
+        "misconception": "Confunde 'desconocido' con 'variable', suponiendo que cualquier cantidad cuyo número no nos han dicho debe poder variar.",
+        "feedback": "No conocer un número y que un número pueda cambiar son dos cosas distintas. La comisión $f$ es la misma en cada máquina y en cada compra -- nunca cambia, así que es una constante que simplemente no nos han dicho. Solo $p$ cambia realmente de una máquina a otra, así que solo $p$ es una variable."
+      },
+      {
+        "response": "f es una variable",
+        "misconception": "Confunde 'desconocido' con 'variable', suponiendo que cualquier cantidad cuyo número no nos han dicho debe poder variar.",
+        "feedback": "$f$ te resulta desconocida, pero el problema dice que es la misma en cada máquina y en cada compra -- una cantidad que nunca cambia es una constante, aunque nadie te diga su valor. La variable es $p$."
+      }
+    ],
+    "feedback": {
+      "correct": "Correcto -- $f$ es desconocida pero constante; $p$ es la que realmente varía. Desconocido y variable no son lo mismo."
+    }
+  }
+]

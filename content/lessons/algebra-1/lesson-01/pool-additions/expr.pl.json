@@ -1,0 +1,611 @@
+[
+  {
+    "id": "i-expr-recognize-7",
+    "kpIds": [
+      "ALG1-EXPR-RECOGNIZE"
+    ],
+    "tier": 2,
+    "responseType": "classification",
+    "prompt": "Rozklasyfikuj na Wyrażenie / Równanie / Nierówność: $3+4$, $\\quad 3+4=7$, $\\quad 3+4>5$",
+    "options": [
+      "wyrażenie",
+      "równanie",
+      "nierówność"
+    ],
+    "correctAnswer": {
+      "3+4": "wyrażenie",
+      "3+4=7": "równanie",
+      "3+4>5": "nierówność"
+    },
+    "distractors": [
+      {
+        "response": "3+4 -> nie jest wyrażeniem",
+        "misconception": "Uważa, że wyrażenie musi mieć co najmniej jedną zmienną, błędnie wykluczając wyrażenia czysto liczbowe, takie jak $3+4$.",
+        "feedback": "$3+4$ to wyrażenie czysto liczbowe -- wyrażenie nie potrzebuje zmiennej, tylko braku symbolu relacyjnego."
+      },
+      {
+        "response": "3+4=7 -> nie jest równaniem",
+        "misconception": "Traktuje obecność zmiennej jako to, co czyni coś równaniem, więc odmawia nazwania równaniem czysto liczbowego zdania ze znakiem '='.",
+        "feedback": "$3+4=7$ stawia '=' między dwoma wyrażeniami, więc jest równaniem. Równanie potrzebuje symbolu relacyjnego, a nie zmiennej -- to akurat jest przy okazji prawdziwe."
+      }
+    ],
+    "feedback": {
+      "correct": "Poprawnie -- $3+4$ nie ma symbolu relacyjnego (wyrażenie), $3+4=7$ ma '=' (równanie), $3+4>5$ ma '>' (nierówność). Żadne z nich nie potrzebuje zmiennej."
+    }
+  },
+  {
+    "id": "i-expr-recognize-8",
+    "kpIds": [
+      "ALG1-EXPR-RECOGNIZE"
+    ],
+    "tier": 1,
+    "responseType": "multiple_choice",
+    "prompt": "Które z poniższych jest wyrażeniem?",
+    "options": [
+      {
+        "id": "A",
+        "text": "$2p-7=1$"
+      },
+      {
+        "id": "B",
+        "text": "$2p-7$"
+      },
+      {
+        "id": "C",
+        "text": "$2p-7\\le 1$"
+      }
+    ],
+    "correctAnswer": "B",
+    "distractors": [
+      {
+        "response": "A",
+        "misconception": "Nadmiernie uogólnia połączenie zmiennej i liczb jako cechę definiującą, ignorując, że to '=' czyni z tego równanie.",
+        "feedback": "$2p-7=1$ zawiera '=', co czyni z tego równanie. Wyrażeniem jest część stojąca sama: $2p-7$."
+      },
+      {
+        "response": "C",
+        "misconception": "Myli symbole nierówności ze znakiem '=' i wrzuca nierówności do kategorii 'wyrażenie.'",
+        "feedback": "$\\le$ to symbol relacyjny tak samo jak '=', więc $2p-7\\le 1$ to nierówność. Tylko $2p-7$ nie ma żadnego symbolu relacyjnego."
+      }
+    ],
+    "feedback": {
+      "correct": "Poprawnie -- $2p-7$ jako jedyne nie ma symbolu relacyjnego."
+    }
+  },
+  {
+    "id": "i-expr-recognize-9",
+    "kpIds": [
+      "ALG1-EXPR-RECOGNIZE"
+    ],
+    "tier": 3,
+    "responseType": "classification",
+    "prompt": "Rozklasyfikuj na Wyrażenie / Równanie / Nierówność: $-8$, $\\quad 5t$, $\\quad -8=5t$, $\\quad t+1<t+2$",
+    "options": [
+      "wyrażenie",
+      "równanie",
+      "nierówność"
+    ],
+    "correctAnswer": {
+      "-8": "wyrażenie",
+      "5t": "wyrażenie",
+      "-8=5t": "równanie",
+      "t+1<t+2": "nierówność"
+    },
+    "distractors": [
+      {
+        "response": "5t -> nie jest wyrażeniem",
+        "misconception": "Uważa, że wyrażenie musi mieć widoczny symbol działania, nie rozpoznając domyślnego mnożenia w $5t$ jako działania.",
+        "feedback": "$5t$ oznacza $5\\times t$ -- mnożenie jest po prostu zapisane bez symbolu. Skoro nie ma symbolu relacyjnego, to wyrażenie."
+      },
+      {
+        "response": "-8=5t -> wyrażenie",
+        "misconception": "Stosuje test '=' tylko wtedy, gdy zmienna stoi po lewej stronie, traktując zapis zaczynający się od liczby jako 'tak naprawdę nie równanie.'",
+        "feedback": "Nie ma znaczenia, po której stronie stoi zmienna -- $-8=5t$ ma '=' między dwoma wyrażeniami, więc to równanie."
+      },
+      {
+        "response": "-8 -> nie jest wyrażeniem",
+        "misconception": "Uważa, że wyrażenie musi zawierać zarówno zmienną, jak i działanie, błędnie wykluczając samą liczbę ze znakiem.",
+        "feedback": "$-8$ samo w sobie jest wyrażeniem -- nie jest wymagana ani zmienna, ani działanie, tylko brak symbolu relacyjnego."
+      }
+    ],
+    "feedback": {
+      "correct": "Poprawnie -- $-8$ i $5t$ nie mają symbolu relacyjnego; $-8=5t$ ma '='; $t+1<t+2$ ma '<'."
+    }
+  },
+  {
+    "id": "i-expr-recognize-10",
+    "kpIds": [
+      "ALG1-EXPR-RECOGNIZE"
+    ],
+    "tier": 2,
+    "responseType": "multiple_choice",
+    "prompt": "Czy zwrot 'sześć mniej niż' jest wyrażeniem algebraicznym?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Tak -- nazywa odejmowanie, a nazwanie działania wystarczy."
+      },
+      {
+        "id": "B",
+        "text": "Nie -- to niedokończony zwrot; nic jeszcze nie zostało połączone. 'Sześć mniej niż $m$' to opis wyrażenia $m-6$."
+      }
+    ],
+    "correctAnswer": "B",
+    "distractors": [
+      {
+        "response": "A",
+        "misconception": "Traktuje każde sformułowanie wspominające o działaniu jako wyrażenie, nie wymagając rzeczywistego połączenia liczb i zmiennych.",
+        "feedback": "'Sześć mniej niż' nigdy nie mówi, mniej niż co, więc nie ma czego łączyć. Dokończ go -- 'sześć mniej niż $m$' -- a wyrażeniem jest $m-6$ (nie $6-m$)."
+      }
+    ],
+    "feedback": {
+      "correct": "Poprawnie -- to niedokończony zwrot, a nie wyrażenie. Dokończ go ('sześć mniej niż $m$'), a otrzymasz $m-6$."
+    }
+  },
+  {
+    "id": "i-expr-recognize-11",
+    "kpIds": [
+      "ALG1-EXPR-RECOGNIZE"
+    ],
+    "tier": 3,
+    "responseType": "short_answer",
+    "prompt": "Uczeń wkłada $6-h\\le 10$ do stosu 'Wyrażenie', mówiąc: 'nie ma znaku równości, więc to nie może być ani równanie, ani nierówność -- musi być wyrażeniem.' Wyjaśnij, co jest błędne w tym rozumowaniu, i poprawnie zaklasyfikuj $6-h\\le 10$.",
+    "correctAnswer": [
+      "Symbol $\\le$ to symbol relacyjny tak samo jak $=$, więc $6-h\\le 10$ to nierówność a nie wyrażenie."
+    ],
+    "distractors": [
+      {
+        "response": "Uczeń ma rację -- bez znaku równości to musi być wyrażenie",
+        "misconception": "Myli symbole nierówności ze znakiem '=' i wrzuca nierówności do kategorii 'wyrażenie', traktując '=' jako jedyny symbol relacyjny.",
+        "feedback": "Testem nie jest 'czy jest znak równości', tylko 'czy jest symbol relacyjny'. $=$, $<$, $>$, $\\le$ i $\\ge$ liczą się tak samo, a $\\le$ czyni z $6-h\\le 10$ nierówność."
+      }
+    ],
+    "feedback": {
+      "correct": "Poprawnie -- $\\le$ to symbol relacyjny, więc $6-h\\le 10$ to nierówność, a nie wyrażenie."
+    }
+  },
+  {
+    "id": "i-expr-recognize-12",
+    "kpIds": [
+      "ALG1-EXPR-RECOGNIZE"
+    ],
+    "tier": 1,
+    "responseType": "multiple_choice",
+    "prompt": "Czy $\\tfrac{k}{4}$ jest wyrażeniem?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Nie -- to tylko ułamek, a nie wyrażenie."
+      },
+      {
+        "id": "B",
+        "text": "Tak -- to zmienna podzielona przez liczbę i nie ma tu symbolu relacyjnego."
+      }
+    ],
+    "correctAnswer": "B",
+    "distractors": [
+      {
+        "response": "A",
+        "misconception": "Ogranicza 'wyrażenie' do rzeczy połączonych znakiem $+$ lub $-$, nie uznając ilorazu (ani iloczynu) za pełne wyrażenie.",
+        "feedback": "$\\tfrac{k}{4}$ to $k$ podzielone przez $4$ -- dzielenie jest działaniem, a symbolu relacyjnego nie ma, więc to wyrażenie."
+      }
+    ],
+    "feedback": {
+      "correct": "Poprawnie -- $\\tfrac{k}{4}$ to wyrażenie."
+    }
+  },
+  {
+    "id": "i-expr-recognize-13",
+    "kpIds": [
+      "ALG1-EXPR-RECOGNIZE"
+    ],
+    "tier": 2,
+    "responseType": "multiple_choice",
+    "prompt": "Czy $4(n-1)+2n$ to wyrażenie, czy równanie?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Wyrażenie -- nie ma symbolu relacyjnego, niezależnie od tego, ile zawiera działań czy nawiasów."
+      },
+      {
+        "id": "B",
+        "text": "Równanie -- jest kilka działań do wykonania, więc musi być coś do rozwiązania."
+      }
+    ],
+    "correctAnswer": "A",
+    "distractors": [
+      {
+        "response": "B",
+        "misconception": "Traktuje złożoność -- więcej działań, nawiasy, 'pracę do wykonania' -- jako znak równania zamiast symbolu relacyjnego.",
+        "feedback": "Długość i nawiasy nigdy o tym nie decydują. $4(n-1)+2n$ nie zawiera $=$, $<$, $>$, $\\le$ ani $\\ge$, więc to wyrażenie -- można je uprościć lub obliczyć jego wartość, ale nie ma czego rozwiązywać."
+      }
+    ],
+    "feedback": {
+      "correct": "Poprawnie -- wyrażenie. Jedynym testem jest symbol relacyjny, a nie to, jak skomplikowanie coś wygląda."
+    }
+  },
+  {
+    "id": "i-term-id-6",
+    "kpIds": [
+      "ALG1-TERM-ID"
+    ],
+    "tier": 2,
+    "responseType": "short_answer",
+    "prompt": "Dron startuje z $15$ jednostkami naładowania i traci $4$ jednostki na minutę, więc po $d$ minutach jego naładowanie wynosi $15 - 4d$. Wypisz wyrazy $15 - 4d$.",
+    "correctAnswer": [
+      "15",
+      "-4d"
+    ],
+    "distractors": [
+      {
+        "response": "15, 4d",
+        "misconception": "Pomija znak przypisany do wyrazu.",
+        "feedback": "Drugi wyraz to $-4d$ -- minus stojący tuż przed nim jest częścią wyrazu. Wyrazy: $15$ i $-4d$."
+      },
+      {
+        "response": "15, -4, d",
+        "misconception": "Dzieli wewnątrz mnożenia, traktując współczynnik i zmienną jako dwa osobne wyrazy.",
+        "feedback": "$-4d$ to jeden wyraz -- mnożenie nie tworzy granicy między wyrazami. Wyrazy: $15$ i $-4d$."
+      }
+    ],
+    "feedback": {
+      "correct": "Poprawnie -- $15$ i $-4d$."
+    }
+  },
+  {
+    "id": "i-term-id-7",
+    "kpIds": [
+      "ALG1-TERM-ID"
+    ],
+    "tier": 3,
+    "responseType": "short_answer",
+    "prompt": "Wypisz wyrazy $2r - 5 + 7s - r$ w zapisanej postaci.",
+    "correctAnswer": [
+      "2r",
+      "-5",
+      "7s",
+      "-r"
+    ],
+    "distractors": [
+      {
+        "response": "2r, -5, 7s, r",
+        "misconception": "Pomija wyraz z domyślnym znakiem, gubiąc minus przed końcowym wyrazem złożonym z samej zmiennej.",
+        "feedback": "Ostatni wyraz to $-r$, a nie $r$ -- minus stojący przed nim jest częścią wyrazu. Wyrazy: $2r$, $-5$, $7s$, $-r$."
+      },
+      {
+        "response": "r, -5, 7s",
+        "misconception": "Łączy wyrazy podobne przed wypisaniem, podając wyrazy uproszczonego wyrażenia zamiast wyrażenia w zapisanej postaci.",
+        "feedback": "$2r-r$ rzeczywiście upraszcza się do $r$, ale w zapisanej postaci to wyrażenie ma cztery wyrazy: $2r$, $-5$, $7s$, $-r$. Łączenie ich to późniejszy krok."
+      }
+    ],
+    "feedback": {
+      "correct": "Poprawnie -- $2r$, $-5$, $7s$ i $-r$."
+    }
+  },
+  {
+    "id": "i-term-id-8",
+    "kpIds": [
+      "ALG1-TERM-ID"
+    ],
+    "tier": 4,
+    "responseType": "multiple_choice",
+    "prompt": "Która lista podaje wyrazy $9 - 3(k+1)$?",
+    "options": [
+      {
+        "id": "A",
+        "text": "$9$ i $3(k+1)$"
+      },
+      {
+        "id": "B",
+        "text": "$9$ i $-3(k+1)$"
+      },
+      {
+        "id": "C",
+        "text": "$9$, $-3$, $k$ i $1$"
+      }
+    ],
+    "correctAnswer": "B",
+    "distractors": [
+      {
+        "response": "A",
+        "misconception": "Pomija znak przypisany do wyrazu -- tutaj minus stojący przed wyrazem z nawiasem.",
+        "feedback": "Minus należy do wyrazu, przed którym stoi, razem z nawiasem: drugi wyraz to $-3(k+1)$, a nie $3(k+1)$."
+      },
+      {
+        "response": "C",
+        "misconception": "Dzieli wewnątrz nawiasu, który nie został jeszcze rozłożony, błędnie licząc wyrazy przed rozłożeniem.",
+        "feedback": "$-3(k+1)$ pozostaje jednym wyrazem, dopóki nawias nie zostanie rozłożony -- to umiejętność z następnej lekcji. Wyrazy: $9$ i $-3(k+1)$."
+      }
+    ],
+    "feedback": {
+      "correct": "Poprawnie -- $9$ i $-3(k+1)$, z minusem przypisanym do drugiego wyrazu."
+    }
+  },
+  {
+    "id": "i-term-id-9",
+    "kpIds": [
+      "ALG1-TERM-ID"
+    ],
+    "tier": 2,
+    "responseType": "multiple_choice",
+    "prompt": "Ile wyrazów ma $8m - 3 - m$ w zapisanej postaci?",
+    "options": [
+      {
+        "id": "A",
+        "text": "$2$ -- $8m$ i $-m$ łączą się w $7m$, zostają $7m$ i $-3$."
+      },
+      {
+        "id": "B",
+        "text": "$4$ -- $8$, $m$, $3$ i $m$."
+      },
+      {
+        "id": "C",
+        "text": "$3$ -- $8m$, $-3$ i $-m$."
+      }
+    ],
+    "correctAnswer": "C",
+    "distractors": [
+      {
+        "response": "A",
+        "misconception": "Upraszcza przed liczeniem, podając wyrazy wyrażenia po połączeniu zamiast wyrażenia w zapisanej postaci.",
+        "feedback": "$8m-3-m$ faktycznie upraszcza się do $7m-3$, ale w zapisanej postaci ma trzy wyrazy: $8m$, $-3$, $-m$. Najpierw policz wyrazy; łączenie ich to osobny krok."
+      },
+      {
+        "response": "B",
+        "misconception": "Dzieli wewnątrz mnożenia, traktując współczynnik i zmienną jako dwa osobne wyrazy.",
+        "feedback": "$8m$ to jeden wyraz, a nie dwa -- mnożenie nie tworzy granicy między wyrazami. W zapisanej postaci są trzy wyrazy: $8m$, $-3$, $-m$."
+      }
+    ],
+    "feedback": {
+      "correct": "Poprawnie -- trzy wyrazy: $8m$, $-3$ i $-m$."
+    }
+  },
+  {
+    "id": "i-term-id-10",
+    "kpIds": [
+      "ALG1-TERM-ID"
+    ],
+    "tier": 3,
+    "responseType": "short_answer",
+    "prompt": "Wypisz wyrazy $5ab - a + 2$.",
+    "correctAnswer": [
+      "5ab",
+      "-a",
+      "2"
+    ],
+    "distractors": [
+      {
+        "response": "5, a, b, -a, 2",
+        "misconception": "Dzieli wewnątrz mnożenia, traktując każdy czynnik wyrazu jako osobny wyraz.",
+        "feedback": "$5ab$ oznacza $5\\times a\\times b$ -- jeden wyraz, niezależnie od tego, ile ma czynników. Wyrazy: $5ab$, $-a$, $2$."
+      },
+      {
+        "response": "5ab, a, 2",
+        "misconception": "Pomija wyraz z domyślnym znakiem, gubiąc minus przed samotną zmienną.",
+        "feedback": "Środkowy wyraz to $-a$, a nie $a$ -- minus stojący przed nim jest częścią wyrazu. Wyrazy: $5ab$, $-a$, $2$."
+      }
+    ],
+    "feedback": {
+      "correct": "Poprawnie -- $5ab$, $-a$ i $2$."
+    }
+  },
+  {
+    "id": "i-term-id-11",
+    "kpIds": [
+      "ALG1-TERM-ID"
+    ],
+    "tier": 1,
+    "responseType": "short_answer",
+    "prompt": "Wypisz wyrazy $-6 + p$.",
+    "correctAnswer": [
+      "-6",
+      "p"
+    ],
+    "distractors": [
+      {
+        "response": "6, p",
+        "misconception": "Pomija znak przypisany do wyrazu -- tutaj znak wiodącego wyrazu wolnego.",
+        "feedback": "Pierwszy wyraz to $-6$; minus stojący przed nim jest częścią wyrazu. Wyrazy: $-6$ i $p$."
+      }
+    ],
+    "feedback": {
+      "correct": "Poprawnie -- $-6$ i $p$."
+    }
+  },
+  {
+    "id": "i-coeff-const-id-6",
+    "kpIds": [
+      "ALG1-COEFF-CONST-ID"
+    ],
+    "tier": 2,
+    "responseType": "short_answer",
+    "prompt": "Nazwij współczynnik przy $y$ i wyraz wolny w $8 - 3y$.",
+    "correctAnswer": {
+      "coefficient": "-3",
+      "constant": "8"
+    },
+    "distractors": [
+      {
+        "response": "współczynnik: 3",
+        "misconception": "Traktuje minus jako część działania między wyrazami, a nie jako część współczynnika wyrazu, który po nim następuje.",
+        "feedback": "Znak przed wyrazem wędruje razem z nim: $8-3y$ to $8+(-3)y$, więc współczynnik przy $y$ to $-3$, a nie $3$."
+      },
+      {
+        "response": "współczynnik: 8",
+        "misconception": "Myli 'wyraz wolny' ze 'współczynnikiem', nazywając pierwszą zapisaną liczbę zamiast liczby mnożącej zmienną.",
+        "feedback": "$8$ niczego nie mnoży, więc jest wyrazem wolnym. Współczynnik przy $y$ to liczba stojąca przy $y$: $-3$."
+      }
+    ],
+    "feedback": {
+      "correct": "Poprawnie -- współczynnik $-3$, wyraz wolny $8$."
+    }
+  },
+  {
+    "id": "i-coeff-const-id-7",
+    "kpIds": [
+      "ALG1-COEFF-CONST-ID"
+    ],
+    "tier": 3,
+    "responseType": "multiple_choice",
+    "prompt": "Jaki jest wyraz wolny w $5w - 2v$?",
+    "options": [
+      {
+        "id": "A",
+        "text": "$5$ -- to pierwsza zapisana liczba."
+      },
+      {
+        "id": "B",
+        "text": "$-2$ -- to liczba, która nie stoi przy $w$."
+      },
+      {
+        "id": "C",
+        "text": "Nie ma wyrazu wolnego (równoważnie: wynosi $0$) -- każdy wyraz zawiera tu zmienną."
+      }
+    ],
+    "correctAnswer": "C",
+    "distractors": [
+      {
+        "response": "A",
+        "misconception": "Myli 'wyraz wolny' ze 'współczynnikiem', nazywając liczbę, która mnoży zmienną.",
+        "feedback": "$5$ mnoży $w$, więc jest współczynnikiem przy $w$, a nie wyrazem wolnym. Wyraz wolny w ogóle nie zawiera zmiennej -- a $5w-2v$ takiego wyrazu nie ma."
+      },
+      {
+        "response": "B",
+        "misconception": "Myli 'wyraz wolny' ze 'współczynnikiem', traktując $-2$ jako stojące samotnie, bo nie jest przy pierwszej zmiennej.",
+        "feedback": "$-2$ mnoży $v$, więc jest współczynnikiem przy $v$. Żaden z tutejszych wyrazów nie jest wolny od zmiennej, więc nie ma wyrazu wolnego (równoważnie: wynosi on $0$)."
+      }
+    ],
+    "feedback": {
+      "correct": "Poprawnie -- oba wyrazy zawierają zmienną, więc nie ma wyrazu wolnego; można też powiedzieć, że wyraz wolny wynosi $0$."
+    }
+  },
+  {
+    "id": "i-coeff-const-id-8",
+    "kpIds": [
+      "ALG1-COEFF-CONST-ID"
+    ],
+    "tier": 4,
+    "responseType": "short_answer",
+    "prompt": "Uczeń mówi, że współczynnik przy $x$ w $9 - x$ to $9$, 'bo to jest ta liczba w tym wyrażeniu.' Zidentyfikuj błąd i podaj poprawny współczynnik przy $x$ oraz wyraz wolny.",
+    "correctAnswer": [
+      "Liczba 9 to wyraz wolny a nie współczynnik -- ona niczego nie mnoży. Współczynnik przy x to -1."
+    ],
+    "distractors": [
+      {
+        "response": "Uczeń ma rację -- 9 to współczynnik",
+        "misconception": "Myli 'wyraz wolny' ze 'współczynnikiem', nazywając współczynnikiem każdą pojawiającą się liczbę, nawet gdy nie mnoży ona zmiennej.",
+        "feedback": "Współczynnik to liczba mnożąca zmienną. W $9-x$ liczba $9$ stoi sama, więc jest wyrazem wolnym; liczbą mnożącą $x$ jest niewidoczne $-1$."
+      },
+      {
+        "response": "współczynnik: 1",
+        "misconception": "Twierdzi, że współczynnik $-x$ to '1' zamiast '-1,' gubiąc znak.",
+        "feedback": "$-x$ oznacza $-1x$ -- jego współczynnik to $-1$, a nie $1$. Minus należy do współczynnika."
+      }
+    ],
+    "feedback": {
+      "correct": "Poprawnie -- $9$ to wyraz wolny, a współczynnik przy $x$ to $-1$."
+    }
+  },
+  {
+    "id": "i-coeff-const-id-9",
+    "kpIds": [
+      "ALG1-COEFF-CONST-ID"
+    ],
+    "tier": 3,
+    "responseType": "short_answer",
+    "prompt": "Nazwij wszystkie współczynniki i wyraz wolny w $6xy - x + 4$.",
+    "correctAnswer": {
+      "coefficient_xy": "6",
+      "coefficient_x": "-1",
+      "constant": "4"
+    },
+    "distractors": [
+      {
+        "response": "współczynnik xy: 6x",
+        "misconception": "Wciąga część czynnika ze zmiennymi do współczynnika, zamiast nazwać sam czynnik liczbowy.",
+        "feedback": "Współczynnik to liczbowy czynnik wyrazu. W $6xy$ częścią ze zmiennymi jest $xy$, a współczynnikiem jest samo $6$."
+      },
+      {
+        "response": "współczynnik x: 1",
+        "misconception": "Twierdzi, że współczynnik wyrazu takiego jak $-x$ to $1$ zamiast $-1$, gubiąc znak.",
+        "feedback": "$-x$ oznacza $-1x$ -- jego współczynnik to $-1$. Znak przed wyrazem należy do jego współczynnika."
+      }
+    ],
+    "feedback": {
+      "correct": "Poprawnie -- współczynnik przy $xy$ to $6$, współczynnik przy $x$ to $-1$, wyraz wolny to $4$."
+    }
+  },
+  {
+    "id": "i-coeff-const-id-10",
+    "kpIds": [
+      "ALG1-COEFF-CONST-ID"
+    ],
+    "tier": 4,
+    "responseType": "short_answer",
+    "prompt": "Nazwij wszystkie współczynniki i wyraz wolny w $-5g - h - 2$.",
+    "correctAnswer": {
+      "coefficient_g": "-5",
+      "coefficient_h": "-1",
+      "constant": "-2"
+    },
+    "distractors": [
+      {
+        "response": "współczynnik h: -5",
+        "misconception": "Gdy obecne są dwa różne wyrazy ze zmiennymi, przypisuje niewłaściwy współczynnik do niewłaściwej zmiennej.",
+        "feedback": "Współczynnik każdej zmiennej odczytuje się tuż przed nią: przy $g$ to $-5$, a przy $h$ to niewidoczne $-1$ -- nie jest 'pożyczone' od $g$."
+      },
+      {
+        "response": "współczynnik h: 1",
+        "misconception": "Twierdzi, że współczynnik wyrazu takiego jak $-h$ to '1' zamiast '-1,' gubiąc znak.",
+        "feedback": "$-h$ oznacza $-1h$, więc jego współczynnik to $-1$. W $-5g-h-2$ każdy znak należy do wyrazu, przed którym stoi."
+      },
+      {
+        "response": "wyraz wolny: 2",
+        "misconception": "Pomija znak przypisany do wyrazu -- tutaj do wyrazu wolnego.",
+        "feedback": "Wyraz wolny to $-2$, a nie $2$ -- minus stojący przed nim jest częścią wyrazu."
+      }
+    ],
+    "feedback": {
+      "correct": "Poprawnie -- współczynnik przy $g$ to $-5$, współczynnik przy $h$ to $-1$, wyraz wolny to $-2$."
+    }
+  },
+  {
+    "id": "i-coeff-const-id-11",
+    "kpIds": [
+      "ALG1-COEFF-CONST-ID"
+    ],
+    "tier": 1,
+    "responseType": "multiple_choice",
+    "prompt": "W $12 + 6y$ która liczba jest współczynnikiem przy $y$?",
+    "options": [
+      {
+        "id": "A",
+        "text": "$12$ -- współczynnikiem jest liczba zapisana jako pierwsza."
+      },
+      {
+        "id": "B",
+        "text": "$6$ -- to liczba mnożąca $y$."
+      },
+      {
+        "id": "C",
+        "text": "$6y$ -- współczynnikiem jest cały wyraz."
+      }
+    ],
+    "correctAnswer": "B",
+    "distractors": [
+      {
+        "response": "A",
+        "misconception": "Odczytuje współczynnik po pozycji (pierwsza zapisana liczba) zamiast po tym, co on mnoży; tutaj ta liczba jest wyrazem wolnym.",
+        "feedback": "$12$ niczego nie mnoży -- jest wyrazem wolnym. Współczynnik przy $y$ to liczba stojąca przy $y$: $6$."
+      },
+      {
+        "response": "C",
+        "misconception": "Nazywa cały wyraz zamiast jego czynnika liczbowego, myląc 'wyraz' ze 'współczynnikiem.'",
+        "feedback": "$6y$ to wyraz; jego współczynnikiem jest część liczbowa, czyli $6$."
+      }
+    ],
+    "feedback": {
+      "correct": "Poprawnie -- współczynnik przy $y$ to $6$ (a $12$ to wyraz wolny)."
+    }
+  }
+]

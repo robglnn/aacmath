@@ -1,0 +1,753 @@
+[
+  {
+    "id": "i-eval-subst-6",
+    "kpIds": [
+      "ALG1-EVAL-SUBST"
+    ],
+    "tier": 3,
+    "responseType": "short_answer",
+    "prompt": "Podstaw $n=6$ do $n+4n$ (nie upraszczaj).",
+    "correctAnswer": [
+      "6+4(6)",
+      "6+4*6"
+    ],
+    "distractors": [
+      {
+        "response": "6+4n",
+        "misconception": "Podstawia tylko w pierwszym wystąpieniu powtórzonej zmiennej i pozostawia resztę wyrażenia w postaci symbolicznej.",
+        "feedback": "Każde $n$ w wyrażeniu przyjmuje tę samą wartość: $6+4(6)$. Pozostawienie drugiego $n$ jako litery oznacza, że wyrażenie jest podstawione tylko w połowie."
+      }
+    ],
+    "feedback": {
+      "correct": "Poprawnie -- $6+4(6)$; obie kopie $n$ otrzymują wartość."
+    }
+  },
+  {
+    "id": "i-eval-subst-7",
+    "kpIds": [
+      "ALG1-EVAL-SUBST"
+    ],
+    "tier": 2,
+    "responseType": "short_answer",
+    "prompt": "Podstaw $x=12$ do $\\tfrac{x}{4}+1$ (nie upraszczaj).",
+    "correctAnswer": [
+      "12/4+1"
+    ],
+    "distractors": [
+      {
+        "response": "4/12+1",
+        "misconception": "Umieszcza podstawioną wartość w mianowniku, zamieniając miejscami dzielną i dzielnik.",
+        "feedback": "Wartość zastępuje $x$, a $x$ stoi nad kreską ułamkową: $\\tfrac{12}{4}+1$. Zapis $\\tfrac{4}{12}+1$ dzieli w odwrotną stronę."
+      }
+    ],
+    "feedback": {
+      "correct": "Poprawnie -- $\\tfrac{12}{4}+1$."
+    }
+  },
+  {
+    "id": "i-eval-subst-8",
+    "kpIds": [
+      "ALG1-EVAL-SUBST"
+    ],
+    "tier": 3,
+    "responseType": "short_answer",
+    "prompt": "W $7k+m$ podano $k=2$, ale dla $m$ nie podano żadnej wartości. Podstaw to, co możesz (nie upraszczaj).",
+    "correctAnswer": [
+      "7(2)+m",
+      "7*2+m"
+    ],
+    "distractors": [
+      {
+        "response": "7(2)+2",
+        "misconception": "Wykorzystuje jedyną podaną wartość dla każdej litery w wyrażeniu zamiast tylko dla tej zmiennej, do której została przypisana.",
+        "feedback": "Dwójka należy tylko do $k$: $7(2)+m$. Inna litera to inna wielkość, więc $m$ zachowuje swoją literę, dopóki nie otrzyma własnej wartości."
+      }
+    ],
+    "feedback": {
+      "correct": "Poprawnie -- $7(2)+m$; $m$ nie ma jeszcze wartości do podstawienia."
+    }
+  },
+  {
+    "id": "i-eval-subst-9",
+    "kpIds": [
+      "ALG1-EVAL-SUBST"
+    ],
+    "tier": 2,
+    "responseType": "short_answer",
+    "prompt": "Podstaw $x=6$ do $10-x$ (nie upraszczaj).",
+    "correctAnswer": [
+      "10-6"
+    ],
+    "distractors": [
+      {
+        "response": "6-10",
+        "misconception": "Z przyzwyczajenia zapisuje podstawioną wartość jako pierwszą, odwracając odejmowanie, w którym zmienna była drugą liczbą.",
+        "feedback": "Wartość idzie dokładnie tam, gdzie stała litera, a $x$ stało na drugim miejscu: $10-6$. Zapis $6-10$ przesuwa ją na początek i odwraca odejmowanie."
+      }
+    ],
+    "feedback": {
+      "correct": "Poprawnie -- $10-6$."
+    }
+  },
+  {
+    "id": "i-eval-subst-10",
+    "kpIds": [
+      "ALG1-EVAL-SUBST"
+    ],
+    "tier": 4,
+    "responseType": "multiple_choice",
+    "prompt": "Który zapis poprawnie podstawia $x=-4$ do $9-x$?",
+    "options": [
+      {
+        "id": "A",
+        "text": "$9-(-4)$"
+      },
+      {
+        "id": "B",
+        "text": "$9-4$"
+      },
+      {
+        "id": "C",
+        "text": "$-4-9$"
+      }
+    ],
+    "correctAnswer": "A",
+    "distractors": [
+      {
+        "response": "B",
+        "misconception": "Pomija nawias i wchłania minus wartości w znak odejmowania, który już był w wyrażeniu.",
+        "feedback": "Wyrażenie odejmuje $x$, a $x$ wynosi $-4$, więc oba znaki muszą się zachować: $9-(-4)$. Zapis $9-4$ po cichu gubi minus wartości."
+      },
+      {
+        "response": "C",
+        "misconception": "Zapisuje podstawioną wartość jako pierwszą, odwracając odejmowanie, w którym zmienna była drugą liczbą.",
+        "feedback": "Wartość zastępuje $x$ tam, gdzie stało $x$ -- na drugim miejscu: $9-(-4)$. Rozpoczęcie zapisu od $-4$ odwraca odejmowanie i zmienia wyrażenie."
+      }
+    ],
+    "feedback": {
+      "correct": "Poprawnie -- $9-(-4)$; nawias oddziela znak wartości od znaku odejmowania."
+    }
+  },
+  {
+    "id": "i-eval-subst-11",
+    "kpIds": [
+      "ALG1-EVAL-SUBST"
+    ],
+    "tier": 4,
+    "responseType": "short_answer",
+    "prompt": "Przejazd taksówką kosztuje $3+2m$ złotych, gdzie $m$ to liczba minut trwania przejazdu. Podstaw wartość dla przejazdu trwającego 8 minut (nie upraszczaj).",
+    "correctAnswer": [
+      "3+2(8)",
+      "3+2*8"
+    ],
+    "distractors": [
+      {
+        "response": "8+2(3)",
+        "misconception": "Dopasowuje liczbę do wyrażenia według kolejności występowania liczb, a nie według tego, co oznacza każdy symbol.",
+        "feedback": "$m$ liczy minuty, więc 8 zastępuje $m$: $3+2(8)$. Trójka to stała część opłaty i nie ma przy niej żadnej zmiennej do zastąpienia -- zapis $8+2(3)$ wyceniałby przejazd trwający 3 minuty z opłatą początkową 8 złotych."
+      }
+    ],
+    "feedback": {
+      "correct": "Poprawnie -- $3+2(8)$."
+    }
+  },
+  {
+    "id": "i-eval-1op-7",
+    "kpIds": [
+      "ALG1-EVAL-1OP"
+    ],
+    "tier": 3,
+    "responseType": "short_answer",
+    "prompt": "Oblicz $\\tfrac{36}{x}$ dla $x=9$.",
+    "correctAnswer": [
+      "4"
+    ],
+    "distractors": [
+      {
+        "response": "0.25",
+        "misconception": "Dzieli w złą stronę, dzieląc podaną wartość przez stałą zamiast stałej przez wartość.",
+        "feedback": "Zmienna jest w mianowniku, więc to 36 podzielone przez 9: $\\tfrac{36}{9}=4$. Odwrotnie byłoby $9\\div36=0.25$ -- dzielenie nie działa w dowolnej kolejności."
+      }
+    ],
+    "feedback": {
+      "correct": "Poprawnie -- 4."
+    }
+  },
+  {
+    "id": "i-eval-1op-8",
+    "kpIds": [
+      "ALG1-EVAL-1OP"
+    ],
+    "tier": 2,
+    "responseType": "short_answer",
+    "prompt": "Oblicz $b-15$ dla $b=15$.",
+    "correctAnswer": [
+      "0"
+    ],
+    "distractors": [
+      {
+        "response": "nic",
+        "misconception": "Traktuje wynik zero jako 'brak odpowiedzi', a nie jako liczbę 0.",
+        "feedback": "Odjęcie liczby od niej samej daje liczbę $0$ -- to prawdziwa wartość, a nie pusta odpowiedź. $15-15=0$."
+      },
+      {
+        "response": "15",
+        "misconception": "Podaje wartość początkową, gdy odejmowanie ją wyczerpuje, unikając 0 jako pełnoprawnej odpowiedzi.",
+        "feedback": "$15$ to punkt wyjścia, a nie wynik: odjęcie 15 od 15 nie zostawia 15, tylko $0$."
+      }
+    ],
+    "feedback": {
+      "correct": "Poprawnie -- 0."
+    }
+  },
+  {
+    "id": "i-eval-1op-9",
+    "kpIds": [
+      "ALG1-EVAL-1OP"
+    ],
+    "tier": 3,
+    "responseType": "short_answer",
+    "prompt": "Oblicz $12x$ dla $x=0$.",
+    "correctAnswer": [
+      "0"
+    ],
+    "distractors": [
+      {
+        "response": "12",
+        "misconception": "Traktuje mnożenie przez zero tak, jakby zostawiało współczynnik bez zmian, myląc zachowanie zera w mnożeniu z jego zachowaniem w dodawaniu.",
+        "feedback": "Dodanie 0 niczego nie zmienia, ale mnożenie przez 0 wszystko zeruje: $12\\times0=0$."
+      }
+    ],
+    "feedback": {
+      "correct": "Poprawnie -- 0."
+    }
+  },
+  {
+    "id": "i-eval-1op-10",
+    "kpIds": [
+      "ALG1-EVAL-1OP"
+    ],
+    "tier": 3,
+    "responseType": "short_answer",
+    "prompt": "Oblicz $7-w$ dla $w=11$.",
+    "correctAnswer": [
+      "-4"
+    ],
+    "distractors": [
+      {
+        "response": "4",
+        "misconception": "Odejmuje mniejszą liczbę od większej bez względu na zapisaną kolejność, nie pozwalając wynikowi zejść poniżej zera.",
+        "feedback": "Zachowaj kolejność podaną w wyrażeniu: $7-11$. Startując od 7 i schodząc o 11 jednostek, przekraczamy zero i docieramy do $-4$, a nie do $4$."
+      }
+    ],
+    "feedback": {
+      "correct": "Poprawnie -- $-4$."
+    }
+  },
+  {
+    "id": "i-eval-1op-11",
+    "kpIds": [
+      "ALG1-EVAL-1OP"
+    ],
+    "tier": 3,
+    "responseType": "short_answer",
+    "prompt": "Uczeń oblicza $\\tfrac{x}{3}$ dla $x=27$ i odpowiada $81$. Co zrobił źle i jaka jest poprawna wartość?",
+    "correctAnswer": [
+      "Pomnożył przez 3 zamiast podzielić przez 3; poprawna wartość to 9."
+    ],
+    "distractors": [
+      {
+        "response": "Nic -- 81 jest poprawne",
+        "misconception": "Wykonuje działanie odwrotne, odczytując kreskę ułamkową jako mnożenie.",
+        "feedback": "Kreska ułamkowa oznacza dzielenie: $\\tfrac{27}{3}=9$. Pomnożenie zamiast tego daje $27\\times3=81$ -- te same dwie liczby przepuszczone przez przeciwne działanie."
+      }
+    ],
+    "feedback": {
+      "correct": "Poprawnie -- pomnożył zamiast podzielić; wartość to $9$."
+    }
+  },
+  {
+    "id": "i-eval-1op-12",
+    "kpIds": [
+      "ALG1-EVAL-1OP"
+    ],
+    "tier": 4,
+    "responseType": "short_answer",
+    "prompt": "Oblicz $-x$ dla $x=7$.",
+    "correctAnswer": [
+      "-7"
+    ],
+    "distractors": [
+      {
+        "response": "7",
+        "misconception": "Odczytuje $-x$ tak, jakby minus był częścią nazwy litery, a nie poleceniem wzięcia liczby przeciwnej do wartości, którą ma $x$.",
+        "feedback": "$-x$ oznacza liczbę przeciwną do $x$. Przy $x=7$ liczba przeciwna to $-7$. Minus zostaje i działa na podstawioną wartość."
+      }
+    ],
+    "feedback": {
+      "correct": "Poprawnie -- $-7$."
+    }
+  },
+  {
+    "id": "i-eval-1op-13",
+    "kpIds": [
+      "ALG1-EVAL-1OP"
+    ],
+    "tier": 2,
+    "responseType": "short_answer",
+    "prompt": "Oblicz $\\tfrac{x}{8}$ dla $x=8$.",
+    "correctAnswer": [
+      "1"
+    ],
+    "distractors": [
+      {
+        "response": "0",
+        "misconception": "Myli dzielenie liczby przez samą siebie (co daje 1) z odejmowaniem liczby od samej siebie (co daje 0).",
+        "feedback": "Dzielenie pyta, ile ósemek mieści się w 8 -- dokładnie jedna, więc $\\tfrac{8}{8}=1$. To odejmowanie, a nie dzielenie, sprowadza liczbę do $0$."
+      }
+    ],
+    "feedback": {
+      "correct": "Poprawnie -- 1."
+    }
+  },
+  {
+    "id": "i-eval-multiop-7",
+    "kpIds": [
+      "ALG1-EVAL-MULTIOP"
+    ],
+    "tier": 3,
+    "responseType": "short_answer",
+    "prompt": "Oblicz $20-3x$ dla $x=4$.",
+    "correctAnswer": [
+      "8"
+    ],
+    "distractors": [
+      {
+        "response": "68",
+        "misconception": "Liczy ściśle od lewej do prawej, odejmując przed mnożeniem, które ma wyższy priorytet.",
+        "feedback": "Najpierw powstaje iloczyn $3x$: $3\\times4=12$, potem $20-12=8$. Liczenie od lewej do prawej daje $(20-3)\\times4=68$, a to nie jest to, co mówi wyrażenie."
+      }
+    ],
+    "feedback": {
+      "correct": "Poprawnie -- 8."
+    }
+  },
+  {
+    "id": "i-eval-multiop-8",
+    "kpIds": [
+      "ALG1-EVAL-MULTIOP"
+    ],
+    "tier": 4,
+    "responseType": "short_answer",
+    "prompt": "Oblicz $\\tfrac{x}{2}+3$ dla $x=12$.",
+    "correctAnswer": [
+      "9"
+    ],
+    "distractors": [
+      {
+        "response": "2.4",
+        "misconception": "Wymyśla grupowanie, którego zapis nie ma, wciągając $+3$ pod kreskę ułamkową, tak jakby wyrażenie brzmiało $\\tfrac{x}{2+3}$.",
+        "feedback": "Pod kreską stoi tylko 2: $\\tfrac{12}{2}=6$, potem $6+3=9$. Potraktowanie tego jako $\\tfrac{12}{2+3}$ daje $2.4$ -- kreska ułamkowa grupuje tylko to, co faktycznie pod nią zapisano."
+      }
+    ],
+    "feedback": {
+      "correct": "Poprawnie -- 9."
+    }
+  },
+  {
+    "id": "i-eval-multiop-9",
+    "kpIds": [
+      "ALG1-EVAL-MULTIOP"
+    ],
+    "tier": 4,
+    "responseType": "short_answer",
+    "prompt": "Oblicz $2(x+3)-4$ dla $x=5$.",
+    "correctAnswer": [
+      "12"
+    ],
+    "distractors": [
+      {
+        "response": "8",
+        "misconception": "Wciąga do nawiasu wyraz, który stoi poza nim, licząc $x+3-4$ przed pomnożeniem.",
+        "feedback": "$-4$ stoi poza grupowaniem i czeka na swoją kolej: $5+3=8$, potem $2(8)=16$, potem $16-4=12$. Wciągnięcie $-4$ do środka daje $2(5+3-4)=8$."
+      }
+    ],
+    "feedback": {
+      "correct": "Poprawnie -- 12."
+    }
+  },
+  {
+    "id": "i-eval-multiop-10",
+    "kpIds": [
+      "ALG1-EVAL-MULTIOP"
+    ],
+    "tier": 3,
+    "responseType": "short_answer",
+    "prompt": "Plan telefoniczny kosztuje 20 złotych miesięcznie plus 3 złote za każdy gigabajt danych: $20+3g$. Oblicz go dla $g=6$.",
+    "correctAnswer": [
+      "38"
+    ],
+    "distractors": [
+      {
+        "response": "138",
+        "misconception": "Dodaje przed pomnożeniem, traktując stałą opłatę miesięczną jako część stawki za gigabajt.",
+        "feedback": "Trójka jest naliczana za gigabajt, więc najpierw zbuduj tę część: $3\\times6=18$, a potem dodaj stałe 20: $38$. Dodanie najpierw daje $(20+3)\\times6=138$ -- plan, który naliczyłby opłatę miesięczną sześć razy."
+      }
+    ],
+    "feedback": {
+      "correct": "Poprawnie -- 38 złotych."
+    }
+  },
+  {
+    "id": "i-eval-multiop-11",
+    "kpIds": [
+      "ALG1-EVAL-MULTIOP"
+    ],
+    "tier": 4,
+    "responseType": "short_answer",
+    "prompt": "Oblicz $4x-x$ dla $x=6$.",
+    "correctAnswer": [
+      "18"
+    ],
+    "distractors": [
+      {
+        "response": "24",
+        "misconception": "Pomija samotne $x$, bo jego współczynnik 1 jest niewidoczny, i oblicza tylko ten wyraz, przy którym stoi liczba.",
+        "feedback": "Samotne $x$ ma niewidoczny współczynnik 1, więc tutaj również jest warte 6: $4(6)-6=24-6=18$. Zignorowanie drugiego wyrazu zostawia $24$."
+      }
+    ],
+    "feedback": {
+      "correct": "Poprawnie -- 18."
+    }
+  },
+  {
+    "id": "i-eval-multiop-12",
+    "kpIds": [
+      "ALG1-EVAL-MULTIOP"
+    ],
+    "tier": 4,
+    "responseType": "short_answer",
+    "prompt": "Uczeń oblicza $\\tfrac{x-1}{4}$ dla $x=13$ i odpowiada $12.75$. Co zrobił źle i jaka jest poprawna wartość?",
+    "correctAnswer": [
+      "Podzielił przez 4 tylko jedynkę; kreska ułamkowa grupuje cały licznik, więc jest to (13-1)/4 = 3."
+    ],
+    "distractors": [
+      {
+        "response": "Nic -- 12.75 jest poprawne",
+        "misconception": "Stosuje dzielenie do pojedynczego wyrazu zamiast do całego licznika, który grupuje kreska ułamkowa.",
+        "feedback": "Kreska grupuje wszystko, co jest nad nią, więc najpierw odejmij: $13-1=12$, potem $12\\div4=3$. Podzielenie samej jedynki daje $13-0.25=12.75$, co po cichu przepisuje wyrażenie jako $x-\\tfrac{1}{4}$."
+      }
+    ],
+    "feedback": {
+      "correct": "Poprawnie -- cały licznik jest zgrupowany; wartość to $3$."
+    }
+  },
+  {
+    "id": "i-eval-multiop-13",
+    "kpIds": [
+      "ALG1-EVAL-MULTIOP"
+    ],
+    "tier": 3,
+    "responseType": "short_answer",
+    "prompt": "Oblicz $10-\\tfrac{x}{2}$ dla $x=8$.",
+    "correctAnswer": [
+      "6"
+    ],
+    "distractors": [
+      {
+        "response": "1",
+        "misconception": "Odejmuje przed dzieleniem, licząc wyrażenie od lewej do prawej zamiast rozwiązać najpierw dzielenie.",
+        "feedback": "Dzielenie ma pierwszeństwo przed odejmowaniem: najpierw $\\tfrac{8}{2}=4$, potem $10-4=6$. Liczenie od lewej do prawej daje $(10-8)\\div2=1$."
+      }
+    ],
+    "feedback": {
+      "correct": "Poprawnie -- 6."
+    }
+  },
+  {
+    "id": "i-eval-negative-7",
+    "kpIds": [
+      "ALG1-EVAL-NEGATIVE"
+    ],
+    "tier": 3,
+    "responseType": "short_answer",
+    "prompt": "Oblicz $-5x$ dla $x=-3$.",
+    "correctAnswer": [
+      "15"
+    ],
+    "distractors": [
+      {
+        "response": "-15",
+        "misconception": "Zakłada, że wynik musi pozostać ujemny, gdy tylko pojawia się liczba ujemna, i pomija to, że ujemna razy ujemna daje dodatnią.",
+        "feedback": "Dwie liczby ujemne pomnożone dają dodatnią: $(-5)(-3)=15$. Policz czynniki ujemne -- parzysta ich liczba zostawia dodatni wynik."
+      }
+    ],
+    "feedback": {
+      "correct": "Poprawnie -- 15."
+    }
+  },
+  {
+    "id": "i-eval-negative-8",
+    "kpIds": [
+      "ALG1-EVAL-NEGATIVE"
+    ],
+    "tier": 3,
+    "responseType": "short_answer",
+    "prompt": "Oblicz $\\tfrac{24}{x}$ dla $x=-6$.",
+    "correctAnswer": [
+      "-4"
+    ],
+    "distractors": [
+      {
+        "response": "4",
+        "misconception": "Dzieli wielkości liczb i gubi znak, tak jakby dzielenie nie mogło dać wyniku ujemnego.",
+        "feedback": "Liczba dodatnia podzielona przez ujemną jest ujemna: $24\\div(-6)=-4$. Dzielenie stosuje tę samą regułę znaków co mnożenie -- jeden czynnik ujemny czyni wynik ujemnym."
+      }
+    ],
+    "feedback": {
+      "correct": "Poprawnie -- $-4$."
+    }
+  },
+  {
+    "id": "i-eval-negative-9",
+    "kpIds": [
+      "ALG1-EVAL-NEGATIVE"
+    ],
+    "tier": 4,
+    "responseType": "short_answer",
+    "prompt": "Oblicz $8-x$ dla $x=-2$.",
+    "correctAnswer": [
+      "10"
+    ],
+    "distractors": [
+      {
+        "response": "6",
+        "misconception": "Podstawia bez nawiasu, więc minus wartości zlewa się ze znakiem odejmowania, który już tam był, i podwójny minus nigdy się nie odwraca.",
+        "feedback": "Najpierw podstaw z nawiasem: $8-(-2)$. Odejmowanie liczby ujemnej dodaje, więc wartość to $8+2=10$. Odczytanie tego jako $8-2$ gubi jeden z dwóch minusów."
+      }
+    ],
+    "feedback": {
+      "correct": "Poprawnie -- 10."
+    }
+  },
+  {
+    "id": "i-eval-negative-10",
+    "kpIds": [
+      "ALG1-EVAL-NEGATIVE"
+    ],
+    "tier": 4,
+    "responseType": "short_answer",
+    "prompt": "Oblicz $5-2x$ dla $x=-3$.",
+    "correctAnswer": [
+      "11"
+    ],
+    "distractors": [
+      {
+        "response": "-1",
+        "misconception": "Poprawnie oblicza iloczyn jako $-6$, ale potem odejmuje jego wielkość zamiast odjąć liczbę ujemną, pomijając to, że $5-(-6)$ dodaje.",
+        "feedback": "Najpierw zbuduj iloczyn: $2(-3)=-6$. Teraz odejmij tę liczbę ujemną: $5-(-6)=5+6=11$. Zapis $5-6=-1$ odejmuje wielkość iloczynu i gubi jego znak."
+      }
+    ],
+    "feedback": {
+      "correct": "Poprawnie -- 11."
+    }
+  },
+  {
+    "id": "i-eval-negative-11",
+    "kpIds": [
+      "ALG1-EVAL-NEGATIVE"
+    ],
+    "tier": 4,
+    "responseType": "short_answer",
+    "prompt": "Oblicz $-2(x+5)$ dla $x=-9$.",
+    "correctAnswer": [
+      "8"
+    ],
+    "distractors": [
+      {
+        "response": "-8",
+        "misconception": "Poprawnie rozwiązuje wnętrze nawiasu, ale potem przepisuje minus współczynnika do odpowiedzi, nie zauważając, że wnętrze też wyszło ujemne.",
+        "feedback": "Najpierw wnętrze: $-9+5=-4$. Potem pomnóż: $-2\\times(-4)=8$. Oba czynniki są ujemne, więc iloczyn jest dodatni -- minus z przodu nie zostaje sam z siebie."
+      }
+    ],
+    "feedback": {
+      "correct": "Poprawnie -- 8."
+    }
+  },
+  {
+    "id": "i-eval-negative-12",
+    "kpIds": [
+      "ALG1-EVAL-NEGATIVE"
+    ],
+    "tier": 4,
+    "responseType": "short_answer",
+    "prompt": "Uczeń oblicza $\\tfrac{x+9}{3}$ dla $x=-3$ i odpowiada $-2$. Co zrobił źle i jaka jest poprawna wartość?",
+    "correctAnswer": [
+      "Zachował minus przy dodawaniu -3+9; licznik wynosi 6, a nie -6, więc poprawna wartość to 2."
+    ],
+    "distractors": [
+      {
+        "response": "Nic -- -2 jest poprawne",
+        "misconception": "Bierze różnicę obu wielkości, ale zachowuje znak liczby ujemnej, przez co $-3+9$ wychodzi mu $-6$.",
+        "feedback": "Gdy znaki są różne, weź różnicę wielkości i zachowaj znak WIĘKSZEJ z nich: $9$ jest większe niż $3$, więc $-3+9=6$, a $6\\div3=2$. Zachowanie minusa daje $-6\\div3=-2$."
+      }
+    ],
+    "feedback": {
+      "correct": "Poprawnie -- $-3+9=6$, więc wartość to $2$."
+    }
+  },
+  {
+    "id": "i-eval-negative-13",
+    "kpIds": [
+      "ALG1-EVAL-NEGATIVE"
+    ],
+    "tier": 2,
+    "responseType": "short_answer",
+    "prompt": "Położenie okrętu podwodnego to $d$ metrów względem poziomu morza, przy czym $d=-40$. Po wynurzeniu się o 15 metrów jego położenie wynosi $d+15$. Oblicz je.",
+    "correctAnswer": [
+      "-25"
+    ],
+    "distractors": [
+      {
+        "response": "-55",
+        "misconception": "Dodaje obie wielkości i zachowuje minus, bo wartość początkowa była ujemna, oddalając się od zera, choć w tej sytuacji położenie zbliża się do zera.",
+        "feedback": "Wynurzanie oznacza ruch w stronę zera: $-40+15=-25$. Wynik $-55$ dodaje obie wielkości, co odpowiadałoby zanurzeniu się o kolejne 15 metrów."
+      }
+    ],
+    "feedback": {
+      "correct": "Poprawnie -- $-25$ metrów."
+    }
+  },
+  {
+    "id": "i-eval-multivar-6",
+    "kpIds": [
+      "ALG1-EVAL-MULTIVAR"
+    ],
+    "tier": 2,
+    "responseType": "short_answer",
+    "prompt": "Oblicz $xy$ dla $x=7, y=4$.",
+    "correctAnswer": [
+      "28"
+    ],
+    "distractors": [
+      {
+        "response": "11",
+        "misconception": "Odczytuje dwie litery zapisane obok siebie jako dodawanie zamiast mnożenia, które oznacza ten zapis.",
+        "feedback": "$xy$ oznacza $x$ razy $y$: $7\\times4=28$. Brak znaku między dwoma symbolami oznacza mnożenie, a nie dodawanie."
+      }
+    ],
+    "feedback": {
+      "correct": "Poprawnie -- 28."
+    }
+  },
+  {
+    "id": "i-eval-multivar-7",
+    "kpIds": [
+      "ALG1-EVAL-MULTIVAR"
+    ],
+    "tier": 4,
+    "responseType": "short_answer",
+    "prompt": "Oblicz $x-y$ dla $x=-3, y=-8$.",
+    "correctAnswer": [
+      "5"
+    ],
+    "distractors": [
+      {
+        "response": "-11",
+        "misconception": "Zostawia podwójny minus nierozwiązany, odczytując $-3-(-8)$ jako $-3-8$ i dodając obie wielkości.",
+        "feedback": "Podstaw z nawiasem: $-3-(-8)$. Odejmowanie liczby ujemnej dodaje, więc jest to $-3+8=5$. Odczytanie tego jako $-3-8$ daje $-11$ i gubi odwrócenie."
+      }
+    ],
+    "feedback": {
+      "correct": "Poprawnie -- 5."
+    }
+  },
+  {
+    "id": "i-eval-multivar-8",
+    "kpIds": [
+      "ALG1-EVAL-MULTIVAR"
+    ],
+    "tier": 3,
+    "responseType": "short_answer",
+    "prompt": "Oblicz $3(x+y)$ dla $x=2, y=5$.",
+    "correctAnswer": [
+      "21"
+    ],
+    "distractors": [
+      {
+        "response": "11",
+        "misconception": "Mnoży przez współczynnik tylko pierwszą zmienną, traktując $3(x+y)$ tak, jakby to było $3x+y$.",
+        "feedback": "Nawias grupuje obie litery, więc najpierw dodaj: $2+5=7$, potem $3(7)=21$. Pomnożenie samego $x$ daje $3(2)+5=11$ i zostawia $y$ poza grupowaniem, w którym w rzeczywistości się znajduje."
+      }
+    ],
+    "feedback": {
+      "correct": "Poprawnie -- 21."
+    }
+  },
+  {
+    "id": "i-eval-multivar-9",
+    "kpIds": [
+      "ALG1-EVAL-MULTIVAR"
+    ],
+    "tier": 3,
+    "responseType": "short_answer",
+    "prompt": "Oblicz $\\tfrac{x+y}{4}$ dla $x=9, y=7$.",
+    "correctAnswer": [
+      "4"
+    ],
+    "distractors": [
+      {
+        "response": "10.75",
+        "misconception": "Dzieli przez 4 tylko drugi wyraz zamiast całego licznika, który grupuje kreska ułamkowa.",
+        "feedback": "Kreska grupuje cały licznik: $9+7=16$, potem $16\\div4=4$. Podzielenie samego $y$ daje $9+\\tfrac{7}{4}=10.75$, a to już inne wyrażenie."
+      }
+    ],
+    "feedback": {
+      "correct": "Poprawnie -- 4."
+    }
+  },
+  {
+    "id": "i-eval-multivar-10",
+    "kpIds": [
+      "ALG1-EVAL-MULTIVAR"
+    ],
+    "tier": 4,
+    "responseType": "short_answer",
+    "prompt": "Sklep liczy 5 złotych za szalik i 8 złotych za czapkę, więc $s$ szalików i $c$ czapek kosztuje $5s+8c$ złotych. Oblicz to dla $s=4, c=2$.",
+    "correctAnswer": [
+      "36"
+    ],
+    "distractors": [
+      {
+        "response": "42",
+        "misconception": "Wstawia wartości do wyrażenia w kolejności, w jakiej zostały wymienione, zamiast dopasować każdą wartość do litery, do której należy.",
+        "feedback": "$s$ liczy szaliki, a $c$ czapki: $5(4)+8(2)=20+16=36$. Zamiana ich miejscami daje $5(2)+8(4)=42$, co wycenia 2 szaliki i 4 czapki."
+      }
+    ],
+    "feedback": {
+      "correct": "Poprawnie -- 36 złotych."
+    }
+  },
+  {
+    "id": "i-eval-multivar-11",
+    "kpIds": [
+      "ALG1-EVAL-MULTIVAR"
+    ],
+    "tier": 4,
+    "responseType": "short_answer",
+    "prompt": "Oblicz $3x-2y$ dla $x=5, y=5$.",
+    "correctAnswer": [
+      "5"
+    ],
+    "distractors": [
+      {
+        "response": "0",
+        "misconception": "Widzi, że obie zmienne mają tę samą wartość, i wnioskuje, że wyrazy się znoszą, ignorując to, że ich współczynniki są różne.",
+        "feedback": "Równe wartości nie dają równych wyrazów: $3(5)=15$ i $2(5)=10$, więc $15-10=5$. Wyrazy zniosłyby się tylko wtedy, gdyby zgadzały się także współczynniki."
+      }
+    ],
+    "feedback": {
+      "correct": "Poprawnie -- 5."
+    }
+  }
+]

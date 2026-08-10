@@ -1,0 +1,753 @@
+[
+  {
+    "id": "i-eval-subst-6",
+    "kpIds": [
+      "ALG1-EVAL-SUBST"
+    ],
+    "tier": 3,
+    "responseType": "short_answer",
+    "prompt": "Sustituye $n=6$ en $n+4n$ (no simplifiques).",
+    "correctAnswer": [
+      "6+4(6)",
+      "6+4*6"
+    ],
+    "distractors": [
+      {
+        "response": "6+4n",
+        "misconception": "Sustituye solo en la primera aparición de una variable repetida y deja el resto de la expresión en forma simbólica.",
+        "feedback": "Cada $n$ de la expresión toma el mismo valor: $6+4(6)$. Dejar la segunda $n$ como letra significa que la expresión está sustituida solo a medias."
+      }
+    ],
+    "feedback": {
+      "correct": "Correcto -- $6+4(6)$; ambas copias de $n$ reciben el valor."
+    }
+  },
+  {
+    "id": "i-eval-subst-7",
+    "kpIds": [
+      "ALG1-EVAL-SUBST"
+    ],
+    "tier": 2,
+    "responseType": "short_answer",
+    "prompt": "Sustituye $x=12$ en $\\tfrac{x}{4}+1$ (no simplifiques).",
+    "correctAnswer": [
+      "12/4+1"
+    ],
+    "distractors": [
+      {
+        "response": "4/12+1",
+        "misconception": "Coloca el valor sustituido en el denominador, intercambiando el dividendo y el divisor.",
+        "feedback": "El valor reemplaza a $x$, y $x$ está encima de la barra de fracción: $\\tfrac{12}{4}+1$. Escribir $\\tfrac{4}{12}+1$ divide en el sentido contrario."
+      }
+    ],
+    "feedback": {
+      "correct": "Correcto -- $\\tfrac{12}{4}+1$."
+    }
+  },
+  {
+    "id": "i-eval-subst-8",
+    "kpIds": [
+      "ALG1-EVAL-SUBST"
+    ],
+    "tier": 3,
+    "responseType": "short_answer",
+    "prompt": "En $7k+m$ te dan $k=2$, pero no se da ningún valor para $m$. Sustituye lo que puedas (no simplifiques).",
+    "correctAnswer": [
+      "7(2)+m",
+      "7*2+m"
+    ],
+    "distractors": [
+      {
+        "response": "7(2)+2",
+        "misconception": "Reutiliza el único valor dado en todas las letras de la expresión en vez de solo en la variable a la que fue asignado.",
+        "feedback": "El 2 le pertenece solo a $k$: $7(2)+m$. Una letra distinta es una cantidad distinta, así que $m$ conserva su letra hasta que se le dé su propio valor."
+      }
+    ],
+    "feedback": {
+      "correct": "Correcto -- $7(2)+m$; $m$ todavía no tiene valor que sustituir."
+    }
+  },
+  {
+    "id": "i-eval-subst-9",
+    "kpIds": [
+      "ALG1-EVAL-SUBST"
+    ],
+    "tier": 2,
+    "responseType": "short_answer",
+    "prompt": "Sustituye $x=6$ en $10-x$ (no simplifiques).",
+    "correctAnswer": [
+      "10-6"
+    ],
+    "distractors": [
+      {
+        "response": "6-10",
+        "misconception": "Escribe primero el valor sustituido por costumbre, invirtiendo una resta en la que la variable era el segundo número.",
+        "feedback": "El valor va exactamente donde estaba la letra, y $x$ estaba en segundo lugar: $10-6$. Escribir $6-10$ lo pone delante e invierte la resta."
+      }
+    ],
+    "feedback": {
+      "correct": "Correcto -- $10-6$."
+    }
+  },
+  {
+    "id": "i-eval-subst-10",
+    "kpIds": [
+      "ALG1-EVAL-SUBST"
+    ],
+    "tier": 4,
+    "responseType": "multiple_choice",
+    "prompt": "¿Qué línea sustituye correctamente $x=-4$ en $9-x$?",
+    "options": [
+      {
+        "id": "A",
+        "text": "$9-(-4)$"
+      },
+      {
+        "id": "B",
+        "text": "$9-4$"
+      },
+      {
+        "id": "C",
+        "text": "$-4-9$"
+      }
+    ],
+    "correctAnswer": "A",
+    "distractors": [
+      {
+        "response": "B",
+        "misconception": "Omite los paréntesis y absorbe el signo menos del valor en el signo de resta que ya estaba en la expresión.",
+        "feedback": "La expresión resta $x$, y $x$ es $-4$, así que los dos signos deben conservarse: $9-(-4)$. Escribir $9-4$ descarta en silencio el signo menos del valor."
+      },
+      {
+        "response": "C",
+        "misconception": "Escribe primero el valor sustituido, invirtiendo una resta en la que la variable era el segundo número.",
+        "feedback": "El valor reemplaza a $x$ donde estaba $x$: en segundo lugar, $9-(-4)$. Empezar la línea con $-4$ invierte la resta y cambia la expresión."
+      }
+    ],
+    "feedback": {
+      "correct": "Correcto -- $9-(-4)$; los paréntesis mantienen el signo del valor separado del signo de resta."
+    }
+  },
+  {
+    "id": "i-eval-subst-11",
+    "kpIds": [
+      "ALG1-EVAL-SUBST"
+    ],
+    "tier": 4,
+    "responseType": "short_answer",
+    "prompt": "Un viaje en taxi cuesta $3+2m$ pesos, donde $m$ es el número de minutos que dura el viaje. Sustituye el valor para un viaje que dura 8 minutos (no simplifiques).",
+    "correctAnswer": [
+      "3+2(8)",
+      "3+2*8"
+    ],
+    "distractors": [
+      {
+        "response": "8+2(3)",
+        "misconception": "Empareja el número con la expresión según el orden en que aparecen los números y no según lo que representa cada símbolo.",
+        "feedback": "$m$ cuenta minutos, así que el 8 reemplaza a $m$: $3+2(8)$. El 3 es la parte fija de la tarifa y no tiene ninguna variable que reemplazar -- escribir $8+2(3)$ cobraría un viaje de 3 minutos con una tarifa base de 8 pesos en su lugar."
+      }
+    ],
+    "feedback": {
+      "correct": "Correcto -- $3+2(8)$."
+    }
+  },
+  {
+    "id": "i-eval-1op-7",
+    "kpIds": [
+      "ALG1-EVAL-1OP"
+    ],
+    "tier": 3,
+    "responseType": "short_answer",
+    "prompt": "Evalúa $\\tfrac{36}{x}$ para $x=9$.",
+    "correctAnswer": [
+      "4"
+    ],
+    "distractors": [
+      {
+        "response": "0.25",
+        "misconception": "Divide en el sentido equivocado, dividiendo el valor dado entre la constante en vez de la constante entre el valor.",
+        "feedback": "La variable está en el denominador, así que esto es 36 dividido entre 9: $\\tfrac{36}{9}=4$. Al revés sería $9\\div36=0.25$ -- la división no funciona en cualquier orden."
+      }
+    ],
+    "feedback": {
+      "correct": "Correcto -- 4."
+    }
+  },
+  {
+    "id": "i-eval-1op-8",
+    "kpIds": [
+      "ALG1-EVAL-1OP"
+    ],
+    "tier": 2,
+    "responseType": "short_answer",
+    "prompt": "Evalúa $b-15$ para $b=15$.",
+    "correctAnswer": [
+      "0"
+    ],
+    "distractors": [
+      {
+        "response": "nada",
+        "misconception": "Trata un resultado de cero como 'sin respuesta' en vez de como el número 0.",
+        "feedback": "Restar un número de sí mismo deja el número $0$ -- ese es un valor real, no una respuesta vacía. $15-15=0$."
+      },
+      {
+        "response": "15",
+        "misconception": "Reporta el valor inicial cuando la resta lo agota, evitando el 0 como respuesta legítima.",
+        "feedback": "$15$ es donde empiezas, no donde terminas: quitar 15 de 15 no deja 15, deja $0$."
+      }
+    ],
+    "feedback": {
+      "correct": "Correcto -- 0."
+    }
+  },
+  {
+    "id": "i-eval-1op-9",
+    "kpIds": [
+      "ALG1-EVAL-1OP"
+    ],
+    "tier": 3,
+    "responseType": "short_answer",
+    "prompt": "Evalúa $12x$ para $x=0$.",
+    "correctAnswer": [
+      "0"
+    ],
+    "distractors": [
+      {
+        "response": "12",
+        "misconception": "Trata la multiplicación por cero como si dejara el coeficiente intacto, confundiendo el comportamiento del cero en la multiplicación con el que tiene en la suma.",
+        "feedback": "Sumar 0 no cambia nada, pero multiplicar por 0 lo anula todo: $12\\times0=0$."
+      }
+    ],
+    "feedback": {
+      "correct": "Correcto -- 0."
+    }
+  },
+  {
+    "id": "i-eval-1op-10",
+    "kpIds": [
+      "ALG1-EVAL-1OP"
+    ],
+    "tier": 3,
+    "responseType": "short_answer",
+    "prompt": "Evalúa $7-w$ para $w=11$.",
+    "correctAnswer": [
+      "-4"
+    ],
+    "distractors": [
+      {
+        "response": "4",
+        "misconception": "Resta el número menor del mayor sin respetar el orden escrito, evitando que la respuesta baje de cero.",
+        "feedback": "Respeta el orden que da la expresión: $7-11$. Partiendo de 7 y bajando 11 unidades se cruza el cero y se llega a $-4$, no a $4$."
+      }
+    ],
+    "feedback": {
+      "correct": "Correcto -- $-4$."
+    }
+  },
+  {
+    "id": "i-eval-1op-11",
+    "kpIds": [
+      "ALG1-EVAL-1OP"
+    ],
+    "tier": 3,
+    "responseType": "short_answer",
+    "prompt": "Un estudiante evalúa $\\tfrac{x}{3}$ para $x=27$ y responde $81$. ¿Qué hizo mal, y cuál es el valor correcto?",
+    "correctAnswer": [
+      "Multiplicó por 3 en vez de dividir entre 3; el valor correcto es 9."
+    ],
+    "distractors": [
+      {
+        "response": "Nada -- 81 es correcto",
+        "misconception": "Realiza la operación inversa, leyendo la barra de fracción como una multiplicación.",
+        "feedback": "La barra de fracción significa dividir: $\\tfrac{27}{3}=9$. Multiplicar en su lugar da $27\\times3=81$ -- los mismos dos números pasados por la operación contraria."
+      }
+    ],
+    "feedback": {
+      "correct": "Correcto -- multiplicó en vez de dividir; el valor es $9$."
+    }
+  },
+  {
+    "id": "i-eval-1op-12",
+    "kpIds": [
+      "ALG1-EVAL-1OP"
+    ],
+    "tier": 4,
+    "responseType": "short_answer",
+    "prompt": "Evalúa $-x$ para $x=7$.",
+    "correctAnswer": [
+      "-7"
+    ],
+    "distractors": [
+      {
+        "response": "7",
+        "misconception": "Lee $-x$ como si el signo menos formara parte del nombre de la letra y no como la instrucción de tomar el opuesto del valor que tenga $x$.",
+        "feedback": "$-x$ significa el opuesto de $x$. Con $x=7$ el opuesto es $-7$. El signo menos permanece y actúa sobre el valor sustituido."
+      }
+    ],
+    "feedback": {
+      "correct": "Correcto -- $-7$."
+    }
+  },
+  {
+    "id": "i-eval-1op-13",
+    "kpIds": [
+      "ALG1-EVAL-1OP"
+    ],
+    "tier": 2,
+    "responseType": "short_answer",
+    "prompt": "Evalúa $\\tfrac{x}{8}$ para $x=8$.",
+    "correctAnswer": [
+      "1"
+    ],
+    "distractors": [
+      {
+        "response": "0",
+        "misconception": "Confunde dividir un número entre sí mismo (que da 1) con restar un número de sí mismo (que da 0).",
+        "feedback": "Dividir pregunta cuántos 8 caben en 8 -- exactamente uno, así que $\\tfrac{8}{8}=1$. Es la resta, no la división, la que vacía un número hasta $0$."
+      }
+    ],
+    "feedback": {
+      "correct": "Correcto -- 1."
+    }
+  },
+  {
+    "id": "i-eval-multiop-7",
+    "kpIds": [
+      "ALG1-EVAL-MULTIOP"
+    ],
+    "tier": 3,
+    "responseType": "short_answer",
+    "prompt": "Evalúa $20-3x$ para $x=4$.",
+    "correctAnswer": [
+      "8"
+    ],
+    "distractors": [
+      {
+        "response": "68",
+        "misconception": "Trabaja estrictamente de izquierda a derecha, restando antes de la multiplicación, que tiene mayor prioridad.",
+        "feedback": "El producto $3x$ se forma primero: $3\\times4=12$, luego $20-12=8$. Ir de izquierda a derecha da $(20-3)\\times4=68$, que no es lo que dice la expresión."
+      }
+    ],
+    "feedback": {
+      "correct": "Correcto -- 8."
+    }
+  },
+  {
+    "id": "i-eval-multiop-8",
+    "kpIds": [
+      "ALG1-EVAL-MULTIOP"
+    ],
+    "tier": 4,
+    "responseType": "short_answer",
+    "prompt": "Evalúa $\\tfrac{x}{2}+3$ para $x=12$.",
+    "correctAnswer": [
+      "9"
+    ],
+    "distractors": [
+      {
+        "response": "2.4",
+        "misconception": "Inventa un agrupamiento que la notación no tiene, metiendo el $+3$ bajo la barra de fracción como si la expresión fuera $\\tfrac{x}{2+3}$.",
+        "feedback": "Solo el 2 está bajo la barra: $\\tfrac{12}{2}=6$, luego $6+3=9$. Tratarlo como $\\tfrac{12}{2+3}$ da $2.4$ -- la barra de fracción agrupa solo lo que está realmente escrito debajo."
+      }
+    ],
+    "feedback": {
+      "correct": "Correcto -- 9."
+    }
+  },
+  {
+    "id": "i-eval-multiop-9",
+    "kpIds": [
+      "ALG1-EVAL-MULTIOP"
+    ],
+    "tier": 4,
+    "responseType": "short_answer",
+    "prompt": "Evalúa $2(x+3)-4$ para $x=5$.",
+    "correctAnswer": [
+      "12"
+    ],
+    "distractors": [
+      {
+        "response": "8",
+        "misconception": "Mete dentro del paréntesis un término que está fuera, resolviendo $x+3-4$ antes de multiplicar.",
+        "feedback": "El $-4$ está fuera del agrupamiento y espera su turno: $5+3=8$, luego $2(8)=16$, luego $16-4=12$. Meterlo dentro da $2(5+3-4)=8$."
+      }
+    ],
+    "feedback": {
+      "correct": "Correcto -- 12."
+    }
+  },
+  {
+    "id": "i-eval-multiop-10",
+    "kpIds": [
+      "ALG1-EVAL-MULTIOP"
+    ],
+    "tier": 3,
+    "responseType": "short_answer",
+    "prompt": "Un plan de teléfono cuesta 20 pesos al mes más 3 pesos por cada gigabyte de datos: $20+3g$. Evalúalo para $g=6$.",
+    "correctAnswer": [
+      "38"
+    ],
+    "distractors": [
+      {
+        "response": "138",
+        "misconception": "Suma antes de multiplicar, tratando la cuota mensual fija como parte de la tarifa por gigabyte.",
+        "feedback": "El 3 se cobra por gigabyte, así que forma esa parte primero: $3\\times6=18$, y luego suma los 20 fijos: $38$. Sumar primero da $(20+3)\\times6=138$ -- un plan que cobraría la cuota mensual seis veces."
+      }
+    ],
+    "feedback": {
+      "correct": "Correcto -- 38 pesos."
+    }
+  },
+  {
+    "id": "i-eval-multiop-11",
+    "kpIds": [
+      "ALG1-EVAL-MULTIOP"
+    ],
+    "tier": 4,
+    "responseType": "short_answer",
+    "prompt": "Evalúa $4x-x$ para $x=6$.",
+    "correctAnswer": [
+      "18"
+    ],
+    "distractors": [
+      {
+        "response": "24",
+        "misconception": "Descarta la $x$ solitaria porque su coeficiente 1 es invisible, y evalúa solo el término que muestra un número.",
+        "feedback": "Una $x$ solitaria lleva un coeficiente invisible de 1, así que aquí también vale 6: $4(6)-6=24-6=18$. Ignorar el segundo término deja $24$."
+      }
+    ],
+    "feedback": {
+      "correct": "Correcto -- 18."
+    }
+  },
+  {
+    "id": "i-eval-multiop-12",
+    "kpIds": [
+      "ALG1-EVAL-MULTIOP"
+    ],
+    "tier": 4,
+    "responseType": "short_answer",
+    "prompt": "Un estudiante evalúa $\\tfrac{x-1}{4}$ para $x=13$ y responde $12.75$. ¿Qué hizo mal, y cuál es el valor correcto?",
+    "correctAnswer": [
+      "Dividió solo el 1 entre 4; la barra de fracción agrupa todo el numerador, así que es (13-1)/4 = 3."
+    ],
+    "distractors": [
+      {
+        "response": "Nada -- 12.75 es correcto",
+        "misconception": "Aplica la división a un solo término en vez de a todo el numerador que agrupa la barra de fracción.",
+        "feedback": "La barra agrupa todo lo que está encima, así que resta primero: $13-1=12$, luego $12\\div4=3$. Dividir solo el 1 da $13-0.25=12.75$, lo que reescribe en silencio la expresión como $x-\\tfrac{1}{4}$."
+      }
+    ],
+    "feedback": {
+      "correct": "Correcto -- todo el numerador está agrupado; el valor es $3$."
+    }
+  },
+  {
+    "id": "i-eval-multiop-13",
+    "kpIds": [
+      "ALG1-EVAL-MULTIOP"
+    ],
+    "tier": 3,
+    "responseType": "short_answer",
+    "prompt": "Evalúa $10-\\tfrac{x}{2}$ para $x=8$.",
+    "correctAnswer": [
+      "6"
+    ],
+    "distractors": [
+      {
+        "response": "1",
+        "misconception": "Resta antes de dividir, recorriendo la expresión de izquierda a derecha en vez de resolver primero la división.",
+        "feedback": "La división tiene prioridad sobre la resta: primero $\\tfrac{8}{2}=4$, luego $10-4=6$. Ir de izquierda a derecha da $(10-8)\\div2=1$."
+      }
+    ],
+    "feedback": {
+      "correct": "Correcto -- 6."
+    }
+  },
+  {
+    "id": "i-eval-negative-7",
+    "kpIds": [
+      "ALG1-EVAL-NEGATIVE"
+    ],
+    "tier": 3,
+    "responseType": "short_answer",
+    "prompt": "Evalúa $-5x$ para $x=-3$.",
+    "correctAnswer": [
+      "15"
+    ],
+    "distractors": [
+      {
+        "response": "-15",
+        "misconception": "Supone que la respuesta debe seguir siendo negativa siempre que aparece un negativo, y pasa por alto que negativo por negativo da positivo.",
+        "feedback": "Dos negativos multiplicados dan un positivo: $(-5)(-3)=15$. Cuenta los factores negativos -- un número par de ellos deja el resultado positivo."
+      }
+    ],
+    "feedback": {
+      "correct": "Correcto -- 15."
+    }
+  },
+  {
+    "id": "i-eval-negative-8",
+    "kpIds": [
+      "ALG1-EVAL-NEGATIVE"
+    ],
+    "tier": 3,
+    "responseType": "short_answer",
+    "prompt": "Evalúa $\\tfrac{24}{x}$ para $x=-6$.",
+    "correctAnswer": [
+      "-4"
+    ],
+    "distractors": [
+      {
+        "response": "4",
+        "misconception": "Divide los tamaños de los números y descarta el signo, como si una división no pudiera dar un resultado negativo.",
+        "feedback": "Un positivo dividido entre un negativo es negativo: $24\\div(-6)=-4$. La división sigue la misma regla de signos que la multiplicación -- un solo factor negativo hace que el resultado sea negativo."
+      }
+    ],
+    "feedback": {
+      "correct": "Correcto -- $-4$."
+    }
+  },
+  {
+    "id": "i-eval-negative-9",
+    "kpIds": [
+      "ALG1-EVAL-NEGATIVE"
+    ],
+    "tier": 4,
+    "responseType": "short_answer",
+    "prompt": "Evalúa $8-x$ para $x=-2$.",
+    "correctAnswer": [
+      "10"
+    ],
+    "distractors": [
+      {
+        "response": "6",
+        "misconception": "Sustituye sin paréntesis, así que el signo menos del valor se funde con el signo de resta que ya estaba y el doble negativo nunca se invierte.",
+        "feedback": "Sustituye primero con paréntesis: $8-(-2)$. Restar un negativo suma, así que el valor es $8+2=10$. Leerlo como $8-2$ pierde uno de los dos signos menos."
+      }
+    ],
+    "feedback": {
+      "correct": "Correcto -- 10."
+    }
+  },
+  {
+    "id": "i-eval-negative-10",
+    "kpIds": [
+      "ALG1-EVAL-NEGATIVE"
+    ],
+    "tier": 4,
+    "responseType": "short_answer",
+    "prompt": "Evalúa $5-2x$ para $x=-3$.",
+    "correctAnswer": [
+      "11"
+    ],
+    "distractors": [
+      {
+        "response": "-1",
+        "misconception": "Calcula bien el producto como $-6$, pero luego resta su tamaño en vez de restar un negativo, y pasa por alto que $5-(-6)$ suma.",
+        "feedback": "Forma primero el producto: $2(-3)=-6$. Ahora resta ese negativo: $5-(-6)=5+6=11$. Escribir $5-6=-1$ resta el tamaño del producto y descarta su signo."
+      }
+    ],
+    "feedback": {
+      "correct": "Correcto -- 11."
+    }
+  },
+  {
+    "id": "i-eval-negative-11",
+    "kpIds": [
+      "ALG1-EVAL-NEGATIVE"
+    ],
+    "tier": 4,
+    "responseType": "short_answer",
+    "prompt": "Evalúa $-2(x+5)$ para $x=-9$.",
+    "correctAnswer": [
+      "8"
+    ],
+    "distractors": [
+      {
+        "response": "-8",
+        "misconception": "Resuelve bien el agrupamiento, pero luego copia el signo menos del coeficiente en la respuesta, sin notar que el interior también salió negativo.",
+        "feedback": "Primero el interior: $-9+5=-4$. Luego multiplica: $-2\\times(-4)=8$. Ambos factores son negativos, así que el producto es positivo -- el menos de delante no sobrevive por sí solo."
+      }
+    ],
+    "feedback": {
+      "correct": "Correcto -- 8."
+    }
+  },
+  {
+    "id": "i-eval-negative-12",
+    "kpIds": [
+      "ALG1-EVAL-NEGATIVE"
+    ],
+    "tier": 4,
+    "responseType": "short_answer",
+    "prompt": "Un estudiante evalúa $\\tfrac{x+9}{3}$ para $x=-3$ y responde $-2$. ¿Qué hizo mal, y cuál es el valor correcto?",
+    "correctAnswer": [
+      "Conservó el signo menos al sumar -3+9; el numerador es 6, no -6, así que el valor correcto es 2."
+    ],
+    "distractors": [
+      {
+        "response": "Nada -- -2 es correcto",
+        "misconception": "Toma la diferencia de los dos tamaños pero conserva el signo del número negativo, de modo que $-3+9$ le sale $-6$.",
+        "feedback": "Cuando los signos son distintos, toma la diferencia de los tamaños y conserva el signo del MAYOR: $9$ es mayor que $3$, así que $-3+9=6$, y $6\\div3=2$. Conservar el menos da $-6\\div3=-2$."
+      }
+    ],
+    "feedback": {
+      "correct": "Correcto -- $-3+9=6$, así que el valor es $2$."
+    }
+  },
+  {
+    "id": "i-eval-negative-13",
+    "kpIds": [
+      "ALG1-EVAL-NEGATIVE"
+    ],
+    "tier": 2,
+    "responseType": "short_answer",
+    "prompt": "La posición de un submarino es $d$ metros respecto al nivel del mar, con $d=-40$. Después de subir 15 metros su posición es $d+15$. Evalúala.",
+    "correctAnswer": [
+      "-25"
+    ],
+    "distractors": [
+      {
+        "response": "-55",
+        "misconception": "Suma los dos tamaños y conserva el signo menos porque el valor inicial era negativo, alejándose de cero cuando en esta situación la posición se acerca a él.",
+        "feedback": "Subir significa acercarse a cero: $-40+15=-25$. Obtener $-55$ suma los dos tamaños, lo que equivaldría a hundirse otros 15 metros."
+      }
+    ],
+    "feedback": {
+      "correct": "Correcto -- $-25$ metros."
+    }
+  },
+  {
+    "id": "i-eval-multivar-6",
+    "kpIds": [
+      "ALG1-EVAL-MULTIVAR"
+    ],
+    "tier": 2,
+    "responseType": "short_answer",
+    "prompt": "Evalúa $xy$ para $x=7, y=4$.",
+    "correctAnswer": [
+      "28"
+    ],
+    "distractors": [
+      {
+        "response": "11",
+        "misconception": "Lee dos letras escritas una junto a otra como una suma en vez de la multiplicación que indica la notación.",
+        "feedback": "$xy$ significa $x$ por $y$: $7\\times4=28$. No escribir nada entre dos símbolos significa multiplicar, no sumar."
+      }
+    ],
+    "feedback": {
+      "correct": "Correcto -- 28."
+    }
+  },
+  {
+    "id": "i-eval-multivar-7",
+    "kpIds": [
+      "ALG1-EVAL-MULTIVAR"
+    ],
+    "tier": 4,
+    "responseType": "short_answer",
+    "prompt": "Evalúa $x-y$ para $x=-3, y=-8$.",
+    "correctAnswer": [
+      "5"
+    ],
+    "distractors": [
+      {
+        "response": "-11",
+        "misconception": "Deja el doble negativo sin resolver, leyendo $-3-(-8)$ como $-3-8$ y sumando los dos tamaños.",
+        "feedback": "Sustituye con paréntesis: $-3-(-8)$. Restar un negativo suma, así que es $-3+8=5$. Leerlo como $-3-8$ da $-11$ y pierde la inversión."
+      }
+    ],
+    "feedback": {
+      "correct": "Correcto -- 5."
+    }
+  },
+  {
+    "id": "i-eval-multivar-8",
+    "kpIds": [
+      "ALG1-EVAL-MULTIVAR"
+    ],
+    "tier": 3,
+    "responseType": "short_answer",
+    "prompt": "Evalúa $3(x+y)$ para $x=2, y=5$.",
+    "correctAnswer": [
+      "21"
+    ],
+    "distractors": [
+      {
+        "response": "11",
+        "misconception": "Multiplica solo la primera variable por el coeficiente, tratando $3(x+y)$ como si fuera $3x+y$.",
+        "feedback": "El paréntesis agrupa ambas letras, así que suma primero: $2+5=7$, luego $3(7)=21$. Multiplicar solo la $x$ da $3(2)+5=11$ y deja a $y$ fuera de un agrupamiento en el que sí está."
+      }
+    ],
+    "feedback": {
+      "correct": "Correcto -- 21."
+    }
+  },
+  {
+    "id": "i-eval-multivar-9",
+    "kpIds": [
+      "ALG1-EVAL-MULTIVAR"
+    ],
+    "tier": 3,
+    "responseType": "short_answer",
+    "prompt": "Evalúa $\\tfrac{x+y}{4}$ para $x=9, y=7$.",
+    "correctAnswer": [
+      "4"
+    ],
+    "distractors": [
+      {
+        "response": "10.75",
+        "misconception": "Divide entre 4 solo el segundo término en vez de todo el numerador que agrupa la barra de fracción.",
+        "feedback": "La barra agrupa todo el numerador: $9+7=16$, luego $16\\div4=4$. Dividir solo la $y$ da $9+\\tfrac{7}{4}=10.75$, que es otra expresión distinta."
+      }
+    ],
+    "feedback": {
+      "correct": "Correcto -- 4."
+    }
+  },
+  {
+    "id": "i-eval-multivar-10",
+    "kpIds": [
+      "ALG1-EVAL-MULTIVAR"
+    ],
+    "tier": 4,
+    "responseType": "short_answer",
+    "prompt": "Una tienda cobra 5 pesos por sudadera y 8 pesos por camiseta, así que $s$ sudaderas y $c$ camisetas cuestan $5s+8c$ pesos. Evalúalo para $s=4, c=2$.",
+    "correctAnswer": [
+      "36"
+    ],
+    "distractors": [
+      {
+        "response": "42",
+        "misconception": "Mete los valores en la expresión en el orden en que fueron nombrados en vez de emparejar cada valor con la letra a la que pertenece.",
+        "feedback": "$s$ cuenta sudaderas y $c$ cuenta camisetas: $5(4)+8(2)=20+16=36$. Intercambiarlos da $5(2)+8(4)=42$, que cobra 2 sudaderas y 4 camisetas en su lugar."
+      }
+    ],
+    "feedback": {
+      "correct": "Correcto -- 36 pesos."
+    }
+  },
+  {
+    "id": "i-eval-multivar-11",
+    "kpIds": [
+      "ALG1-EVAL-MULTIVAR"
+    ],
+    "tier": 4,
+    "responseType": "short_answer",
+    "prompt": "Evalúa $3x-2y$ para $x=5, y=5$.",
+    "correctAnswer": [
+      "5"
+    ],
+    "distractors": [
+      {
+        "response": "0",
+        "misconception": "Ve que las dos variables tienen el mismo valor y concluye que los términos se cancelan, ignorando que sus coeficientes son distintos.",
+        "feedback": "Valores iguales no dan términos iguales: $3(5)=15$ y $2(5)=10$, así que $15-10=5$. Los términos solo se cancelarían si los coeficientes también coincidieran."
+      }
+    ],
+    "feedback": {
+      "correct": "Correcto -- 5."
+    }
+  }
+]

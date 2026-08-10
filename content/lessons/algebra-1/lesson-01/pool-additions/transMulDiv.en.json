@@ -1,0 +1,580 @@
+[
+  {
+    "id": "i-trans-mul-6",
+    "kpIds": [
+      "ALG1-TRANS-MUL"
+    ],
+    "tier": 1,
+    "responseType": "short_answer",
+    "prompt": "A number multiplied by 7.",
+    "correctAnswer": [
+      "7n"
+    ],
+    "distractors": [
+      {
+        "response": "n7",
+        "misconception": "Mirrors the word order of the phrase -- the number is named first, so the variable is written first; the coefficient-then-variable convention is not internalized.",
+        "feedback": "Multiplication can be read in either order, but algebra notation always writes the coefficient first: $7n$, not $n7$."
+      }
+    ],
+    "feedback": {
+      "correct": "Correct -- $7n$."
+    }
+  },
+  {
+    "id": "i-trans-mul-7",
+    "kpIds": [
+      "ALG1-TRANS-MUL"
+    ],
+    "tier": 2,
+    "responseType": "short_answer",
+    "prompt": "A number is increased by a factor of 9.",
+    "correctAnswer": [
+      "9n"
+    ],
+    "distractors": [
+      {
+        "response": "n+9",
+        "misconception": "Locks onto the additive cue phrase 'increased by' and adds 9, missing that 'by a factor of' makes the change multiplicative.",
+        "feedback": "'Increased by 9' would be $n+9$, but 'increased by a factor of 9' means the number is multiplied by 9: $9n$. The words 'a factor of' are what turn the change from additive into multiplicative."
+      }
+    ],
+    "feedback": {
+      "correct": "Correct -- $9n$. You read past the additive-sounding 'increased by' to the multiplicative 'factor of.'"
+    }
+  },
+  {
+    "id": "i-trans-mul-8",
+    "kpIds": [
+      "ALG1-TRANS-MUL"
+    ],
+    "tier": 2,
+    "responseType": "short_answer",
+    "prompt": "Each ticket to a concert costs 6 dollars. Write an expression for the cost of $s$ tickets.",
+    "correctAnswer": [
+      "6s"
+    ],
+    "distractors": [
+      {
+        "response": "s+6",
+        "misconception": "Treats a repeated unit cost as a single addition: adds the price once instead of scaling it by the number of tickets.",
+        "feedback": "Each of the $s$ tickets costs 6 dollars, so the price repeats once per ticket -- that is multiplication: $6s$. Adding gives $s+6$, which would charge 6 dollars in total no matter how many tickets you buy. Check it: 4 tickets should cost 24 dollars, and $6s$ gives 24 while $s+6$ gives 10."
+      }
+    ],
+    "feedback": {
+      "correct": "Correct -- $6s$."
+    }
+  },
+  {
+    "id": "i-trans-mul-9",
+    "kpIds": [
+      "ALG1-TRANS-MUL"
+    ],
+    "tier": 3,
+    "responseType": "short_answer",
+    "prompt": "A school has 5 times as many students as teachers. Let $t$ be the number of teachers. Write an expression for the number of students.",
+    "correctAnswer": [
+      "5t"
+    ],
+    "distractors": [
+      {
+        "response": "t/5",
+        "misconception": "The classic comparison reversal: reads '5 times as many students as teachers' as if the 5 attached to the students, so the students come out as a fifth of the teachers instead of five times as many.",
+        "feedback": "There are more students than teachers, so the answer must be bigger than $t$, not smaller. Five times as many students as teachers means the teacher count is what gets multiplied: $5t$. Check it: with 10 teachers there are 50 students, and $5t$ gives 50 while $\\tfrac{t}{5}$ gives 2."
+      }
+    ],
+    "feedback": {
+      "correct": "Correct -- $5t$. The multiplier attaches to the smaller quantity, the one being multiplied up."
+    }
+  },
+  {
+    "id": "i-trans-mul-10",
+    "kpIds": [
+      "ALG1-TRANS-MUL"
+    ],
+    "tier": 3,
+    "responseType": "short_answer",
+    "prompt": "Every meter contains 100 centimeters. Write an expression for the number of centimeters in $m$ meters.",
+    "correctAnswer": [
+      "100m"
+    ],
+    "distractors": [
+      {
+        "response": "m/100",
+        "misconception": "Converts in the wrong direction: divides by the conversion factor, which turns centimeters into meters instead of meters into centimeters.",
+        "feedback": "A centimeter is smaller than a meter, so the centimeter count has to be the bigger number -- multiply. $m$ meters is $100m$ centimeters. Check it: 3 meters is 300 centimeters, and $100m$ gives 300, while $\\tfrac{m}{100}$ gives a number smaller than 1."
+      }
+    ],
+    "feedback": {
+      "correct": "Correct -- $100m$."
+    }
+  },
+  {
+    "id": "i-trans-mul-11",
+    "kpIds": [
+      "ALG1-TRANS-MUL"
+    ],
+    "tier": 4,
+    "responseType": "short_answer",
+    "prompt": "A shop's weekend sales are 3 times its weekday sales. Let $w$ be the weekday sales. A student writes the weekend sales as $3s$. Identify the student's error and give the correct expression.",
+    "correctAnswer": [
+      "They used a letter that was never defined -- the weekday sales are called w, so the weekend sales are 3w.",
+      "The student used the wrong variable; the correct expression is 3w.",
+      "3w"
+    ],
+    "distractors": [
+      {
+        "response": "Nothing -- 3s is correct",
+        "misconception": "Accepts any letter as a stand-in for the quantity, missing that an expression can only use variables the problem actually defined.",
+        "feedback": "Multiplying by 3 is right, but $s$ was never defined. The only named variable here is $w$, the weekday sales, so the weekend sales are $3w$. An expression is only readable by someone else if every letter in it has been given a meaning."
+      }
+    ],
+    "feedback": {
+      "correct": "Correct -- $3w$. Same multiplier, written with the variable the problem actually defined."
+    }
+  },
+  {
+    "id": "i-trans-div-6",
+    "kpIds": [
+      "ALG1-TRANS-DIV"
+    ],
+    "tier": 1,
+    "responseType": "short_answer",
+    "prompt": "The quotient of a number and 8.",
+    "correctAnswer": [
+      "\\tfrac{n}{8}",
+      "n/8"
+    ],
+    "distractors": [
+      {
+        "response": "8/n",
+        "misconception": "Reverses dividend and divisor: in 'the quotient of a number and 8' the number is named first and belongs on top, but the student puts the 8 on top.",
+        "feedback": "In 'the quotient of A and B,' A goes on top. Here A is the number, so the answer is $\\tfrac{n}{8}$, not $\\tfrac{8}{n}$. Compare it with 'the quotient of 15 and a number,' where the 15 is named first and is the one that goes on top."
+      }
+    ],
+    "feedback": {
+      "correct": "Correct -- $\\tfrac{n}{8}$."
+    }
+  },
+  {
+    "id": "i-trans-div-7",
+    "kpIds": [
+      "ALG1-TRANS-DIV"
+    ],
+    "tier": 2,
+    "responseType": "short_answer",
+    "prompt": "One quarter of a number, written as a single fraction.",
+    "correctAnswer": [
+      "\\tfrac{n}{4}",
+      "n/4"
+    ],
+    "distractors": [
+      {
+        "response": "4n",
+        "misconception": "Reads 'of' as multiplication and multiplies by 4, missing that 'one quarter of' means one of four equal parts, which is division by 4.",
+        "feedback": "'Of' does mean multiply -- but by one quarter, not by 4. One quarter of a number is $\\tfrac{n}{4}$, a smaller quantity, while $4n$ is four times bigger. Check it: one quarter of 20 is 5, and $\\tfrac{n}{4}$ gives 5 while $4n$ gives 80."
+      }
+    ],
+    "feedback": {
+      "correct": "Correct -- $\\tfrac{n}{4}$."
+    }
+  },
+  {
+    "id": "i-trans-div-8",
+    "kpIds": [
+      "ALG1-TRANS-DIV"
+    ],
+    "tier": 3,
+    "responseType": "short_answer",
+    "prompt": "Four friends share the cost of a taxi ride equally. If the total fare is $f$ dollars, write an expression for one friend's share.",
+    "correctAnswer": [
+      "\\tfrac{f}{4}",
+      "f/4"
+    ],
+    "distractors": [
+      {
+        "response": "4f",
+        "misconception": "Sees two quantities in a sharing situation and multiplies them, treating 'four friends' as a factor instead of as the number of equal parts the total is broken into.",
+        "feedback": "Sharing splits the total into 4 equal parts, so one share is $\\tfrac{f}{4}$. Multiplying would make each friend pay more than the whole ride: with a 40-dollar fare, $\\tfrac{f}{4}$ gives 10 dollars each, while $4f$ gives 160."
+      }
+    ],
+    "feedback": {
+      "correct": "Correct -- $\\tfrac{f}{4}$."
+    }
+  },
+  {
+    "id": "i-trans-div-9",
+    "kpIds": [
+      "ALG1-TRANS-DIV"
+    ],
+    "tier": 3,
+    "responseType": "short_answer",
+    "prompt": "A car travels $m$ miles on 8 gallons of fuel. Write an expression for how many miles it travels on one gallon.",
+    "correctAnswer": [
+      "\\tfrac{m}{8}",
+      "m/8"
+    ],
+    "distractors": [
+      {
+        "response": "8/m",
+        "misconception": "Inverts the rate: builds gallons-per-mile instead of miles-per-gallon by putting the quantity that does the dividing on top.",
+        "feedback": "You want the miles for one gallon, so the miles get split across the 8 gallons: $\\tfrac{m}{8}$. The flipped version $\\tfrac{8}{m}$ answers a different question -- gallons used per mile. Check it: 160 miles on 8 gallons is 20 miles per gallon, and $\\tfrac{m}{8}$ gives 20."
+      }
+    ],
+    "feedback": {
+      "correct": "Correct -- $\\tfrac{m}{8}$."
+    }
+  },
+  {
+    "id": "i-trans-div-10",
+    "kpIds": [
+      "ALG1-TRANS-DIV"
+    ],
+    "tier": 4,
+    "responseType": "short_answer",
+    "prompt": "A delivery route is $d$ miles long and is walked in 3 equal legs. A student writes the length of one leg as $\\tfrac{3}{d}$. Identify the student's error and give the correct expression.",
+    "correctAnswer": [
+      "They reversed dividend and divisor -- the route length is what gets split, so one leg is d/3.",
+      "They flipped the fraction; the correct expression is d/3.",
+      "d/3"
+    ],
+    "distractors": [
+      {
+        "response": "Nothing -- 3/d is correct",
+        "misconception": "Accepts the signature division reversal: maps the two numbers into the fraction in reading order instead of asking which quantity is being split.",
+        "feedback": "The 3 is the number of equal legs, so it is the divisor, not the dividend. The route length $d$ is what gets split: one leg is $\\tfrac{d}{3}$. Test it: a 12-mile route in 3 legs gives legs of 4 miles, and $\\tfrac{d}{3}$ gives 4, while $\\tfrac{3}{d}$ gives a quarter of a mile."
+      }
+    ],
+    "feedback": {
+      "correct": "Correct -- $\\tfrac{d}{3}$. You checked which quantity was being split instead of reading the numbers in order."
+    }
+  },
+  {
+    "id": "i-trans-div-11",
+    "kpIds": [
+      "ALG1-TRANS-DIV"
+    ],
+    "tier": 3,
+    "responseType": "short_answer",
+    "prompt": "A rope is $r$ meters long and is cut into pieces that are 4 meters each. Write an expression for the number of pieces.",
+    "correctAnswer": [
+      "\\tfrac{r}{4}",
+      "r/4"
+    ],
+    "distractors": [
+      {
+        "response": "r-4",
+        "misconception": "Reads 'cut into pieces of 4 meters' as removing 4 meters once, mapping the cut to subtraction instead of to repeated equal partition.",
+        "feedback": "Cutting off one 4-meter piece and repeating until the rope runs out is exactly what division counts: $\\tfrac{r}{4}$ pieces. Subtracting takes 4 meters away a single time. Check it: a 20-meter rope gives 5 pieces, and $\\tfrac{r}{4}$ gives 5 while $r-4$ gives 16."
+      }
+    ],
+    "feedback": {
+      "correct": "Correct -- $\\tfrac{r}{4}$."
+    }
+  },
+  {
+    "id": "i-trans-multistep-6",
+    "kpIds": [
+      "ALG1-TRANS-MULTISTEP",
+      "ALG1-TRANS-MUL",
+      "ALG1-TRANS-SUB"
+    ],
+    "tier": 4,
+    "responseType": "short_answer",
+    "prompt": "5 times the difference of a number and 2.",
+    "correctAnswer": [
+      "5(n-2)",
+      "5*(n-2)"
+    ],
+    "distractors": [
+      {
+        "response": "5n-2",
+        "misconception": "Omits the parentheses the phrase requires, so the 5 multiplies only the variable instead of the whole difference.",
+        "feedback": "'The difference of a number and 2' is one chunk that has to be built first: $(n-2)$. Then multiply that whole chunk by 5: $5(n-2)$. Writing $5n-2$ multiplies only the number and then subtracts 2 -- with $n=6$ the correct expression gives 20, while $5n-2$ gives 28."
+      }
+    ],
+    "feedback": {
+      "correct": "Correct -- $5(n-2)$. You grouped the difference before multiplying."
+    }
+  },
+  {
+    "id": "i-trans-multistep-7",
+    "kpIds": [
+      "ALG1-TRANS-MULTISTEP",
+      "ALG1-TRANS-ADD",
+      "ALG1-TRANS-DIV"
+    ],
+    "tier": 3,
+    "responseType": "short_answer",
+    "prompt": "The sum of a number and 4, divided by 3.",
+    "correctAnswer": [
+      "\\tfrac{n+4}{3}",
+      "(n+4)/3"
+    ],
+    "distractors": [
+      {
+        "response": "n+4/3",
+        "misconception": "Divides only the last number instead of the whole sum, dropping the grouping that 'the sum of ..., divided by' requires.",
+        "feedback": "The phrase names one quantity -- 'the sum of a number and 4' -- and then divides that whole quantity by 3: $\\tfrac{n+4}{3}$. Writing $n+\\tfrac{4}{3}$ divides only the 4. Check it with $n=5$: the sum is 9 and a third of 9 is 3, which is exactly what $\\tfrac{n+4}{3}$ gives."
+      }
+    ],
+    "feedback": {
+      "correct": "Correct -- $\\tfrac{n+4}{3}$. The whole sum goes over the 3."
+    }
+  },
+  {
+    "id": "i-trans-multistep-8",
+    "kpIds": [
+      "ALG1-TRANS-MULTISTEP",
+      "ALG1-TRANS-MUL",
+      "ALG1-TRANS-ADD"
+    ],
+    "tier": 2,
+    "responseType": "short_answer",
+    "prompt": "A gym charges a one-time 20-dollar sign-up fee plus 15 dollars each month. Let $m$ be the number of months. Write an expression for the total cost.",
+    "correctAnswer": [
+      "15m+20",
+      "20+15m"
+    ],
+    "distractors": [
+      {
+        "response": "20m+15",
+        "misconception": "Attaches the coefficient to the wrong quantity: multiplies the one-time fee by the months and adds the monthly rate only once.",
+        "feedback": "The 15 dollars repeats every month, so that is the one that gets multiplied: $15m$. The 20-dollar fee is paid once, so it is added on: $15m+20$. Check it over 4 months: 60 dollars of monthly charges plus the 20-dollar fee is 80, which $15m+20$ gives, while $20m+15$ gives 95."
+      }
+    ],
+    "feedback": {
+      "correct": "Correct -- $15m+20$. The repeating charge takes the variable; the one-time charge is the constant."
+    }
+  },
+  {
+    "id": "i-trans-multistep-9",
+    "kpIds": [
+      "ALG1-TRANS-MULTISTEP",
+      "ALG1-TRANS-DIV",
+      "ALG1-TRANS-SUB"
+    ],
+    "tier": 3,
+    "responseType": "short_answer",
+    "prompt": "The quotient of 30 and a number, decreased by 4.",
+    "correctAnswer": [
+      "\\tfrac{30}{n}-4",
+      "30/n-4"
+    ],
+    "distractors": [
+      {
+        "response": "30/(n-4)",
+        "misconception": "Pushes the subtraction inside the divisor, so the 4 is taken from the number instead of from the finished quotient.",
+        "feedback": "Build the quotient first -- 'the quotient of 30 and a number' is $\\tfrac{30}{n}$, with 30 on top -- and only then subtract 4 from that whole result: $\\tfrac{30}{n}-4$. Putting the 4 into the denominator, $\\tfrac{30}{n-4}$, changes what is being divided. Check with $n=5$: $\\tfrac{30}{5}-4=2$, while $\\tfrac{30}{5-4}=30$."
+      }
+    ],
+    "feedback": {
+      "correct": "Correct -- $\\tfrac{30}{n}-4$. The 30 stays on top and the 4 comes off the finished quotient."
+    }
+  },
+  {
+    "id": "i-trans-multistep-10",
+    "kpIds": [
+      "ALG1-TRANS-MULTISTEP",
+      "ALG1-TRANS-ADD",
+      "ALG1-TRANS-MUL"
+    ],
+    "tier": 3,
+    "responseType": "short_answer",
+    "prompt": "The sum of a number and 5, multiplied by 4.",
+    "correctAnswer": [
+      "4(n+5)",
+      "4*(n+5)",
+      "(n+5)4"
+    ],
+    "distractors": [
+      {
+        "response": "n+20",
+        "misconception": "Multiplies only the nearest number by 4 instead of the whole sum, because the multiplier is named last and gets attached to the closest quantity.",
+        "feedback": "The multiplier is named last here, but it still applies to the whole sum: $4(n+5)$. Multiplying only the 5 gives $n+20$, a different expression. Check with $n=3$: the sum is 8 and four times 8 is 32, while $n+20$ gives 23."
+      }
+    ],
+    "feedback": {
+      "correct": "Correct -- $4(n+5)$. Naming the multiplier last does not change which chunk it multiplies."
+    }
+  },
+  {
+    "id": "i-trans-multistep-11",
+    "kpIds": [
+      "ALG1-TRANS-MULTISTEP",
+      "ALG1-TRANS-DIV",
+      "ALG1-TRANS-ADD"
+    ],
+    "tier": 4,
+    "responseType": "short_answer",
+    "prompt": "A club splits a 12-dollar delivery fee equally among its members, and each member also pays 9 dollars for their own meal. Let $m$ be the number of members. Write an expression for one member's total cost.",
+    "correctAnswer": [
+      "\\tfrac{12}{m}+9",
+      "12/m+9",
+      "9+\\tfrac{12}{m}",
+      "9+12/m"
+    ],
+    "distractors": [
+      {
+        "response": "(12+9)/m",
+        "misconception": "Groups the personal meal cost inside the shared fee, splitting a cost that each member pays in full.",
+        "feedback": "Only the 12-dollar delivery fee is shared, so it alone is divided: $\\tfrac{12}{m}$. The 9-dollar meal is paid in full by every member, so it is added afterwards: $\\tfrac{12}{m}+9$. Check with 4 members: 3 dollars of delivery plus a 9-dollar meal is 12 dollars each, while $\\tfrac{12+9}{m}$ gives about 5 dollars, less than the meal alone."
+      }
+    ],
+    "feedback": {
+      "correct": "Correct -- $\\tfrac{12}{m}+9$. Only the shared cost is divided; the personal cost is added at full price."
+    }
+  },
+  {
+    "id": "i-trans-reverse-6",
+    "kpIds": [
+      "ALG1-TRANS-REVERSE",
+      "ALG1-TRANS-SUB"
+    ],
+    "tier": 2,
+    "responseType": "free_response",
+    "prompt": "Write a phrase for $9 - n$.",
+    "correctAnswer": [
+      "9 decreased by a number",
+      "the difference of 9 and a number",
+      "a number less than 9",
+      "a number subtracted from 9"
+    ],
+    "distractors": [
+      {
+        "response": "9 less than a number",
+        "misconception": "Applies the 'less than' template in the wrong direction: '9 less than a number' round-trips to n-9, the reverse of the given expression.",
+        "feedback": "'9 less than a number' describes $n-9$, not $9-n$. Here the 9 is the quantity being reduced, so say '9 decreased by a number' or 'a number less than 9' -- and notice that 'a number less than 9' really does mean $9-n$, because 'less than' always flips the reading order."
+      }
+    ],
+    "feedback": {
+      "correct": "Correct -- and it round-trips back to $9-n$."
+    }
+  },
+  {
+    "id": "i-trans-reverse-7",
+    "kpIds": [
+      "ALG1-TRANS-REVERSE",
+      "ALG1-TRANS-MUL",
+      "ALG1-TRANS-ADD"
+    ],
+    "tier": 4,
+    "responseType": "short_answer",
+    "prompt": "Write a phrase for $2n + 7$.",
+    "correctAnswer": [
+      "7 more than twice a number",
+      "the sum of twice a number and 7",
+      "twice a number, increased by 7",
+      "twice a number plus 7"
+    ],
+    "distractors": [
+      {
+        "response": "twice the sum of a number and 7",
+        "misconception": "Mis-scopes the grouping in the reverse direction, producing a phrase that round-trips to 2(n+7) instead of the given ungrouped expression.",
+        "feedback": "'Twice the sum of a number and 7' round-trips to $2(n+7)$, which doubles the 7 as well. In $2n+7$ only the number is doubled and the 7 is added afterwards, so say '7 more than twice a number.'"
+      }
+    ],
+    "feedback": {
+      "correct": "Correct -- and it round-trips back to $2n+7$, with only the number doubled."
+    }
+  },
+  {
+    "id": "i-trans-reverse-8",
+    "kpIds": [
+      "ALG1-TRANS-REVERSE",
+      "ALG1-TRANS-DIV"
+    ],
+    "tier": 3,
+    "responseType": "free_response",
+    "prompt": "Write a phrase for $\\tfrac{12}{n}$.",
+    "correctAnswer": [
+      "12 divided by a number",
+      "the quotient of 12 and a number"
+    ],
+    "distractors": [
+      {
+        "response": "a number divided by 12",
+        "misconception": "Reverses dividend and divisor in the reverse-translation direction, naming the divisor first when the given expression has 12 on top.",
+        "feedback": "'A number divided by 12' describes $\\tfrac{n}{12}$. Here the 12 is on top, so the 12 is what is being divided: '12 divided by a number,' or 'the quotient of 12 and a number.'"
+      }
+    ],
+    "feedback": {
+      "correct": "Correct -- and it round-trips back to $\\tfrac{12}{n}$, with the 12 still on top."
+    }
+  },
+  {
+    "id": "i-trans-reverse-9",
+    "kpIds": [
+      "ALG1-TRANS-REVERSE",
+      "ALG1-TRANS-SUB"
+    ],
+    "tier": 3,
+    "responseType": "free_response",
+    "prompt": "A student describes $n - 4$ as 'the difference of 4 and a number,' which round-trips to the wrong expression. Write a phrase that does round-trip to $n - 4$.",
+    "correctAnswer": [
+      "4 less than a number",
+      "a number decreased by 4",
+      "4 subtracted from a number"
+    ],
+    "distractors": [
+      {
+        "response": "the difference of 4 and a number",
+        "misconception": "Treats 'the difference of A and B' as order-free, as if subtraction were commutative like addition, and simply repeats the flawed phrase.",
+        "feedback": "'The difference of 4 and a number' names the 4 first, so it round-trips to $4-n$ -- the opposite of $n-4$. Subtraction is not order-free. Say '4 less than a number' or 'a number decreased by 4,' where the quantity being reduced is named first."
+      }
+    ],
+    "feedback": {
+      "correct": "Correct -- and it round-trips back to $n-4$, unlike the phrase you replaced."
+    }
+  },
+  {
+    "id": "i-trans-reverse-10",
+    "kpIds": [
+      "ALG1-TRANS-REVERSE",
+      "ALG1-TRANS-MUL",
+      "ALG1-TRANS-ADD"
+    ],
+    "tier": 4,
+    "responseType": "free_response",
+    "prompt": "Write a phrase for $3(n + 2)$.",
+    "correctAnswer": [
+      "3 times the sum of a number and 2",
+      "triple the sum of a number and 2",
+      "the product of 3 and the sum of a number and 2"
+    ],
+    "distractors": [
+      {
+        "response": "3 times a number, plus 2",
+        "misconception": "Drops the grouping in the reverse direction, producing a phrase that round-trips to 3n+2 instead of the given grouped expression.",
+        "feedback": "'3 times a number, plus 2' round-trips to $3n+2$, where only the number is tripled. In $3(n+2)$ the whole sum inside the parentheses is tripled, so the phrase has to name that sum as one chunk: '3 times the sum of a number and 2.'"
+      }
+    ],
+    "feedback": {
+      "correct": "Correct -- and it round-trips back to $3(n+2)$, parentheses included."
+    }
+  },
+  {
+    "id": "i-trans-reverse-11",
+    "kpIds": [
+      "ALG1-TRANS-REVERSE",
+      "ALG1-TRANS-MUL"
+    ],
+    "tier": 1,
+    "responseType": "short_answer",
+    "prompt": "Complete the phrase so that it describes $7m$: 'the ______ of a number and 7.'",
+    "correctAnswer": [
+      "product",
+      "the product of a number and 7"
+    ],
+    "distractors": [
+      {
+        "response": "sum",
+        "misconception": "Reaches for the additive operation word by habit when naming a multiplication expression.",
+        "feedback": "'The sum of a number and 7' is $n+7$ -- addition. $7m$ is 7 of the number, so the word that names it is 'product': the product of a number and 7."
+      }
+    ],
+    "feedback": {
+      "correct": "Correct -- 'the product of a number and 7' round-trips back to $7m$."
+    }
+  }
+]

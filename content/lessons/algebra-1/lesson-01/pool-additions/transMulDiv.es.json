@@ -1,0 +1,580 @@
+[
+  {
+    "id": "i-trans-mul-6",
+    "kpIds": [
+      "ALG1-TRANS-MUL"
+    ],
+    "tier": 1,
+    "responseType": "short_answer",
+    "prompt": "Un número multiplicado por 7.",
+    "correctAnswer": [
+      "7n"
+    ],
+    "distractors": [
+      {
+        "response": "n7",
+        "misconception": "Refleja el orden de las palabras de la frase: el número se nombra primero, así que escribe la variable primero; no ha interiorizado la convención de coeficiente antes que variable.",
+        "feedback": "La multiplicación se puede leer en cualquier orden, pero la notación algebraica siempre escribe el coeficiente primero: $7n$, no $n7$."
+      }
+    ],
+    "feedback": {
+      "correct": "Correcto -- $7n$."
+    }
+  },
+  {
+    "id": "i-trans-mul-7",
+    "kpIds": [
+      "ALG1-TRANS-MUL"
+    ],
+    "tier": 2,
+    "responseType": "short_answer",
+    "prompt": "Un número aumenta en un factor de 9.",
+    "correctAnswer": [
+      "9n"
+    ],
+    "distractors": [
+      {
+        "response": "n+9",
+        "misconception": "Se fija en la señal aditiva 'aumenta en' y suma 9, sin notar que 'en un factor de' convierte el cambio en multiplicativo.",
+        "feedback": "'Aumenta en 9' sería $n+9$, pero 'aumenta en un factor de 9' significa que el número se multiplica por 9: $9n$. Las palabras 'un factor de' son las que convierten el cambio de aditivo en multiplicativo."
+      }
+    ],
+    "feedback": {
+      "correct": "Correcto -- $9n$. Leíste más allá del 'aumenta en' de sonido aditivo hasta el 'factor de' multiplicativo."
+    }
+  },
+  {
+    "id": "i-trans-mul-8",
+    "kpIds": [
+      "ALG1-TRANS-MUL"
+    ],
+    "tier": 2,
+    "responseType": "short_answer",
+    "prompt": "Cada entrada para un concierto cuesta 6 pesos. Escribe una expresión para el costo de $s$ entradas.",
+    "correctAnswer": [
+      "6s"
+    ],
+    "distractors": [
+      {
+        "response": "s+6",
+        "misconception": "Trata un costo unitario repetido como una sola suma: suma el precio una vez en lugar de escalarlo por el número de entradas.",
+        "feedback": "Cada una de las $s$ entradas cuesta 6 pesos, así que el precio se repite una vez por entrada: eso es multiplicación, $6s$. Sumar da $s+6$, que cobraría 6 pesos en total sin importar cuántas entradas compres. Compruébalo: 4 entradas deberían costar 24 pesos, y $6s$ da 24 mientras que $s+6$ da 10."
+      }
+    ],
+    "feedback": {
+      "correct": "Correcto -- $6s$."
+    }
+  },
+  {
+    "id": "i-trans-mul-9",
+    "kpIds": [
+      "ALG1-TRANS-MUL"
+    ],
+    "tier": 3,
+    "responseType": "short_answer",
+    "prompt": "Una escuela tiene 5 veces tantos estudiantes como profesores. Sea $t$ el número de profesores. Escribe una expresión para el número de estudiantes.",
+    "correctAnswer": [
+      "5t"
+    ],
+    "distractors": [
+      {
+        "response": "t/5",
+        "misconception": "La inversión clásica de la comparación: lee '5 veces tantos estudiantes como profesores' como si el 5 se pegara a los estudiantes, de modo que los estudiantes salen como una quinta parte de los profesores en vez de cinco veces más.",
+        "feedback": "Hay más estudiantes que profesores, así que la respuesta debe ser mayor que $t$, no menor. '5 veces tantos estudiantes como profesores' significa que lo que se multiplica es el número de profesores: $5t$. Compruébalo: con 10 profesores hay 50 estudiantes, y $5t$ da 50 mientras que $\\tfrac{t}{5}$ da 2."
+      }
+    ],
+    "feedback": {
+      "correct": "Correcto -- $5t$. El multiplicador se pega a la cantidad menor, la que se multiplica hacia arriba."
+    }
+  },
+  {
+    "id": "i-trans-mul-10",
+    "kpIds": [
+      "ALG1-TRANS-MUL"
+    ],
+    "tier": 3,
+    "responseType": "short_answer",
+    "prompt": "Cada metro contiene 100 centímetros. Escribe una expresión para el número de centímetros que hay en $m$ metros.",
+    "correctAnswer": [
+      "100m"
+    ],
+    "distractors": [
+      {
+        "response": "m/100",
+        "misconception": "Convierte en la dirección equivocada: divide entre el factor de conversión, lo que pasa de centímetros a metros en vez de metros a centímetros.",
+        "feedback": "Un centímetro es más pequeño que un metro, así que la cantidad de centímetros tiene que ser el número mayor: hay que multiplicar. $m$ metros son $100m$ centímetros. Compruébalo: 3 metros son 300 centímetros, y $100m$ da 300, mientras que $\\tfrac{m}{100}$ da un número menor que 1."
+      }
+    ],
+    "feedback": {
+      "correct": "Correcto -- $100m$."
+    }
+  },
+  {
+    "id": "i-trans-mul-11",
+    "kpIds": [
+      "ALG1-TRANS-MUL"
+    ],
+    "tier": 4,
+    "responseType": "short_answer",
+    "prompt": "Las ventas de fin de semana de una tienda son 3 veces sus ventas entre semana. Sea $w$ el total de ventas entre semana. Un estudiante escribe las ventas de fin de semana como $3s$. Identifica el error del estudiante y da la expresión correcta.",
+    "correctAnswer": [
+      "Usó una letra que nunca se definió -- las ventas entre semana se llaman w, así que las ventas de fin de semana son 3w.",
+      "El estudiante usó la variable equivocada; la expresión correcta es 3w.",
+      "3w"
+    ],
+    "distractors": [
+      {
+        "response": "Nada -- 3s es correcto",
+        "misconception": "Acepta cualquier letra como sustituto de la cantidad, sin notar que una expresión solo puede usar las variables que el problema definió.",
+        "feedback": "Multiplicar por 3 está bien, pero $s$ nunca se definió. La única variable con nombre aquí es $w$, las ventas entre semana, así que las ventas de fin de semana son $3w$. Una expresión solo se puede leer si cada letra tiene un significado dado."
+      }
+    ],
+    "feedback": {
+      "correct": "Correcto -- $3w$. El mismo multiplicador, escrito con la variable que el problema sí definió."
+    }
+  },
+  {
+    "id": "i-trans-div-6",
+    "kpIds": [
+      "ALG1-TRANS-DIV"
+    ],
+    "tier": 1,
+    "responseType": "short_answer",
+    "prompt": "El cociente de un número y 8.",
+    "correctAnswer": [
+      "\\tfrac{n}{8}",
+      "n/8"
+    ],
+    "distractors": [
+      {
+        "response": "8/n",
+        "misconception": "Invierte dividendo y divisor: en 'el cociente de un número y 8' el número se nombra primero y es el que va arriba, pero el estudiante pone el 8 arriba.",
+        "feedback": "En 'el cociente de A y B,' A va arriba. Aquí A es el número, así que la respuesta es $\\tfrac{n}{8}$, no $\\tfrac{8}{n}$. Compáralo con 'el cociente de 15 y un número,' donde el 15 se nombra primero y es el que va arriba."
+      }
+    ],
+    "feedback": {
+      "correct": "Correcto -- $\\tfrac{n}{8}$."
+    }
+  },
+  {
+    "id": "i-trans-div-7",
+    "kpIds": [
+      "ALG1-TRANS-DIV"
+    ],
+    "tier": 2,
+    "responseType": "short_answer",
+    "prompt": "Un cuarto de un número, escrito como una sola fracción.",
+    "correctAnswer": [
+      "\\tfrac{n}{4}",
+      "n/4"
+    ],
+    "distractors": [
+      {
+        "response": "4n",
+        "misconception": "Lee 'de' como multiplicación y multiplica por 4, sin notar que 'un cuarto de' significa una de cuatro partes iguales, es decir, dividir entre 4.",
+        "feedback": "'De' sí significa multiplicar, pero por un cuarto, no por 4. Un cuarto de un número es $\\tfrac{n}{4}$, una cantidad menor, mientras que $4n$ es cuatro veces mayor. Compruébalo: un cuarto de 20 es 5, y $\\tfrac{n}{4}$ da 5 mientras que $4n$ da 80."
+      }
+    ],
+    "feedback": {
+      "correct": "Correcto -- $\\tfrac{n}{4}$."
+    }
+  },
+  {
+    "id": "i-trans-div-8",
+    "kpIds": [
+      "ALG1-TRANS-DIV"
+    ],
+    "tier": 3,
+    "responseType": "short_answer",
+    "prompt": "Cuatro amigos comparten a partes iguales el costo de un viaje en taxi. Si la tarifa total es de $f$ pesos, escribe una expresión para la parte que paga un amigo.",
+    "correctAnswer": [
+      "\\tfrac{f}{4}",
+      "f/4"
+    ],
+    "distractors": [
+      {
+        "response": "4f",
+        "misconception": "Ve dos cantidades en una situación de reparto y las multiplica, tratando 'cuatro amigos' como un factor en vez de como el número de partes iguales en que se divide el total.",
+        "feedback": "Compartir divide el total en 4 partes iguales, así que una parte es $\\tfrac{f}{4}$. Multiplicar haría que cada amigo pagara más que el viaje entero: con una tarifa de 40 pesos, $\\tfrac{f}{4}$ da 10 pesos por persona, mientras que $4f$ da 160."
+      }
+    ],
+    "feedback": {
+      "correct": "Correcto -- $\\tfrac{f}{4}$."
+    }
+  },
+  {
+    "id": "i-trans-div-9",
+    "kpIds": [
+      "ALG1-TRANS-DIV"
+    ],
+    "tier": 3,
+    "responseType": "short_answer",
+    "prompt": "Un coche recorre $m$ kilómetros con 8 litros de combustible. Escribe una expresión para cuántos kilómetros recorre con un litro.",
+    "correctAnswer": [
+      "\\tfrac{m}{8}",
+      "m/8"
+    ],
+    "distractors": [
+      {
+        "response": "8/m",
+        "misconception": "Invierte la razón: construye litros por kilómetro en vez de kilómetros por litro, poniendo arriba la cantidad entre la que hay que repartir.",
+        "feedback": "Quieres los kilómetros que recorre con un litro, así que los kilómetros se reparten entre los 8 litros: $\\tfrac{m}{8}$. La versión invertida $\\tfrac{8}{m}$ responde otra pregunta: los litros que gasta por kilómetro. Compruébalo: 160 kilómetros con 8 litros son 20 kilómetros por litro, y $\\tfrac{m}{8}$ da 20."
+      }
+    ],
+    "feedback": {
+      "correct": "Correcto -- $\\tfrac{m}{8}$."
+    }
+  },
+  {
+    "id": "i-trans-div-10",
+    "kpIds": [
+      "ALG1-TRANS-DIV"
+    ],
+    "tier": 4,
+    "responseType": "short_answer",
+    "prompt": "Una ruta de reparto mide $d$ kilómetros y se recorre en 3 tramos iguales. Un estudiante escribe la longitud de un tramo como $\\tfrac{3}{d}$. Identifica el error del estudiante y da la expresión correcta.",
+    "correctAnswer": [
+      "Invirtió dividendo y divisor -- lo que se reparte es la longitud de la ruta, así que un tramo es d/3.",
+      "Dio la vuelta a la fracción; la expresión correcta es d/3.",
+      "d/3"
+    ],
+    "distractors": [
+      {
+        "response": "Nada -- 3/d es correcto",
+        "misconception": "Acepta la inversión característica de la división: coloca los dos números en la fracción en el orden de lectura en vez de preguntarse qué cantidad se está repartiendo.",
+        "feedback": "El 3 es el número de tramos iguales, así que es el divisor, no el dividendo. Lo que se reparte es la longitud de la ruta $d$: un tramo es $\\tfrac{d}{3}$. Pruébalo: una ruta de 12 kilómetros en 3 tramos da tramos de 4 kilómetros, y $\\tfrac{d}{3}$ da 4, mientras que $\\tfrac{3}{d}$ da un cuarto de kilómetro."
+      }
+    ],
+    "feedback": {
+      "correct": "Correcto -- $\\tfrac{d}{3}$. Comprobaste qué cantidad se repartía en lugar de leer los números en orden."
+    }
+  },
+  {
+    "id": "i-trans-div-11",
+    "kpIds": [
+      "ALG1-TRANS-DIV"
+    ],
+    "tier": 3,
+    "responseType": "short_answer",
+    "prompt": "Una cuerda mide $r$ metros y se corta en trozos de 4 metros cada uno. Escribe una expresión para el número de trozos.",
+    "correctAnswer": [
+      "\\tfrac{r}{4}",
+      "r/4"
+    ],
+    "distractors": [
+      {
+        "response": "r-4",
+        "misconception": "Lee 'se corta en trozos de 4 metros' como quitar 4 metros una vez, asignando el corte a una resta en lugar de a un reparto repetido en partes iguales.",
+        "feedback": "Cortar un trozo de 4 metros y repetir hasta agotar la cuerda es exactamente lo que cuenta la división: $\\tfrac{r}{4}$ trozos. Restar quita 4 metros una sola vez. Compruébalo: una cuerda de 20 metros da 5 trozos, y $\\tfrac{r}{4}$ da 5 mientras que $r-4$ da 16."
+      }
+    ],
+    "feedback": {
+      "correct": "Correcto -- $\\tfrac{r}{4}$."
+    }
+  },
+  {
+    "id": "i-trans-multistep-6",
+    "kpIds": [
+      "ALG1-TRANS-MULTISTEP",
+      "ALG1-TRANS-MUL",
+      "ALG1-TRANS-SUB"
+    ],
+    "tier": 4,
+    "responseType": "short_answer",
+    "prompt": "5 veces la diferencia de un número y 2.",
+    "correctAnswer": [
+      "5(n-2)",
+      "5*(n-2)"
+    ],
+    "distractors": [
+      {
+        "response": "5n-2",
+        "misconception": "Omite los paréntesis que la frase exige, así que el 5 multiplica solo a la variable en lugar de a toda la diferencia.",
+        "feedback": "'La diferencia de un número y 2' es un bloque que hay que construir primero: $(n-2)$. Después se multiplica ese bloque completo por 5: $5(n-2)$. Escribir $5n-2$ multiplica solo el número y luego resta 2: con $n=6$ la expresión correcta da 20, mientras que $5n-2$ da 28."
+      }
+    ],
+    "feedback": {
+      "correct": "Correcto -- $5(n-2)$. Agrupaste la diferencia antes de multiplicar."
+    }
+  },
+  {
+    "id": "i-trans-multistep-7",
+    "kpIds": [
+      "ALG1-TRANS-MULTISTEP",
+      "ALG1-TRANS-ADD",
+      "ALG1-TRANS-DIV"
+    ],
+    "tier": 3,
+    "responseType": "short_answer",
+    "prompt": "La suma de un número y 4, dividida entre 3.",
+    "correctAnswer": [
+      "\\tfrac{n+4}{3}",
+      "(n+4)/3"
+    ],
+    "distractors": [
+      {
+        "response": "n+4/3",
+        "misconception": "Divide solo el último número en lugar de toda la suma, y pierde la agrupación que exige 'la suma de..., dividida entre'.",
+        "feedback": "La frase nombra una sola cantidad -- 'la suma de un número y 4' -- y después divide esa cantidad completa entre 3: $\\tfrac{n+4}{3}$. Escribir $n+\\tfrac{4}{3}$ divide solo el 4. Compruébalo con $n=5$: la suma es 9 y un tercio de 9 es 3, que es justo lo que da $\\tfrac{n+4}{3}$."
+      }
+    ],
+    "feedback": {
+      "correct": "Correcto -- $\\tfrac{n+4}{3}$. Toda la suma va sobre el 3."
+    }
+  },
+  {
+    "id": "i-trans-multistep-8",
+    "kpIds": [
+      "ALG1-TRANS-MULTISTEP",
+      "ALG1-TRANS-MUL",
+      "ALG1-TRANS-ADD"
+    ],
+    "tier": 2,
+    "responseType": "short_answer",
+    "prompt": "Un gimnasio cobra una cuota de inscripción única de 20 pesos más 15 pesos cada mes. Sea $m$ el número de meses. Escribe una expresión para el costo total.",
+    "correctAnswer": [
+      "15m+20",
+      "20+15m"
+    ],
+    "distractors": [
+      {
+        "response": "20m+15",
+        "misconception": "Pega el coeficiente a la cantidad equivocada: multiplica la cuota única por los meses y suma una sola vez la cuota mensual.",
+        "feedback": "Los 15 pesos se repiten cada mes, así que son los que se multiplican: $15m$. La cuota de 20 pesos se paga una sola vez, así que se suma: $15m+20$. Compruébalo con 4 meses: 60 pesos de cuotas mensuales más los 20 de inscripción son 80, que es lo que da $15m+20$, mientras que $20m+15$ da 95."
+      }
+    ],
+    "feedback": {
+      "correct": "Correcto -- $15m+20$. El cargo que se repite se lleva la variable; el cargo único es la constante."
+    }
+  },
+  {
+    "id": "i-trans-multistep-9",
+    "kpIds": [
+      "ALG1-TRANS-MULTISTEP",
+      "ALG1-TRANS-DIV",
+      "ALG1-TRANS-SUB"
+    ],
+    "tier": 3,
+    "responseType": "short_answer",
+    "prompt": "El cociente de 30 y un número, disminuido en 4.",
+    "correctAnswer": [
+      "\\tfrac{30}{n}-4",
+      "30/n-4"
+    ],
+    "distractors": [
+      {
+        "response": "30/(n-4)",
+        "misconception": "Empuja la resta dentro del divisor, así que el 4 se le quita al número en lugar de al cociente ya calculado.",
+        "feedback": "Construye primero el cociente -- 'el cociente de 30 y un número' es $\\tfrac{30}{n}$, con el 30 arriba -- y solo después resta 4 a ese resultado completo: $\\tfrac{30}{n}-4$. Meter el 4 en el denominador, $\\tfrac{30}{n-4}$, cambia lo que se está dividiendo. Compruébalo con $n=5$: $\\tfrac{30}{5}-4=2$, mientras que $\\tfrac{30}{5-4}=30$."
+      }
+    ],
+    "feedback": {
+      "correct": "Correcto -- $\\tfrac{30}{n}-4$. El 30 se queda arriba y el 4 se le resta al cociente ya terminado."
+    }
+  },
+  {
+    "id": "i-trans-multistep-10",
+    "kpIds": [
+      "ALG1-TRANS-MULTISTEP",
+      "ALG1-TRANS-ADD",
+      "ALG1-TRANS-MUL"
+    ],
+    "tier": 3,
+    "responseType": "short_answer",
+    "prompt": "La suma de un número y 5, multiplicada por 4.",
+    "correctAnswer": [
+      "4(n+5)",
+      "4*(n+5)",
+      "(n+5)4"
+    ],
+    "distractors": [
+      {
+        "response": "n+20",
+        "misconception": "Multiplica por 4 solo el número más cercano en lugar de toda la suma, porque el multiplicador se nombra al final y se pega a la cantidad más próxima.",
+        "feedback": "Aquí el multiplicador se nombra al final, pero aun así se aplica a toda la suma: $4(n+5)$. Multiplicar solo el 5 da $n+20$, una expresión distinta. Compruébalo con $n=3$: la suma es 8 y cuatro veces 8 es 32, mientras que $n+20$ da 23."
+      }
+    ],
+    "feedback": {
+      "correct": "Correcto -- $4(n+5)$. Nombrar el multiplicador al final no cambia qué bloque multiplica."
+    }
+  },
+  {
+    "id": "i-trans-multistep-11",
+    "kpIds": [
+      "ALG1-TRANS-MULTISTEP",
+      "ALG1-TRANS-DIV",
+      "ALG1-TRANS-ADD"
+    ],
+    "tier": 4,
+    "responseType": "short_answer",
+    "prompt": "Un club reparte a partes iguales entre sus miembros una tarifa de envío de 12 pesos, y además cada miembro paga 9 pesos por su propia comida. Sea $m$ el número de miembros. Escribe una expresión para el costo total de un miembro.",
+    "correctAnswer": [
+      "\\tfrac{12}{m}+9",
+      "12/m+9",
+      "9+\\tfrac{12}{m}",
+      "9+12/m"
+    ],
+    "distractors": [
+      {
+        "response": "(12+9)/m",
+        "misconception": "Agrupa el costo personal de la comida dentro de la tarifa compartida, y reparte un costo que cada miembro paga completo.",
+        "feedback": "Solo la tarifa de envío de 12 pesos se reparte, así que solo ella se divide: $\\tfrac{12}{m}$. La comida de 9 pesos la paga entera cada miembro, así que se suma después: $\\tfrac{12}{m}+9$. Compruébalo con 4 miembros: 3 pesos de envío más una comida de 9 pesos son 12 pesos por persona, mientras que $\\tfrac{12+9}{m}$ da unos 5 pesos, menos que la comida sola."
+      }
+    ],
+    "feedback": {
+      "correct": "Correcto -- $\\tfrac{12}{m}+9$. Solo se divide el costo compartido; el costo personal se suma a precio completo."
+    }
+  },
+  {
+    "id": "i-trans-reverse-6",
+    "kpIds": [
+      "ALG1-TRANS-REVERSE",
+      "ALG1-TRANS-SUB"
+    ],
+    "tier": 2,
+    "responseType": "free_response",
+    "prompt": "Escribe una frase para $9 - n$.",
+    "correctAnswer": [
+      "9 disminuido en un número",
+      "la diferencia de 9 y un número",
+      "un número menos que 9",
+      "un número restado a 9"
+    ],
+    "distractors": [
+      {
+        "response": "9 menos que un número",
+        "misconception": "Aplica la plantilla de 'menos que' en la dirección equivocada: '9 menos que un número' se traduce de vuelta como n-9, lo contrario de la expresión dada.",
+        "feedback": "'9 menos que un número' describe $n-9$, no $9-n$. Aquí el 9 es la cantidad que se reduce, así que di '9 disminuido en un número' o 'un número menos que 9' -- y fíjate en que 'un número menos que 9' sí significa $9-n$, porque 'menos que' siempre invierte el orden de lectura."
+      }
+    ],
+    "feedback": {
+      "correct": "Correcto -- y al traducirla de vuelta da $9-n$."
+    }
+  },
+  {
+    "id": "i-trans-reverse-7",
+    "kpIds": [
+      "ALG1-TRANS-REVERSE",
+      "ALG1-TRANS-MUL",
+      "ALG1-TRANS-ADD"
+    ],
+    "tier": 4,
+    "responseType": "short_answer",
+    "prompt": "Escribe una frase para $2n + 7$.",
+    "correctAnswer": [
+      "7 más que el doble de un número",
+      "la suma del doble de un número y 7",
+      "el doble de un número, aumentado en 7",
+      "el doble de un número más 7"
+    ],
+    "distractors": [
+      {
+        "response": "el doble de la suma de un número y 7",
+        "misconception": "Coloca mal la agrupación en la dirección inversa y produce una frase que se traduce de vuelta como 2(n+7) en lugar de la expresión sin agrupar dada.",
+        "feedback": "'El doble de la suma de un número y 7' se traduce de vuelta como $2(n+7)$, que también duplica el 7. En $2n+7$ solo se duplica el número y el 7 se suma después, así que di '7 más que el doble de un número.'"
+      }
+    ],
+    "feedback": {
+      "correct": "Correcto -- y al traducirla de vuelta da $2n+7$, con solo el número duplicado."
+    }
+  },
+  {
+    "id": "i-trans-reverse-8",
+    "kpIds": [
+      "ALG1-TRANS-REVERSE",
+      "ALG1-TRANS-DIV"
+    ],
+    "tier": 3,
+    "responseType": "free_response",
+    "prompt": "Escribe una frase para $\\tfrac{12}{n}$.",
+    "correctAnswer": [
+      "12 dividido entre un número",
+      "el cociente de 12 y un número"
+    ],
+    "distractors": [
+      {
+        "response": "un número dividido entre 12",
+        "misconception": "Invierte dividendo y divisor en la dirección de traducción inversa, nombrando primero el divisor cuando la expresión dada tiene el 12 arriba.",
+        "feedback": "'Un número dividido entre 12' describe $\\tfrac{n}{12}$. Aquí el 12 está arriba, así que el 12 es lo que se divide: '12 dividido entre un número,' o 'el cociente de 12 y un número.'"
+      }
+    ],
+    "feedback": {
+      "correct": "Correcto -- y al traducirla de vuelta da $\\tfrac{12}{n}$, con el 12 todavía arriba."
+    }
+  },
+  {
+    "id": "i-trans-reverse-9",
+    "kpIds": [
+      "ALG1-TRANS-REVERSE",
+      "ALG1-TRANS-SUB"
+    ],
+    "tier": 3,
+    "responseType": "free_response",
+    "prompt": "Un estudiante describe $n - 4$ como 'la diferencia de 4 y un número,' que al traducirse de vuelta da la expresión equivocada. Escribe una frase que sí se traduzca de vuelta como $n - 4$.",
+    "correctAnswer": [
+      "4 menos que un número",
+      "un número disminuido en 4",
+      "4 restado a un número"
+    ],
+    "distractors": [
+      {
+        "response": "la diferencia de 4 y un número",
+        "misconception": "Trata 'la diferencia de A y B' como si no dependiera del orden, como si la resta fuera conmutativa igual que la suma, y repite la frase defectuosa.",
+        "feedback": "'La diferencia de 4 y un número' nombra primero el 4, así que se traduce de vuelta como $4-n$, lo contrario de $n-4$. La resta sí depende del orden. Di '4 menos que un número' o 'un número disminuido en 4,' donde la cantidad que se reduce se nombra primero."
+      }
+    ],
+    "feedback": {
+      "correct": "Correcto -- y al traducirla de vuelta da $n-4$, a diferencia de la frase que reemplazaste."
+    }
+  },
+  {
+    "id": "i-trans-reverse-10",
+    "kpIds": [
+      "ALG1-TRANS-REVERSE",
+      "ALG1-TRANS-MUL",
+      "ALG1-TRANS-ADD"
+    ],
+    "tier": 4,
+    "responseType": "free_response",
+    "prompt": "Escribe una frase para $3(n + 2)$.",
+    "correctAnswer": [
+      "3 veces la suma de un número y 2",
+      "el triple de la suma de un número y 2",
+      "el producto de 3 y la suma de un número y 2"
+    ],
+    "distractors": [
+      {
+        "response": "3 veces un número, más 2",
+        "misconception": "Pierde la agrupación en la dirección inversa y produce una frase que se traduce de vuelta como 3n+2 en lugar de la expresión agrupada dada.",
+        "feedback": "'3 veces un número, más 2' se traduce de vuelta como $3n+2$, donde solo el número se triplica. En $3(n+2)$ se triplica toda la suma que está dentro del paréntesis, así que la frase tiene que nombrar esa suma como un solo bloque: '3 veces la suma de un número y 2.'"
+      }
+    ],
+    "feedback": {
+      "correct": "Correcto -- y al traducirla de vuelta da $3(n+2)$, con paréntesis incluidos."
+    }
+  },
+  {
+    "id": "i-trans-reverse-11",
+    "kpIds": [
+      "ALG1-TRANS-REVERSE",
+      "ALG1-TRANS-MUL"
+    ],
+    "tier": 1,
+    "responseType": "short_answer",
+    "prompt": "Completa la frase para que describa $7m$: 'el ______ de un número y 7.'",
+    "correctAnswer": [
+      "producto",
+      "el producto de un número y 7"
+    ],
+    "distractors": [
+      {
+        "response": "suma",
+        "misconception": "Recurre por costumbre a la palabra de la operación aditiva al nombrar una expresión de multiplicación.",
+        "feedback": "'La suma de un número y 7' es $n+7$: una adición. $7m$ son 7 veces el número, así que la palabra que lo nombra es 'producto': el producto de un número y 7."
+      }
+    ],
+    "feedback": {
+      "correct": "Correcto -- 'el producto de un número y 7' se traduce de vuelta como $7m$."
+    }
+  }
+]

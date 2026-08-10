@@ -1,0 +1,297 @@
+[
+  {
+    "id": "i-trans-add-6",
+    "kpIds": [
+      "ALG1-TRANS-ADD"
+    ],
+    "tier": 1,
+    "responseType": "short_answer",
+    "prompt": "13 plus liczba.",
+    "correctAnswer": [
+      "13+n",
+      "n+13"
+    ],
+    "distractors": [
+      {
+        "response": "13n",
+        "misconception": "Pomija znak dodawania i zapisuje liczbę tuż obok zmiennej, nie zdając sobie sprawy, że w algebrze liczba napisana obok zmiennej oznacza już mnożenie.",
+        "feedback": "W algebrze $13n$ oznacza 13 RAZY liczbę, więc znak plus nie jest opcjonalną ozdobą: '13 plus liczba' to $13+n$. Sprawdź to dla $n=2$: zdanie powinno dać $15$, i $13+2=15$, podczas gdy $13n=26$."
+      }
+    ],
+    "feedback": {
+      "correct": "Poprawnie -- $13+n$."
+    }
+  },
+  {
+    "id": "i-trans-add-7",
+    "kpIds": [
+      "ALG1-TRANS-ADD"
+    ],
+    "tier": 2,
+    "responseType": "short_answer",
+    "prompt": "11 więcej niż liczba.",
+    "correctAnswer": [
+      "n+11",
+      "11+n"
+    ],
+    "distractors": [
+      {
+        "response": "n>11",
+        "misconception": "Odczytuje 'więcej niż' jako porównanie 'większa niż' i zapisuje nierówność zamiast wyrażenia z dodawaniem.",
+        "feedback": "Tutaj 'więcej niż' to słownictwo dodawania, a nie porównanie: '11 więcej niż liczba' to $n+11$. Zapis $n>11$ twierdzi, że liczba jest większa od 11 -- to zdanie, które wychodzi prawdziwe albo fałszywe, a nie wielkość, którą można obliczyć. (W przeciwieństwie do 'mniej niż', przy 'więcej niż' zamiana kolejności nie zmienia wartości, więc $11+n$ też jest poprawne.)"
+      }
+    ],
+    "feedback": {
+      "correct": "Poprawnie -- $n+11$."
+    }
+  },
+  {
+    "id": "i-trans-add-8",
+    "kpIds": [
+      "ALG1-TRANS-ADD"
+    ],
+    "tier": 3,
+    "responseType": "short_answer",
+    "prompt": "W szatni jest nieznana liczba koszulek domowych, $h$, oraz nieznana liczba koszulek wyjazdowych, $a$. Zapisz wyrażenie na to, ile koszulek jest łącznie w szatni.",
+    "correctAnswer": [
+      "h+a",
+      "a+h"
+    ],
+    "distractors": [
+      {
+        "response": "2h",
+        "misconception": "Sprowadza dwie niezależne niewiadome do jednej zmiennej, zakładając, że obie nieznane liczby muszą być takie same.",
+        "feedback": "Mamy tu dwie różne nieznane wielkości, więc potrzebujesz dwóch liter: $h+a$. Zapis $2h$ twierdzi, że koszulek wyjazdowych jest dokładnie tyle samo co domowych -- ale przy 9 domowych i 5 wyjazdowych łącznie jest ich $14$, a $2h$ dawałoby $18$."
+      }
+    ],
+    "feedback": {
+      "correct": "Poprawnie -- $h+a$."
+    }
+  },
+  {
+    "id": "i-trans-add-9",
+    "kpIds": [
+      "ALG1-TRANS-ADD"
+    ],
+    "tier": 3,
+    "responseType": "short_answer",
+    "prompt": "Czerwona lina jest o 14 cm dłuższa niż niebieska lina. Niech $b$ oznacza długość niebieskiej liny w centymetrach. Zapisz wyrażenie na długość czerwonej liny.",
+    "correctAnswer": [
+      "b+14",
+      "14+b"
+    ],
+    "distractors": [
+      {
+        "response": "b-14",
+        "misconception": "Przypisuje różnicę do niewłaściwej strony porównania i opisuje krótszy obiekt zamiast dłuższego.",
+        "feedback": "Czerwona lina jest tą DŁUŻSZĄ, więc jej długość to długość niebieskiej plus 14: $b+14$. Zapis $b-14$ opisywałby linę o 14 cm krótszą od niebieskiej. Sprawdź to dla $b=50$: czerwona lina ma $64$ cm, i $b+14=64$, podczas gdy $b-14=36$."
+      }
+    ],
+    "feedback": {
+      "correct": "Poprawnie -- $b+14$."
+    }
+  },
+  {
+    "id": "i-trans-add-10",
+    "kpIds": [
+      "ALG1-TRANS-ADD"
+    ],
+    "tier": 4,
+    "responseType": "short_answer",
+    "prompt": "Drukarnia pobiera przy każdym zamówieniu sumę opłaty przygotowawczej 22 złotych i kosztu papieru, $p$ złotych. Uczeń zapisuje koszt zamówienia jako $22+n$. Zapisz poprawne wyrażenie na koszt zamówienia.",
+    "correctAnswer": [
+      "22+p",
+      "p+22"
+    ],
+    "distractors": [
+      {
+        "response": "22+n",
+        "misconception": "Przepisuje literę, która nigdy nie została zdefiniowana, zamiast zmiennej nazwanej w zadaniu, przez co wyrażenie przestaje odnosić się do jakiejkolwiek wielkości z opisanej sytuacji.",
+        "feedback": "Dodawanie jest poprawne, ale litera nie: to zadanie nazwało koszt papieru $p$. $n$ to niewiadoma, której opis nigdzie nie definiuje, więc $22+n$ niczego tu nie opisuje -- a każda dalsza część zadania używająca $p$ przestałaby się zgadzać. Poprawne wyrażenie to $22+p$."
+      }
+    ],
+    "feedback": {
+      "correct": "Poprawnie -- $22+p$. Dodałeś poprawnie I użyłeś zmiennej zdefiniowanej w zadaniu."
+    }
+  },
+  {
+    "id": "i-trans-add-11",
+    "kpIds": [
+      "ALG1-TRANS-ADD"
+    ],
+    "tier": 3,
+    "responseType": "short_answer",
+    "prompt": "Podróż autobusem to suma pierwszego odcinka trwającego 12 minut, drugiego odcinka trwającego 18 minut i nieznanego czasu oczekiwania na przesiadkę, wynoszącego $t$ minut. Zapisz wyrażenie na łączny czas podróży w minutach.",
+    "correctAnswer": [
+      "30+t",
+      "t+30",
+      "12+18+t"
+    ],
+    "distractors": [
+      {
+        "response": "30",
+        "misconception": "Traktuje niewiadomą tak, jakby nic nie wnosiła, bo nie ma przy niej liczby, więc dodaje tylko podane liczby i odpowiada samą wartością, bez zmiennej.",
+        "feedback": "Czas oczekiwania na przesiadkę jest częścią podróży, nawet jeśli nie znamy jego długości: $12+18+t=30+t$. Odpowiedź $30$ po cichu zakłada, że $t=0$ -- przy 7-minutowym oczekiwaniu podróż trwa $37$ minut, a nie $30$."
+      }
+    ],
+    "feedback": {
+      "correct": "Poprawnie -- $30+t$."
+    }
+  },
+  {
+    "id": "i-trans-sub-7",
+    "kpIds": [
+      "ALG1-TRANS-SUB"
+    ],
+    "tier": 2,
+    "responseType": "short_answer",
+    "prompt": "Liczba odjęta od 30.",
+    "correctAnswer": [
+      "30-n"
+    ],
+    "distractors": [
+      {
+        "response": "n-30",
+        "misconception": "Gubi, która wielkość jest odejmowana od której, i mapuje 'odjęta od' od lewej do prawej, przez co zmienna trafia na początek, choć to ona jest odejmowana.",
+        "feedback": "'Odjęta od' najpierw nazywa wielkość, którą się zabiera, a po słowie 'od' tę, od której zaczynamy: zacznij od 30 i odejmij liczbę -> $30-n$, nie $n-30$. Sprawdź to dla $n=12$: odjęcie 12 od 30 daje $18$, i $30-12=18$, podczas gdy $12-30=-18$."
+      }
+    ],
+    "feedback": {
+      "correct": "Poprawnie -- $30-n$."
+    }
+  },
+  {
+    "id": "i-trans-sub-8",
+    "kpIds": [
+      "ALG1-TRANS-SUB"
+    ],
+    "tier": 3,
+    "responseType": "short_answer",
+    "prompt": "Piekarnia sprzedała o 15 rogalików mniej niż bagietek. Niech $b$ oznacza liczbę sprzedanych bagietek. Zapisz wyrażenie na liczbę sprzedanych rogalików.",
+    "correctAnswer": [
+      "b-15"
+    ],
+    "distractors": [
+      {
+        "response": "15-b",
+        "misconception": "Błąd charakterystyczny dla tego KP, tym razem w realnym kontekście: tłumaczy '15 mniej niż b' jako 15-b zamiast b-15, mapując słowa na symbole w kolejności czytania od lewej do prawej.",
+        "feedback": "'Mniej niż' odwraca kolejność czytania: zacznij od bagietek i odejmij 15 -> $b-15$. Sprawdź to dla $b=40$: piekarnia sprzedała $25$ rogalików, i $b-15=25$, podczas gdy $15-b=-25$ -- piekarnia nie może sprzedać ujemnej liczby rogalików."
+      }
+    ],
+    "feedback": {
+      "correct": "Poprawnie -- $b-15$. W realnym kontekście 'mniej niż' odwraca się tak samo jak zawsze."
+    }
+  },
+  {
+    "id": "i-trans-sub-9",
+    "kpIds": [
+      "ALG1-TRANS-SUB"
+    ],
+    "tier": 2,
+    "responseType": "short_answer",
+    "prompt": "8 minus liczba.",
+    "correctAnswer": [
+      "8-n"
+    ],
+    "distractors": [
+      {
+        "response": "n-8",
+        "misconception": "Nadmiernie uogólnia ćwiczenie odwracania do reguły, że zmienna zawsze stoi na początku, i przestawia zdanie, które czyta się wprost.",
+        "feedback": "'Minus' czyta się wprost, a tutaj 8 jest wielkością, od której zaczynasz: $8-n$. Nie ma reguły, że zmienna idzie pierwsza -- odwrócenie dotyczy tylko 'mniej niż' i 'odjęte od'. Sprawdź to dla $n=3$: '8 minus 3' to $5$, i $8-3=5$, podczas gdy $3-8=-5$."
+      }
+    ],
+    "feedback": {
+      "correct": "Poprawnie -- $8-n$. Nie każde wyrażenie z odejmowaniem zaczyna się od zmiennej."
+    }
+  },
+  {
+    "id": "i-trans-sub-10",
+    "kpIds": [
+      "ALG1-TRANS-SUB"
+    ],
+    "tier": 3,
+    "responseType": "short_answer",
+    "prompt": "Jeden z tych dwóch wierszy to zdanie do przetłumaczenia, a drugi to porównanie do zapisania symbolami: (a) '17 mniej niż liczba'; (b) 'liczba jest mniejsza niż 17.' Zapisz wyrażenie algebraiczne dla (a).",
+    "correctAnswer": [
+      "n-17"
+    ],
+    "distractors": [
+      {
+        "response": "n<17",
+        "misconception": "Miesza dwa zadania tych słów -- 'mniej niż' jako słownictwo odejmowania wewnątrz zdania i 'mniejsza niż' jako mówioną nazwę symbolu < w porównaniu -- i zapisuje (a) tak, jakby to było (b).",
+        "feedback": "Wiersz (b) to porównanie: $n<17$ ('mniejsza niż'). Wiersz (a) to wielkość: '17 mniej niż liczba' oznacza zacząć od liczby i odjąć 17 -> $n-17$. Sprawdź to dla $n=50$: '17 mniej niż 50' to $33$, i $n-17=33$; $n<17$ w ogóle nie jest wielkością, a dla $n=50$ nie jest nawet prawdziwe."
+      }
+    ],
+    "feedback": {
+      "correct": "Poprawnie -- (a) to wyrażenie $n-17$, a (b) to porównanie $n<17$."
+    }
+  },
+  {
+    "id": "i-trans-sub-11",
+    "kpIds": [
+      "ALG1-TRANS-SUB"
+    ],
+    "tier": 4,
+    "responseType": "short_answer",
+    "prompt": "Suma liczby i 4, odjęta od 20.",
+    "correctAnswer": [
+      "20-(n+4)",
+      "20-(4+n)",
+      "16-n"
+    ],
+    "distractors": [
+      {
+        "response": "20-n+4",
+        "misconception": "Pomija nawiasy wokół odejmowanego bloku, więc odejmowana jest tylko jego pierwsza część, a reszta zostaje w efekcie dodana.",
+        "feedback": "'Suma liczby i 4' to jeden blok: $(n+4)$, i cały ten blok jest odejmowany od 20 -> $20-(n+4)$. Bez nawiasów $20-n+4$ DODAJE 4, zamiast je odjąć. Sprawdź to dla $n=6$: blok wynosi $10$, więc wynik to $10$; $20-(6+4)=10$, podczas gdy $20-6+4=18$."
+      }
+    ],
+    "feedback": {
+      "correct": "Poprawnie -- $20-(n+4)$, co upraszcza się do $16-n$."
+    }
+  },
+  {
+    "id": "i-trans-sub-12",
+    "kpIds": [
+      "ALG1-TRANS-SUB"
+    ],
+    "tier": 1,
+    "responseType": "short_answer",
+    "prompt": "Liczba zmniejszona o 3.",
+    "correctAnswer": [
+      "n-3"
+    ],
+    "distractors": [
+      {
+        "response": "3-n",
+        "misconception": "Przenosi przemienność dodawania na odejmowanie i traktuje n-3 oraz 3-n jako wymienne, więc zapisuje obie wielkości w dowolnej kolejności.",
+        "feedback": "W odejmowaniu kolejność zmienia wynik, inaczej niż w dodawaniu: dla $n=10$ mamy $n-3=7$, ale $3-n=-7$. 'Liczba zmniejszona o 3' zaczyna się od liczby: $n-3$."
+      }
+    ],
+    "feedback": {
+      "correct": "Poprawnie -- $n-3$."
+    }
+  },
+  {
+    "id": "i-trans-sub-13",
+    "kpIds": [
+      "ALG1-TRANS-SUB"
+    ],
+    "tier": 4,
+    "responseType": "short_answer",
+    "prompt": "Liczba wypożyczonych hulajnóg, $q$, jest odejmowana od liczby hulajnóg w bazie, $s$. Zapisz wyrażenie na to, ile hulajnóg zostało.",
+    "correctAnswer": [
+      "s-q"
+    ],
+    "distractors": [
+      {
+        "response": "q-s",
+        "misconception": "Wraca do kolejności czytania przy 'odejmowana od', gdy obie wielkości są zmiennymi, bo w zdaniu nie ma żadnej liczby, na której można by sprawdzić wynik.",
+        "feedback": "'Odejmowana od' odwraca kolejność także wtedy, gdy obie wielkości to litery: liczba hulajnóg w bazie $s$ to wielkość, od której zaczynasz, więc zostaje $s-q$. Sprawdź to dla $s=40$ i $q=13$: zostaje $27$ hulajnóg, i $s-q=27$, podczas gdy $q-s=-27$."
+      }
+    ],
+    "feedback": {
+      "correct": "Poprawnie -- $s-q$."
+    }
+  }
+]

@@ -1,0 +1,580 @@
+[
+  {
+    "id": "i-trans-mul-6",
+    "kpIds": [
+      "ALG1-TRANS-MUL"
+    ],
+    "tier": 1,
+    "responseType": "short_answer",
+    "prompt": "Liczba pomnożona przez 7.",
+    "correctAnswer": [
+      "7n"
+    ],
+    "distractors": [
+      {
+        "response": "n7",
+        "misconception": "Odzwierciedla kolejność słów w zdaniu: liczba jest wymieniona pierwsza, więc zapisuje zmienną jako pierwszą; nie przyswoił konwencji współczynnik-przed-zmienną.",
+        "feedback": "Mnożenie można czytać w dowolnej kolejności, ale notacja algebraiczna zawsze zapisuje współczynnik jako pierwszy: $7n$, nie $n7$."
+      }
+    ],
+    "feedback": {
+      "correct": "Poprawnie -- $7n$."
+    }
+  },
+  {
+    "id": "i-trans-mul-7",
+    "kpIds": [
+      "ALG1-TRANS-MUL"
+    ],
+    "tier": 2,
+    "responseType": "short_answer",
+    "prompt": "Liczba zostaje zwiększona o czynnik 9.",
+    "correctAnswer": [
+      "9n"
+    ],
+    "distractors": [
+      {
+        "response": "n+9",
+        "misconception": "Skupia się na addytywnym sygnale 'zwiększona o' i dodaje 9, nie zauważając, że 'o czynnik' czyni zmianę mnożeniową.",
+        "feedback": "'Zwiększona o 9' to byłoby $n+9$, ale 'zwiększona o czynnik 9' oznacza, że liczba zostaje pomnożona przez 9: $9n$. To słowa 'o czynnik' zmieniają tę zmianę z addytywnej na mnożeniową."
+      }
+    ],
+    "feedback": {
+      "correct": "Poprawnie -- $9n$. Przeczytałeś dalej niż addytywnie brzmiące 'zwiększona o' i dotarłeś do mnożeniowego 'czynnika.'"
+    }
+  },
+  {
+    "id": "i-trans-mul-8",
+    "kpIds": [
+      "ALG1-TRANS-MUL"
+    ],
+    "tier": 2,
+    "responseType": "short_answer",
+    "prompt": "Każdy bilet na koncert kosztuje 6 złotych. Zapisz wyrażenie na koszt $s$ biletów.",
+    "correctAnswer": [
+      "6s"
+    ],
+    "distractors": [
+      {
+        "response": "s+6",
+        "misconception": "Traktuje powtarzający się koszt jednostkowy jako pojedyncze dodawanie: dodaje cenę raz zamiast pomnożyć ją przez liczbę biletów.",
+        "feedback": "Każdy z $s$ biletów kosztuje 6 złotych, więc cena powtarza się raz na bilet -- to mnożenie: $6s$. Dodawanie daje $s+6$, co oznaczałoby 6 złotych łącznie niezależnie od liczby biletów. Sprawdź: 4 bilety powinny kosztować 24 złote, a $6s$ daje 24, podczas gdy $s+6$ daje 10."
+      }
+    ],
+    "feedback": {
+      "correct": "Poprawnie -- $6s$."
+    }
+  },
+  {
+    "id": "i-trans-mul-9",
+    "kpIds": [
+      "ALG1-TRANS-MUL"
+    ],
+    "tier": 3,
+    "responseType": "short_answer",
+    "prompt": "Szkoła ma 5 razy więcej uczniów niż nauczycieli. Niech $t$ oznacza liczbę nauczycieli. Zapisz wyrażenie na liczbę uczniów.",
+    "correctAnswer": [
+      "5t"
+    ],
+    "distractors": [
+      {
+        "response": "t/5",
+        "misconception": "Klasyczne odwrócenie porównania: czyta '5 razy więcej uczniów niż nauczycieli' tak, jakby 5 przyczepiało się do uczniów, przez co uczniów wychodzi pięć razy mniej niż nauczycieli zamiast pięć razy więcej.",
+        "feedback": "Uczniów jest więcej niż nauczycieli, więc odpowiedź musi być większa od $t$, nie mniejsza. '5 razy więcej uczniów niż nauczycieli' oznacza, że mnożymy liczbę nauczycieli: $5t$. Sprawdź: przy 10 nauczycielach jest 50 uczniów, i $5t$ daje 50, a $\\tfrac{t}{5}$ daje 2."
+      }
+    ],
+    "feedback": {
+      "correct": "Poprawnie -- $5t$. Mnożnik przyczepia się do mniejszej wielkości, tej, którą mnożymy w górę."
+    }
+  },
+  {
+    "id": "i-trans-mul-10",
+    "kpIds": [
+      "ALG1-TRANS-MUL"
+    ],
+    "tier": 3,
+    "responseType": "short_answer",
+    "prompt": "Każdy metr zawiera 100 centymetrów. Zapisz wyrażenie na liczbę centymetrów w $m$ metrach.",
+    "correctAnswer": [
+      "100m"
+    ],
+    "distractors": [
+      {
+        "response": "m/100",
+        "misconception": "Przelicza w złą stronę: dzieli przez współczynnik przeliczeniowy, co zamienia centymetry na metry zamiast metrów na centymetry.",
+        "feedback": "Centymetr jest mniejszy od metra, więc liczba centymetrów musi być większa -- trzeba mnożyć. $m$ metrów to $100m$ centymetrów. Sprawdź: 3 metry to 300 centymetrów, i $100m$ daje 300, a $\\tfrac{m}{100}$ daje liczbę mniejszą od 1."
+      }
+    ],
+    "feedback": {
+      "correct": "Poprawnie -- $100m$."
+    }
+  },
+  {
+    "id": "i-trans-mul-11",
+    "kpIds": [
+      "ALG1-TRANS-MUL"
+    ],
+    "tier": 4,
+    "responseType": "short_answer",
+    "prompt": "Weekendowa sprzedaż sklepu jest 3 razy większa niż sprzedaż w dni powszednie. Niech $w$ oznacza sprzedaż w dni powszednie. Uczeń zapisuje sprzedaż weekendową jako $3s$. Zidentyfikuj błąd ucznia i podaj poprawne wyrażenie.",
+    "correctAnswer": [
+      "Użył litery, która nigdy nie została zdefiniowana -- sprzedaż w dni powszednie nazywa się w, więc sprzedaż weekendowa to 3w.",
+      "Uczeń użył niewłaściwej zmiennej; poprawne wyrażenie to 3w.",
+      "3w"
+    ],
+    "distractors": [
+      {
+        "response": "Nic -- 3s jest poprawne",
+        "misconception": "Przyjmuje dowolną literę jako zamiennik wielkości, nie zauważając, że wyrażenie może używać tylko zmiennych zdefiniowanych w zadaniu.",
+        "feedback": "Mnożenie przez 3 jest poprawne, ale $s$ nigdy nie zostało zdefiniowane. Jedyną nazwaną zmienną jest tu $w$, sprzedaż w dni powszednie, więc sprzedaż weekendowa to $3w$. Wyrażenie da się odczytać tylko wtedy, gdy każda litera ma nadane znaczenie."
+      }
+    ],
+    "feedback": {
+      "correct": "Poprawnie -- $3w$. Ten sam mnożnik, zapisany zmienną, którą zadanie faktycznie zdefiniowało."
+    }
+  },
+  {
+    "id": "i-trans-div-6",
+    "kpIds": [
+      "ALG1-TRANS-DIV"
+    ],
+    "tier": 1,
+    "responseType": "short_answer",
+    "prompt": "Iloraz liczby i 8.",
+    "correctAnswer": [
+      "\\tfrac{n}{8}",
+      "n/8"
+    ],
+    "distractors": [
+      {
+        "response": "8/n",
+        "misconception": "Odwraca dzielną z dzielnikiem: w 'ilorazie liczby i 8' liczba jest wymieniona pierwsza i to ona idzie na górę, a uczeń umieszcza tam 8.",
+        "feedback": "W 'ilorazie A i B' A idzie na górę. Tutaj A to liczba, więc odpowiedź to $\\tfrac{n}{8}$, nie $\\tfrac{8}{n}$. Porównaj to z 'ilorazem 15 i liczby,' gdzie 15 jest wymienione pierwsze i to ono idzie na górę."
+      }
+    ],
+    "feedback": {
+      "correct": "Poprawnie -- $\\tfrac{n}{8}$."
+    }
+  },
+  {
+    "id": "i-trans-div-7",
+    "kpIds": [
+      "ALG1-TRANS-DIV"
+    ],
+    "tier": 2,
+    "responseType": "short_answer",
+    "prompt": "Jedna czwarta liczby, zapisana jako pojedynczy ułamek.",
+    "correctAnswer": [
+      "\\tfrac{n}{4}",
+      "n/4"
+    ],
+    "distractors": [
+      {
+        "response": "4n",
+        "misconception": "Odczytuje wyrażenie jako mnożenie i mnoży przez 4, nie zauważając, że 'jedna czwarta' oznacza jedną z czterech równych części, czyli dzielenie przez 4.",
+        "feedback": "Jedna czwarta liczby to $\\tfrac{n}{4}$, czyli mniej niż sama liczba, podczas gdy $4n$ jest cztery razy większe. Sprawdź: jedna czwarta z 20 to 5, i $\\tfrac{n}{4}$ daje 5, a $4n$ daje 80."
+      }
+    ],
+    "feedback": {
+      "correct": "Poprawnie -- $\\tfrac{n}{4}$."
+    }
+  },
+  {
+    "id": "i-trans-div-8",
+    "kpIds": [
+      "ALG1-TRANS-DIV"
+    ],
+    "tier": 3,
+    "responseType": "short_answer",
+    "prompt": "Czworo przyjaciół dzieli po równo koszt przejazdu taksówką. Jeśli łączna opłata wynosi $f$ złotych, zapisz wyrażenie na część przypadającą na jednego przyjaciela.",
+    "correctAnswer": [
+      "\\tfrac{f}{4}",
+      "f/4"
+    ],
+    "distractors": [
+      {
+        "response": "4f",
+        "misconception": "Widzi dwie wielkości w sytuacji dzielenia się i mnoży je, traktując 'czworo przyjaciół' jako czynnik zamiast jako liczbę równych części, na które dzieli się całość.",
+        "feedback": "Dzielenie się rozdziela całość na 4 równe części, więc jedna część to $\\tfrac{f}{4}$. Mnożenie sprawiłoby, że każdy zapłaciłby więcej niż cały przejazd: przy opłacie 40 złotych $\\tfrac{f}{4}$ daje 10 złotych na osobę, a $4f$ daje 160."
+      }
+    ],
+    "feedback": {
+      "correct": "Poprawnie -- $\\tfrac{f}{4}$."
+    }
+  },
+  {
+    "id": "i-trans-div-9",
+    "kpIds": [
+      "ALG1-TRANS-DIV"
+    ],
+    "tier": 3,
+    "responseType": "short_answer",
+    "prompt": "Samochód przejeżdża $m$ kilometrów na 8 litrach paliwa. Zapisz wyrażenie na to, ile kilometrów przejeżdża na jednym litrze.",
+    "correctAnswer": [
+      "\\tfrac{m}{8}",
+      "m/8"
+    ],
+    "distractors": [
+      {
+        "response": "8/m",
+        "misconception": "Odwraca stosunek: buduje litry na kilometr zamiast kilometrów na litr, umieszczając na górze wielkość, przez którą należy dzielić.",
+        "feedback": "Chcesz kilometry na jeden litr, więc kilometry rozdzielamy na 8 litrów: $\\tfrac{m}{8}$. Odwrócona wersja $\\tfrac{8}{m}$ odpowiada na inne pytanie -- ile litrów zużywa na kilometr. Sprawdź: 160 kilometrów na 8 litrach to 20 kilometrów na litr, i $\\tfrac{m}{8}$ daje 20."
+      }
+    ],
+    "feedback": {
+      "correct": "Poprawnie -- $\\tfrac{m}{8}$."
+    }
+  },
+  {
+    "id": "i-trans-div-10",
+    "kpIds": [
+      "ALG1-TRANS-DIV"
+    ],
+    "tier": 4,
+    "responseType": "short_answer",
+    "prompt": "Trasa dostawy ma $d$ kilometrów i jest pokonywana w 3 równych odcinkach. Uczeń zapisuje długość jednego odcinka jako $\\tfrac{3}{d}$. Zidentyfikuj błąd ucznia i podaj poprawne wyrażenie.",
+    "correctAnswer": [
+      "Odwrócił dzielną z dzielnikiem -- to długość trasy jest dzielona, więc jeden odcinek to d/3.",
+      "Odwrócił ułamek; poprawne wyrażenie to d/3.",
+      "d/3"
+    ],
+    "distractors": [
+      {
+        "response": "Nic -- 3/d jest poprawne",
+        "misconception": "Przyjmuje charakterystyczne odwrócenie dzielenia: wstawia obie liczby do ułamka w kolejności czytania, zamiast zapytać, która wielkość jest dzielona.",
+        "feedback": "3 to liczba równych odcinków, więc jest dzielnikiem, a nie dzielną. Dzielona jest długość trasy $d$: jeden odcinek to $\\tfrac{d}{3}$. Sprawdź: trasa 12 kilometrów w 3 odcinkach daje odcinki po 4 kilometry, i $\\tfrac{d}{3}$ daje 4, a $\\tfrac{3}{d}$ daje ćwierć kilometra."
+      }
+    ],
+    "feedback": {
+      "correct": "Poprawnie -- $\\tfrac{d}{3}$. Sprawdziłeś, która wielkość jest dzielona, zamiast czytać liczby po kolei."
+    }
+  },
+  {
+    "id": "i-trans-div-11",
+    "kpIds": [
+      "ALG1-TRANS-DIV"
+    ],
+    "tier": 3,
+    "responseType": "short_answer",
+    "prompt": "Lina ma $r$ metrów długości i zostaje pocięta na kawałki po 4 metry każdy. Zapisz wyrażenie na liczbę kawałków.",
+    "correctAnswer": [
+      "\\tfrac{r}{4}",
+      "r/4"
+    ],
+    "distractors": [
+      {
+        "response": "r-4",
+        "misconception": "Odczytuje 'pocięta na kawałki po 4 metry' jako jednorazowe odjęcie 4 metrów, przypisując cięcie odejmowaniu zamiast wielokrotnemu podziałowi na równe części.",
+        "feedback": "Odcinanie kawałka po 4 metry i powtarzanie tego aż do wyczerpania liny to dokładnie to, co liczy dzielenie: $\\tfrac{r}{4}$ kawałków. Odejmowanie zabiera 4 metry tylko raz. Sprawdź: lina o długości 20 metrów daje 5 kawałków, i $\\tfrac{r}{4}$ daje 5, a $r-4$ daje 16."
+      }
+    ],
+    "feedback": {
+      "correct": "Poprawnie -- $\\tfrac{r}{4}$."
+    }
+  },
+  {
+    "id": "i-trans-multistep-6",
+    "kpIds": [
+      "ALG1-TRANS-MULTISTEP",
+      "ALG1-TRANS-MUL",
+      "ALG1-TRANS-SUB"
+    ],
+    "tier": 4,
+    "responseType": "short_answer",
+    "prompt": "5 razy różnica liczby i 2.",
+    "correctAnswer": [
+      "5(n-2)",
+      "5*(n-2)"
+    ],
+    "distractors": [
+      {
+        "response": "5n-2",
+        "misconception": "Pomija nawiasy, których wymaga zdanie, więc 5 mnoży tylko zmienną zamiast całej różnicy.",
+        "feedback": "'Różnica liczby i 2' to jeden blok, który trzeba zbudować najpierw: $(n-2)$. Potem mnożymy cały ten blok przez 5: $5(n-2)$. Zapis $5n-2$ mnoży tylko liczbę, a potem odejmuje 2 -- dla $n=6$ poprawne wyrażenie daje 20, a $5n-2$ daje 28."
+      }
+    ],
+    "feedback": {
+      "correct": "Poprawnie -- $5(n-2)$. Zgrupowałeś różnicę przed mnożeniem."
+    }
+  },
+  {
+    "id": "i-trans-multistep-7",
+    "kpIds": [
+      "ALG1-TRANS-MULTISTEP",
+      "ALG1-TRANS-ADD",
+      "ALG1-TRANS-DIV"
+    ],
+    "tier": 3,
+    "responseType": "short_answer",
+    "prompt": "Suma liczby i 4, podzielona przez 3.",
+    "correctAnswer": [
+      "\\tfrac{n+4}{3}",
+      "(n+4)/3"
+    ],
+    "distractors": [
+      {
+        "response": "n+4/3",
+        "misconception": "Dzieli tylko ostatnią liczbę zamiast całej sumy, gubiąc grupowanie, którego wymaga zwrot 'suma..., podzielona przez'.",
+        "feedback": "Zdanie nazywa jedną wielkość -- 'sumę liczby i 4' -- a potem dzieli tę całą wielkość przez 3: $\\tfrac{n+4}{3}$. Zapis $n+\\tfrac{4}{3}$ dzieli tylko 4. Sprawdź dla $n=5$: suma to 9, a jedna trzecia z 9 to 3 -- dokładnie tyle daje $\\tfrac{n+4}{3}$."
+      }
+    ],
+    "feedback": {
+      "correct": "Poprawnie -- $\\tfrac{n+4}{3}$. Cała suma trafia nad 3."
+    }
+  },
+  {
+    "id": "i-trans-multistep-8",
+    "kpIds": [
+      "ALG1-TRANS-MULTISTEP",
+      "ALG1-TRANS-MUL",
+      "ALG1-TRANS-ADD"
+    ],
+    "tier": 2,
+    "responseType": "short_answer",
+    "prompt": "Siłownia pobiera jednorazową opłatę wpisową 20 złotych plus 15 złotych za każdy miesiąc. Niech $m$ oznacza liczbę miesięcy. Zapisz wyrażenie na koszt całkowity.",
+    "correctAnswer": [
+      "15m+20",
+      "20+15m"
+    ],
+    "distractors": [
+      {
+        "response": "20m+15",
+        "misconception": "Przyczepia współczynnik do niewłaściwej wielkości: mnoży opłatę jednorazową przez liczbę miesięcy, a stawkę miesięczną dodaje tylko raz.",
+        "feedback": "15 złotych powtarza się co miesiąc, więc to je mnożymy: $15m$. Opłata 20 złotych jest płacona raz, więc ją dodajemy: $15m+20$. Sprawdź dla 4 miesięcy: 60 złotych opłat miesięcznych plus 20 złotych wpisowego to 80, czyli tyle, ile daje $15m+20$, podczas gdy $20m+15$ daje 95."
+      }
+    ],
+    "feedback": {
+      "correct": "Poprawnie -- $15m+20$. Powtarzająca się opłata bierze zmienną; opłata jednorazowa jest stałą."
+    }
+  },
+  {
+    "id": "i-trans-multistep-9",
+    "kpIds": [
+      "ALG1-TRANS-MULTISTEP",
+      "ALG1-TRANS-DIV",
+      "ALG1-TRANS-SUB"
+    ],
+    "tier": 3,
+    "responseType": "short_answer",
+    "prompt": "Iloraz 30 i liczby, pomniejszony o 4.",
+    "correctAnswer": [
+      "\\tfrac{30}{n}-4",
+      "30/n-4"
+    ],
+    "distractors": [
+      {
+        "response": "30/(n-4)",
+        "misconception": "Wpycha odejmowanie do dzielnika, więc 4 odejmowane jest od liczby, a nie od gotowego ilorazu.",
+        "feedback": "Najpierw zbuduj iloraz -- 'iloraz 30 i liczby' to $\\tfrac{30}{n}$, z 30 na górze -- a dopiero potem odejmij 4 od tego całego wyniku: $\\tfrac{30}{n}-4$. Wstawienie 4 do mianownika, $\\tfrac{30}{n-4}$, zmienia to, co jest dzielone. Sprawdź dla $n=5$: $\\tfrac{30}{5}-4=2$, a $\\tfrac{30}{5-4}=30$."
+      }
+    ],
+    "feedback": {
+      "correct": "Poprawnie -- $\\tfrac{30}{n}-4$. 30 zostaje na górze, a 4 odejmujemy od gotowego ilorazu."
+    }
+  },
+  {
+    "id": "i-trans-multistep-10",
+    "kpIds": [
+      "ALG1-TRANS-MULTISTEP",
+      "ALG1-TRANS-ADD",
+      "ALG1-TRANS-MUL"
+    ],
+    "tier": 3,
+    "responseType": "short_answer",
+    "prompt": "Suma liczby i 5, pomnożona przez 4.",
+    "correctAnswer": [
+      "4(n+5)",
+      "4*(n+5)",
+      "(n+5)4"
+    ],
+    "distractors": [
+      {
+        "response": "n+20",
+        "misconception": "Mnoży przez 4 tylko najbliższą liczbę zamiast całej sumy, ponieważ mnożnik jest wymieniony na końcu i zostaje przyczepiony do najbliższej wielkości.",
+        "feedback": "Mnożnik jest tu wymieniony na końcu, ale i tak dotyczy całej sumy: $4(n+5)$. Pomnożenie samej 5 daje $n+20$, czyli inne wyrażenie. Sprawdź dla $n=3$: suma to 8, a cztery razy 8 to 32, podczas gdy $n+20$ daje 23."
+      }
+    ],
+    "feedback": {
+      "correct": "Poprawnie -- $4(n+5)$. Wymienienie mnożnika na końcu nie zmienia tego, który blok jest mnożony."
+    }
+  },
+  {
+    "id": "i-trans-multistep-11",
+    "kpIds": [
+      "ALG1-TRANS-MULTISTEP",
+      "ALG1-TRANS-DIV",
+      "ALG1-TRANS-ADD"
+    ],
+    "tier": 4,
+    "responseType": "short_answer",
+    "prompt": "Klub dzieli po równo między swoich członków opłatę za dostawę wynoszącą 12 złotych, a dodatkowo każdy członek płaci 9 złotych za własny posiłek. Niech $m$ oznacza liczbę członków. Zapisz wyrażenie na całkowity koszt jednego członka.",
+    "correctAnswer": [
+      "\\tfrac{12}{m}+9",
+      "12/m+9",
+      "9+\\tfrac{12}{m}",
+      "9+12/m"
+    ],
+    "distractors": [
+      {
+        "response": "(12+9)/m",
+        "misconception": "Grupuje osobisty koszt posiłku wewnątrz wspólnej opłaty, dzieląc koszt, który każdy członek płaci w całości.",
+        "feedback": "Dzielona jest tylko opłata za dostawę wynosząca 12 złotych, więc tylko ona idzie pod kreskę: $\\tfrac{12}{m}$. Posiłek za 9 złotych każdy członek płaci w całości, więc dodajemy go potem: $\\tfrac{12}{m}+9$. Sprawdź dla 4 członków: 3 złote za dostawę plus posiłek za 9 złotych to 12 złotych na osobę, podczas gdy $\\tfrac{12+9}{m}$ daje około 5 złotych, mniej niż sam posiłek."
+      }
+    ],
+    "feedback": {
+      "correct": "Poprawnie -- $\\tfrac{12}{m}+9$. Dzielony jest tylko koszt wspólny; koszt osobisty dodaje się w pełnej wysokości."
+    }
+  },
+  {
+    "id": "i-trans-reverse-6",
+    "kpIds": [
+      "ALG1-TRANS-REVERSE",
+      "ALG1-TRANS-SUB"
+    ],
+    "tier": 2,
+    "responseType": "free_response",
+    "prompt": "Napisz zdanie dla $9 - n$.",
+    "correctAnswer": [
+      "9 pomniejszone o liczbę",
+      "różnica 9 i liczby",
+      "liczba mniej niż 9",
+      "liczba odjęta od 9"
+    ],
+    "distractors": [
+      {
+        "response": "9 mniej niż liczba",
+        "misconception": "Stosuje szablon 'mniej niż' w złym kierunku: '9 mniej niż liczba' tłumaczy się z powrotem jako n-9, odwrotnie niż podane wyrażenie.",
+        "feedback": "'9 mniej niż liczba' opisuje $n-9$, nie $9-n$. Tutaj to 9 jest wielkością pomniejszaną, więc powiedz '9 pomniejszone o liczbę' lub 'liczba mniej niż 9' -- i zauważ, że 'liczba mniej niż 9' naprawdę oznacza $9-n$, ponieważ 'mniej niż' zawsze odwraca kolejność czytania."
+      }
+    ],
+    "feedback": {
+      "correct": "Poprawnie -- a przy tłumaczeniu z powrotem daje $9-n$."
+    }
+  },
+  {
+    "id": "i-trans-reverse-7",
+    "kpIds": [
+      "ALG1-TRANS-REVERSE",
+      "ALG1-TRANS-MUL",
+      "ALG1-TRANS-ADD"
+    ],
+    "tier": 4,
+    "responseType": "short_answer",
+    "prompt": "Napisz zdanie dla $2n + 7$.",
+    "correctAnswer": [
+      "7 więcej niż podwojona liczba",
+      "suma podwojonej liczby i 7",
+      "podwojona liczba zwiększona o 7",
+      "podwojona liczba plus 7"
+    ],
+    "distractors": [
+      {
+        "response": "podwojona suma liczby i 7",
+        "misconception": "Źle umiejscawia grupowanie w kierunku wstecznym i tworzy zdanie, które tłumaczy się z powrotem jako 2(n+7) zamiast na podane wyrażenie bez nawiasu.",
+        "feedback": "'Podwojona suma liczby i 7' tłumaczy się z powrotem jako $2(n+7)$, gdzie podwojone zostaje także 7. W $2n+7$ podwojona jest tylko liczba, a 7 dodaje się potem, więc powiedz '7 więcej niż podwojona liczba.'"
+      }
+    ],
+    "feedback": {
+      "correct": "Poprawnie -- a przy tłumaczeniu z powrotem daje $2n+7$, gdzie podwojona jest tylko liczba."
+    }
+  },
+  {
+    "id": "i-trans-reverse-8",
+    "kpIds": [
+      "ALG1-TRANS-REVERSE",
+      "ALG1-TRANS-DIV"
+    ],
+    "tier": 3,
+    "responseType": "free_response",
+    "prompt": "Napisz zdanie dla $\\tfrac{12}{n}$.",
+    "correctAnswer": [
+      "12 podzielone przez liczbę",
+      "iloraz 12 i liczby"
+    ],
+    "distractors": [
+      {
+        "response": "liczba podzielona przez 12",
+        "misconception": "Odwraca dzielną z dzielnikiem w kierunku tłumaczenia wstecznego, wymieniając najpierw dzielnik, podczas gdy w danym wyrażeniu na górze stoi 12.",
+        "feedback": "'Liczba podzielona przez 12' opisuje $\\tfrac{n}{12}$. Tutaj 12 stoi na górze, więc to ono jest dzielone: '12 podzielone przez liczbę' albo 'iloraz 12 i liczby.'"
+      }
+    ],
+    "feedback": {
+      "correct": "Poprawnie -- a przy tłumaczeniu z powrotem daje $\\tfrac{12}{n}$, z 12 wciąż na górze."
+    }
+  },
+  {
+    "id": "i-trans-reverse-9",
+    "kpIds": [
+      "ALG1-TRANS-REVERSE",
+      "ALG1-TRANS-SUB"
+    ],
+    "tier": 3,
+    "responseType": "free_response",
+    "prompt": "Uczeń opisuje $n - 4$ jako 'różnicę 4 i liczby,' co przy tłumaczeniu z powrotem daje niewłaściwe wyrażenie. Napisz zdanie, które rzeczywiście tłumaczy się z powrotem na $n - 4$.",
+    "correctAnswer": [
+      "4 mniej niż liczba",
+      "liczba pomniejszona o 4",
+      "4 odjęte od liczby"
+    ],
+    "distractors": [
+      {
+        "response": "różnica 4 i liczby",
+        "misconception": "Traktuje 'różnicę A i B' tak, jakby kolejność nie miała znaczenia, jakby odejmowanie było przemienne jak dodawanie, i powtarza wadliwe zdanie.",
+        "feedback": "'Różnica 4 i liczby' wymienia najpierw 4, więc tłumaczy się z powrotem jako $4-n$ -- odwrotnie niż $n-4$. Przy odejmowaniu kolejność ma znaczenie. Powiedz '4 mniej niż liczba' lub 'liczba pomniejszona o 4,' gdzie wielkość pomniejszana jest wymieniona pierwsza."
+      }
+    ],
+    "feedback": {
+      "correct": "Poprawnie -- a przy tłumaczeniu z powrotem daje $n-4$, w przeciwieństwie do zdania, które zastąpiłeś."
+    }
+  },
+  {
+    "id": "i-trans-reverse-10",
+    "kpIds": [
+      "ALG1-TRANS-REVERSE",
+      "ALG1-TRANS-MUL",
+      "ALG1-TRANS-ADD"
+    ],
+    "tier": 4,
+    "responseType": "free_response",
+    "prompt": "Napisz zdanie dla $3(n + 2)$.",
+    "correctAnswer": [
+      "3 razy suma liczby i 2",
+      "potrojona suma liczby i 2",
+      "trzykrotność sumy liczby i 2"
+    ],
+    "distractors": [
+      {
+        "response": "3 razy liczba, plus 2",
+        "misconception": "Gubi grupowanie w kierunku wstecznym i tworzy zdanie, które tłumaczy się z powrotem jako 3n+2 zamiast na podane wyrażenie z nawiasem.",
+        "feedback": "'3 razy liczba, plus 2' tłumaczy się z powrotem jako $3n+2$, gdzie potrojona jest tylko liczba. W $3(n+2)$ potrojona jest cała suma w nawiasie, więc zdanie musi nazwać tę sumę jednym blokiem: '3 razy suma liczby i 2.'"
+      }
+    ],
+    "feedback": {
+      "correct": "Poprawnie -- a przy tłumaczeniu z powrotem daje $3(n+2)$, razem z nawiasem."
+    }
+  },
+  {
+    "id": "i-trans-reverse-11",
+    "kpIds": [
+      "ALG1-TRANS-REVERSE",
+      "ALG1-TRANS-MUL"
+    ],
+    "tier": 1,
+    "responseType": "short_answer",
+    "prompt": "Uzupełnij zdanie tak, aby opisywało $7m$: '______ liczby i 7.'",
+    "correctAnswer": [
+      "iloczyn",
+      "iloczyn liczby i 7"
+    ],
+    "distractors": [
+      {
+        "response": "suma",
+        "misconception": "Z przyzwyczajenia sięga po słowo oznaczające dodawanie przy nazywaniu wyrażenia mnożeniowego.",
+        "feedback": "'Suma liczby i 7' to $n+7$ -- dodawanie. $7m$ to 7 razy dana liczba, więc słowo, które to nazywa, to 'iloczyn': iloczyn liczby i 7."
+      }
+    ],
+    "feedback": {
+      "correct": "Poprawnie -- 'iloczyn liczby i 7' przy tłumaczeniu z powrotem daje $7m$."
+    }
+  }
+]
