@@ -67,7 +67,9 @@ The cause is mine, not the authors: the five-cluster decomposition I fanned the 
 
 ## Not yet re-run — do this first when resuming
 
-`verify_wire.mjs` and `district_walk.mjs` have **not** been re-run since the district builder's changes to `game/src/{World,Player,BuildSystem,main}.js` landed. What HAS passed on that source: `verify_build.mjs` (190 colliders, 0 console errors, 0 failed requests) and `dcritic_fall.mjs` (**216 runs, 0 falls, 0 lifts**). `district_walk.mjs` needs more than a 10-minute foreground cap on a loaded machine — run it detached.
+Only **`verify_wire.mjs`** is still outstanding against the district builder's changes to `game/src/{World,Player,BuildSystem,main}.js`. Everything else has now passed on that source: `verify_build.mjs` (190 colliders, 0 console errors, 0 failed requests), `dcritic_fall.mjs` (**216 runs, 0 falls, 0 lifts**), and `district_walk.mjs` (**`fell: []`, pass, walked out to r=79.9 and back to r=58.7 holding y=1.85 throughout**). `district_walk` exceeds a 10-minute foreground cap on a loaded machine — run it detached.
+
+One unexplained detail worth a glance, not yet chased: `district_walk` reports **189** colliders where `verify_build` reports **190**. The likely benign explanation is that the two harnesses observe the scene in different gate states and the District Gate seal collider (`DistrictGate.js`) is present in one and not the other — but that is a guess, not a measurement.
 
 The district builder terminated on a session limit before reporting; its changes are in the tree and its probes are in `game/scratch/bfix_*.mjs`. The workflow's final Verify phase (runtime verifier + fresh content critic on the ~90 new items) was also still running — its transcript is under `.claude/projects/…/subagents/workflows/wf_f38b37fb-5e3/`, and `journal.jsonl` there records every agent's actual return value.
 
